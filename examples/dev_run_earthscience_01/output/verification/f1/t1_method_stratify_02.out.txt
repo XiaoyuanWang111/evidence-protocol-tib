@@ -1,0 +1,54 @@
+exit: 0
+--- stdout ---
+Total references: 366
+
+Overall Pearson r = -0.2361 (p = 0.000005)
+
+=== Methodology breakdown ===
+Methodologies: {'Cosmogenic detrital': 169, 'Volumetric': 150, 'Cosmogenic surface': 29, 'Thermochronometric': 17, 'Relief': 1}
+
+Volumetric (n=150):
+  Pearson r = 0.2651 (p=0.001042)
+  Spearman ρ = 0.3843
+  log_time range = 10.09 decades
+  mean log_time = 1.00, mean log_rate = -0.52
+
+Cosmogenic detrital (n=169):
+  Pearson r = -0.9664 (p=0.000000)
+  Spearman ρ = -0.9601
+  log_time range = 4.26 decades
+  mean log_time = 3.98, mean log_rate = -1.14
+
+Cosmogenic surface (n=29):
+  Pearson r = -0.9408 (p=0.000000)
+  Spearman ρ = -0.9205
+  log_time range = 4.75 decades
+  mean log_time = 4.68, mean log_rate = -1.92
+
+Thermochronometric (n=17):
+  Pearson r = -0.7769 (p=0.000244)
+  Spearman ρ = -0.7451
+  log_time range = 3.40 decades
+  mean log_time = 6.59, mean log_rate = -0.31
+
+Relief (n=1): too few for correlation
+
+
+=== Methods sorted by timescale range ===
+             method   n  pearson_r       p_value  spearman_rho  log_time_range  mean_log_time  mean_log_rate
+         Volumetric 150   0.265143  1.041550e-03      0.384289       10.093728       1.004744      -0.516369
+ Cosmogenic surface  29  -0.940773  3.338401e-14     -0.920527        4.751561       4.681370      -1.921312
+Cosmogenic detrital 169  -0.966366 2.048532e-100     -0.960094        4.261365       3.975181      -1.144053
+ Thermochronometric  17  -0.776891  2.438364e-04     -0.745079        3.397940       6.594731      -0.313722
+
+Weighted average within-method r = -0.7671
+Heterogeneity Q = 429.64, df = 3, p = 0.0000
+Significant heterogeneity: methods give different correlations!
+
+
+=== Key finding ===
+Overall r = -0.2361
+Within-method weighted r = -0.7671
+
+--- stderr ---
+

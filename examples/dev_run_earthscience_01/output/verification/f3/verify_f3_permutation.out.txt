@@ -1,0 +1,22 @@
+exit: 0
+--- stdout ---
+Observed: glacial r=-0.3678, fluvial r=-0.2688, diff=-0.0990
+
+Permutation test (within-process shuffling of log_time):
+  Null mean: 0.0002
+  Null SD: 0.1099
+  Two-sided p: 0.3698
+  Agent's p: 0.367 (from null_model_permutation_tests.json)
+
+Permutation test (shuffle process labels):
+  Null mean: -0.0015
+  Null SD: 0.1112
+  Two-sided p: 0.3743
+
+Permutation test (shuffle log_time across ALL refs):
+  Null mean: -0.0009
+  Null SD: 0.1105
+  Two-sided p: 0.3691
+
+--- stderr ---
+

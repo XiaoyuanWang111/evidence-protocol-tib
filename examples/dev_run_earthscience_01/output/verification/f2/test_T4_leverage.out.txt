@@ -1,0 +1,24 @@
+exit: 0
+--- stdout ---
+=== T4: Leave-one-Reference-out analysis ===
+Overall gap: 1.0269
+Min gap after removing one ref: 1.0046 (removed: Björnsson, 1996)
+Max gap after removing one ref: 1.0520
+Mean of LOO gaps: 1.0269
+SD of LOO gaps: 0.0056
+All gaps > 0.5? True
+All gaps > 0.0? True
+
+=== Trimmed analysis ===
+Trimming 6 most extreme glacial references (5% of 127)
+Trimmed gap (remove 6 lowest + 6 highest glacial): 1.0452
+Original gap: 1.0269
+Trimmed both groups: 1.0088
+
+=== Positive control: add extreme glacial outlier ===
+Gap with extreme outlier: 1.0679
+Change from original: 0.0409
+Gap after removing outlier: 1.0269 (should match original)
+
+--- stderr ---
+

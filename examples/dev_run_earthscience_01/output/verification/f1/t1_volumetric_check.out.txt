@@ -1,0 +1,47 @@
+exit: 0
+--- stdout ---
+Volumetric rows: 2816
+Unique references: 162
+
+Computed exhumation (rate * time):
+  Mean: 8.59 m
+  Median: 0.00 m
+  SD: 126.35 m
+  CV: 14.71
+  Range: 0.00 to 5100.00 m
+
+Variance decomposition (Volumetric):
+  var(log_rate) = 0.7359
+  var(log_time) = 3.2377
+  var(log_exhumation) = 4.8384
+  Ratio var(log_exh)/var(log_time) = 1.4944
+
+Row-level Volumetric r = 0.2801
+Reference-level Volumetric r = 0.2060
+
+
+=== Thermochronometric ===
+Rows: 72, References: 22
+Computed exhumation: mean=3048.20, CV=1.02
+var(log_exh)/var(log_time) = 1.0682
+Rows with Exhumation data: 11 out of 72
+
+
+=== Overall correlation excluding Cosmogenic methods ===
+Excluding Cosmogenic: r = 0.2047, p = 0.005325, n = 184
+Excluding Cosmogenic & Thermochronometric: r = 0.2060, p = 0.008537, n = 162
+Only Volumetric: r = 0.2060, p = 0.008537, n = 162
+
+
+=== Summary ===
+The overall r = -0.236 is driven by:
+1. Cosmogenic methods (54% of refs): r ≈ -0.97 due to MATHEMATICAL COUPLING
+   (rate × time = attenuation length, a constant)
+2. Volumetric method (41% of refs): r = +0.27 (OPPOSITE of Sadler effect)
+3. Thermochronometric (5% of refs): r = -0.78 (small sample)
+
+When Cosmogenic methods are excluded: r = 0.2047 (p = 0.005325)
+When only Volumetric (independent measurements): r = 0.2060
+
+--- stderr ---
+

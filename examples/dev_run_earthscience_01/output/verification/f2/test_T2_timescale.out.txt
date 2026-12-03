@@ -1,0 +1,49 @@
+exit: 0
+--- stdout ---
+=== T2: Process gap controlling for timescale ===
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:               log_rate   R-squared:                       0.292
+Model:                            OLS   Adj. R-squared:                  0.288
+Method:                 Least Squares   F-statistic:                     74.74
+Date:                -                  Prob (F-statistic):           6.55e-28
+Time:                        T+00:20:20 Log-Likelihood:                -472.74
+No. Observations:                 366   AIC:                             951.5
+Df Residuals:                     363   BIC:                             963.2
+Df Model:                           2                                         
+Covariance Type:            nonrobust                                         
+==============================================================================
+                 coef    std err          t      P>|t|      [0.025      0.975]
+------------------------------------------------------------------------------
+const         -0.9403      0.078    -12.047      0.000      -1.094      -0.787
+log_time      -0.1157      0.019     -6.131      0.000      -0.153      -0.079
+is_glacial     1.0703      0.097     10.996      0.000       0.879       1.262
+==============================================================================
+Omnibus:                        9.637   Durbin-Watson:                   1.794
+Prob(Omnibus):                  0.008   Jarque-Bera (JB):               10.197
+Skew:                          -0.324   Prob(JB):                      0.00611
+Kurtosis:                       3.499   Cond. No.                         8.96
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+
+Process coefficient (is_glacial) = 1.0703
+95% CI: [0.87891464 1.26176013]
+p-value: 0.000000
+
+Raw (unadjusted) gap: 1.0269
+Timescale-adjusted gap (process coeff): 1.0703
+Reduction: -4.2%
+
+=== Gap within timescale quartiles ===
+Q1 (shortest)       : glacial= 33, fluvial= 62, gap=1.144, glacial_mean=-0.037, fluvial_mean=-1.182, median_time_glacial=2.0e+00, median_time_fluvial=1.0e+00
+Q2                  : glacial= 34, fluvial= 54, gap=0.689, glacial_mean=0.326, fluvial_mean=-0.363, median_time_glacial=6.4e+01, median_time_fluvial=1.6e+03
+Q3                  : glacial= 21, fluvial= 70, gap=0.495, glacial_mean=-0.713, fluvial_mean=-1.208, median_time_glacial=1.2e+04, median_time_fluvial=1.0e+04
+Q4 (longest)        : glacial= 39, fluvial= 53, gap=1.714, glacial_mean=-0.647, fluvial_mean=-2.362, median_time_glacial=2.0e+06, median_time_fluvial=6.9e+04
+
+=== Positive control: add 0.5 to glacial log_rates ===
+Process coefficient with +0.5 offset: 1.5703 (expected ~1.5269)
+
+--- stderr ---
+

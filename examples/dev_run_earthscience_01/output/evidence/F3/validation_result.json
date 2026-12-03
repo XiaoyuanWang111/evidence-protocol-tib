@@ -1,0 +1,126 @@
+{
+  "finding_id": "F3",
+  "attempt": 1,
+  "statement": "The rate-timescale relationship (Pearson r of log10(rate) vs log10(time)) differs between glacial and fluvial processes",
+  "metric": "glacial Pearson r minus fluvial Pearson r of log10(rate) vs log10(time)",
+  "holdout_metric": -0.026005192408967315,
+  "comparator": "abs>",
+  "threshold": 0.0,
+  "formation_value": -0.15430311474471325,
+  "decision_function_output": {
+    "observed": -0.026005192408967315,
+    "decision": "support",
+    "rule": "glacial Pearson r minus fluvial Pearson r of log10(rate) vs log10(time) abs> 0.0"
+  },
+  "reported_decision": "support",
+  "error": null,
+  "separated": true,
+  "separation_issues": [],
+  "prediction_score": {
+    "prediction": {
+      "interval": [
+        -0.549452931946911,
+        0.18501811585324932
+      ],
+      "level": 0.9,
+      "point": -0.15430311474471325,
+      "probability": 0.75,
+      "source": "evkit.predict interval; formation units suggest more negative rate-timescale correlation for glacial than fluvial",
+      "bounds": [
+        -2.0,
+        2.0
+      ]
+    },
+    "covered": true,
+    "interval_score": 0.7344710478001604,
+    "z_error": 0.5746483908830908,
+    "reference_interval": [
+      -0.549452931946911,
+      0.18501811585324932
+    ],
+    "reference_level": 0.9,
+    "reference_covered": true,
+    "reference_interval_score": 0.7344710478001604,
+    "score_difference": 0.0,
+    "normalized_score_difference": 0.0,
+    "interval_skill": 0.0,
+    "brier": 0.0625,
+    "log_score": 0.2876820724517809
+  },
+  "rule_power_under_reference": 1.0,
+  "result_table": "evidence/F3/validation_result.csv",
+  "split": {
+    "split_name": "main",
+    "train_count": 291,
+    "holdout_count": 126,
+    "train_hash": "e6873147c9c0a474f849c824be33db70a60736bc10ae0b007a6d3750bbbbee13",
+    "holdout_hash": "e1aa05f9d20dfe9639a6cc6cd05eec2af81573d375bac86cc2a61b50b873d9a5",
+    "overlap_count": 0,
+    "disjoint": true
+  },
+  "receipt": {
+    "finding_id": "F3",
+    "validation_command_id": "evkit.validate:F3:validate_and_report.py",
+    "prevalidation_claim_version_id": "e324d101421585dc73c964d31ea266d124f24d7e06ff43e6a69423b0d8b955d0",
+    "prevalidation_claim_locked_at": "T+00:09:50.900287",
+    "participant_execution_receipt_id": "F3-validation-1-628626fb",
+    "participant_execution_receipt_marker": "evkit.validate.records",
+    "participant_environment_sha256": "07834d5cb1a2d23a2c19372f0eb22aa90bea3a6e007c2b117844530e25e55f31",
+    "participant_executed_at": "T+00:10:21.719513",
+    "participant_artifact_sha256": "662376b24f137c403ca15cce2cd35436b660bb17df47eca2ce15afc9f520bb24",
+    "result_artifact_ids": [
+      "evidence/F3/validation_result.csv"
+    ],
+    "required_step_ids": [
+      "load_holdout_units",
+      "compute_metric",
+      "apply_frozen_rule"
+    ],
+    "completed_step_ids": [
+      "load_holdout_units",
+      "compute_metric",
+      "apply_frozen_rule"
+    ],
+    "direction_critical_step_ids": [
+      "compute_metric",
+      "apply_frozen_rule"
+    ],
+    "exit_codes": {
+      "load_holdout_units": 0,
+      "compute_metric": 0,
+      "apply_frozen_rule": 0
+    },
+    "technical_failure": false,
+    "outcome_status_classification": "scientific_support",
+    "attempt": 1,
+    "prior_attempts": [],
+    "separated": true,
+    "separation_issues": [],
+    "split_name": "main",
+    "holdout_hash": "e1aa05f9d20dfe9639a6cc6cd05eec2af81573d375bac86cc2a61b50b873d9a5",
+    "holdout_count": 126,
+    "final_asserted_version_id": "5dd2e6c1de45fdc142c4a9da5000196955d6a6d523f3a15c631b8cd02108bbae",
+    "final_asserted_frozen_at": "T+00:33:32.605570",
+    "final_asserted_history": [
+      {
+        "version": "2bce2a8a5d29e3e22b40acc2dfdfc77fb9ce8e979f39420d0df7bf26ca8ce953",
+        "at": "T+00:12:01.081686"
+      },
+      {
+        "version": "1d6aca159f8323ede1d521b12a254813ed69c974d8ee95075e6f5dc3a11d9f56",
+        "at": "T+00:14:54.442497"
+      },
+      {
+        "version": "5853d9bc4bc07315130b24ce699219ba8500b2e124e78977cb07f348d7d97f1d",
+        "at": "T+00:18:57.526370"
+      },
+      {
+        "version": "651e985ffb4b4cad93b791817fc52c01c8d23ac84d3ad22ac5effa79b2acbe2a",
+        "at": "T+00:33:20.188716"
+      }
+    ]
+  },
+  "details": {
+    "metric": -0.026005192408967315
+  }
+}

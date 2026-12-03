@@ -1,0 +1,45 @@
+{
+  "finding_id": "F2",
+  "cells": [
+    {
+      "condition": "methodology = Cosmogenic detrital",
+      "estimate": 0.34898023640576525,
+      "status": "supported",
+      "n_rows": 169
+    },
+    {
+      "condition": "methodology = Cosmogenic surface",
+      "estimate": 2.7645176079685037,
+      "status": "supported",
+      "n_rows": 29
+    },
+    {
+      "condition": "methodology = Relief",
+      "estimate": 0.0,
+      "status": "failed",
+      "n_rows": 1
+    },
+    {
+      "condition": "methodology = Thermochronometric",
+      "estimate": 0.0,
+      "status": "failed",
+      "n_rows": 17
+    },
+    {
+      "condition": "methodology = Volumetric",
+      "estimate": 1.1467136279749255,
+      "status": "supported",
+      "n_rows": 150
+    }
+  ],
+  "supported_region": [
+    "methodology = Cosmogenic detrital",
+    "methodology = Cosmogenic surface",
+    "methodology = Volumetric"
+  ],
+  "failure_points": [
+    "methodology = Relief",
+    "methodology = Thermochronometric"
+  ],
+  "untested_region": []
+}

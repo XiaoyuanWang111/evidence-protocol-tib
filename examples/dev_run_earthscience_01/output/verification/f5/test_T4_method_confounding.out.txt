@@ -1,0 +1,65 @@
+exit: 0
+--- stdout ---
+=== T4: Methodology confounding ===
+
+Methodology distribution:
+methodology
+Cosmogenic detrital    169
+Volumetric             150
+Cosmogenic surface      29
+Thermochronometric      17
+Relief                   1
+Name: count, dtype: int64
+
+Volumetric (n=150): precip r=0.5878 (n_precip=149), slope r=0.4997 (n_slope=149)
+Cosmogenic detrital (n=169): precip r=0.3923 (n_precip=169), slope r=0.6885 (n_slope=169)
+Cosmogenic surface (n=29): precip r=0.6625 (n_precip=29), slope r=0.5032 (n_slope=29)
+Thermochronometric (n=17): precip r=0.3701 (n_precip=17), slope r=0.7048 (n_slope=17)
+
+
+--- Partial correlation controlling for methodology ---
+Partial r(log_rate, precip | methodology) = 0.5103
+Partial r(log_rate, slope | methodology) = 0.5622
+Raw r(precip) = 0.5353
+Raw r(slope) = 0.5099
+
+--- The 'sum of r = 1.05' metric ---
+This is simply precip_r + slope_r = 0.535 + 0.510 = 1.045
+This is NOT a standard statistical measure.
+Adding Pearson r values has no clear interpretation.
+The claim that this 'substantially exceeds the timescale signal (r = -0.24)'
+is misleading because r values are not additive.
+
+--- Compilation-level analysis ---
+Glacial columns: ['Compilation', 'Reference', 'Reference DOI', 'Locality', 'Glacier', 'Region', 'Latitude', 'Longitude', 'Elevation (m)', 'Precipitation (mm/yr)', 'Slope (m/km)', 'Type', 'Lithology', 'Methodology', 'Area (km2)', 'Time interval (yr)', 'Sediment flux (km3/yr)', 'Exhumation (m)', 'Exhumation min (m)', 'Exhumation max (m)', 'Erosion rate (mm/yr)', 'Erosion rate min', 'Erosion rate max', 'Comments', 'process']
+Nonglacial columns: ['Compilation', 'Reference', 'Reference DOI', 'Locality', 'Basin', 'Place', 'Region', 'Sample ID', 'Latitude', 'Longitude', 'Elevation (m)', 'Precipitation (mm/yr)', 'Slope (m/km)', 'Type', 'Lithology', 'Methodology', 'Area (km2)', 'Time interval (yr)', 'Sediment flux (km3/yr)', 'Exhumation (m)', 'Exhumation min (m)', 'Exhumation max (m)', 'Erosion rate (mm/yr)', 'Erosion rate min', 'Erosion rate max', 'Comments', 'process']
+
+Glacial Compilation distribution:
+Compilation
+This study                       294
+Hallet et al., 1996               62
+Balter-Kennedy et al., 2021       32
+Geirsdóttir et al., 2007           7
+Faleide et al., 1996               6
+Amantov et al., 2011               4
+Anderson, 2005                     4
+Björnsson, 1979                    4
+Burbank et al., 2000               4
+Lliboutry, 1994                    4
+Antoniazza and Lane, 2021          3
+Richardson and Holmlund, 1992      2
+Bell and Laine, 1985               1
+Name: count, dtype: int64
+
+Nonglacial Compilation distribution:
+Compilation
+OCTOPUS                 3457
+Chen et al., 2022       1521
+GloRiSe                 1057
+Marrero et al., 2018     194
+This study                48
+Burbank et al., 2000      11
+Name: count, dtype: int64
+
+--- stderr ---
+

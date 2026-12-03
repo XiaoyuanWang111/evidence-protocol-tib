@@ -1,0 +1,23 @@
+{
+  "finding_id": "F4",
+  "cells": [
+    {
+      "condition": "area_half = larger area",
+      "estimate": -0.24119084878451874,
+      "status": "supported",
+      "n_rows": 183
+    },
+    {
+      "condition": "area_half = smaller area",
+      "estimate": 0.3889649513209108,
+      "status": "supported",
+      "n_rows": 183
+    }
+  ],
+  "supported_region": [
+    "area_half = larger area",
+    "area_half = smaller area"
+  ],
+  "failure_points": [],
+  "untested_region": []
+}

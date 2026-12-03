@@ -1,0 +1,11 @@
+{
+  "finding_id": "F3",
+  "decision_rule_frozen_at": "T+00:09:50.900287",
+  "validation_unlocked_at": "T+00:10:21.658192",
+  "validation_generated_at": "T+00:10:21.719513",
+  "decision_function_output": "support",
+  "reported_decision": "support",
+  "separated": true,
+  "separation_issues": [],
+  "rule_sha256": "56c9c1dd9aa45f326422ba7862f87136e7bfb6e04b4eabfce0e064212f1422e5"
+}

@@ -1,0 +1,23 @@
+exit: 0
+--- stdout ---
+Total references: 366
+r(log_rate, log_time) = -0.2361
+r(log_rate, log_area) = 0.2342
+r(log_area, log_time) = -0.3533
+Partial r(log_rate, log_time | log_area) = -0.1686
+
+Partial r(log_rate, log_time | methodology + log_area) = -0.1012, p = 0.053333
+Partial r(log_rate, log_time | methodology) = -0.0847, p = 0.106169
+
+
+=== Within-methodology permutation test ===
+Observed r = -0.2363
+Within-methodology permutation test: p = 0.0752
+Null mean = -0.1817, null SD = 0.0374
+Null 2.5% = -0.2542, 97.5% = -0.1091
+
+Across-all-units permutation test: p = 0.0001
+Null mean = -0.0003, null SD = 0.0527
+
+--- stderr ---
+

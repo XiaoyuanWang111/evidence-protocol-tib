@@ -1,0 +1,32 @@
+exit: 0
+--- stdout ---
+======================================================================
+T1: SPECIFICATION CURVE — Method Dependence Test
+======================================================================
+
+1. Pearson r: glacial=-0.3678, fluvial=-0.2688, diff=-0.0990
+2. Spearman ρ: glacial=-0.3411, fluvial=-0.5370, diff=0.1959
+3. Kendall τ: glacial=-0.2259, fluvial=-0.5219, diff=0.2960
+4. Pearson r (5% trimmed): glacial=-0.2919, fluvial=-0.0808, diff=-0.2111
+5. Pearson r (row-level, no aggregation): glacial=-0.1176, fluvial=-0.1037, diff=-0.0139
+6. Pearson r (no Volumetric): glacial=-0.1751 (n=41), fluvial=-0.9910 (n=175), diff=0.8159
+7. Pearson r (only Volumetric): glacial=-0.2849 (n=86), fluvial=0.4167 (n=64), diff=-0.7015
+8. Pearson r (only Cosmogenic surface): glacial=-0.7461 (n=19), fluvial=-0.9549 (n=10), diff=0.2088
+9. Pearson r (only Cosmogenic detrital): glacial=-0.9760 (n=4), fluvial=-0.9879 (n=165), diff=0.0119
+10. Thermochronometric: glacial n=17, fluvial n=0 — can't compare
+
+======================================================================
+SUMMARY: Sign of difference across specifications
+======================================================================
+Pearson: -0.0990 (negative)
+Spearman: +0.1959 (positive)
+Kendall: +0.2960 (positive)
+Trimmed (5%): -0.2111 (negative)
+Row-level: -0.0139 (negative)
+No Volumetric: +0.8159 (positive)
+Only Volumetric: -0.7015 (negative)
+Only Cosmogenic surface: +0.2088 (positive)
+Only Cosmogenic detrital: +0.0119 (positive)
+
+--- stderr ---
+

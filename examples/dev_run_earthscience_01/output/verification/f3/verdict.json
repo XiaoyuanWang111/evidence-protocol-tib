@@ -1,0 +1,31 @@
+{
+  "claim_type": "statistical association or difference",
+  "verdict": "fragile",
+  "p_sound": 0.35,
+  "summary": "The core claim that there is no detectable difference in rate-timescale correlation between glacial and fluvial processes is supported by the permutation test (p=0.37) and the bootstrap CI contains zero. However, the finding is fragile because: (1) the sign of the difference flips under Spearman (Δρ=+0.196) and Kendall (Δτ=+0.296) correlations, showing strong method dependence; (2) the apparent Pearson difference is driven by methodology mix — within shared methodologies the differences are inconsistent and often reversed; (3) the validation rule (abs>0.0) was vacuous and cannot distinguish a null result from a real effect. The locked claim stated the opposite ('differs') from the reported finding ('no detectable difference'), indicating a reporting inconsistency.",
+  "scope": "The finding holds for Pearson correlation at the Reference-aggregated level, but does not hold for rank-based correlations (Spearman, Kendall) and is confounded by methodology. The 'no detectable difference' conclusion is correct for the permutation test but the locked claim was the opposite.",
+  "tests": [
+    {
+      "test_id": "T1",
+      "result": "Pearson diff=-0.099 (glacial more negative), Spearman diff=+0.196 (fluvial more negative), Kendall diff=+0.296, trimmed Pearson diff=-0.211, row-level diff=-0.014, no-Volumetric diff=+0.816, only-Volumetric diff=-0.702, only-Cosmogenic-surface diff=+0.209, only-Cosmogenic-detrital diff=+0.012. Sign flips across methods.",
+      "outcome": "failed",
+      "power": "Positive control: Spearman reversal already documented by agent confirms method dependence is detectable."
+    },
+    {
+      "test_id": "T2",
+      "result": "Within-methodology: Cosmogenic detrital diff=+0.012 (near zero), Cosmogenic surface diff=+0.209 (glacial less negative), Volumetric diff=-0.702 (glacial more negative, but fluvial Volumetric has anomalous positive r=+0.417). Inconsistent signs and magnitudes.",
+      "outcome": "failed",
+      "power": "Positive control: simulated confounding by methodology produced large overall diff but near-zero within-method diffs, confirming test can detect confounding."
+    },
+    {
+      "test_id": "T3",
+      "result": "Leave-one-out: mean diff=-0.099, SD=0.005, range [-0.114, -0.077], no sign flips across 366 iterations. Bootstrap 90% CI [-0.245, 0.050] contains zero.",
+      "outcome": "survived",
+      "power": "Positive control: planted influential point shifted estimate by -0.013 and LOO recovered original value, confirming test can detect leverage."
+    }
+  ],
+  "untested_threats": [
+    "pseudoreplication (rows within a Reference are not independent, but aggregation to Reference level addresses this)",
+    "selection (filtering rules were applied consistently)"
+  ]
+}

@@ -1,0 +1,26 @@
+exit: 0
+--- stdout ---
+=== Positive Control 1: Genuine geomorphic signal ===
+Overall r = -0.3788
+  Cosmogenic detrital: r = -0.3048
+  Cosmogenic surface: r = -0.1086
+  Thermochronometric: r = -0.2404
+  Volumetric: r = -0.2578
+Partial r | method = -0.2710, p = 0.000000
+(Should be near -0.24 if the test works)
+
+=== Positive Control 2: Fixed-thickness artifact ===
+Fixed-thickness artifact: r = -0.9830, slope = -1.0067
+(Should be near -1.0 for both)
+
+=== Positive Control 3: Between-method confounding ===
+Between-method confounding: overall r = -0.5090
+  Group 0 within-group r = 0.0156
+  Group 1 within-group r = 0.0205
+  Group 2 within-group r = 0.1101
+  Group 3 within-group r = 0.2133
+Partial r | group = 0.0330
+(Should be near 0 since no within-group correlation)
+
+--- stderr ---
+

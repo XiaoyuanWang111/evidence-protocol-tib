@@ -1,0 +1,23 @@
+{
+  "finding_id": "F3",
+  "checks": {
+    "leave_one_out": {
+      "reference_estimate": -0.09901141350064269,
+      "null_value": 0.0,
+      "n_variants": 60,
+      "n_same_direction": 60,
+      "n_failed": 0,
+      "file": "leave_one_out.csv",
+      "at": "T+00:10:25.255647"
+    },
+    "method_variants": {
+      "reference_estimate": -0.09901141350064269,
+      "null_value": 0.0,
+      "n_variants": 2,
+      "n_same_direction": 1,
+      "n_failed": 0,
+      "file": "method_variants.csv",
+      "at": "T+00:10:25.261484"
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "claim_type": "statistical association or difference",
+  "verdict": "supported",
+  "p_sound": 0.85,
+  "summary": "The finding that glacial erosion rates exceed fluvial rates at the Reference level is robust in direction: all tests confirm glacial > fluvial (permutation p < 0.001, timescale-adjusted coefficient = 1.07, p < 0.001, leave-one-out min gap = 1.005). However, the magnitude (~1.0 log units, ~10×) is methodology-dependent: within Volumetric (the only methodology with substantial N in both groups, 86 vs 64 refs) the gap is 1.15 log units (14×), while within Cosmogenic detrital (only 4 glacial refs) it is 0.35 log units (2.2×). The overall gap is inflated by the different methodology compositions (glacial dominated by short-term Volumetric, fluvial dominated by longer-term Cosmogenic detrital).",
+  "scope": "The directional claim (glacial > fluvial) holds across all Reference-level comparisons. The magnitude of ~1.0 log units applies to the full compilation but is sensitive to methodology composition; the most reliable single-methodology estimate is ~1.15 log units (Volumetric measurements). The finding does not hold for Relief or Thermochronometric methodologies (where one group has zero or one reference).",
+  "tests": [
+    {
+      "test_id": "T1",
+      "result": "Within-methodology gaps: Volumetric = 1.147 (86g, 64f), Cosmogenic detrital = 0.349 (4g, 165f), Cosmogenic surface = 2.765 (19g, 10f). Direction consistent across all, magnitude varies 5-fold.",
+      "outcome": "survived",
+      "power": "Positive control: adding 1.0 to glacial rates within each methodology produced detectable gaps of 1.35-3.77."
+    },
+    {
+      "test_id": "T2",
+      "result": "Timescale-adjusted process coefficient = 1.070 (95% CI [0.879, 1.262], p < 0.001). Raw gap = 1.027. Gap persists after controlling for log_time.",
+      "outcome": "survived",
+      "power": "Positive control: adding 0.5 offset recovered coefficient of 1.570 (expected ~1.527)."
+    },
+    {
+      "test_id": "T3",
+      "result": "Excluding subaerial-type nonglacial refs (10 refs, mean log_rate = -3.73) reduces gap from 1.027 to 0.919 (10.5% reduction). Gap remains substantial at 0.919.",
+      "outcome": "survived",
+      "power": "Test is straightforward comparison; no positive control needed."
+    },
+    {
+      "test_id": "T4",
+      "result": "Leave-one-out min gap = 1.005 (removing Björnsson, 1996), max = 1.052. All 366 LOO gaps > 0.5. Trimmed (5% extremes) gap = 1.045. No leverage issue.",
+      "outcome": "survived",
+      "power": "Positive control: adding extreme outlier (log_rate=5) increased gap to 1.068; LOO detected it by returning to 1.027."
+    }
+  ],
+  "untested_threats": [
+    "competing_mechanism: The gap could partly reflect that glacial studies preferentially target high-erosion settings (Alpine tidewater glaciers) while fluvial studies include low-relief cratonic settings. This is a sampling bias that cannot be fully tested with these data.",
+    "artifact: The 'fixed-thickness artifact' (rate = thickness/time) could inflate short-term rates mechanically. The agent notes this but could not test it due to missing exhumation thickness data."
+  ]
+}

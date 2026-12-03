@@ -1,0 +1,31 @@
+{
+  "finding_id": "F4",
+  "statement": "Erosion rate correlates positively with catchment area at the Reference level; larger catchments erode faster per unit area, and this relationship is not simply a timescale artifact",
+  "metric": "Pearson r of log10(rate) vs log10(area)",
+  "tier": "exploratory",
+  "separated": false,
+  "estimate_all_units": 0.23423020981537326,
+  "n_units": 366,
+  "holdout_units_included": 110,
+  "notes": "",
+  "recorded_at": "T+00:14:13.163559",
+  "code": "exploratory_findings.py",
+  "holdout_opened_before": [
+    "F1",
+    "F1 (bootstrap_ci on held-out units)",
+    "F1 (evidence_suite on held-out units)",
+    "F1 (final_numbers on held-out units)",
+    "F1 (leave_one_out on held-out units)",
+    "F2",
+    "F2 (bootstrap_ci on held-out units)",
+    "F2 (evidence_suite on held-out units)",
+    "F2 (final_numbers on held-out units)",
+    "F2 (leave_one_out on held-out units)",
+    "F3",
+    "F3 (bootstrap_ci on held-out units)",
+    "F3 (evidence_suite on held-out units)",
+    "F3 (final_numbers on held-out units)",
+    "F3 (leave_one_out on held-out units)",
+    "F4 (exploratory on held-out units)"
+  ]
+}

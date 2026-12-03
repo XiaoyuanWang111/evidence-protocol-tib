@@ -1,0 +1,7 @@
+structure,variables,statistic,value,note
+monotone rate-timescale relation (all data),"log10(rate), log10(time)",Pearson r,-0.21216939641732788,"across all References, both processes combined"
+rate-timescale slope difference between glacial and fluvial,"log10(rate), log10(time), process",Pearson r per process,"glacial=-0.364, fluvial=-0.209",separate slopes per process category
+process-level rate gap,"log10(rate), process",mean(log_rate)_glacial - mean(log_rate)_fluvial,0.870665608242899,are glacial rates systematically higher than fluvial?
+methodology composition across References,"Reference, methodology",count per methodology,"{'Cosmogenic detrital': np.int64(122), 'Volumetric': np.int64(107), 'Cosmogenic surface': np.int64(16), 'Thermochronometric': np.int64(10), 'Relief': np.int64(1)}",method distribution across Reference units
+methodology-stratified rate-timescale relation,"log10(rate), log10(time), methodology",Pearson r per methodology,"{'Cosmogenic detrital': -0.9860926840448773, 'Volumetric': 0.23026488361355255, 'Cosmogenic surface': -0.949849315400029, 'Thermochronometric': -0.6579665347951388, 'Relief': nan}",does method explain different slopes?
+area-rate relation,"log10(rate), log10(area)",Pearson r,0.15526194048137368,catchment area vs erosion rate at Reference level

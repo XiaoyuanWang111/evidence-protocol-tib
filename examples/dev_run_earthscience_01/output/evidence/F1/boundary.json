@@ -1,0 +1,24 @@
+{
+  "finding_id": "F1",
+  "cells": [
+    {
+      "condition": "time_half = longer timescale",
+      "estimate": -0.18570274116866048,
+      "status": "supported",
+      "n_rows": 183
+    },
+    {
+      "condition": "time_half = shorter timescale",
+      "estimate": 0.3843626759658075,
+      "status": "failed",
+      "n_rows": 183
+    }
+  ],
+  "supported_region": [
+    "time_half = longer timescale"
+  ],
+  "failure_points": [
+    "time_half = shorter timescale"
+  ],
+  "untested_region": []
+}

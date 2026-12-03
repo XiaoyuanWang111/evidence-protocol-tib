@@ -1,0 +1,43 @@
+exit: 0
+--- stdout ---
+=== Precipitation correlation robustness ===
+
+OCTOPUS (n=165): Pearson r=0.3819, Spearman ρ=0.3360
+This study (n=89): Pearson r=0.5003, Spearman ρ=0.5219
+GloRiSe (n=32): Pearson r=0.4496, Spearman ρ=0.4594
+Chen et al., 2022 (n=29): Pearson r=0.4690, Spearman ρ=0.4754
+Hallet et al., 1996 (n=24): Pearson r=0.6826, Spearman ρ=0.6791
+
+Without OCTOPUS (n=201): Pearson r=0.5642
+Without 'This study' (n=277): Pearson r=0.5461
+Fluvial without OCTOPUS (n=74): Pearson r=0.5615
+
+=== Precipitation and elevation ===
+Glacial: r(precip, elevation) = -0.0024 (n=15)
+Glacial: r(rate, elevation) = -0.8271
+
+
+=== FINAL SUMMARY ===
+
+Precipitation-rate correlation:
+  Overall: r=0.54 (robust across compilations, range 0.38-0.68)
+  Glacial: r=0.52
+  Fluvial: r=0.45
+  Partial r|log_time: 0.52 (no timescale confounding)
+  Partial r|compilation: 0.48 (modest compilation confounding)
+
+Slope-rate correlation:
+  Overall: r=0.51
+  Glacial: r=0.34
+  Fluvial: r=0.54 (but driven by OCTOPUS r=0.69)
+  GloRiSe: r=0.11
+  Chen et al. 2022: r=-0.03
+  Fluvial without OCTOPUS: r=0.25
+  Partial r|compilation: 0.49
+
+The slope-rate relationship is NOT consistent across compilations.
+It is strongly positive in OCTOPUS (Cosmogenic detrital, n=165)
+but near zero in GloRiSe and Chen et al. (Volumetric, n=61 combined).
+
+--- stderr ---
+

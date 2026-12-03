@@ -1,0 +1,13 @@
+quantity,value,description,scope
+log_rate_gap_all_units,1.03,the finding's statistic on all units (formation and held-out),all units
+n_units_all,366,units in the all-unit estimate,all units
+log_rate_gap_formation_units,0.871,the finding's statistic on the formation units,formation units
+log_rate_gap_held_out_units,1.40,the locked metric on the held-out units,held-out units
+mean_log_rate_glacial,-0.239,,all units
+mean_log_rate_fluvial,-1.27,,all units
+median_log_rate_glacial,-0.241,,all units
+median_log_rate_fluvial,-1.19,,all units
+median_rate_glacial_mm_yr,0.574,,all units
+median_rate_fluvial_mm_yr,0.0653,,all units
+n_glacial_references,127,,all units
+n_fluvial_references,239,,all units

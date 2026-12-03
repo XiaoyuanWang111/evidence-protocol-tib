@@ -1,0 +1,42 @@
+exit: 0
+--- stdout ---
+======================================================================
+T2: CONFOUNDING TEST — Stratify by Methodology
+======================================================================
+
+Methodology distribution:
+
+  glacial (n=127):
+    Cosmogenic detrital: n=4, r=-0.9760
+    Cosmogenic surface: n=19, r=-0.7461
+    Relief: n=1, r=nan
+    Thermochronometric: n=17, r=-0.7769
+    Volumetric: n=86, r=-0.2849
+
+  fluvial (n=239):
+    Cosmogenic detrital: n=165, r=-0.9879
+    Cosmogenic surface: n=10, r=-0.9549
+    Volumetric: n=64, r=0.4167
+
+
+Within-methodology comparison (glacial vs fluvial Pearson r):
+----------------------------------------------------------------------
+Shared methodologies: {'Cosmogenic detrital', 'Volumetric', 'Cosmogenic surface'}
+  Cosmogenic detrital: glacial r=-0.9760 (n=4), fluvial r=-0.9879 (n=165), diff=+0.0119
+  Cosmogenic surface: glacial r=-0.7461 (n=19), fluvial r=-0.9549 (n=10), diff=+0.2088
+  Volumetric: glacial r=-0.2849 (n=86), fluvial r=0.4167 (n=64), diff=-0.7015
+
+
+======================================================================
+POSITIVE CONTROL: Simulate confounding by methodology
+======================================================================
+
+Confounded (overall): glacial r=-0.6234 (n=218), fluvial r=-0.1535 (n=282), diff=-0.4699
+  MethodA: glacial r=-0.9406 (n=163), fluvial r=-0.9015 (n=37), diff=-0.0391
+  MethodB: glacial r=0.1076 (n=55), fluvial r=0.0119 (n=245), diff=+0.0957
+
+→ Positive control shows: overall difference can be large, but within-method differences are near zero.
+  This confirms the test can detect methodology confounding.
+
+--- stderr ---
+

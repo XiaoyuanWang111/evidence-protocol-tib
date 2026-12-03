@@ -1,0 +1,45 @@
+exit: 0
+--- stdout ---
+=== Volumetric by process ===
+fluvial (n=64): r = 0.4167, p = 0.000615
+glacial (n=86): r = -0.2849, p = 0.007854
+
+=== Volumetric by process (row-level) ===
+glacial (n=217): r = -0.1412, p = 0.037643
+fluvial (n=2526): r = 0.2292, p = 0.000000
+
+Volumetric glacial: 217 rows, 86 refs
+Volumetric fluvial: 2526 rows, 64 refs
+
+Volumetric: r(rate, area) = nan
+Volumetric: r(time, area) = nan
+Volumetric partial r(rate, time | area) = nan
+
+Volumetric Type distribution:
+Type
+Fluvial              2526
+High-latitude          63
+Alpine                 56
+Alpine tidewater       54
+Continental            42
+Outlet ice stream       2
+Name: count, dtype: int64
+
+=== Thermochronometric (n=18) ===
+r = -0.7464, p = 0.000374
+var(log_exh)/var(log_time) = 0.9803
+This ratio >> 0 means rate and time are NOT mathematically coupled for thermochronometric data
+(exhumation varies independently of time)
+
+
+=== Independent methods only (Volumetric + Thermochronometric) ===
+r = 0.2203, p = 0.004103, n = 168
+  fluvial (n=64): r = 0.4167, p = 0.000615
+  glacial (n=104): r = -0.3162, p = 0.001074
+
+--- stderr ---
+/path/to/python-env/lib/python3.12/site-packages/pandas/core/arraylike.py:402: RuntimeWarning: divide by zero encountered in log10
+  result = getattr(ufunc, method)(*inputs, **kwargs)
+/path/to/python-env/lib/python3.12/site-packages/pandas/core/arraylike.py:402: RuntimeWarning: invalid value encountered in log10
+  result = getattr(ufunc, method)(*inputs, **kwargs)
+

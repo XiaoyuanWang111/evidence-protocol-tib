@@ -1,0 +1,39 @@
+exit: 0
+--- stdout ---
+=== OCTOPUS slope correlation robustness ===
+Full r = 0.6901
+LOO min = 0.6807
+LOO max = 0.7162
+LOO mean = 0.6901
+LOO std = 0.0036
+All > 0.6: True
+All > 0.5: True
+
+Most influential references:
+  Abrahami, 2016: delta=0.0080, loo_r=0.6821, slope=437.5, log_rate=0.233
+  Finnegan, 2008: delta=0.0093, loo_r=0.6807, slope=479.9, log_rate=0.296
+  Wittmann, 2016: delta=-0.0108, loo_r=0.7009, slope=43.3, log_rate=-0.501
+  Wittmann, 2011: delta=-0.0162, loo_r=0.7063, slope=9.7, log_rate=-0.374
+  Dietsch, 2014: delta=-0.0261, loo_r=0.7162, slope=261.1, log_rate=-2.989
+
+Spearman ρ = 0.6842
+
+--- OCTOPUS: slope correlation by log_rate half ---
+  lower half (n=83): r=0.3487
+  upper half (n=82): r=0.6102
+
+--- OCTOPUS: slope quantiles vs rate ---
+  Slope bin 0: n=33, mean_slope=42.8, mean_log_rate=-1.713
+  Slope bin 1: n=33, mean_slope=92.5, mean_log_rate=-1.574
+  Slope bin 2: n=33, mean_slope=153.7, mean_log_rate=-1.234
+  Slope bin 3: n=33, mean_slope=234.6, mean_log_rate=-0.897
+  Slope bin 4: n=33, mean_slope=371.2, mean_log_rate=-0.342
+
+=== 'This study' slope correlation ===
+Full r = 0.4338 (n=88)
+Spearman ρ = 0.4599
+  glacial (n=82): r=0.3909
+  fluvial (n=6): r=0.8609
+
+--- stderr ---
+

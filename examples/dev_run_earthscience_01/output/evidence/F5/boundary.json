@@ -1,0 +1,23 @@
+{
+  "finding_id": "F5",
+  "cells": [
+    {
+      "condition": "process = fluvial",
+      "estimate": 0.9855294456729506,
+      "status": "supported",
+      "n_rows": 239
+    },
+    {
+      "condition": "process = glacial",
+      "estimate": 0.8589229322729428,
+      "status": "supported",
+      "n_rows": 127
+    }
+  ],
+  "supported_region": [
+    "process = fluvial",
+    "process = glacial"
+  ],
+  "failure_points": [],
+  "untested_region": []
+}

@@ -1,0 +1,11 @@
+quantity,value,description,scope
+precip_plus_slope_r_all_units,1.05,the finding's statistic on all units (formation and held-out),all units
+n_units_all,366,units in the all-unit estimate,all units
+precip_pearson_r_all,0.535,,all units
+slope_pearson_r_all,0.510,,all units
+precip_pearson_r_glacial,0.521,,all units
+precip_pearson_r_fluvial,0.450,,all units
+slope_pearson_r_glacial,0.338,,all units
+slope_pearson_r_fluvial,0.536,,all units
+n_references_with_precip,365,,all units
+n_references_with_slope,365,,all units

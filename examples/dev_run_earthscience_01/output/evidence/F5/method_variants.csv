@@ -1,0 +1,4 @@
+method_variant,estimate,error,same_direction
+reported,1.0452659407526403,,True
+precip_only,0.5353476192377821,,True
+slope_only,0.5099183215148583,,True

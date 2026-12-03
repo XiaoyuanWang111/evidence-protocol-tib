@@ -1,0 +1,31 @@
+{
+  "claim_type": "statistical association",
+  "verdict": "refuted",
+  "p_sound": 0.01,
+  "summary": "The positive correlation between catchment area and erosion rate (Pearson r = 0.234) is a methodology artifact, not a genuine geomorphic relationship. Within the two largest methodology groups, the correlation is either weakly positive (Cosmogenic detrital: r = 0.097 after removing a placeholder-area reference) or strongly negative (Volumetric: r = -0.323). Removing the 29 Cosmogenic surface references (all with Area = 1e-08 km², a placeholder value, not a real catchment area) reduces the overall correlation to r = -0.010. A methodology-stratified permutation test confirms the correlation is not significant when accounting for methodology structure (p = 0.996).",
+  "scope": "The finding does not hold at the Reference level when methodology is controlled. The apparent positive correlation is driven by cross-methodology differences: Cosmogenic surface/detrital measurements use placeholder or small catchment areas and yield low long-term rates, while Volumetric measurements use large catchment areas and yield high short-term rates.",
+  "tests": [
+    {
+      "test_id": "T1",
+      "result": "Within-methodology Pearson r: Cosmogenic detrital = 0.206 (n=169, but drops to 0.097 without placeholder-area reference), Volumetric = -0.323 (n=150), Thermochronometric = -0.417 (n=17). The two largest groups show opposite or near-zero correlations.",
+      "outcome": "failed",
+      "power": "Positive control: synthetic data with within-methodology shuffling produces overall r = 0.293 but within-group r ≈ 0, confirming the test can detect methodology-driven correlations."
+    },
+    {
+      "test_id": "T2",
+      "result": "Removing 29 Cosmogenic surface references (all with Area = 1e-08 km², a placeholder) reduces overall r from 0.234 to -0.010. Removing also the one Cosmogenic detrital reference with the same placeholder area gives r = -0.058.",
+      "outcome": "failed",
+      "power": "Positive control: adding 5 extreme points to real data creates r = 0.262; removing them returns to r = 0.234, confirming the test detects leverage-driven correlations."
+    },
+    {
+      "test_id": "T3",
+      "result": "Methodology-stratified permutation test (10,000 iterations, shuffling log_area within each methodology group): observed r = 0.234, p = 0.996. The correlation is not significant when methodology structure is preserved.",
+      "outcome": "failed",
+      "power": "Positive control: synthetic data with methodology-driven correlation (within-group shuffled) gives p = 0.508 under stratified permutation, confirming the test correctly identifies methodology-driven correlations as non-significant."
+    }
+  ],
+  "untested_threats": [
+    "pseudoreplication (already addressed by Reference-level aggregation)",
+    "selection (the agent's filtering was standard)"
+  ]
+}

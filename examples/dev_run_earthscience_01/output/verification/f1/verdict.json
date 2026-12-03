@@ -1,0 +1,31 @@
+{
+  "claim_type": "statistical association",
+  "verdict": "refuted",
+  "p_sound": 0.05,
+  "summary": "The claimed inverse rate–timescale relationship (r = -0.236) is an artifact of combining measurement methodologies with different mean rates and timescales, not a genuine geomorphic signal. When controlling for methodology, the partial correlation drops to r = -0.085 (p = 0.106, not significant). The Cosmogenic methods (54% of references) show r ≈ -0.97 because rate × time = attenuation length (a mathematical coupling), while the Volumetric method (the only one with truly independent rate and time measurements) shows a positive correlation of r = 0.206. The within-methodology permutation test is not significant (p = 0.075).",
+  "scope": "The numerical correlation of -0.236 exists in the full dataset, but it does not represent a geomorphic Sadler effect. It is a between-method artifact. The finding does not hold when methodology is controlled, and the only method with independent measurements (Volumetric) shows the opposite relationship.",
+  "tests": [
+    {
+      "test_id": "T1",
+      "result": "Methodology-stratified correlations: Volumetric r=+0.265 (n=150), Cosmogenic detrital r=-0.966 (n=169), Cosmogenic surface r=-0.941 (n=29), Thermochronometric r=-0.777 (n=17). Weighted within-method r=-0.767, heterogeneity Q=429.6 (p<0.001). Cosmogenic methods show near-perfect negative correlation because rate × time = attenuation length (mathematical coupling). Excluding Cosmogenic methods: r=+0.205 (p=0.005).",
+      "outcome": "failed",
+      "power": "Positive control confirmed the test can detect genuine within-method signals and between-method confounding."
+    },
+    {
+      "test_id": "T2",
+      "result": "Partial correlation controlling for methodology: r=-0.085 (p=0.106). Methodology explains 48.4% of timescale variation (R²=0.484). Within-methodology permutation test: p=0.075 (not significant at α=0.05).",
+      "outcome": "failed",
+      "power": "Positive control confirmed the test detects between-method confounding."
+    },
+    {
+      "test_id": "T3",
+      "result": "Leave-one-out robust: min r=-0.249, max r=-0.227, no single reference changes sign. However, dropping entire Cosmogenic detrital group makes r=-0.077 (p=0.283, not significant).",
+      "outcome": "inconclusive",
+      "power": "Positive control confirmed the test detects influential points."
+    }
+  ],
+  "untested_threats": [
+    "selection (filters applied to data)",
+    "pseudoreplication (multiple rows per reference)"
+  ]
+}

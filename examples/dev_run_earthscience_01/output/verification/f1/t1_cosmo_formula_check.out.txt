@@ -1,0 +1,70 @@
+exit: 0
+--- stdout ---
+Cosmogenic detrital in glacial: 9
+Cosmogenic detrital in nonglacial: 3470
+
+Glacial columns: ['Compilation', 'Reference', 'Reference DOI', 'Locality', 'Glacier', 'Region', 'Latitude', 'Longitude', 'Elevation (m)', 'Precipitation (mm/yr)', 'Slope (m/km)', 'Type', 'Lithology', 'Methodology', 'Area (km2)', 'Time interval (yr)', 'Sediment flux (km3/yr)', 'Exhumation (m)', 'Exhumation min (m)', 'Exhumation max (m)', 'Erosion rate (mm/yr)', 'Erosion rate min', 'Erosion rate max', 'Comments']
+Nonglacial columns: ['Compilation', 'Reference', 'Reference DOI', 'Locality', 'Basin', 'Place', 'Region', 'Sample ID', 'Latitude', 'Longitude', 'Elevation (m)', 'Precipitation (mm/yr)', 'Slope (m/km)', 'Type', 'Lithology', 'Methodology', 'Area (km2)', 'Time interval (yr)', 'Sediment flux (km3/yr)', 'Exhumation (m)', 'Exhumation min (m)', 'Exhumation max (m)', 'Erosion rate (mm/yr)', 'Erosion rate min', 'Erosion rate max', 'Comments']
+
+=== Sample Cosmogenic detrital rows (glacial) ===
+  Ref=Glotzbach et al., 2013, Rate=0.27, Time=1000.0, Exhumation=nan, Type=Alpine
+  Ref=Godard et al., 2012, Rate=1.0, Time=1000.0, Exhumation=nan, Type=Alpine
+  Ref=Godard et al., 2012, Rate=5.0, Time=1000.0, Exhumation=nan, Type=Alpine
+  Ref=Godard et al., 2012, Rate=7.0, Time=1000.0, Exhumation=nan, Type=Alpine
+  Ref=Hall et al., 2019, Rate=0.0314286, Time=35000.0, Exhumation=nan, Type=Continental
+  Ref=Marriotti et al., 2021, Rate=0.4, Time=48500.0, Exhumation=nan, Type=Alpine
+  Ref=Marriotti et al., 2021, Rate=1.5, Time=7500.0, Exhumation=nan, Type=Alpine
+  Ref=Willenbring Staiger et al., 2006, Rate=0.0004, Time=3000000.0, Exhumation=nan, Type=High-latitude
+  Ref=Willenbring Staiger, 2005, Rate=0.0024031, Time=2580000.0, Exhumation=62.0, Type=High-latitude
+
+=== Sample Cosmogenic detrital rows (nonglacial) ===
+  Ref=Abbuehl, 2010, Rate=0.0474778, Time=15912.1, Exhumation=nan, Type=Fluvial
+  Ref=Abbuehl, 2010, Rate=0.21101, Time=3134.77, Exhumation=nan, Type=Fluvial
+  Ref=Abbuehl, 2010, Rate=0.0269625, Time=25004.4, Exhumation=nan, Type=Fluvial
+  Ref=Abbuehl, 2010, Rate=0.100355, Time=6639.94, Exhumation=nan, Type=Fluvial
+  Ref=Abbuehl, 2010, Rate=0.0193093, Time=35612.7, Exhumation=nan, Type=Fluvial
+  Ref=Abbuehl, 2010, Rate=0.012853, Time=53124.9, Exhumation=nan, Type=Fluvial
+  Ref=Abbuehl, 2010, Rate=0.0893851, Time=7955.76, Exhumation=nan, Type=Fluvial
+  Ref=Abbuehl, 2010, Rate=0.131535, Time=5383.02, Exhumation=nan, Type=Fluvial
+  Ref=Abbuehl, 2010, Rate=0.068239, Time=10146.0, Exhumation=nan, Type=Fluvial
+  Ref=Abbuehl, 2010, Rate=0.0430368, Time=14870.9, Exhumation=nan, Type=Fluvial
+
+=== Computed exhumation (rate * time) for Cosmogenic detrital ===
+Mean: 0.67 m
+Median: 0.65 m
+SD: 0.40 m
+CV: 0.60
+Min: 0.03 m
+Max: 19.40 m
+
+Row-level Cosmogenic detrital: r = -0.9973, slope = -0.9939
+
+Variance decomposition:
+  var(log_rate) = 0.5742
+  var(log_time) = 0.5782
+  var(log_exhumation) = 0.0032
+  cov(log_exhumation, log_time) = 0.0036
+  r(log_exhumation, log_time) = 0.0831
+
+Ratio var(log_exhumation)/var(log_time) = 0.0055
+This ratio being small means rate ≈ constant/time, giving r ≈ -1
+
+
+=== CRITICAL CHECK: Is time computed from rate? ===
+For detrital cosmogenic nuclides:
+  Erosion rate ε = (P * Λ) / N  (where P=production rate, Λ=attenuation length, N=concentration)
+  Integration time T = Λ / ε
+  Therefore: ε * T = Λ (constant)
+  log(ε) + log(T) = log(Λ)
+  This gives a PERFECT correlation of r = -1 between log(rate) and log(time)!
+
+Mean computed exhumation (rate * time) = 0.67 m
+Expected attenuation length ≈ 0.6 m
+Ratio: 1.12
+
+=== Cosmogenic surface ===
+Mean computed exhumation = 1.90 m
+CV = 1.80
+
+--- stderr ---
+

@@ -1,0 +1,111 @@
+exit: 0
+--- stdout ---
+=== Detailed compilation analysis ===
+
+OCTOPUS:
+  n_refs=165 (glacial=0, fluvial=165)
+  Precip: Pearson r=0.3819, Spearman ρ=0.3360 (n=165)
+  Slope: Pearson r=0.6901, Spearman ρ=0.6842 (n=165)
+
+This study:
+  n_refs=89 (glacial=83, fluvial=6)
+  Precip: Pearson r=0.5003, Spearman ρ=0.5219 (n=88)
+  Slope: Pearson r=0.4338, Spearman ρ=0.4599 (n=88)
+
+GloRiSe:
+  n_refs=32 (glacial=0, fluvial=32)
+  Precip: Pearson r=0.4496, Spearman ρ=0.4594 (n=32)
+  Slope: Pearson r=0.1136, Spearman ρ=0.0836 (n=32)
+
+Chen et al., 2022:
+  n_refs=29 (glacial=0, fluvial=29)
+  Precip: Pearson r=0.4690, Spearman ρ=0.4754 (n=29)
+  Slope: Pearson r=-0.0285, Spearman ρ=0.2092 (n=29)
+
+Hallet et al., 1996:
+  n_refs=24 (glacial=24, fluvial=0)
+  Precip: Pearson r=0.6826, Spearman ρ=0.6791 (n=24)
+  Slope: Pearson r=0.2753, Spearman ρ=0.2009 (n=24)
+
+Marrero et al., 2018:
+  n_refs=7 (glacial=0, fluvial=7)
+  Precip: Pearson r=0.1006, Spearman ρ=0.1429 (n=7)
+  Slope: Pearson r=-0.3716, Spearman ρ=-0.6429 (n=7)
+
+Lliboutry, 1994:
+  n_refs=3 (glacial=3, fluvial=0)
+
+Geirsdóttir et al., 2007:
+  n_refs=3 (glacial=3, fluvial=0)
+
+Balter-Kennedy et al., 2021:
+  n_refs=2 (glacial=2, fluvial=0)
+
+Faleide et al., 1996:
+  n_refs=2 (glacial=2, fluvial=0)
+
+Burbank et al., 2000:
+  n_refs=2 (glacial=2, fluvial=0)
+
+Anderson, 2005:
+  n_refs=2 (glacial=2, fluvial=0)
+
+Antoniazza and Lane, 2021:
+  n_refs=2 (glacial=2, fluvial=0)
+
+Richardson and Holmlund, 1992:
+  n_refs=2 (glacial=2, fluvial=0)
+
+Amantov et al., 2011:
+  n_refs=1 (glacial=1, fluvial=0)
+
+Björnsson, 1979:
+  n_refs=1 (glacial=1, fluvial=0)
+
+=== GloRiSe slope analysis ===
+GloRiSe: 32 refs
+  Process: {'fluvial': 32}
+  Methodology: {'Volumetric': 32}
+  Slope range: 2.8 - 251.0
+  log_rate range: -2.679 - -0.336
+
+  Top 5 highest slope values:
+                   Reference  Slope (m/km)  log_rate  process
+55          Chakrapani, 2005     250.96068 -1.725111  fluvial
+118  Gaillardet et al., 2003     234.34884 -1.008429  fluvial
+63        Clark et al., 2016     104.31457 -1.191758  fluvial
+170       Huang et al., 1998      56.11312 -0.703640  fluvial
+12       Aucour et al., 1999      55.00653 -1.451115  fluvial
+
+  Top 5 highest log_rate values:
+                                                                        Reference  Slope (m/km)  log_rate  process
+121                                                         Garzanti et al., 2011       3.94574 -0.336473  fluvial
+170                                                            Huang et al., 1998      56.11312 -0.703640  fluvial
+326                                                                 Stirton, 2016      16.60413 -0.750756  fluvial
+118                                                       Gaillardet et al., 2003     234.34884 -1.008429  fluvial
+343  Van der Perck and Espinosa Vilches 2020, van der Weijden and Middelburg 1989       7.87424 -1.108319  fluvial
+
+=== Chen et al. 2022 slope analysis ===
+Chen et al.: 29 refs
+  Process: {'fluvial': 29}
+  Methodology: {'Volumetric': 29}
+  Slope range: 4.1 - 228.9
+  log_rate range: -2.301 - 0.717
+
+  Top 5 highest slope values:
+                  Reference  Slope (m/km)  log_rate  process
+182   Kirchner et al., 2001     228.87224 -2.301030  fluvial
+0        Aalto et al., 2006     218.96720 -0.200659  fluvial
+164           Hinderer 2001     176.32508 -0.889401  fluvial
+261        Pan et al., 2010     172.00101 -0.958607  fluvial
+6    Andermann et al., 2012     156.26296 -0.133803  fluvial
+
+=== OCTOPUS slope analysis ===
+OCTOPUS: 165 refs
+  Process: {'fluvial': 165}
+  Methodology: {'Cosmogenic detrital': 165}
+  Slope range: 6.4 - 535.5
+  log_rate range: -3.009 - 0.611
+
+--- stderr ---
+

@@ -1,0 +1,40 @@
+exit: 0
+--- stdout ---
+=== Controlling for compilation ===
+
+Subset with major compilations: 345 refs
+Compilations: ['OCTOPUS', 'This study', 'GloRiSe', 'Chen et al., 2022', 'Hallet et al., 1996', 'Marrero et al., 2018']
+
+Precipitation:
+  Raw r = 0.5523
+  Partial r | compilation = 0.4754
+  Reduction: 13.9%
+
+Slope:
+  Raw r = 0.5366
+  Partial r | compilation = 0.4922
+  Reduction: 8.3%
+
+--- Controlling for compilation + methodology ---
+Precip partial r | comp + method = 0.4777
+Slope partial r | comp + method = 0.5104
+
+=== Fluvial-only analysis ===
+Fluvial refs: 239
+  OCTOPUS (n=165): precip r=0.3819, slope r=0.6901
+  GloRiSe (n=32): precip r=0.4496, slope r=0.1136
+  Chen et al., 2022 (n=29): precip r=0.4690, slope r=-0.0285
+
+  All fluvial (n=239): precip r=0.4498, slope r=0.5357
+
+=== Without OCTOPUS ===
+Refs without OCTOPUS: 201
+Precip r = 0.5642 (n=200)
+Slope r = 0.4793 (n=200)
+
+Fluvial without OCTOPUS (n=74):
+Precip r = 0.5615 (n=74)
+Slope r = 0.2500 (n=74)
+
+--- stderr ---
+

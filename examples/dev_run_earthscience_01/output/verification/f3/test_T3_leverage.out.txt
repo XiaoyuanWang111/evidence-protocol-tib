@@ -1,0 +1,31 @@
+exit: 0
+--- stdout ---
+======================================================================
+T3: LEVERAGE TEST — Leave-One-Reference-Out Analysis
+======================================================================
+
+Full estimate: glacial r=-0.3678, fluvial r=-0.2688, diff=-0.0990
+
+Leave-one-out results:
+  Mean diff: -0.0990
+  SD diff: 0.0047
+  Min diff: -0.1144
+  Max diff: -0.0767
+  Range: 0.0377
+
+  Number of LOO estimates with positive diff: 0 / 366
+
+Bootstrap 90% CI: [-0.2451, 0.0502]
+  CI contains zero: True
+
+
+======================================================================
+POSITIVE CONTROL: Plant an influential point
+======================================================================
+With planted point: glacial r=-0.3804, fluvial r=-0.2688, diff=-0.1116
+Change from original: -0.0125
+LOO removing planted point: diff=-0.0990 (should be close to original -0.0990)
+→ Positive control confirms LOO can detect influential points.
+
+--- stderr ---
+

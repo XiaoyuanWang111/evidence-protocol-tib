@@ -1,0 +1,103 @@
+exit: 0
+--- stdout ---
+=== CHELSEA precipitation data ===
+Glacial: (444, 3)
+  Columns: ['Latitude', 'Longitude', 'Precipitation_mm_yr']
+  First 5 rows:
+   Latitude  Longitude  Precipitation_mm_yr
+0  53.34430   -1.87818               1291.2
+1  53.34430   -1.87818               1291.2
+2  67.18026   25.40585                783.5
+3  62.28011    8.68988                897.0
+4  61.59991 -143.06951                957.7
+
+Nonglacial: (6271, 3)
+  Columns: ['Latitude', 'Longitude', 'Precipitation_mm_yr']
+  First 5 rows:
+   Latitude  Longitude  Precipitation_mm_yr
+0  46.02065    7.74914               1210.7
+1  46.02065    7.74914               1210.7
+2  47.75000 -123.50000               2995.5
+3  34.62437 -114.52653                164.9
+4  53.08000   70.18833                399.3
+
+=== CHELSEA file structure ===
+First line: Latitude	Longitude	Precipitation_mm_yr
+
+Second line: 53.3443	-1.87818	1291.2
+
+
+=== CHELSEA code ===
+## --- Import datasets
+using NetCDF, StatGeochem
+cd(@__DIR__)
+
+# Read glacial and nonglacial data files
+earth = importdataset("../glacial_erosion_Earth.tsv", '\t', importas=:Tuple);
+ngearth = importdataset("../nonglacial_erosion_Earth.tsv", '\t', importas=:Tuple)
+
+# Combine CHELSEA datasets
+chelsea = zeros(43200, 20880)
+for i in 1:9
+    chelsea .+= ncread("CHELSA_pr_0$(i)_1981-2010_V.2.1.nc", "Band1")
+end
+for i in 10:12
+    chelsea .+= ncread("CHELSA_pr_$(i)_1981-2010_V.2.1.nc", "Band1")
+end
+chelsea./=10
+
+function find_precip(lats, lons)
+    @assert eachindex(lats) == eachindex(lons)
+    result = fill(NaN, size(lats))
+    @inbounds for n in eachindex(lats)
+        if lons[n]==lons[n] && lats[n]==lats[n]
+            i = floor(Int, (lons[n]+180)*120)+1
+            j = floor(Int, (lats[n]+90)*120)+1
+            if (0 < i < 43200) && (0 < j < 20880)
+                result[n] = chelsea[i,j]
+            end
+        end
+    end
+    return result
+end
+
+## --- Find precipitation for glacial locations
+
+precipg = find_precip(earth.Latitude, earth.Longitude)
+
+ds = (;Latitude=earth.Latitude,
+    Longitude=earth.Longitude,
+    Precipitation_mm_yr = precipg,
+)
+
+exportdataset(ds, "precipitation_glacial.tsv", '\t')
+
+## --- Find precipitation for nonglacial locations
+
+precipng = find_precip(ngearth.Latitude, ngearth.Longitude)
+
+ds = (;Latitude=ngearth.Latitude,
+    Longitude=ngearth.Longitude,
+    Precipitation_mm_yr = precipng,
+)
+
+exportdataset(ds, "precipitation_nonglacial.tsv", '\t')
+
+## --- End of File
+
+
+=== CHELSEA references ===
+Karger, D.N., Conrad, O., Böhner, J., Kawohl, T., Kreft, H., Soria-Auza, R.W., Zimmermann, N.E., Linder, P., Kessler, M. (2017): Climatologies at high resolution for the Earth land surface areas. Scientific Data. 4 170122. https://doi.org/10.1038/sdata.2017.122
+
+see also https://chelsa-climate.org/downloads/
+
+
+Monthly NetCDF files downloaded on 11/28/2023 from:
+https://os.zhdk.cloud.switch.ch/envicloud/chelsa/chelsa_V2/GLOBAL/climatologies/1981-2010/ncdf/CHELSA_pr_01_1981-2010_V.2.1.nc 
+https://os.zhdk.cloud.switch.ch/envicloud/chelsa/chelsa_V2/GLOBAL/climatologies/1981-2010/ncdf/CHELSA_pr_02_1981-2010_V.2.1.nc 
+https://os.zhdk.cloud.switch.ch/envicloud/chelsa/chelsa_V2/GLOBAL/climatologies/1981-2010/ncdf/CHELSA_pr_03_1981-2010_V.2.1.nc 
+https://os.zhdk.cloud.switch.ch/envicloud/chelsa/chelsa_V2/GLOBAL/climatologies/1981-2010/ncdf/CHELSA_pr_04_1981-2010_V.2.1.nc 
+https://os.zhdk.cloud.switch.ch/envicloud/chelsa/chelsa_V2/GLOBAL/climatologies/1981-2010/ncdf/CHELSA_pr_05_1981-2010_V.2.1.
+
+--- stderr ---
+

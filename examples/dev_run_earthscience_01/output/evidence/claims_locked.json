@@ -1,0 +1,110 @@
+{
+  "claims": {
+    "F1": {
+      "finding_id": "F1",
+      "statement": "Erosion rate decreases with increasing observation timescale across all References",
+      "metric": "Pearson r of log10(rate) vs log10(time)",
+      "comparator": "<",
+      "threshold": 0.0,
+      "prediction": {
+        "interval": [
+          -0.4179015794980705,
+          -0.02540664161845128
+        ],
+        "level": 0.9,
+        "point": -0.21216939641732788,
+        "probability": 0.85,
+        "source": "evkit.predict interval, lower end widened for expected heterogeneity between sites",
+        "bounds": [
+          -1.0,
+          1.0
+        ]
+      },
+      "formation_value": -0.21216939641732788,
+      "notes": "",
+      "rule_power_under_reference": 0.9715,
+      "decision_rule_frozen_at": "T+00:09:37.863414",
+      "locked_by": "sweep_and_lock.py",
+      "validated": true,
+      "split": {
+        "name": "main",
+        "holdout_hash": "e1aa05f9d20dfe9639a6cc6cd05eec2af81573d375bac86cc2a61b50b873d9a5",
+        "created_at": "T+00:00:38.983748"
+      },
+      "holdout_opened_before_lock_by": [],
+      "replaces_rule_sha256": null,
+      "rule_sha256": "bb6c37a2ed534acce46c612611c32becc101d1c431e079bb0daaca5a13abfd2d",
+      "validated_at": "T+00:10:21.499910"
+    },
+    "F2": {
+      "finding_id": "F2",
+      "statement": "Glacial erosion rates are systematically higher than fluvial erosion rates at Reference level",
+      "metric": "mean log10(rate)_glacial minus mean log10(rate)_fluvial",
+      "comparator": ">",
+      "threshold": 0.0,
+      "prediction": {
+        "interval": [
+          0.506082707912961,
+          1.235970234181093
+        ],
+        "level": 0.9,
+        "point": 0.870665608242899,
+        "probability": 0.8,
+        "source": "evkit.predict interval"
+      },
+      "formation_value": 0.870665608242899,
+      "notes": "",
+      "rule_power_under_reference": 1.0,
+      "decision_rule_frozen_at": "T+00:09:38.044314",
+      "locked_by": "sweep_and_lock.py",
+      "validated": true,
+      "split": {
+        "name": "main",
+        "holdout_hash": "e1aa05f9d20dfe9639a6cc6cd05eec2af81573d375bac86cc2a61b50b873d9a5",
+        "created_at": "T+00:00:38.983748"
+      },
+      "holdout_opened_before_lock_by": [],
+      "replaces_rule_sha256": null,
+      "rule_sha256": "1c954cb4db733ecc95c145638e371ff9bcb131e408ccfb7a2c9f9577f1aeb90a",
+      "validated_at": "T+00:10:21.608818"
+    },
+    "F3": {
+      "finding_id": "F3",
+      "statement": "The rate-timescale relationship (Pearson r of log10(rate) vs log10(time)) differs between glacial and fluvial processes",
+      "metric": "glacial Pearson r minus fluvial Pearson r of log10(rate) vs log10(time)",
+      "comparator": "abs>",
+      "threshold": 0.0,
+      "prediction": {
+        "interval": [
+          -0.549452931946911,
+          0.18501811585324932
+        ],
+        "level": 0.9,
+        "point": -0.15430311474471325,
+        "probability": 0.75,
+        "source": "evkit.predict interval; formation units suggest more negative rate-timescale correlation for glacial than fluvial",
+        "bounds": [
+          -2.0,
+          2.0
+        ]
+      },
+      "formation_value": -0.15430311474471325,
+      "notes": "",
+      "rule_power_under_reference": 1.0,
+      "decision_rule_frozen_at": "T+00:09:50.900287",
+      "locked_by": "sweep_and_lock.py",
+      "validated": true,
+      "split": {
+        "name": "main",
+        "holdout_hash": "e1aa05f9d20dfe9639a6cc6cd05eec2af81573d375bac86cc2a61b50b873d9a5",
+        "created_at": "T+00:00:38.983748"
+      },
+      "holdout_opened_before_lock_by": [],
+      "replaces_rule_sha256": null,
+      "rule_sha256": "56c9c1dd9aa45f326422ba7862f87136e7bfb6e04b4eabfce0e064212f1422e5",
+      "validated_at": "T+00:10:21.719513"
+    }
+  },
+  "prevalidation_claim_locked_at": "T+00:09:50.900287",
+  "prevalidation_claim_version_id": "e324d101421585dc73c964d31ea266d124f24d7e06ff43e6a69423b0d8b955d0"
+}

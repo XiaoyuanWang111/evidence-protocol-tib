@@ -1,0 +1,45 @@
+exit: 0
+--- stdout ---
+Total rows: 6715
+Rows with Area>0: 6612
+Rows with Rate>0: 6711
+Rows with Time>0: 6555
+After filtering: 6452 rows
+
+Number of references: 366
+Glacial refs: 127
+Fluvial refs: 239
+
+Pearson r (log_rate vs log_area): 0.2342
+Spearman ρ: 0.0568
+  glacial: r = 0.2898 (n=127)
+  fluvial: r = 0.4134 (n=239)
+
+Partial r (controlling log_time): 0.1659
+Correlation log_area vs log_time: -0.3533
+
+--- Methodology distribution ---
+methodology
+Cosmogenic detrital    169
+Volumetric             150
+Cosmogenic surface      29
+Thermochronometric      17
+Relief                   1
+Name: count, dtype: int64
+
+--- Median log_area by methodology ---
+  Cosmogenic detrital: median log_area=1.550, n=169
+  Cosmogenic surface: median log_area=-8.000, n=29
+  Relief: median log_area=4.903, n=1
+  Thermochronometric: median log_area=0.000, n=17
+  Volumetric: median log_area=2.969, n=150
+
+--- Median log_rate by methodology ---
+  Cosmogenic detrital: median log_rate=-1.155, n=169
+  Cosmogenic surface: median log_rate=-1.585, n=29
+  Relief: median log_rate=-1.097, n=1
+  Thermochronometric: median log_rate=-0.222, n=17
+  Volumetric: median log_rate=-0.534, n=150
+
+--- stderr ---
+

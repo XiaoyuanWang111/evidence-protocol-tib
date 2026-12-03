@@ -1,0 +1,38 @@
+exit: 0
+--- stdout ---
+=== Glacial data ===
+Rows: 427
+Precipitation missing: 2 / 427
+Slope missing: 2 / 427
+Unique References: 154
+
+=== Nonglacial data ===
+Rows: 6288
+Precipitation missing: 0 / 6288
+Slope missing: 0 / 6288
+Unique References: 265
+
+After filtering: 6452 rows, 366 unique refs
+
+After covariate filtering: 6452 rows
+Precip non-missing: 6450
+Slope non-missing: 6450
+
+Reference-level data: 366 refs
+With precip: 365
+With slope: 365
+With both: 365
+
+Precip correlation: n=365, r=0.5353
+Slope correlation: n=365, r=0.5099
+
+glacial: n_refs=127, precip_n=126, slope_n=126
+  Precip r=0.5206
+  Slope r=0.3383
+
+fluvial: n_refs=239, precip_n=239, slope_n=239
+  Precip r=0.4498
+  Slope r=0.5357
+
+--- stderr ---
+

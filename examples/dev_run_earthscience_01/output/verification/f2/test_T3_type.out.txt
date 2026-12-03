@@ -1,0 +1,25 @@
+exit: 0
+--- stdout ---
+=== T3: Glacial vs Fluvial-type only (excluding Subaerial) ===
+Type distribution in nonglacial references:
+type
+Fluvial      229
+Subaerial     10
+Name: count, dtype: int64
+
+Glacial refs: 127
+Fluvial-type refs: 229
+Mean log_rate glacial: -0.239
+Mean log_rate fluvial-type: -1.158
+Gap (glacial vs fluvial-type only): 0.919
+
+Subaerial refs: 10
+Mean log_rate subaerial: -3.733
+Gap (glacial vs subaerial): 3.493
+
+Original gap (glacial vs all nonglacial): 1.027
+Gap with fluvial-only: 0.919
+Change: -10.5%
+
+--- stderr ---
+

@@ -1,0 +1,72 @@
+exit: 0
+--- stdout ---
+Total references: 366
+Overall Pearson r: 0.2342
+Overall Spearman ρ: 0.0568
+
+============================================================
+TEST 1: Within-methodology correlations
+============================================================
+  Cosmogenic detrital (n=169): Pearson r = 0.2056, Spearman ρ = 0.1039
+  Volumetric (n=150): Pearson r = -0.3225, Spearman ρ = -0.3897
+  Cosmogenic surface (n=29): Pearson r = nan, Spearman ρ = nan
+  Thermochronometric (n=17): Pearson r = -0.4168, Spearman ρ = -0.3185
+
+--- Cross-methodology comparison ---
+Cosmogenic detrital: median log_area=1.550, median log_rate=-1.155
+Volumetric: median log_area=2.969, median log_rate=-0.534
+
+============================================================
+TEST 2: Removing extreme-area references
+============================================================
+Without Cosmogenic surface (n=337): Pearson r = -0.0096
+Without Cosmogenic surface + Relief (n=336): Pearson r = -0.0085
+
+Smallest log_area values:
+                    Reference  log_area  log_rate         methodology
+361        Young et al., 2016      -8.0 -0.104085  Cosmogenic surface
+39                 Brook 1995      -8.0 -4.096910  Cosmogenic surface
+41         Brown et al., 1991      -8.0 -3.853872  Cosmogenic surface
+40         Brook et al., 1995      -8.0 -4.136677  Cosmogenic surface
+67        Colgan et al., 2002      -8.0 -0.886057  Cosmogenic surface
+325  Steinemann et al., 2021b      -8.0 -1.070581  Cosmogenic surface
+323   Steinemann et al., 2020      -8.0 -2.000000  Cosmogenic surface
+301   Schachtman et al., 2019      -8.0 -0.657577  Cosmogenic surface
+324  Steinemann et al., 2021a      -8.0 -0.187087  Cosmogenic surface
+71       Corbett et al., 2019      -8.0 -1.000000  Cosmogenic surface
+
+Without 5 smallest-area refs (n=361): Pearson r = 0.1872
+Without 10 smallest-area refs (n=356): Pearson r = 0.1970
+
+============================================================
+TEST 3: Methodology-stratified permutation test
+============================================================
+Observed r = 0.2342
+Permutations: 10000
+Count >= observed: 9958
+P-value (methodology-stratified): 0.9958
+
+Simple permutation p-value: 0.0001
+
+============================================================
+POSITIVE CONTROL: Synthetic data with methodology artifact
+============================================================
+Synthetic data (within-method shuffled) overall r = 0.2927
+  Cosmogenic detrital: r = -0.0443
+  Volumetric: r = 0.0453
+  Cosmogenic surface: r = nan
+  Thermochronometric: r = -0.2479
+Methodology-stratified permutation p-value on synthetic data: 0.5079
+
+--- stderr ---
+/path/to/python-env/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:3023: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+/path/to/python-env/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:3024: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+/path/to/python-env/lib/python3.12/site-packages/pandas/core/nanops.py:1673: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return spearmanr(a, b)[0]
+/path/to/python-env/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:3023: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+/path/to/python-env/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:3024: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+

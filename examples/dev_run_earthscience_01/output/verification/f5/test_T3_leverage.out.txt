@@ -1,0 +1,54 @@
+exit: 0
+--- stdout ---
+=== T3: Leverage analysis ===
+
+Precipitation leave-one-out:
+  Full r = 0.5353
+  LOO min = 0.5255
+  LOO max = 0.5418
+  LOO mean = 0.5353
+  LOO std = 0.0018
+  All > 0.3: True
+  All > 0.4: True
+
+  Most influential references (precip):
+    Cai, 1994: delta=0.0068, loo_r=0.5286
+    Williams and Koppes, 2020: delta=0.0078, loo_r=0.5275
+    Koppes and Hallet, 2006: delta=0.0079, loo_r=0.5274
+    Meigs et al., 2006: delta=0.0090, loo_r=0.5264
+    Hunter, 1994: delta=0.0098, loo_r=0.5255
+
+Slope leave-one-out:
+  Full r = 0.5099
+  LOO min = 0.5040
+  LOO max = 0.5231
+  LOO mean = 0.5099
+  LOO std = 0.0018
+  All > 0.3: True
+  All > 0.4: True
+
+  Most influential references (slope):
+    Steinemann et al., 2020: delta=-0.0066, loo_r=0.5165
+    Clayton, 1996: delta=-0.0066, loo_r=0.5165
+    Dietsch, 2014: delta=-0.0066, loo_r=0.5165
+    Molnia, 1985: delta=-0.0070, loo_r=0.5169
+    Björnsson, 1996: delta=-0.0132, loo_r=0.5231
+
+--- Spearman correlations ---
+Precip Spearman ρ = 0.4816
+Slope Spearman ρ = 0.5325
+
+--- Winsorization sensitivity ---
+  clip=3: precip r=0.5347, slope r=0.5211
+  clip=4: precip r=0.5354, slope r=0.5118
+  clip=5: precip r=0.5353, slope r=0.5099
+  clip=6: precip r=0.5353, slope r=0.5099
+  clip=None: precip r=0.5353, slope r=0.5099
+
+--- Positive control: add extreme outlier ---
+With extreme outlier: r=0.5799
+LOO min = 0.5353, max = 0.5859
+LOO without outlier = 0.5353 (should be close to original)
+
+--- stderr ---
+

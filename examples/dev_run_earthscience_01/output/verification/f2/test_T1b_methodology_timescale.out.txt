@@ -1,0 +1,85 @@
+exit: 0
+--- stdout ---
+=== Methodology composition ===
+Glacial references by methodology:
+methodology
+Volumetric             86
+Cosmogenic surface     19
+Thermochronometric     17
+Cosmogenic detrital     4
+Relief                  1
+Name: count, dtype: int64
+
+Fluvial references by methodology:
+methodology
+Cosmogenic detrital    165
+Volumetric              64
+Cosmogenic surface      10
+Name: count, dtype: int64
+
+=== Linear model: log_rate ~ log_time + methodology + process ===
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:               log_rate   R-squared:                       0.452
+Model:                            OLS   Adj. R-squared:                  0.443
+Method:                 Least Squares   F-statistic:                     49.45
+Date:                -                  Prob (F-statistic):           3.73e-44
+Time:                        T+00:21:03 Log-Likelihood:                -425.61
+No. Observations:                 366   AIC:                             865.2
+Df Residuals:                     359   BIC:                             892.5
+Df Model:                           6                                         
+Covariance Type:            nonrobust                                         
+===========================================================================================
+                              coef    std err          t      P>|t|      [0.025      0.975]
+-------------------------------------------------------------------------------------------
+const                      -0.4426      0.117     -3.789      0.000      -0.672      -0.213
+log_time                   -0.1864      0.025     -7.313      0.000      -0.237      -0.136
+is_glacial                  1.6790      0.125     13.457      0.000       1.434       1.924
+meth_Cosmogenic surface    -1.7059      0.173     -9.841      0.000      -2.047      -1.365
+meth_Relief                -0.9953      0.792     -1.256      0.210      -2.554       0.563
+meth_Thermochronometric    -0.3205      0.228     -1.403      0.161      -0.770       0.129
+meth_Volumetric            -0.8490      0.150     -5.675      0.000      -1.143      -0.555
+==============================================================================
+Omnibus:                        8.275   Durbin-Watson:                   1.867
+Prob(Omnibus):                  0.016   Jarque-Bera (JB):               13.850
+Skew:                          -0.034   Prob(JB):                     0.000983
+Kurtosis:                       3.951   Cond. No.                         76.2
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+
+Process coefficient (is_glacial) controlling for methodology and timescale: 1.6790
+95% CI: [1.4336578  1.92438321]
+p-value: 0.000000
+
+=== Within-methodology gaps (detailed) ===
+
+Cosmogenic detrital:
+  Glacial: n=4, mean_log=-0.803, median_log=-0.257
+  Fluvial: n=165, mean_log=-1.152, median_log=-1.159
+  Gap: 0.349
+  Glacial median time: 2.5e+04 yr
+  Fluvial median time: 9.5e+03 yr
+
+Cosmogenic surface:
+  Glacial: n=19, mean_log=-0.968, median_log=-0.903
+  Fluvial: n=10, mean_log=-3.733, median_log=-3.906
+  Gap: 2.765
+  Glacial median time: 8.4e+03 yr
+  Fluvial median time: 2.9e+06 yr
+
+Volumetric:
+  Glacial: n=86, mean_log=-0.027, median_log=-0.211
+  Fluvial: n=64, mean_log=-1.174, median_log=-1.172
+  Gap: 1.147
+  Glacial median time: 3.1e+01 yr
+  Fluvial median time: 1.0e+00 yr
+
+=== Model with full controls (log_time + methodology + process) ===
+Process coefficient (is_glacial) with full controls: 1.6749
+95% CI: [1.42197459 1.9278276 ]
+p-value: 0.000000
+
+--- stderr ---
+

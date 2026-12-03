@@ -1,0 +1,123 @@
+{
+  "F1_methodology_stratified": {
+    "Cosmogenic detrital": {
+      "r": -0.939163646054083,
+      "n": 171
+    },
+    "Cosmogenic surface": {
+      "r": -0.9154661936040278,
+      "n": 29
+    },
+    "Relief": {
+      "r": -0.7604992716808175,
+      "n": 18
+    },
+    "Thermochronometric": {
+      "r": -0.7286849138297714,
+      "n": 21
+    },
+    "Volumetric": {
+      "r": 0.21114581644786548,
+      "n": 162
+    },
+    "Excluding Cosmogenic": {
+      "r": 0.20539427972274055,
+      "n": 201
+    },
+    "Excluding Cosmogenic detrital": {
+      "r": -0.00834482145514418,
+      "n": 230
+    }
+  },
+  "F1_stratified_permutation": {
+    "observed_r": -0.16166517652657136,
+    "null_mean": -0.07606993099573837,
+    "null_sd": 0.03570895270720668,
+    "p_value": 0.007499250074992501,
+    "n_permutations": 10000
+  },
+  "F1_partial_controlling_methodology": {
+    "coef": -0.06641719262901671,
+    "p": 0.010062116433595976
+  },
+  "F3_specification_curve": {
+    "Pearson_r": {
+      "glacial": -0.38996277950711783,
+      "fluvial": -0.13600743403755763,
+      "diff": -0.2539553454695602
+    },
+    "Spearman_rho": {
+      "glacial": -0.3842489576476339,
+      "fluvial": -0.3996442016770566,
+      "diff": 0.015395244029422717
+    },
+    "Kendall_tau": {
+      "glacial": -0.25647474756932565,
+      "fluvial": -0.42669089057250653,
+      "diff": 0.1702161430031809
+    },
+    "Within_Volumetric_Pearson": {
+      "glacial_r": -0.34483084687277815,
+      "fluvial_r": 0.415143949540116,
+      "diff": -0.7599747964128942
+    },
+    "Within_Cosmogenic detrital_Pearson": {
+      "glacial_r": -0.84214095505619,
+      "fluvial_r": -0.9877655374226759,
+      "diff": 0.1456245823664859
+    },
+    "Within_Cosmogenic surface_Pearson": {
+      "glacial_r": -0.6489023324489046,
+      "fluvial_r": -0.9547854153831686,
+      "diff": 0.30588308293426403
+    },
+    "Excluding_Volumetric_Pearson": {
+      "glacial_r": -0.3725361752893683,
+      "fluvial_r": -0.557156966248785,
+      "diff": 0.1846207909594167
+    }
+  },
+  "F4_volumetric_area_rate": {
+    "r": -0.32218166231066114,
+    "n": 150,
+    "null_mean": 0.0005789794101938312,
+    "null_sd": 0.08125184542282554,
+    "p_value": 0.00019998000199980003
+  },
+  "F5_slope_by_compilation": {
+    "Burbank et al., 2000": {
+      "pearson_r": 0.009716989888656283,
+      "spearman_rho": 0.023809523809523815,
+      "n": 8
+    },
+    "Chen et al., 2022": {
+      "pearson_r": -0.01880260683456995,
+      "spearman_rho": 0.2180339985218034,
+      "n": 29
+    },
+    "GloRiSe": {
+      "pearson_r": 0.11361004674558856,
+      "spearman_rho": 0.08357771260997067,
+      "n": 32
+    },
+    "Marrero et al., 2018": {
+      "pearson_r": -0.3715999297039933,
+      "spearman_rho": -0.642857142857143,
+      "n": 7
+    },
+    "OCTOPUS": {
+      "pearson_r": 0.6900836450444714,
+      "spearman_rho": 0.684209120294927,
+      "n": 165
+    },
+    "This study": {
+      "pearson_r": 0.8608860991603764,
+      "spearman_rho": 0.7714285714285715,
+      "n": 6
+    },
+    "Fluvial_excl_OCTOPUS": {
+      "pearson_r": 0.44619525188094816,
+      "n": 82
+    }
+  }
+}

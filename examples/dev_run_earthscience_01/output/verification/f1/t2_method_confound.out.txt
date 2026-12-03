@@ -1,0 +1,40 @@
+exit: 0
+--- stdout ---
+Total references: 366
+After excluding Relief: 365 references
+
+=== Methodology vs timescale ===
+Volumetric: mean log_time = 1.00, sd = 2.55, n = 150
+Cosmogenic detrital: mean log_time = 3.98, sd = 0.74, n = 169
+Cosmogenic surface: mean log_time = 4.68, sd = 1.40, n = 29
+Thermochronometric: mean log_time = 6.59, sd = 0.89, n = 17
+
+ANOVA: log_time ~ methodology: F = 112.74, p = 0.000000
+Kruskal-Wallis: H = 161.03, p = 0.000000
+
+Partial correlation (log_rate, log_time | methodology): r = -0.0847, p = 0.106169
+
+Overall r (excl. Relief) = -0.2363, p = 0.000005
+
+=== Within-method correlations ===
+Volumetric (n=150): r = 0.2651, p = 0.001042
+Cosmogenic detrital (n=169): r = -0.9664, p = 0.000000
+Cosmogenic surface (n=29): r = -0.9408, p = 0.000000
+Thermochronometric (n=17): r = -0.7769, p = 0.000244
+
+R² of log_time ~ methodology dummies: 0.4837
+This means 48.4% of timescale variation is between-method.
+R² of log_rate ~ methodology dummies: 0.1703
+
+
+=== Positive control ===
+Simulated overall r (between-method effect only): -0.5090
+  Group 0 within-group r: 0.0156
+  Group 1 within-group r: 0.0205
+  Group 2 within-group r: 0.1101
+  Group 3 within-group r: 0.2133
+Partial r controlling for group: 0.0330
+(Should be near 0 since there's no within-group correlation)
+
+--- stderr ---
+

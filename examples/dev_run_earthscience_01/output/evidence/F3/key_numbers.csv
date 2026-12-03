@@ -1,0 +1,9 @@
+quantity,value,description,scope
+slope_diff_all_units,-0.0990,the finding's statistic on all units (formation and held-out),all units
+n_units_all,366,units in the all-unit estimate,all units
+slope_diff_formation_units,-0.154,the finding's statistic on the formation units,formation units
+slope_diff_held_out_units,-0.0260,the locked metric on the held-out units,held-out units
+pearson_r_glacial,-0.368,,all units
+pearson_r_fluvial,-0.269,,all units
+spearman_rho_glacial,-0.341,,all units
+spearman_rho_fluvial,-0.537,,all units

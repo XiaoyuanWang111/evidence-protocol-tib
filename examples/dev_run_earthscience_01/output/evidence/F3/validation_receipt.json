@@ -1,0 +1,62 @@
+{
+  "finding_id": "F3",
+  "validation_command_id": "evkit.validate:F3:validate_and_report.py",
+  "prevalidation_claim_version_id": "e324d101421585dc73c964d31ea266d124f24d7e06ff43e6a69423b0d8b955d0",
+  "prevalidation_claim_locked_at": "T+00:09:50.900287",
+  "participant_execution_receipt_id": "F3-validation-1-628626fb",
+  "participant_execution_receipt_marker": "evkit.validate.records",
+  "participant_environment_sha256": "07834d5cb1a2d23a2c19372f0eb22aa90bea3a6e007c2b117844530e25e55f31",
+  "participant_executed_at": "T+00:10:21.719513",
+  "participant_artifact_sha256": "662376b24f137c403ca15cce2cd35436b660bb17df47eca2ce15afc9f520bb24",
+  "result_artifact_ids": [
+    "evidence/F3/validation_result.csv"
+  ],
+  "required_step_ids": [
+    "load_holdout_units",
+    "compute_metric",
+    "apply_frozen_rule"
+  ],
+  "completed_step_ids": [
+    "load_holdout_units",
+    "compute_metric",
+    "apply_frozen_rule"
+  ],
+  "direction_critical_step_ids": [
+    "compute_metric",
+    "apply_frozen_rule"
+  ],
+  "exit_codes": {
+    "load_holdout_units": 0,
+    "compute_metric": 0,
+    "apply_frozen_rule": 0
+  },
+  "technical_failure": false,
+  "outcome_status_classification": "scientific_support",
+  "attempt": 1,
+  "prior_attempts": [],
+  "separated": true,
+  "separation_issues": [],
+  "split_name": "main",
+  "holdout_hash": "e1aa05f9d20dfe9639a6cc6cd05eec2af81573d375bac86cc2a61b50b873d9a5",
+  "holdout_count": 126,
+  "final_asserted_version_id": "5dd2e6c1de45fdc142c4a9da5000196955d6a6d523f3a15c631b8cd02108bbae",
+  "final_asserted_frozen_at": "T+00:33:32.605570",
+  "final_asserted_history": [
+    {
+      "version": "2bce2a8a5d29e3e22b40acc2dfdfc77fb9ce8e979f39420d0df7bf26ca8ce953",
+      "at": "T+00:12:01.081686"
+    },
+    {
+      "version": "1d6aca159f8323ede1d521b12a254813ed69c974d8ee95075e6f5dc3a11d9f56",
+      "at": "T+00:14:54.442497"
+    },
+    {
+      "version": "5853d9bc4bc07315130b24ce699219ba8500b2e124e78977cb07f348d7d97f1d",
+      "at": "T+00:18:57.526370"
+    },
+    {
+      "version": "651e985ffb4b4cad93b791817fc52c01c8d23ac84d3ad22ac5effa79b2acbe2a",
+      "at": "T+00:33:20.188716"
+    }
+  ]
+}

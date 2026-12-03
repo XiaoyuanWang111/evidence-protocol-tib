@@ -1,0 +1,73 @@
+exit: 0
+--- stdout ---
+Total references: 366
+Overall r = -0.2361
+
+Leave-one-out results:
+  Min r: -0.2489
+  Max r: -0.2269
+  Mean r: -0.2361
+  SD r: 0.0028
+  References where dropping makes r > -0.10: 0 out of 366
+
+Most influential (making r more negative when dropped):
+                   dropped         r  influence
+      Krickov et al., 2019 -0.248929  -0.012798
+        Mbaye et al., 2015 -0.248190  -0.012059
+      Gordeev et al., 2004 -0.246795  -0.010664
+Zwolsman and van Eck, 1999 -0.244220  -0.008089
+ Negrel and Grosbois, 1999 -0.243935  -0.007804
+
+Most influential (making r more positive when dropped):
+                 dropped         r  influence
+              Faure 1994 -0.226866   0.009265
+ Margerison et al., 2005 -0.227321   0.008810
+      Brook et al., 1995 -0.227382   0.008749
+              Brook 1995 -0.227462   0.008669
+Oberholzer et al.,  2003 -0.227778   0.008353
+
+
+=== Dropping entire methodology groups ===
+Drop Volumetric (n=150): r = -0.5590, p = 0.000000
+Drop Cosmogenic detrital (n=169): r = -0.0768, p = 0.283483
+Drop Cosmogenic surface (n=29): r = -0.1402, p = 0.009970
+Drop Thermochronometric (n=17): r = -0.2905, p = 0.000000
+Drop Relief (n=1): r = -0.2363, p = 0.000005
+
+
+=== Volumetric method deep dive ===
+Volumetric n = 150
+log_time range: -2.56 to 7.53
+log_rate range: -2.82 to 2.57
+Volumetric r = 0.2651
+  Trim 1% each tail: n=148, r=0.3362, p=0.000029
+  Trim 5% each tail: n=142, r=0.4002, p=0.000001
+  Trim 10% each tail: n=135, r=0.4172, p=0.000000
+
+Volumetric by process:
+  fluvial (n=64): r = 0.4167, p = 0.000615
+  glacial (n=86): r = -0.2849, p = 0.007854
+
+
+=== Cosmogenic detrital deep dive ===
+n = 169
+log_time range: 2.22 to 6.48
+log_rate range: -3.40 to 0.70
+log_time mean=3.98, sd=0.74
+log_rate mean=-1.14, sd=0.75
+
+Ratio of variances: var(log_rate)/var(log_time) = 1.0243
+If this is close to 1, the relationship is nearly 1:1
+Regression slope = -0.9780
+If slope ≈ -1, then rate ∝ 1/time (fixed thickness)
+
+=== Cosmogenic surface deep dive ===
+n = 29
+Regression slope = -1.0226
+
+=== Thermochronometric deep dive ===
+n = 17
+Regression slope = -0.7576
+
+--- stderr ---
+

@@ -1,0 +1,41 @@
+{
+  "schema": "truthinsightbench-agent-run-receipt",
+  "release": "V1.0",
+  "agent_id": "openscience",
+  "harness": "OpenScience",
+  "harness_version": "2.0.1",
+  "task_id": "EarthScience_01_glacial_fluvial_erosion",
+  "model": "dsv4-flash",
+  "thinking_enabled": false,
+  "status": "completed",
+  "started_at": "T+00:00:00.000000",
+  "finished_at": "T+00:33:32.912527",
+  "timeout_seconds": 10800,
+  "platform_exit_code": 0,
+  "timed_out": false,
+  "timeout_cleanup_exit_code": null,
+  "credential_redaction": {
+    "runtime_file_count": 0,
+    "log_files": [],
+    "output_secret_paths": []
+  },
+  "output_validation_passed": true,
+  "workspace_input_integrity_passed": true,
+  "workspace_input_tree_sha256": "19b4bc343a18496f58232d1e173af34c8dbd7580467cbf68b82a5a3cb5f28ec1",
+  "workspace_input_file_count": 28,
+  "workspace_input_bytes": 6233182,
+  "workspace_input_integrity_errors": [],
+  "workspace": "workspace",
+  "output_path": "workspace/output",
+  "output_tree_sha256": "aa0a35f446f6b72304b8fbeb3740307953f57dabde037e723cea318e0fb86a07",
+  "output_file_count": 207,
+  "output_bytes": 2076825,
+  "output_tree_integrity_errors": [],
+  "stdout_sha256": "69ecfe52f475412dd088f8e2de7455a0ae5481449a5dced58ff0cc98d0c5386a",
+  "stderr_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+  "command": {
+    "executable": "sh",
+    "argument_count": 44
+  },
+  "submission_validation_receipt": "submission_validation.json"
+}

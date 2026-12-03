@@ -1,0 +1,2 @@
+finding_id,estimate,ci_lower,ci_upper,confidence_interval_level,standard_error,n_boot,n_failed_resamples,resampled_unit,n_units,method,seed
+F4,0.23423020981537326,0.1009825263472375,0.3602655296869797,0.95,0.06534246932988796,1000,0,unit,366,percentile bootstrap,0

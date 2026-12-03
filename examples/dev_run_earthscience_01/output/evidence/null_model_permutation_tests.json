@@ -1,0 +1,41 @@
+{
+  "F1": {
+    "statistic": "pearson_r",
+    "observed": -0.2361309846489283,
+    "null_mean": -0.0009880416280534446,
+    "null_sd": 0.05276174752278455,
+    "p_value": 9.999000099990002e-05,
+    "n_permutations": 10000
+  },
+  "F1_partial": {
+    "statistic": "partial_r_log_time_given_log_area",
+    "observed": -0.16863682295916804,
+    "t_statistic": -3.2596468307385247,
+    "p_value": 0.0012209425317626004,
+    "df": 363
+  },
+  "F2": {
+    "statistic": "mean_log_rate_gap_glacial_minus_fluvial",
+    "observed": 1.0269208079552692,
+    "null_mean": -0.00029283772794862635,
+    "null_sd": 0.0856357604393589,
+    "p_value": 9.999000099990002e-05,
+    "n_permutations": 10000
+  },
+  "F3": {
+    "statistic": "glacial_pearson_r_minus_fluvial_pearson_r",
+    "observed": -0.09901141350064269,
+    "null_mean": -0.0005235578215303162,
+    "null_sd": 0.10973956503407463,
+    "p_value": 0.36966303369663034,
+    "n_permutations": 10000
+  },
+  "F4": {
+    "statistic": "pearson_r_log_rate_vs_log_area",
+    "observed": 0.2342302098153733,
+    "null_mean": 0.0005129917594894185,
+    "null_sd": 0.052329737788919764,
+    "p_value": 9.999000099990002e-05,
+    "n_permutations": 10000
+  }
+}

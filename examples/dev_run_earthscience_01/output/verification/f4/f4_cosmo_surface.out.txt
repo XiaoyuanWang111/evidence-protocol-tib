@@ -1,0 +1,59 @@
+exit: 0
+--- stdout ---
+
+glacial Cosmogenic surface rows: 99
+                      Reference  ...  Time interval (yr)
+11  Balter-Kennedy et al., 2021  ...               219.0
+12  Balter-Kennedy et al., 2021  ...               200.0
+13  Balter-Kennedy et al., 2021  ...               202.0
+14  Balter-Kennedy et al., 2021  ...               200.0
+15  Balter-Kennedy et al., 2021  ...               213.0
+16  Balter-Kennedy et al., 2021  ...                87.0
+17  Balter-Kennedy et al., 2021  ...               202.0
+18  Balter-Kennedy et al., 2021  ...                87.0
+19  Balter-Kennedy et al., 2021  ...               213.0
+20  Balter-Kennedy et al., 2021  ...               213.0
+21  Balter-Kennedy et al., 2021  ...               217.0
+22  Balter-Kennedy et al., 2021  ...               220.0
+23  Balter-Kennedy et al., 2021  ...               222.0
+24  Balter-Kennedy et al., 2021  ...               216.0
+25  Balter-Kennedy et al., 2021  ...               217.0
+26  Balter-Kennedy et al., 2021  ...               185.0
+27  Balter-Kennedy et al., 2021  ...               222.0
+28  Balter-Kennedy et al., 2021  ...               222.0
+29  Balter-Kennedy et al., 2021  ...               213.0
+30  Balter-Kennedy et al., 2021  ...               216.0
+
+[20 rows x 4 columns]
+  Area values: [1.e-08]
+  Area dtype: float64
+
+nonglacial Cosmogenic surface rows: 224
+                  Reference  ...  Time interval (yr)
+2589    Ackert et al., 2004  ...                 NaN
+2590    Ackert et al., 2004  ...                 NaN
+2591    Ackert et al., 2004  ...                 NaN
+2592    Ackert et al., 2004  ...                 NaN
+2593  Altmaier et al., 2010  ...                 NaN
+2594  Altmaier et al., 2010  ...                 NaN
+2595  Altmaier et al., 2010  ...                 NaN
+2596  Altmaier et al., 2010  ...                 NaN
+2597  Altmaier et al., 2010  ...                 NaN
+2598  Altmaier et al., 2010  ...                 NaN
+2599  Altmaier et al., 2010  ...                 NaN
+2600  Altmaier et al., 2010  ...                 NaN
+2601  Altmaier et al., 2010  ...                 NaN
+2602  Altmaier et al., 2010  ...                 NaN
+2603  Altmaier et al., 2010  ...                 NaN
+2604  Altmaier et al., 2010  ...                 NaN
+2605  Altmaier et al., 2010  ...                 NaN
+2606  Altmaier et al., 2010  ...                 NaN
+2607  Altmaier et al., 2010  ...                 NaN
+2608  Altmaier et al., 2010  ...                 NaN
+
+[20 rows x 4 columns]
+  Area values: [1.e-08]
+  Area dtype: float64
+
+--- stderr ---
+

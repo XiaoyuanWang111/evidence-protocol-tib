@@ -1,0 +1,31 @@
+{
+  "finding_id": "F5",
+  "estimate": 1.0452659407526403,
+  "ci": [
+    0.9427454036127207,
+    1.1375223142654658
+  ],
+  "n_rows": 366,
+  "steps": {
+    "bootstrap_ci": {
+      "ok": true
+    },
+    "leave_one_out": {
+      "ok": true
+    },
+    "method_variants": {
+      "ok": true
+    },
+    "replicate": {
+      "ok": false,
+      "error": "not run",
+      "fix": "pass pipeline=, a function of seed= that reruns the analysis from the data files"
+    },
+    "boundary": {
+      "ok": true
+    }
+  },
+  "hints": [],
+  "code": "exploratory_findings.py",
+  "at": "T+00:14:15.300153"
+}

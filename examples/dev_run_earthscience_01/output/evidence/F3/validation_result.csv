@@ -1,0 +1,2 @@
+finding_id,metric,holdout_metric,comparator,threshold,decision,holdout_units,attempt,predicted_lower_bound,predicted_upper_bound,prediction_level,prediction_covered,interval_score,predicted_probability,brier_score,rule_power_under_reference
+F3,glacial Pearson r minus fluvial Pearson r of log10(rate) vs log10(time),-0.026005192408967315,abs>,0.0,support,126,1,-0.549452931946911,0.18501811585324932,0.9,True,0.7344710478001604,0.75,0.0625,1.0

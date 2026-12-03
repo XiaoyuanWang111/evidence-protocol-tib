@@ -1,0 +1,29 @@
+exit: 0
+--- stdout ---
+=== Timescale distributions ===
+
+glacial (n=127):
+  log_time: mean=3.19, median=3.30
+  Time (yr): median=2.0e+03, Q1=1.0e+01, Q3=2.2e+05
+
+fluvial (n=239):
+  log_time: mean=2.81, median=3.66
+  Time (yr): median=4.6e+03, Q1=5.0e+00, Q3=2.3e+04
+
+=== Timescale by methodology and process ===
+Volumetric                glacial   : n= 86, median_time=3.1e+01, mean_log_time=2.26, mean_log_rate=-0.03
+Volumetric                fluvial   : n= 64, median_time=1.0e+00, mean_log_time=-0.69, mean_log_rate=-1.17
+Cosmogenic detrital       glacial   : n=  4, median_time=2.5e+04, mean_log_time=4.56, mean_log_rate=-0.80
+Cosmogenic detrital       fluvial   : n=165, median_time=9.5e+03, mean_log_time=3.96, mean_log_rate=-1.15
+Cosmogenic surface        glacial   : n= 19, median_time=8.4e+03, mean_log_time=3.83, mean_log_rate=-0.97
+Cosmogenic surface        fluvial   : n= 10, median_time=2.9e+06, mean_log_time=6.30, mean_log_rate=-3.73
+
+=== Matched analysis (by timescale bins within Volumetric) ===
+Glacial Volumetric: n=86, mean_log_rate=-0.027
+Matched Fluvial Volumetric: n=86, mean_log_rate=-1.106
+Matched gap: 1.079
+Glacial mean log_time: 2.264
+Matched fluvial mean log_time: 1.764
+
+--- stderr ---
+

@@ -1,0 +1,33 @@
+exit: 0
+--- stdout ---
+=== T2: Within-process analysis ===
+
+Overall (n=366):
+  Precip r = 0.5353
+  Slope r = 0.5099
+
+glacial (n=127):
+  Precip r = 0.5206  (n_precip=126)
+  Slope r = 0.3383  (n_slope=126)
+
+fluvial (n=239):
+  Precip r = 0.4498  (n_precip=239)
+  Slope r = 0.5357  (n_slope=239)
+
+--- Partial correlation controlling for process ---
+Partial r(log_rate, precip | process) = 0.4742
+Partial r(log_rate, slope | process) = 0.4477
+
+--- Covariate differences by process ---
+Precipitation (mm/yr): glacial median=1475.5, fluvial median=957.8
+  Mann-Whitney U test: p=0.000089
+Slope (m/km): glacial median=245.8, fluvial median=103.1
+  Mann-Whitney U test: p=0.000008
+
+--- Positive control ---
+Simulated: overall r=0.7776, within-glacial r=0.8392, within-fluvial r=0.8437
+Partial r controlling process = 0.8414
+This shows the method can detect when process drives the correlation.
+
+--- stderr ---
+

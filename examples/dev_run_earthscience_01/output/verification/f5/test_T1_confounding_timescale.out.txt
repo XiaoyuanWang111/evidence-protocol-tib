@@ -1,0 +1,23 @@
+exit: 0
+--- stdout ---
+=== T1: Partial correlation controlling for log_time ===
+Precipitation:
+  Raw r(log_rate, precip) = 0.5353  (n=365)
+  Partial r(log_rate, precip | log_time) = 0.5245
+  Reduction: 2.0%
+
+Slope:
+  Raw r(log_rate, slope) = 0.5099  (n=365)
+  Partial r(log_rate, slope | log_time) = 0.5301
+  Reduction: -4.0%
+
+Correlation of covariates with log_time:
+  r(precip, log_time) = -0.1262
+  r(slope, log_time) = 0.0187
+
+--- Positive control ---
+Confounded scenario: raw r=0.6522, partial r|log_time=0.6432
+Partial correlation correctly adjusts for the confound: reduction=1.4%
+
+--- stderr ---
+

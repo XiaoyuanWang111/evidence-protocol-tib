@@ -1,0 +1,31 @@
+exit: 0
+--- stdout ---
+=== Volumetric-only analysis ===
+Glacial volumetric: n=86, mean_log=-0.027
+Fluvial volumetric: n=64, mean_log=-1.174
+Gap: 1.147
+
+Volumetric gap by timescale bin:
+  short: glacial=18, fluvial=33, gap=1.377, glacial_mean=-0.154, fluvial_mean=-1.531, glacial_med_time=1.0e+00, fluvial_med_time=2.7e-03
+  medium: glacial=20, fluvial=29, gap=0.941, glacial_mean=0.158, fluvial_mean=-0.783, glacial_med_time=1.0e+01, fluvial_med_time=5.0e+00
+  long: glacial=48, fluvial=2, gap=0.878, glacial_mean=-0.057, fluvial_mean=-0.935, glacial_med_time=9.2e+03, fluvial_med_time=1.5e+04
+
+=== Permutation test within Volumetric only ===
+Observed gap (Volumetric): 1.1467
+Null mean: -0.0022, Null SD: 0.1226
+Permutation p-value: 0.000100
+
+=== Cosmogenic detrital analysis ===
+Glacial CD: n=4, mean_log=-0.803
+Fluvial CD: n=165, mean_log=-1.152
+Gap: 0.349
+(Only 4 glacial CD references - too few for reliable inference)
+
+=== Summary: Key comparisons ===
+1. Overall gap (all refs): 1.027
+2. Volumetric-only gap: 1.147
+3. Cosmogenic detrital gap: 0.349 (only 4 glacial refs)
+4. Cosmogenic surface gap: 2.765
+
+--- stderr ---
+

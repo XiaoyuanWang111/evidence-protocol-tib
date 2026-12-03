@@ -1,0 +1,10 @@
+quantity,value,description,scope
+pearson_r_all_units,-0.236,the finding's statistic on all units (formation and held-out),all units
+n_units_all,366,units in the all-unit estimate,all units
+pearson_r_formation_units,-0.212,the finding's statistic on the formation units,formation units
+pearson_r_held_out_units,-0.277,the locked metric on the held-out units,held-out units
+n_references,366,,all units
+n_glacial_references,127,,all units
+n_fluvial_references,239,,all units
+mean_log_rate,-0.910,,all units
+mean_log_time,2.94,,all units

@@ -1,0 +1,7 @@
+quantity,value,description,scope
+rate_area_r_all_units,0.234,the finding's statistic on all units (formation and held-out),all units
+n_units_all,366,units in the all-unit estimate,all units
+rate_area_r_glacial,0.290,,all units
+rate_area_r_fluvial,0.413,,all units
+partial_r_controlling_log_time,0.166,,all units
+n_references,366,,all units

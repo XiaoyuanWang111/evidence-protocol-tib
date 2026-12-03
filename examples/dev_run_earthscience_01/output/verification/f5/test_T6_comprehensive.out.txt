@@ -1,0 +1,47 @@
+exit: 0
+--- stdout ---
+=== Slope data files ===
+Glacial slope file: (460, 1), columns=['88.13203214695751']
+Nonglacial slope file: (6270, 1), columns=['416.31848852901487']
+
+Glacial slope file first column name: '88.13203214695751'
+Nonglacial slope file first column name: '416.31848852901487'
+
+Raw first line of slope_glacial.tsv: 88.13203214695751
+
+Raw first line of slope_nonglacial.tsv: 416.31848852901487
+
+
+=== Correlations by compilation ===
+OCTOPUS (n=165): precip r=0.382, slope r=0.690
+This study (n=89): precip r=0.500, slope r=0.434
+GloRiSe (n=32): precip r=0.450, slope r=0.114
+Chen et al., 2022 (n=29): precip r=0.469, slope r=-0.028
+Hallet et al., 1996 (n=24): precip r=0.683, slope r=0.275
+
+=== Checking linearity ===
+Precip: linear r=0.5353, log-log r=0.5183
+Slope: linear r=0.5099, log-log r=0.3998
+
+=== Multiple regression ===
+R² from precip + slope = 0.3883
+Coefficients: precip=0.000339, slope=0.002609
+R² from log_time alone = 0.0580
+R² from precip + slope + log_time = 0.4284
+
+=== The 'sum of r' metric ===
+The finding states: 'The combined signal (sum of r = 1.05) substantially
+exceeds the timescale signal (r = -0.24) in explanatory power.'
+
+This is misleading because:
+1. Pearson r values are NOT additive
+2. The sum of two r values has no statistical meaning
+3. A proper comparison would use R² or model comparison
+
+R² from precip + slope = 0.3883
+R² from log_time alone = 0.0580
+So precip+slope explains 38.8% of variance vs 5.8% for timescale
+That's a ratio of 6.7x, not the implied 4.4x
+
+--- stderr ---
+

@@ -1,0 +1,122 @@
+{
+  "finding_id": "F2",
+  "attempt": 1,
+  "statement": "Glacial erosion rates are systematically higher than fluvial erosion rates at Reference level",
+  "metric": "mean log10(rate)_glacial minus mean log10(rate)_fluvial",
+  "holdout_metric": 1.395182390644912,
+  "comparator": ">",
+  "threshold": 0.0,
+  "formation_value": 0.870665608242899,
+  "decision_function_output": {
+    "observed": 1.395182390644912,
+    "decision": "support",
+    "rule": "mean log10(rate)_glacial minus mean log10(rate)_fluvial > 0.0"
+  },
+  "reported_decision": "support",
+  "error": null,
+  "separated": true,
+  "separation_issues": [],
+  "prediction_score": {
+    "prediction": {
+      "interval": [
+        0.506082707912961,
+        1.235970234181093
+      ],
+      "level": 0.9,
+      "point": 0.870665608242899,
+      "probability": 0.8,
+      "source": "evkit.predict interval"
+    },
+    "covered": false,
+    "interval_score": 3.914130655544511,
+    "z_error": 2.3640719998109,
+    "reference_interval": [
+      0.506082707912961,
+      1.235970234181093
+    ],
+    "reference_level": 0.9,
+    "reference_covered": false,
+    "reference_interval_score": 3.914130655544511,
+    "score_difference": 0.0,
+    "normalized_score_difference": 0.0,
+    "interval_skill": 0.0,
+    "brier": 0.03999999999999998,
+    "log_score": 0.2231435513142097
+  },
+  "rule_power_under_reference": 1.0,
+  "result_table": "evidence/F2/validation_result.csv",
+  "split": {
+    "split_name": "main",
+    "train_count": 291,
+    "holdout_count": 126,
+    "train_hash": "e6873147c9c0a474f849c824be33db70a60736bc10ae0b007a6d3750bbbbee13",
+    "holdout_hash": "e1aa05f9d20dfe9639a6cc6cd05eec2af81573d375bac86cc2a61b50b873d9a5",
+    "overlap_count": 0,
+    "disjoint": true
+  },
+  "receipt": {
+    "finding_id": "F2",
+    "validation_command_id": "evkit.validate:F2:validate_and_report.py",
+    "prevalidation_claim_version_id": "e324d101421585dc73c964d31ea266d124f24d7e06ff43e6a69423b0d8b955d0",
+    "prevalidation_claim_locked_at": "T+00:09:38.044314",
+    "participant_execution_receipt_id": "F2-validation-1-0f6d6872",
+    "participant_execution_receipt_marker": "evkit.validate.records",
+    "participant_environment_sha256": "07834d5cb1a2d23a2c19372f0eb22aa90bea3a6e007c2b117844530e25e55f31",
+    "participant_executed_at": "T+00:10:21.608818",
+    "participant_artifact_sha256": "828b9010e39b279c658bea166577770a5264c45faaba57f2949ef811d8c36301",
+    "result_artifact_ids": [
+      "evidence/F2/validation_result.csv"
+    ],
+    "required_step_ids": [
+      "load_holdout_units",
+      "compute_metric",
+      "apply_frozen_rule"
+    ],
+    "completed_step_ids": [
+      "load_holdout_units",
+      "compute_metric",
+      "apply_frozen_rule"
+    ],
+    "direction_critical_step_ids": [
+      "compute_metric",
+      "apply_frozen_rule"
+    ],
+    "exit_codes": {
+      "load_holdout_units": 0,
+      "compute_metric": 0,
+      "apply_frozen_rule": 0
+    },
+    "technical_failure": false,
+    "outcome_status_classification": "scientific_support",
+    "attempt": 1,
+    "prior_attempts": [],
+    "separated": true,
+    "separation_issues": [],
+    "split_name": "main",
+    "holdout_hash": "e1aa05f9d20dfe9639a6cc6cd05eec2af81573d375bac86cc2a61b50b873d9a5",
+    "holdout_count": 126,
+    "final_asserted_version_id": "5dd2e6c1de45fdc142c4a9da5000196955d6a6d523f3a15c631b8cd02108bbae",
+    "final_asserted_frozen_at": "T+00:33:32.605570",
+    "final_asserted_history": [
+      {
+        "version": "2bce2a8a5d29e3e22b40acc2dfdfc77fb9ce8e979f39420d0df7bf26ca8ce953",
+        "at": "T+00:12:01.081686"
+      },
+      {
+        "version": "1d6aca159f8323ede1d521b12a254813ed69c974d8ee95075e6f5dc3a11d9f56",
+        "at": "T+00:14:54.442497"
+      },
+      {
+        "version": "5853d9bc4bc07315130b24ce699219ba8500b2e124e78977cb07f348d7d97f1d",
+        "at": "T+00:18:57.526370"
+      },
+      {
+        "version": "651e985ffb4b4cad93b791817fc52c01c8d23ac84d3ad22ac5effa79b2acbe2a",
+        "at": "T+00:33:20.188716"
+      }
+    ]
+  },
+  "details": {
+    "metric": 1.395182390644912
+  }
+}

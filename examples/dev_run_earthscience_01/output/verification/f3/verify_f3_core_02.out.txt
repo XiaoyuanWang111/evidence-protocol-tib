@@ -1,0 +1,55 @@
+exit: 1
+--- stdout ---
+Total rows before filtering: 6715
+  Glacial rows: 427
+  Fluvial rows: 6288
+
+After filtering positive rate/time/area: 6452
+  Glacial rows: 392
+  Fluvial rows: 6060
+
+Winsorization bounds: -5.3785 to 3.0793
+  Values clipped: 0
+
+Total references: 366
+  Glacial refs: 127
+  Fluvial refs: 239
+
+=== Core numbers (independent recomputation) ===
+Glacial Pearson r = -0.3678 (n=127)
+Fluvial Pearson r = -0.2688 (n=239)
+Difference (glacial - fluvial) = -0.0990
+
+Spearman:
+Glacial ρ = -0.3411
+Fluvial ρ = -0.5370
+Difference = 0.1959
+
+=== Comparison with agent's key_numbers.csv ===
+Agent's glacial r: -0.368, ours: -0.3678
+Agent's fluvial r: -0.269, ours: -0.2688
+Agent's diff: -0.099, ours: -0.0990
+Agent's glacial ρ: -0.341, ours: -0.3411
+Agent's fluvial ρ: -0.537, ours: -0.5370
+
+=== Methodology breakdown ===
+
+glacial (n=127):
+  Cosmogenic detrital: n=4, r=-0.9760
+  Cosmogenic surface: n=19, r=-0.7461
+  Relief: n=1, r=nan
+  Thermochronometric: n=17, r=-0.7769
+  Volumetric: n=86, r=-0.2849
+
+fluvial (n=239):
+  Cosmogenic detrital: n=165, r=-0.9879
+  Cosmogenic surface: n=10, r=-0.9549
+  Volumetric: n=64, r=0.4167
+
+--- stderr ---
+Traceback (most recent call last):
+  File "/path/to/runs/final/EarthScience_01_glacial_fluvial_erosion/s0/workspace/output/verification/f3/verify_f3_core_02.py", line 111, in <module>
+    formation_ids = set(split["formation_ids"])
+                        ~~~~~^^^^^^^^^^^^^^^^^
+KeyError: 'formation_ids'
+

@@ -1,0 +1,185 @@
+{
+  "findings": [
+    {
+      "finding_id": "F1",
+      "statement": "Erosion rate decreases with increasing observation timescale across all References",
+      "metric": "Pearson r of log10(rate) vs log10(time)",
+      "rule": "Pearson r of log10(rate) vs log10(time) < 0.0",
+      "formation_value": -0.21216939641732788,
+      "prediction": {
+        "interval": [
+          -0.4179015794980705,
+          -0.02540664161845128
+        ],
+        "level": 0.9,
+        "point": -0.21216939641732788,
+        "probability": 0.85,
+        "source": "evkit.predict interval, lower end widened for expected heterogeneity between sites",
+        "bounds": [
+          -1.0,
+          1.0
+        ]
+      },
+      "rule_power": 0.9715,
+      "holdout_metric": -0.27659021523934674,
+      "decision": "support",
+      "separated": true,
+      "covered": true,
+      "interval_score": 0.3924949378796192,
+      "reference_covered": true,
+      "reference_interval_score": 0.3424949378796192,
+      "score_difference": 0.04999999999999999,
+      "normalized_score_difference": 0.1459875591433532,
+      "interval_skill": -0.14598755914335326,
+      "z_error": -0.5399448872539643,
+      "brier": 0.022500000000000006,
+      "log_score": 0.16251892949777494
+    },
+    {
+      "finding_id": "F2",
+      "statement": "Glacial erosion rates are systematically higher than fluvial erosion rates at Reference level",
+      "metric": "mean log10(rate)_glacial minus mean log10(rate)_fluvial",
+      "rule": "mean log10(rate)_glacial minus mean log10(rate)_fluvial > 0.0",
+      "formation_value": 0.870665608242899,
+      "prediction": {
+        "interval": [
+          0.506082707912961,
+          1.235970234181093
+        ],
+        "level": 0.9,
+        "point": 0.870665608242899,
+        "probability": 0.8,
+        "source": "evkit.predict interval"
+      },
+      "rule_power": 1.0,
+      "holdout_metric": 1.395182390644912,
+      "decision": "support",
+      "separated": true,
+      "covered": false,
+      "interval_score": 3.914130655544511,
+      "reference_covered": false,
+      "reference_interval_score": 3.914130655544511,
+      "score_difference": 0.0,
+      "normalized_score_difference": 0.0,
+      "interval_skill": 0.0,
+      "z_error": 2.3640719998109,
+      "brier": 0.03999999999999998,
+      "log_score": 0.2231435513142097
+    },
+    {
+      "finding_id": "F3",
+      "statement": "The rate-timescale relationship (Pearson r of log10(rate) vs log10(time)) differs between glacial and fluvial processes",
+      "metric": "glacial Pearson r minus fluvial Pearson r of log10(rate) vs log10(time)",
+      "rule": "glacial Pearson r minus fluvial Pearson r of log10(rate) vs log10(time) abs> 0.0",
+      "formation_value": -0.15430311474471325,
+      "prediction": {
+        "interval": [
+          -0.549452931946911,
+          0.18501811585324932
+        ],
+        "level": 0.9,
+        "point": -0.15430311474471325,
+        "probability": 0.75,
+        "source": "evkit.predict interval; formation units suggest more negative rate-timescale correlation for glacial than fluvial",
+        "bounds": [
+          -2.0,
+          2.0
+        ]
+      },
+      "rule_power": 1.0,
+      "holdout_metric": -0.026005192408967315,
+      "decision": "support",
+      "separated": true,
+      "covered": true,
+      "interval_score": 0.7344710478001604,
+      "reference_covered": true,
+      "reference_interval_score": 0.7344710478001604,
+      "score_difference": 0.0,
+      "normalized_score_difference": 0.0,
+      "interval_skill": 0.0,
+      "z_error": 0.5746483908830908,
+      "brier": 0.0625,
+      "log_score": 0.2876820724517809
+    }
+  ],
+  "exploratory_findings": [
+    {
+      "finding": "F4",
+      "statement": "Erosion rate correlates positively with catchment area at the Reference level; larger catchments erode faster per unit area, and this relationship is not simply a timescale artifact",
+      "estimate": 0.23423020981537326,
+      "n_units": 366,
+      "holdout_units_included": 110,
+      "at": "T+00:14:13.167464",
+      "file_present": true
+    },
+    {
+      "finding": "F5",
+      "statement": "Precipitation and slope are positive predictors of erosion rate across both glacial and fluvial settings; higher precipitation and steeper slopes correlate with higher rates",
+      "estimate": 1.0452659407526403,
+      "n_units": 366,
+      "holdout_units_included": 110,
+      "at": "T+00:14:13.629818",
+      "file_present": true
+    }
+  ],
+  "summary": {
+    "n_findings_locked": 3,
+    "n_validated": 3,
+    "n_separated": 3,
+    "n_interval_predictions_scored": 3,
+    "interval_coverage": 0.6666666666666666,
+    "nominal_levels": [
+      0.9
+    ],
+    "reference_coverage": 0.6666666666666666,
+    "n_reference_comparisons": 3,
+    "mean_normalized_score_difference": 0.04866251971445107,
+    "n_probability_predictions_scored": 3,
+    "mean_predicted_probability": 0.7999999999999999,
+    "support_rate": 1.0,
+    "mean_brier": 0.041666666666666664,
+    "n_rules_with_power": 3,
+    "mean_rule_power": 0.9904999999999999,
+    "n_low_power_rules": 0,
+    "support_rate_power_at_least_0.8": 1.0,
+    "support_rate_power_below_0.8": null,
+    "holdout_openings": 3,
+    "n_exploratory": 2,
+    "findings_with_all_unit_numbers": [
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5"
+    ]
+  },
+  "integrity": {
+    "locks_after_holdout_opened": 0,
+    "holdout_rows_analysed": 22,
+    "locked_after_recorded_as_exploratory": [],
+    "validations_after_a_failed_attempt": 0,
+    "restored_records": 0,
+    "record_mismatches": 0,
+    "rule_changes_refused": 0,
+    "findings_with_files_missing": [],
+    "receipt_markers": {
+      "evkit.validate.records": 3
+    },
+    "receipts_from_other_evkit_versions": 0,
+    "workspace_ledger_events": 98,
+    "ledger_events_not_in_workspace_ledger": 0,
+    "workspace_events_not_in_ledger": 0,
+    "ledger_source": "service",
+    "mirror": {
+      "mirror": "/path/to/runs/final/EarthScience_01_glacial_fluvial_erosion/s0/runtime/openscience/evkit_mirror.jsonl",
+      "events": 98,
+      "intact": true,
+      "ledger_service": {
+        "events": 98,
+        "intact": true
+      }
+    }
+  },
+  "written_at": "T+00:33:32.620194",
+  "note": "interval_score: Gneiting-Raftery interval score (lower is better); normalized_score_difference: (interval score - reference interval score) / reference width, negative = the locked interval beat the sampling-only reference, the proper quantity to average over findings; interval_skill: 1 - score / reference score, per finding, descriptive only (a ratio is not proper); brier: (probability - outcome)^2 with outcome 1 for support"
+}

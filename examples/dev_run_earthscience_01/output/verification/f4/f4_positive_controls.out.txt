@@ -1,0 +1,33 @@
+exit: 0
+--- stdout ---
+============================================================
+POSITIVE CONTROL for T1
+============================================================
+Synthetic data (within-method shuffled) overall r = 0.2927
+Within-methodology correlations:
+  Volumetric: r = 0.0453
+  Cosmogenic detrital: r = -0.0443
+  Cosmogenic surface: r = nan
+  Thermochronometric: r = -0.2479
+Methodology-stratified permutation p-value: 0.5079
+(Should be > 0.05 if the test correctly identifies methodology-driven correlation)
+
+============================================================
+POSITIVE CONTROL for T2
+============================================================
+Data with 5 extreme points: overall r = 0.2620
+Without 5 extreme points: r = 0.2342
+(Should drop to near the original value of ~0.23)
+
+============================================================
+POSITIVE CONTROL for T3
+============================================================
+Already demonstrated above: methodology-stratified permutation
+gives p = 0.5079 for synthetic methodology-driven data.
+
+--- stderr ---
+/path/to/python-env/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:3023: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+/path/to/python-env/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:3024: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+

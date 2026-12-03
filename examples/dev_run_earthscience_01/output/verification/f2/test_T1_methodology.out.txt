@@ -1,0 +1,20 @@
+exit: 0
+--- stdout ---
+=== T1: Within-methodology process gaps ===
+Methodology               Glacial refs    Fluvial refs    Gap        Glacial mean    Fluvial mean   
+-----------------------------------------------------------------------------------------------
+Cosmogenic detrital       4               165             0.349      -0.803          -1.152         
+Cosmogenic surface        19              10              2.765      -0.968          -3.733         
+Relief                    1               0               N/A        N/A             N/A            
+Thermochronometric        17              0               N/A        N/A             N/A            
+Volumetric                86              64              1.147      -0.027          -1.174         
+
+Overall gap (all refs): 1.027
+
+=== Positive control: add 1.0 log units to glacial rates ===
+Cosmogenic detrital       gap = 1.349 (expected ~1.0 + original gap)
+Cosmogenic surface        gap = 3.765 (expected ~1.0 + original gap)
+Volumetric                gap = 2.147 (expected ~1.0 + original gap)
+
+--- stderr ---
+

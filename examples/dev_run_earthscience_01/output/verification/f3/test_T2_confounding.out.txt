@@ -1,0 +1,31 @@
+exit: 1
+--- stdout ---
+======================================================================
+T2: CONFOUNDING TEST — Stratify by Methodology
+======================================================================
+
+Methodology distribution:
+
+  glacial (n=127):
+    Cosmogenic detrital: n=4, r=-0.9760
+    Cosmogenic surface: n=19, r=-0.7461
+    Relief: n=1, r=nan
+    Thermochronometric: n=17, r=-0.7769
+    Volumetric: n=86, r=-0.2849
+
+  fluvial (n=239):
+    Cosmogenic detrital: n=165, r=-0.9879
+    Cosmogenic surface: n=10, r=-0.9549
+    Volumetric: n=64, r=0.4167
+
+
+Within-methodology comparison (glacial vs fluvial Pearson r):
+----------------------------------------------------------------------
+
+--- stderr ---
+Traceback (most recent call last):
+  File "/path/to/runs/final/EarthScience_01_glacial_fluvial_erosion/s0/workspace/output/verification/f3/test_T2_confounding.py", line 60, in <module>
+    methods_shared = set(g["methodology"].unique()) & set(f["methodology"].unique())
+                         ^
+NameError: name 'g' is not defined
+

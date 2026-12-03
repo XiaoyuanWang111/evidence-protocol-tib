@@ -1,0 +1,5 @@
+method_variant,estimate,error,same_direction
+reported,0.23423020981537326,,True
+spearman,0.05676611433096991,,True
+glacial_only,0.2898079702592563,,True
+fluvial_only,0.413392204358573,,True

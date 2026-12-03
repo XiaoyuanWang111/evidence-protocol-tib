@@ -1,0 +1,212 @@
+exit: 0
+--- stdout ---
+======================================================================
+INVESTIGATING VOLUMETRIC METHODOLOGY
+======================================================================
+
+Glacial Volumetric: n=86
+  log_rate range: [-2.82, 2.57]
+  log_time range: [-1.72, 7.53]
+  Pearson r = -0.2849
+
+Fluvial Volumetric: n=64
+  log_rate range: [-2.68, 0.72]
+  log_time range: [-2.56, 4.20]
+  Pearson r = 0.4167
+
+
+Fluvial Volumetric references (sorted by log_time):
+  Aucour et al., 1999                      log_time= -2.56  log_rate= -1.45
+  Andersson et al., 1998, Oedman et al., 1 log_time= -2.56  log_rate= -1.65
+  Canfield, 1997                           log_time= -2.56  log_rate= -1.77
+  Chakrapani, 2005                         log_time= -2.56  log_rate= -1.73
+  Davide et al., 2003                      log_time= -2.56  log_rate= -1.60
+  Compton and Maake 2007                   log_time= -2.56  log_rate= -1.88
+  Clark et al., 2016                       log_time= -2.56  log_rate= -1.19
+  Gaillardet et al., 1999                  log_time= -2.56  log_rate= -1.12
+  Guinoiseau et al., 2016                  log_time= -2.56  log_rate= -1.41
+  Huang et al., 1998                       log_time= -2.56  log_rate= -0.70
+  Krickov et al., 2019                     log_time= -2.56  log_rate= -2.64
+  Grosbois et al., 2001                    log_time= -2.56  log_rate= -1.86
+  Gordeev et al., 2004                     log_time= -2.56  log_rate= -2.33
+  Garzanti et al., 2011                    log_time= -2.56  log_rate= -0.34
+  Gaillardet et al., 2003                  log_time= -2.56  log_rate= -1.01
+  Mbaye et al., 2015                       log_time= -2.56  log_rate= -2.53
+  Rousseau et al., 2019                    log_time= -2.56  log_rate= -1.46
+  Roy et al., 1999                         log_time= -2.56  log_rate= -1.65
+  Stirton, 2016                            log_time= -2.56  log_rate= -0.75
+  Singh and Hasnain, 1999                  log_time= -2.56  log_rate= -1.50
+  Tesi et al., 2013, Pettine et al., 1994, log_time= -2.56  log_rate= -1.29
+  Zwolsman and van Eck, 1999               log_time= -2.56  log_rate= -1.94
+  Viers et al., 2008                       log_time= -2.56  log_rate= -1.26
+  Van der Perck and Espinosa Vilches 2020, log_time= -2.56  log_rate= -1.11
+  Negrel and Grosbois, 1999                log_time= -2.56  log_rate= -1.90
+  Ollivier et al., 2010                    log_time= -2.56  log_rate= -1.15
+  Nagano et al., 2003                      log_time= -2.56  log_rate= -1.56
+  Qiao et al., 2007                        log_time= -2.56  log_rate= -1.31
+  Eberl, 2004, Striegl et al., 2007; Dornb log_time= -0.60  log_rate= -1.44
+  Vale, 1986                               log_time= -0.30  log_rate= -2.04
+  Bonneau et al., 2017                     log_time=  0.00  log_rate= -0.66
+  Meybeck and Ragu, 1998                   log_time=  0.00  log_rate= -1.62
+  Pekka et al., 2004                       log_time=  0.00  log_rate= -2.68
+  Pelletier et al., 2016                   log_time=  0.70  log_rate= -1.04
+  Hinderer 2001                            log_time=  0.70  log_rate= -0.89
+  Pan et al., 2010                         log_time=  0.70  log_rate= -0.96
+  Hewawasam et al., 2003                   log_time=  0.70  log_rate= -0.46
+  Gellis et al., 2005                      log_time=  0.70  log_rate= -1.06
+  Gellis et al., 2012                      log_time=  0.70  log_rate= -0.28
+  Lupker et al., 2012                      log_time=  0.70  log_rate=  0.54
+  Brown et al., 1995                       log_time=  0.70  log_rate= -0.90
+  Bierman et al., 2005                     log_time=  0.70  log_rate= -0.54
+  Andermann et al., 2012                   log_time=  0.70  log_rate= -0.13
+  Aalto et al., 2006                       log_time=  0.70  log_rate= -0.20
+  Dadson et al., 2005                      log_time=  0.70  log_rate=  0.72
+  Clapp et al., 2000                       log_time=  0.70  log_rate= -1.11
+  Hinderer et al., 2013                    log_time=  0.70  log_rate= -1.06
+  Kirchner et al., 2001                    log_time=  0.70  log_rate= -2.30
+  Matmon et al., 2003                      log_time=  0.70  log_rate= -1.43
+  Summerfield and Hulton 1994              log_time=  0.70  log_rate= -1.66
+  Nearing et al., 2007                     log_time=  0.70  log_rate= -1.17
+  Nichols et al., 2004                     log_time=  0.70  log_rate= -0.97
+  Meybeck et al., 2003                     log_time=  0.70  log_rate= -1.30
+  Milliman and Farnsworth 2013             log_time=  0.70  log_rate= -1.17
+  Milliman and Meade 1983                  log_time=  0.70  log_rate= -0.51
+  Milliman and Syvitski 1992               log_time=  0.70  log_rate= -0.77
+  Vanacker et al., 2007                    log_time=  0.70  log_rate= -0.20
+  USGS                                     log_time=  0.70  log_rate= -1.02
+  Schaller et al., 2001                    log_time=  0.70  log_rate= -2.05
+  Siame et al., 2011                       log_time=  0.70  log_rate=  0.65
+  Wittmann et al., 2009                    log_time=  0.70  log_rate= -0.50
+  Wittmann et al., 2011                    log_time=  0.70  log_rate= -0.96
+  Dühnforth et al., 2008                   log_time=  4.18  log_rate= -0.49
+  Granger et al., 1996                     log_time=  4.20  log_rate= -1.38
+
+
+Glacial Volumetric references (sorted by log_time):
+  Bezinge, 1987                            log_time= -1.72  log_rate= -0.25
+  Hasholt and Hagedorn, 2000               log_time= -1.72  log_rate= -0.80
+  Kraal, 2001; Anderson et al., 2003       log_time= -0.78  log_rate=  0.01
+  Riihimaki et al., 2005                   log_time= -0.77  log_rate=  0.15
+  Østrem, Ziegler, and Ekman, 1970         log_time= -0.70  log_rate= -0.70
+  Sharp et al., 1995                       log_time= -0.38  log_rate=  0.17
+  Herman et al., 2015                      log_time= -0.38  log_rate=  0.85
+  Heimsath and McGlynn, 2008               log_time=  0.00  log_rate= -0.38
+  Maizels, 1978                            log_time=  0.00  log_rate= -0.12
+  Collins, 1996                            log_time=  0.00  log_rate=  0.48
+  Collins, 1998                            log_time=  0.00  log_rate=  0.58
+  Wimpenny et al., 2010                    log_time=  0.00  log_rate= -0.24
+  Tómasson, 1976                           log_time=  0.00  log_rate=  0.23
+  Lanser, 1958                             log_time=  0.00  log_rate= -0.22
+  Sollid et al., 1994                      log_time=  0.24  log_rate= -0.91
+  Kjeldsen, 1983                           log_time=  0.30  log_rate= -0.22
+  Hammer and Smith, 1983                   log_time=  0.30  log_rate= -0.59
+  Hodson et al., 1997                      log_time=  0.30  log_rate= -0.81
+  Humphrey and Raymond, 1994               log_time=  0.48  log_rate=  0.72
+  Powell and Molnia, 1989                  log_time=  0.48  log_rate=  0.87
+  Bogen, 1993                              log_time=  0.48  log_rate= -0.57
+  Hunter, 1994                             log_time=  0.48  log_rate=  1.64
+  Small, 1987                              log_time=  0.70  log_rate=  0.26
+  Roland and Haakensen, 1985               log_time=  0.78  log_rate= -0.53
+  Łepkowska and Stachnik, 2018             log_time=  0.85  log_rate= -0.20
+  Bogen and Bønsnes, 2003                  log_time=  0.89  log_rate= -0.53
+  Bogen, 1989                              log_time=  0.95  log_rate= -0.64
+  Gardner and Jones, 1984                  log_time=  1.00  log_rate=  0.24
+  Hicks et al.. 1990                       log_time=  1.00  log_rate=  0.75
+  Bezinge et al., 1989                     log_time=  1.00  log_rate=  0.02
+  Elverhøi et al., 1980                    log_time=  1.00  log_rate=  0.00
+  Hasholt et al., 2018                     log_time=  1.00  log_rate= -0.29
+  Schneider and Bronge, 1996               log_time=  1.00  log_rate= -0.19
+  Meigs et al., 2006                       log_time=  1.11  log_rate=  1.70
+  Overeem et al., 2017                     log_time=  1.15  log_rate= -0.66
+  Powell, 1991                             log_time=  1.20  log_rate=  1.07
+  Cowan et al., 2010                       log_time=  1.20  log_rate= -1.09
+  Lawler et al., 1992                      log_time=  1.20  log_rate=  0.58
+  Reheis, 1975                             log_time=  1.24  log_rate= -0.25
+  Cai, 1994                                log_time=  1.27  log_rate=  1.70
+  Hallet et al., 1996                      log_time=  1.40  log_rate= -0.82
+  Carlson, 1989                            log_time=  1.42  log_rate=  0.44
+  Chernova, 1981                           log_time=  1.47  log_rate=  0.21
+  Jordan, 1962                             log_time=  1.52  log_rate=  1.66
+  Koppes and Hallet, 2006                  log_time=  1.57  log_rate=  1.45
+  Björnsson, 1979                          log_time=  1.62  log_rate=  0.51
+  Koppes et al., 2017                      log_time=  1.65  log_rate=  1.59
+  Koppes et al., 2009                      log_time=  1.65  log_rate=  1.93
+  Williams and Koppes, 2020                log_time=  1.72  log_rate=  1.41
+  Molnia, 1985                             log_time=  1.73  log_rate=  1.22
+  Koppes et al., 2015                      log_time=  1.88  log_rate= -1.05
+  Merrand, 1994                            log_time=  1.93  log_rate=  0.78
+  Cowton et al., 2012                      log_time=  2.19  log_rate= -0.26
+  Björnsson, 1996                          log_time=  2.20  log_rate=  2.57
+  Banerjee et al., 2018                    log_time=  2.48  log_rate= -0.69
+  Fernandez et al., 2011                   log_time=  2.56  log_rate=  0.73
+  Larsen and Mangerud, 1981                log_time=  2.85  log_rate= -0.26
+  Graham, 2022                             log_time=  3.10  log_rate= -0.49
+  Cuffey et al., 2000                      log_time=  3.30  log_rate= -2.71
+  Stravers and Syvitski, 1991              log_time=  3.32  log_rate= -0.07
+  Hogan et al., 2020                       log_time=  3.46  log_rate= -0.39
+  Delmas et al., 2009                      log_time=  3.93  log_rate= -0.52
+  Shea et al., 2001                        log_time=  4.00  log_rate=  0.71
+  Geirsdóttir et al., 2007                 log_time=  4.01  log_rate= -1.20
+  Andrews et al., 1994                     log_time=  4.08  log_rate= -2.00
+  Molnia et al., 1978                      log_time=  4.08  log_rate=  1.02
+  Fernandez et al., 2016                   log_time=  4.10  log_rate= -0.92
+  Andrews, 2008                            log_time=  4.10  log_rate= -1.22
+  Müller, 1999                             log_time=  4.18  log_rate=  0.18
+  Laberg and Vorren, 2009                  log_time=  4.37  log_rate=  0.23
+  Grosval'd and Glazovskiy, 2008           log_time=  5.26  log_rate=  0.60
+  Braun, 1989                              log_time=  5.39  log_rate=  0.25
+  Clayton, 1996                            log_time=  5.48  log_rate=  1.23
+  Fiedler and Faleide, 1996                log_time=  5.75  log_rate= -0.51
+  Laberg and Vorren, 1996                  log_time=  5.79  log_rate= -0.40
+  Laberg et al., 2012                      log_time=  5.90  log_rate= -0.33
+  Hjelstuen et al., 1996                   log_time=  5.93  log_rate= -0.22
+  Nesje and Sulebak, 2008                  log_time=  6.00  log_rate= -0.40
+  Gulick et al 2015                        log_time=  6.14  log_rate= -0.24
+  Glasser and Hall, 1997                   log_time=  6.36  log_rate= -1.68
+  Nesje et al., 1992                       log_time=  6.41  log_rate= -0.10
+  Lasabuda et al., 2018                    log_time=  6.43  log_rate= -0.71
+  Elverhøi et al., 1998                    log_time=  6.43  log_rate= -0.70
+  Dowdeswell et al., 2010                  log_time=  6.43  log_rate= -0.72
+  Rydningen et al., 2016                   log_time=  6.43  log_rate= -1.45
+  Jamieson et al., 2005                    log_time=  7.53  log_rate= -2.82
+
+
+======================================================================
+TIMESCALE RANGE COMPARISON
+======================================================================
+
+glacial (n=127):
+  log_time range: [-1.72, 8.40]
+  log_time mean±SD: 3.19 ± 2.49
+  log_rate range: [-3.40, 2.57]
+  log_rate mean±SD: -0.24 ± 1.02
+  Cosmogenic detrital (n=4):
+    log_time: [3.00, 6.48], mean=4.56
+    log_rate: [-3.40, 0.70], mean=-0.80
+  Cosmogenic surface (n=19):
+    log_time: [1.94, 5.28], mean=3.83
+    log_rate: [-2.85, 0.18], mean=-0.97
+  Thermochronometric (n=17):
+    log_time: [5.00, 8.40], mean=6.59
+    log_rate: [-1.82, 1.51], mean=-0.31
+  Volumetric (n=86):
+    log_time: [-1.72, 7.53], mean=2.26
+    log_rate: [-2.82, 2.57], mean=-0.03
+
+fluvial (n=239):
+  log_time range: [-2.56, 6.69]
+  log_time mean±SD: 2.81 ± 2.44
+  log_rate range: [-4.30, 0.72]
+  log_rate mean±SD: -1.27 ± 0.88
+  Cosmogenic detrital (n=165):
+    log_time: [2.22, 5.82], mean=3.96
+    log_rate: [-3.01, 0.61], mean=-1.15
+  Cosmogenic surface (n=10):
+    log_time: [5.80, 6.69], mean=6.30
+    log_rate: [-4.30, -3.15], mean=-3.73
+  Volumetric (n=64):
+    log_time: [-2.56, 4.20], mean=-0.69
+    log_rate: [-2.68, 0.72], mean=-1.17
+
+--- stderr ---
+

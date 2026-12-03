@@ -1,0 +1,31 @@
+{
+  "finding_id": "F3",
+  "estimate": -0.09901141350064269,
+  "ci": [
+    -0.26538639409826337,
+    0.09121744550594868
+  ],
+  "n_rows": 366,
+  "steps": {
+    "bootstrap_ci": {
+      "ok": true
+    },
+    "leave_one_out": {
+      "ok": true
+    },
+    "method_variants": {
+      "ok": true
+    },
+    "replicate": {
+      "ok": false,
+      "error": "not run",
+      "fix": "pass pipeline=, a function of seed= that reruns the analysis from the data files"
+    },
+    "boundary": {
+      "ok": true
+    }
+  },
+  "hints": [],
+  "code": "validate_and_report.py",
+  "at": "T+00:10:25.273051"
+}

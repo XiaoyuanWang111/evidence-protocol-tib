@@ -1,0 +1,2 @@
+finding_id,metric,holdout_metric,comparator,threshold,decision,holdout_units,attempt,predicted_lower_bound,predicted_upper_bound,prediction_level,prediction_covered,interval_score,predicted_probability,brier_score,rule_power_under_reference
+F1,Pearson r of log10(rate) vs log10(time),-0.27659021523934674,<,0.0,support,126,1,-0.4179015794980705,-0.02540664161845128,0.9,True,0.3924949378796192,0.85,0.022500000000000006,0.9715

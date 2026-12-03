@@ -1,0 +1,78 @@
+exit: 0
+--- stdout ---
+Willenbring Staiger et al., 2006:
+       Area (km2)  ...          Methodology
+417  1.000000e-08  ...  Cosmogenic detrital
+
+[1 rows x 4 columns]
+  Area values: [1.e-08]
+
+============================================================
+COMPREHENSIVE SUMMARY
+============================================================
+1. Overall Pearson r: 0.2342
+2. Without Cosmogenic surface (n=337): r = -0.0096
+3. Without placeholder-area refs (n=336): r = -0.0576
+
+4. Within-methodology correlations:
+   Volumetric (n=150): Pearson r=-0.3225, Spearman ρ=-0.3897
+   Cosmogenic detrital (n=169): Pearson r=0.2056, Spearman ρ=0.1039
+   Cosmogenic surface (n=29): Pearson r=nan, Spearman ρ=nan
+   Thermochronometric (n=17): Pearson r=-0.4168, Spearman ρ=-0.3185
+
+5. Methodology-stratified permutation p-value: 0.9958
+6. Simple permutation p-value: 0.0001
+
+7. Cosmogenic detrital without placeholder (n=168):
+   Pearson r = 0.0973, Spearman ρ = 0.0878
+
+8. Volumetric (n=150):
+   Pearson r = -0.3225, Spearman ρ = -0.3897
+
+9. Volumetric extreme values:
+   Top 3 largest log_area:
+                   Reference  log_area  log_rate
+348       Viers et al., 2008  6.845098 -1.263620
+144  Guinoiseau et al., 2016  6.845098 -1.410057
+326            Stirton, 2016  6.845098 -0.750756
+   Bottom 3 smallest log_area:
+                  Reference  log_area  log_rate
+240    Nearing et al., 2007 -2.152084 -1.170399
+263  Pelletier et al., 2016 -1.433841 -1.040959
+123     Gellis et al., 2005 -0.809668 -1.061105
+
+10. Methodology summary statistics:
+   Volumetric (n=150):
+      median log_area = 2.969
+      median log_rate = -0.534
+      mean log_area = 3.151
+      mean log_rate = -0.516
+   Cosmogenic detrital (n=169):
+      median log_area = 1.550
+      median log_rate = -1.155
+      mean log_area = 1.605
+      mean log_rate = -1.144
+   Cosmogenic surface (n=29):
+      median log_area = -8.000
+      median log_rate = -1.585
+      mean log_area = -8.000
+      mean log_rate = -1.921
+   Thermochronometric (n=17):
+      median log_area = 0.000
+      median log_rate = -0.222
+      mean log_area = 1.429
+      mean log_rate = -0.314
+   Relief (n=1):
+      median log_area = 4.903
+      median log_rate = -1.097
+      mean log_area = 4.903
+      mean log_rate = -1.097
+
+--- stderr ---
+/path/to/python-env/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:3023: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+/path/to/python-env/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:3024: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+/path/to/python-env/lib/python3.12/site-packages/pandas/core/nanops.py:1673: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return spearmanr(a, b)[0]
+

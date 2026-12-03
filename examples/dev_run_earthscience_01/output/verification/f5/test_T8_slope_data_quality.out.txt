@@ -1,0 +1,64 @@
+exit: 0
+--- stdout ---
+=== Raw slope files ===
+Glacial slope file: (461, 1)
+First few values: [ 88.13203215  88.13203215  25.02614877 138.70196078 280.54711152
+ 280.54711152 423.11875843 423.11875843 128.63975067 143.26593407]
+Nonglacial slope file: (6271, 1)
+First few values: [416.31848853 416.31848853 353.4454585   95.51125065  56.48244576
+ 365.48531469 365.48531469 365.48531469 153.34327577 415.96643357]
+
+=== Slope values in main files ===
+Glacial slope stats:
+  n=425, min=0.32, max=580.00, mean=216.57, median=250.56
+Nonglacial slope stats:
+  n=6288, min=0.36, max=594.86, mean=122.07, median=77.15
+
+=== Slope by compilation (row-level) ===
+OCTOPUS: n_rows=3457, n_slope=3457, mean_slope=182.5, std_slope=128.1
+Chen et al., 2022: n_rows=1521, n_slope=1521, mean_slope=57.9, std_slope=76.7
+GloRiSe: n_rows=1057, n_slope=1057, mean_slope=31.8, std_slope=54.3
+This study: n_rows=342, n_slope=340, mean_slope=212.5, std_slope=153.5
+Marrero et al., 2018: n_rows=194, n_slope=194, mean_slope=27.4, std_slope=12.1
+Hallet et al., 1996: n_rows=62, n_slope=62, mean_slope=287.6, std_slope=121.1
+Balter-Kennedy et al., 2021: n_rows=32, n_slope=32, mean_slope=32.1, std_slope=0.0
+Burbank et al., 2000: n_rows=15, n_slope=15, mean_slope=353.7, std_slope=163.1
+Geirsdóttir et al., 2007: n_rows=7, n_slope=7, mean_slope=124.0, std_slope=87.3
+Faleide et al., 1996: n_rows=6, n_slope=6, mean_slope=3.6, std_slope=1.0
+Amantov et al., 2011: n_rows=4, n_slope=4, mean_slope=85.0, std_slope=46.5
+Anderson, 2005: n_rows=4, n_slope=4, mean_slope=351.8, std_slope=82.3
+Björnsson, 1979: n_rows=4, n_slope=4, mean_slope=103.0, std_slope=30.5
+Lliboutry, 1994: n_rows=4, n_slope=4, mean_slope=327.8, std_slope=101.5
+Antoniazza and Lane, 2021: n_rows=3, n_slope=3, mean_slope=197.3, std_slope=106.5
+Richardson and Holmlund, 1992: n_rows=2, n_slope=2, mean_slope=202.0, std_slope=120.4
+Bell and Laine, 1985: n_rows=1, n_slope=1, mean_slope=16.5, std_slope=nan
+
+=== Reference overlap between compilations ===
+References in multiple compilations: 4
+  Hjelstuen et al., 1996: ['Faleide et al., 1996', 'This study']
+  Small, 1987: ['Hallet et al., 1996', 'This study']
+  Willenbring Staiger et al., 2006: ['This study', 'Marrero et al., 2018']
+  Young et al., 2016: ['Balter-Kennedy et al., 2021', 'This study']
+
+=== Slope by methodology (row-level) ===
+Cosmogenic detrital: n_rows=3479, n_slope=3479, mean_slope=183.4, std_slope=128.5
+Volumetric: n_rows=2816, n_slope=2814, mean_slope=62.1, std_slope=92.5
+Cosmogenic surface: n_rows=323, n_slope=323, mean_slope=67.2, std_slope=111.6
+Thermochronometric: n_rows=72, n_slope=72, mean_slope=274.0, std_slope=123.5
+Relief: n_rows=25, n_slope=25, mean_slope=214.6, std_slope=189.3
+
+=== OCTOPUS slope-rate scatter ===
+OCTOPUS refs with slope: 165
+Pearson r = 0.6901
+Spearman ρ = 0.6842
+
+Most extreme log_rate values in OCTOPUS:
+          Reference  Slope (m/km)  log_rate
+120   Placzek, 2010     81.811570 -3.009220
+45    Dietsch, 2014    261.062375 -2.989444
+86     Larsen, 2014    266.333800  0.610619
+59     Godard, 2012    388.586890  0.459626
+43   Derrieux, 2014    330.306500  0.336616
+
+--- stderr ---
+

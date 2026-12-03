@@ -1,0 +1,49 @@
+exit: 0
+--- stdout ---
+=== Glacial data ===
+Rows: 427
+Columns: ['Compilation', 'Reference', 'Reference DOI', 'Locality', 'Glacier', 'Region', 'Latitude', 'Longitude', 'Elevation (m)', 'Precipitation (mm/yr)', 'Slope (m/km)', 'Type', 'Lithology', 'Methodology', 'Area (km2)', 'Time interval (yr)', 'Sediment flux (km3/yr)', 'Exhumation (m)', 'Exhumation min (m)', 'Exhumation max (m)', 'Erosion rate (mm/yr)', 'Erosion rate min', 'Erosion rate max', 'Comments']
+Unique References: 154
+Methodology distribution:
+Methodology
+Volumetric             233
+Cosmogenic surface      99
+Thermochronometric      68
+Relief                  18
+Cosmogenic detrital      9
+Name: count, dtype: int64
+Type distribution:
+Type
+Alpine               164
+Continental          127
+High-latitude         71
+Alpine tidewater      61
+Outlet ice stream      4
+Name: count, dtype: int64
+
+=== Nonglacial data ===
+Rows: 6288
+Unique References: 265
+Methodology distribution:
+Methodology
+Cosmogenic detrital    3470
+Volumetric             2583
+Cosmogenic surface      224
+Relief                    7
+Thermochronometric        4
+Name: count, dtype: int64
+Type distribution:
+Type
+Fluvial      6064
+Subaerial     224
+Name: count, dtype: int64
+
+References in both datasets: 2
+['Willenbring Staiger et al., 2006', 'Glotzbach et al., 2013']
+
+=== Erosion rate stats ===
+Glacial: 427 positive rates, median=0.5500, mean=7.6987
+Nonglacial: 6284 positive rates, median=0.0613, mean=0.3542
+
+--- stderr ---
+

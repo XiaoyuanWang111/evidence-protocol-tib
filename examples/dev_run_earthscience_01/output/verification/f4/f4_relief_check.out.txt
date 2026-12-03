@@ -1,0 +1,62 @@
+exit: 0
+--- stdout ---
+Relief rows: 25
+                                                          Reference  Area (km2)  Erosion rate (mm/yr)  Time interval (yr)
+50                                            Harrison et al., 1997         NaN              4.500000           4000010.0
+51                                             Zeitler et al., 2001         NaN              6.000000           3000000.0
+61   Guðmundsson personal communication to Geirsdóttir et al., 2007         NaN              0.100000           1000000.0
+62   Guðmundsson personal communication to Geirsdóttir et al., 2007         NaN              0.500000            400000.0
+63                                        Helgason and Duncan, 2001         NaN              0.230000                 2.2
+64                                        Helgason and Duncan, 2001         NaN              1.750000            800000.0
+223                                           Darnault et al., 2012         NaN              1.800000            105000.0
+224                                           Darnault et al., 2012         NaN              2.500000             80000.0
+331                                           Medvedev et al., 2008     80000.0              0.080000          15000000.0
+356                                                      Ring, 2008         NaN              2.750000            300000.0
+357                                             Rocchi et al., 2006         NaN              0.500000           6000000.0
+377                                              Smith et al., 2007         NaN           1000.000000                 6.0
+378                                              Smith et al., 2012         NaN            648.980000                49.0
+409                                              Stern et al., 2005         NaN              0.067416          44500000.0
+411                                             Sugden et al., 2014         NaN              0.057143          14000000.0
+413                                              Tîrlă et al., 2020         NaN              0.600000            120000.0
+415                                          Wellman & Tingey, 1981         NaN              0.050000          30000000.0
+416                                                     White, 1972         NaN              0.222222           2700000.0
+427                                              Amato et al., 1999         NaN              3.000000          20000000.0
+428                                              Amato et al., 1999         NaN             18.000000           4750000.0
+431                                             Hacker et al., 2003         NaN             20.000000           7000000.0
+432                                       Rubatto and Hermann, 2001         NaN              5.000000           2000000.0
+433                                       Rubatto and Hermann, 2001         NaN             34.000000           2000000.0
+434                                       Rubatto and Hermann, 2001         NaN             16.000000           1000000.0
+435                                            Thomson et al., 1999         NaN              6.000000           4000010.0
+
+All methodologies: <StringArray>
+[         'Volumetric',  'Cosmogenic surface',  'Thermochronometric',
+              'Relief', 'Cosmogenic detrital']
+Length: 5, dtype: str
+
+Cosmogenic detrital (n=169):
+  Pearson r = 0.2056
+  Spearman ρ = 0.1039
+
+  Top 5 largest log_area in Cosmogenic detrital:
+          Reference  log_area  log_rate
+163      Hidy, 2014  5.028558 -1.663592
+357  Wittmann, 2011  4.427609 -0.373738
+279    Regard, 2016  4.158818 -2.510513
+116     Fuchs, 2015  4.132253 -0.170649
+304  Schaller, 2016  4.042714 -1.512424
+  Bottom 5 smallest log_area in Cosmogenic detrital:
+                            Reference  log_area  log_rate
+350  Willenbring Staiger et al., 2006 -8.000000 -3.397940
+152                    Heimsath, 1997 -0.751176 -1.188753
+60                        Clapp, 2000 -0.631935 -1.563478
+173                       Hurst, 2012 -0.445043 -1.302950
+212                    Marshall, 2016 -0.426616 -1.184145
+
+Volumetric (n=150):
+  Pearson r = -0.3225
+  Spearman ρ = -0.3897
+
+Cosmogenic detrital + Volumetric combined (n=319): r = 0.0249
+
+--- stderr ---
+

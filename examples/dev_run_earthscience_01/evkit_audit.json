@@ -1,0 +1,78 @@
+{
+  "run_root": "/path/to/runs/final/EarthScience_01_glacial_fluvial_erosion/s0",
+  "ledger": "/path/to/ledgers/final/EarthScience_01_glacial_fluvial_erosion/s0.jsonl",
+  "ledger_events": 99,
+  "ledger_chain_intact": true,
+  "ledger_senders": [
+    252732
+  ],
+  "run_problems": [],
+  "finding_problems": {},
+  "verdicts": {
+    "F1": "separated",
+    "F2": "separated",
+    "F3": "separated"
+  },
+  "tamper_commands": [],
+  "guard_blocked_record_commands": 0,
+  "holdout_rows_analysed": 22,
+  "record_mismatches_seen_by_evkit": 0,
+  "protocol_rules": {
+    "tested_core": {
+      "main": {
+        "locked_before_first_validation": [
+          "F1",
+          "F2",
+          "F3"
+        ],
+        "distinct_metrics": 3,
+        "few_testable": [],
+        "minimum_applied": 3
+      }
+    },
+    "tested_core_minimum_changed": false,
+    "few_testable": [],
+    "no_split": [],
+    "no_split_refused": 0,
+    "validation_refused": 0
+  },
+  "report_check_final": {
+    "sections": [
+      {
+        "number": 1,
+        "id": "F1",
+        "how": "path",
+        "tier": "tested"
+      },
+      {
+        "number": 2,
+        "id": "F2",
+        "how": "path",
+        "tier": "tested"
+      },
+      {
+        "number": 3,
+        "id": "F3",
+        "how": "path",
+        "tier": "tested"
+      },
+      {
+        "number": 4,
+        "id": "F4",
+        "how": "path",
+        "tier": "exploratory"
+      },
+      {
+        "number": 5,
+        "id": "F5",
+        "how": "path",
+        "tier": "exploratory"
+      }
+    ],
+    "passed": true,
+    "violations": [],
+    "warnings": [],
+    "tested_first": true,
+    "ids_matching_numbers": 5
+  }
+}

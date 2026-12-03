@@ -1,0 +1,31 @@
+{
+  "finding_id": "F1",
+  "point": -0.21216939641732788,
+  "interval": [
+    -0.3679015794980705,
+    -0.02540664161845128
+  ],
+  "level": 0.9,
+  "method": "two-stage cluster bootstrap (formation units -> pseudo-population -> held-out-sized sample); the draws at quantile levels expanded by the small-sample factor (t(n-1)/z times the factor that matches the draws' plug-in variance to the predictive variance; n formation units, m held-out units)",
+  "widening": "expanded percentile",
+  "bounds": [
+    -1.0,
+    1.0
+  ],
+  "percentile_interval": [
+    -0.3679015794980705,
+    -0.02540664161845128
+  ],
+  "small_sample_factor": 1.0069310445559894,
+  "formation_units": 256,
+  "holdout_units": 126,
+  "n_sim": 400,
+  "n_failed_draws": 0,
+  "seed": 0,
+  "simulated_median": -0.21195640688436235,
+  "draws_file": "evidence/F1/prediction_reference_draws.csv",
+  "draws_sha256": "4b4615560c709ce9fa97ceb1b6274d35aa7e579803aa909a85afe224077cf09d",
+  "made_at": "T+00:09:50.357475",
+  "code": "sweep_and_lock.py",
+  "holdout_opened_before": []
+}

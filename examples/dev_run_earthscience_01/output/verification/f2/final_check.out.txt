@@ -1,0 +1,23 @@
+exit: 0
+--- stdout ---
+=== FINAL SUMMARY ===
+Overall gap: 1.027
+  = 10.6× in linear space
+
+Within-methodology gaps (both groups >= 3 refs):
+  Volumetric               : gap=1.147 (14.0×), glacial_n=86, fluvial_n=64
+  Cosmogenic detrital      : gap=0.349 (2.2×), glacial_n=4, fluvial_n=165
+  Cosmogenic surface       : gap=2.765 (581.5×), glacial_n=19, fluvial_n=10
+
+Most reliable estimate (Volumetric, n_g=86, n_f=64): 1.147
+
+Direction check:
+  All LOO gaps > 0: True
+  Volumetric gap > 0: True
+  Cosmogenic detrital gap > 0: True (but only 4 glacial refs)
+  Cosmogenic surface gap > 0: True
+  Timescale-adjusted gap > 0: True
+  Fluvial-only (excl subaerial) gap > 0: True
+
+--- stderr ---
+

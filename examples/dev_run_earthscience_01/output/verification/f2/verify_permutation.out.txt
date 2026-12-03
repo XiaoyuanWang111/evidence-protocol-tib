@@ -1,0 +1,14 @@
+exit: 0
+--- stdout ---
+Observed gap: 1.0269
+Null mean: 0.0003
+Null SD: 0.1155
+p-value (one-sided, glacial > fluvial): 0.000100
+Max null gap: 0.4164
+Observed gap is 8.9 null SDs above null mean
+
+=== Agent's permutation method ===
+Agent's method: p = 0.000100
+
+--- stderr ---
+

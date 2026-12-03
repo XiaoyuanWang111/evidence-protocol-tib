@@ -1,0 +1,29 @@
+exit: 0
+--- stdout ---
+Rows after filtering: 6452
+Glacial rows: 392
+Fluvial rows: 6060
+
+Total references: 366
+Glacial refs: 127
+Fluvial refs: 239
+
+Mean log_rate glacial: -0.239
+Mean log_rate fluvial: -1.266
+Gap (mean): 1.027
+Median log_rate glacial: -0.241
+Median log_rate fluvial: -1.185
+Gap (median): 0.944
+Median rate glacial (mm/yr): 0.574
+Median rate fluvial (mm/yr): 0.065
+
+=== Agent's reported numbers ===
+mean_log_rate_glacial = -0.239
+Our mean_log_rate_glacial = -0.239
+mean_log_rate_fluvial = -1.27
+Our mean_log_rate_fluvial = -1.266
+log_rate_gap = 1.03
+Our log_rate_gap = 1.027
+
+--- stderr ---
+

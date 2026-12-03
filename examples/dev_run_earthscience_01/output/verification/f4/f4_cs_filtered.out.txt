@@ -1,0 +1,62 @@
+exit: 0
+--- stdout ---
+Cosmogenic surface rows before filtering: 323
+  With Area>0: 323
+  With Rate>0: 319
+  With Time>0: 163
+  With all three: 163
+
+Cosmogenic surface rows after filtering: 163
+Unique references: 29
+References: <StringArray>
+[    'Balter-Kennedy et al., 2021',              'Young et al., 2016',
+        'Briner and Swanson, 1998',             'Colgan et al., 2002',
+            'Corbett et al., 2019',           'Darnault et al., 2012',
+              'Davis et al., 2017',          'Dühnforth et al., 2010',
+               'Fame et al., 2019',           'Goehring et al., 2011',
+             'Kaplan et al., 2005',           'Phillips et al., 2006',
+         'Rand and Goehring, 2019', 'Ruszkiczay-Rüdiger et al., 2021',
+         'Schachtman et al., 2019',         'Steinemann et al., 2020',
+        'Steinemann et al., 2021a',        'Steinemann et al., 2021b',
+             'Strunk et al., 2017',                      'Brook 1995',
+              'Brown et al., 1991',                      'Faure 1994',
+               'Fink et al., 2006',           'Matsuoka et al., 2006',
+         'Nishiizumi et al., 1991',        'Oberholzer et al.,  2003',
+              'Brook et al., 1995',         'Margerison et al., 2005',
+            'Marrero et al., 2018']
+Length: 29, dtype: str
+
+Cosmogenic surface references at ref level: 29
+                           Reference  log_area  log_rate
+13       Balter-Kennedy et al., 2021      -8.0  0.027230
+38          Briner and Swanson, 1998      -8.0 -0.187087
+39                        Brook 1995      -8.0 -4.096910
+40                Brook et al., 1995      -8.0 -4.136677
+41                Brown et al., 1991      -8.0 -3.853872
+67               Colgan et al., 2002      -8.0 -0.886057
+71              Corbett et al., 2019      -8.0 -1.000000
+82             Darnault et al., 2012      -8.0 -0.349485
+84                Davis et al., 2017      -8.0 -1.000000
+100           Dühnforth et al., 2010      -8.0 -0.903090
+105                Fame et al., 2019      -8.0 -1.334454
+106                       Faure 1994      -8.0 -4.301030
+111                Fink et al., 2006      -8.0 -3.148742
+134            Goehring et al., 2011      -8.0 -0.468521
+179              Kaplan et al., 2005      -8.0 -2.853872
+209          Margerison et al., 2005      -8.0 -3.958607
+210             Marrero et al., 2018      -8.0 -3.242604
+215            Matsuoka et al., 2006      -8.0 -3.372364
+247          Nishiizumi et al., 1991      -8.0 -3.214670
+252         Oberholzer et al.,  2003      -8.0 -4.000000
+267            Phillips et al., 2006      -8.0 -2.387216
+276          Rand and Goehring, 2019      -8.0  0.183270
+293  Ruszkiczay-Rüdiger et al., 2021      -8.0 -1.628932
+301          Schachtman et al., 2019      -8.0 -0.657577
+323          Steinemann et al., 2020      -8.0 -2.000000
+324         Steinemann et al., 2021a      -8.0 -0.187087
+325         Steinemann et al., 2021b      -8.0 -1.070581
+330              Strunk et al., 2017      -8.0 -1.585027
+361               Young et al., 2016      -8.0 -0.104085
+
+--- stderr ---
+
