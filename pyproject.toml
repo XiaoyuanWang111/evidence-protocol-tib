@@ -1,0 +1,48 @@
+[project]
+name = "evidence-protocol-tib"
+version = "0.1.0"
+description = "Results, records and code of an evidence protocol for science agents on TruthInsightBench."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.12"
+dependencies = [
+    "matplotlib==3.11.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+]
+# The verifier (code/verifier/) and its tests: uv sync --group verifier
+verifier = [
+    "numpy==2.5.5",
+    "pandas==3.1.1",
+    "scipy==1.18.1",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: runs for minutes; skipped unless VERIFIER_SLOW is set"]
+
+# code/ keeps the layout of the code as it ran, and examples/ holds the files of a run; neither is reformatted.
+# The two readouts of the equal-budget test keep the layout of the registered files that ran, so that they differ
+# from those files only in their opening paragraph, names and paths; they are not reformatted either.
+[tool.ruff]
+line-length = 121
+target-version = "py312"
+extend-exclude = ["code/", "examples/", "scripts/run_readouts/equal_budget_four_runs.py", "scripts/run_readouts/equal_budget_seven_runs.py"]
+
+[tool.ruff.lint]
+select = [
+    "A", "B", "E", "F", "I", "NPY", "RUF", "UP", "W",
+    "N805", "PLR0124", "PLR1722", "RET502", "RET503", "SIM115", "PLC0415",
+    "TID252", "ICN001",
+]
+# RUF001: figure text and tables use the minus sign (U+2212) and the prime on purpose.
+ignore = ["F722", "B008", "UP015", "UP046", "UP047", "A005", "E741", "RUF001"]
+
+[tool.black]
+line-length = 121
+target-version = ["py312"]
+preview = true
+extend-exclude = '(code/|examples/|scripts/run_readouts/equal_budget_(four|seven)_runs[.]py)'
