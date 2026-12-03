@@ -1,0 +1,205 @@
+{
+ "call_errors": 0,
+ "calls": 224,
+ "completion_tokens": 7282,
+ "consensus_evidence_minus_consensus": {
+  "interval": [
+   -0.46875,
+   1.25
+  ],
+  "mean": 0.390625
+ },
+ "evidence_minus_importance": {
+  "interval": [
+   -1.25,
+   0.46875
+  ],
+  "mean": -0.3125
+ },
+ "m": 5,
+ "minus_judge": {
+  "consensus": {
+   "interval": [
+    0.625,
+    2.578125
+   ],
+   "mean": 1.5625
+  },
+  "consensus_evidence": {
+   "interval": [
+    0.78125,
+    3.125
+   ],
+   "mean": 1.953125
+  },
+  "evidence": {
+   "interval": [
+    -0.078125,
+    2.109375
+   ],
+   "mean": 1.015625
+  },
+  "evidence_distinct": {
+   "interval": [
+    -0.546875,
+    2.1875
+   ],
+   "mean": 0.78125
+  },
+  "importance": {
+   "interval": [
+    0.078125,
+    2.578125
+   ],
+   "mean": 1.328125
+  }
+ },
+ "minus_single": {
+  "consensus": {
+   "interval": [
+    -0.5989583333333335,
+    0.7812499999999999
+   ],
+   "mean": 0.10416666666666656
+  },
+  "consensus_evidence": {
+   "interval": [
+    -0.26041666666666674,
+    1.1979166666666665
+   ],
+   "mean": 0.4947916666666666
+  },
+  "evidence": {
+   "interval": [
+    -1.1979166666666667,
+    0.31249999999999983
+   ],
+   "mean": -0.4427083333333334
+  },
+  "evidence_distinct": {
+   "interval": [
+    -1.5364583333333333,
+    0.15624999999999986
+   ],
+   "mean": -0.6770833333333335
+  },
+  "importance": {
+   "interval": [
+    -1.1197916666666667,
+    0.8593749999999998
+   ],
+   "mean": -0.13020833333333343
+  },
+  "judge": {
+   "interval": [
+    -2.421875,
+    -0.4947916666666667
+   ],
+   "mean": -1.4583333333333335
+  },
+  "oracle": {
+   "interval": [
+    1.4322916666666665,
+    2.5
+   ],
+   "mean": 1.9791666666666665
+  },
+  "random": {
+   "interval": [
+    -1.487760416666667,
+    -0.8632812500000001
+   ],
+   "mean": -1.1674479166666667
+  }
+ },
+ "model": "deepseek-ai/DeepSeek-V4-Flash",
+ "prompt_tokens": 2501387,
+ "readings": {
+  "consensus": {
+   "interval": [
+    4.609375,
+    7.03125
+   ],
+   "mean": 5.859375
+  },
+  "consensus_evidence": {
+   "interval": [
+    4.84375,
+    7.65625
+   ],
+   "mean": 6.25
+  },
+  "evidence": {
+   "interval": [
+    4.0625,
+    6.5625
+   ],
+   "mean": 5.3125
+  },
+  "evidence_distinct": {
+   "interval": [
+    3.75,
+    6.40625
+   ],
+   "mean": 5.078125
+  },
+  "importance": {
+   "interval": [
+    4.296875,
+    6.953125
+   ],
+   "mean": 5.625
+  },
+  "judge": {
+   "interval": [
+    2.96875,
+    5.625
+   ],
+   "mean": 4.296875
+  },
+  "oracle": {
+   "interval": [
+    6.640625,
+    8.671875
+   ],
+   "mean": 7.734375
+  },
+  "random": {
+   "interval": [
+    3.7606770833333334,
+    5.39765625
+   ],
+   "mean": 4.587760416666667
+  },
+  "single": {
+   "interval": [
+    4.661458333333334,
+    6.848958333333333
+   ],
+   "mean": 5.755208333333333
+  }
+ },
+ "runs": [
+  "protocol:s1",
+  "protocol:s2",
+  "protocol:s7"
+ ],
+ "share_of_oracle_gain": {
+  "consensus": 0.05263157894736837,
+  "consensus_evidence": 0.24999999999999997,
+  "evidence": -0.22368421052631585,
+  "evidence_distinct": -0.34210526315789486,
+  "importance": -0.06578947368421058,
+  "judge": -0.7368421052631581
+ },
+ "tasks": 32,
+ "tasks_without_usable_answer": {
+  "consensus": 0,
+  "consensus_evidence": 0,
+  "evidence": 0,
+  "evidence_distinct": 0,
+  "importance": 0
+ },
+ "usd": 0.22604851799999998,
+ "votes": 3
+}

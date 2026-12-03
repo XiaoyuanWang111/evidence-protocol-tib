@@ -1,0 +1,42 @@
+{
+ "development_later_runs": {
+  "added": 0,
+  "kit": 10,
+  "missing": 0,
+  "other": 0,
+  "runs": 8,
+  "runs_changed": 0,
+  "runs_with_added": 0,
+  "sections": 39
+ },
+ "development_copies": {
+  "added": 0,
+  "kit": 88,
+  "missing": 0,
+  "other": 0,
+  "runs": 48,
+  "runs_changed": 0,
+  "runs_with_added": 0,
+  "sections": 239
+ },
+ "heldout": {
+  "added": 17,
+  "kit": 137,
+  "missing": 0,
+  "other": 0,
+  "runs": 64,
+  "runs_changed": 9,
+  "runs_with_added": 9,
+  "sections": 315
+ },
+ "real": {
+  "added": 3,
+  "kit": 9,
+  "missing": 0,
+  "other": 0,
+  "runs": 5,
+  "runs_changed": 1,
+  "runs_with_added": 1,
+  "sections": 23
+ }
+}

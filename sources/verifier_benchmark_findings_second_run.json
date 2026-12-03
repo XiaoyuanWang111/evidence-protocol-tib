@@ -1,0 +1,942 @@
+{
+ "about": "The reading of verifier_benchmark_findings.json made again on a second run of the model step on the same findings: for every finding the model step wrote the claim and its effect again, and the rules decided over the grouping columns of the finding's table and their random twins as in that file. predictions: each registered prediction of the test (by its id in verifier_predictions.json, which gives its reading on the first run) read on this run, beside its observed value and status on the first run (observed_on_the_first_run, status_on_the_first_run), the registered reading. The rest as in verifier_benchmark_findings.json: The rule on the findings of the benchmark's held-out tasks that have a table with a usable grouping column. For each finding the model step writes the claim and an effect function from the finding's text and the public data; the rule decides over every grouping column of the finding's table, and over a random twin of each (the same level sizes on the same rows). A finding is decided when it is refuted or survives. Labels: among findings of runs the official judge scored, a finding is named when the judge matched it to a hidden card at level 0.5 or more. Aggregates only. Shares pooled over findings, 95% intervals from 10,000 bootstrap draws of tasks.",
+ "bootstrap_draws": 10000,
+ "tasks": 14,
+ "findings": 837,
+ "tasks_with_an_evaluated_finding": 13,
+ "coverage": {
+  "all": {
+   "findings": 837,
+   "status": {
+    "evaluated": 354,
+    "model_step_failed": 55,
+    "no_usable_grouping": 320,
+    "out_of_time": 10,
+    "untestable": 98
+   },
+   "share_evaluated": {
+    "estimate": 0.4229,
+    "interval": [
+     0.2848,
+     0.5612
+    ]
+   }
+  },
+  "protocol": {
+   "findings": 340,
+   "status": {
+    "evaluated": 156,
+    "model_step_failed": 21,
+    "no_usable_grouping": 124,
+    "out_of_time": 5,
+    "untestable": 34
+   },
+   "share_evaluated": {
+    "estimate": 0.4588,
+    "interval": [
+     0.311,
+     0.6047
+    ]
+   }
+  },
+  "baseline": {
+   "findings": 497,
+   "status": {
+    "evaluated": 198,
+    "model_step_failed": 34,
+    "no_usable_grouping": 196,
+    "out_of_time": 5,
+    "untestable": 64
+   },
+   "share_evaluated": {
+    "estimate": 0.3984,
+    "interval": [
+     0.2617,
+     0.5386
+    ]
+   }
+  },
+  "protocol_minus_baseline": {
+   "share_evaluated": {
+    "estimate": 0.0604,
+    "interval": [
+     -0.0021,
+     0.1244
+    ]
+   }
+  }
+ },
+ "refuted": {
+  "rule": {
+   "all": {
+    "counts": {
+     "findings": 837,
+     "evaluated": 354,
+     "decided_on_data_groupings": 269,
+     "decided_on_random_twins": 254,
+     "refuted_on_data_groupings": 195,
+     "refuted_on_random_twins": 20
+    },
+    "data_groupings": {
+     "estimate": 0.233,
+     "interval": [
+      0.1186,
+      0.3592
+     ]
+    },
+    "random_twins": {
+     "estimate": 0.0239,
+     "interval": [
+      0.0084,
+      0.0409
+     ]
+    },
+    "difference": {
+     "estimate": 0.2091,
+     "interval": [
+      0.103,
+      0.3226
+     ]
+    },
+    "decided_on_data_groupings": {
+     "estimate": 0.3214,
+     "interval": [
+      0.1838,
+      0.4653
+     ]
+    },
+    "decided_on_random_twins": {
+     "estimate": 0.3035,
+     "interval": [
+      0.1712,
+      0.4437
+     ]
+    },
+    "data_groupings_among_decided": {
+     "estimate": 0.7249,
+     "interval": [
+      0.5737,
+      0.8233
+     ]
+    },
+    "random_twins_among_decided": {
+     "estimate": 0.0787,
+     "interval": [
+      0.0373,
+      0.1333
+     ]
+    },
+    "data_groupings_among_evaluated": {
+     "estimate": 0.5508,
+     "interval": [
+      0.3686,
+      0.6877
+     ]
+    },
+    "random_twins_among_evaluated": {
+     "estimate": 0.0565,
+     "interval": [
+      0.0235,
+      0.0964
+     ]
+    }
+   },
+   "protocol": {
+    "counts": {
+     "findings": 340,
+     "evaluated": 156,
+     "decided_on_data_groupings": 120,
+     "decided_on_random_twins": 113,
+     "refuted_on_data_groupings": 83,
+     "refuted_on_random_twins": 11
+    },
+    "data_groupings": {
+     "estimate": 0.2441,
+     "interval": [
+      0.1304,
+      0.3691
+     ]
+    },
+    "random_twins": {
+     "estimate": 0.0324,
+     "interval": [
+      0.0087,
+      0.0588
+     ]
+    },
+    "difference": {
+     "estimate": 0.2118,
+     "interval": [
+      0.1082,
+      0.3255
+     ]
+    },
+    "decided_on_data_groupings": {
+     "estimate": 0.3529,
+     "interval": [
+      0.2052,
+      0.5061
+     ]
+    },
+    "decided_on_random_twins": {
+     "estimate": 0.3324,
+     "interval": [
+      0.1899,
+      0.4827
+     ]
+    },
+    "data_groupings_among_decided": {
+     "estimate": 0.6917,
+     "interval": [
+      0.5631,
+      0.7899
+     ]
+    },
+    "random_twins_among_decided": {
+     "estimate": 0.0973,
+     "interval": [
+      0.031,
+      0.1897
+     ]
+    },
+    "data_groupings_among_evaluated": {
+     "estimate": 0.5321,
+     "interval": [
+      0.3585,
+      0.6772
+     ]
+    },
+    "random_twins_among_evaluated": {
+     "estimate": 0.0705,
+     "interval": [
+      0.0214,
+      0.1301
+     ]
+    }
+   },
+   "baseline": {
+    "counts": {
+     "findings": 497,
+     "evaluated": 198,
+     "decided_on_data_groupings": 149,
+     "decided_on_random_twins": 141,
+     "refuted_on_data_groupings": 112,
+     "refuted_on_random_twins": 9
+    },
+    "data_groupings": {
+     "estimate": 0.2254,
+     "interval": [
+      0.1083,
+      0.3561
+     ]
+    },
+    "random_twins": {
+     "estimate": 0.0181,
+     "interval": [
+      0.0059,
+      0.0336
+     ]
+    },
+    "difference": {
+     "estimate": 0.2072,
+     "interval": [
+      0.0988,
+      0.328
+     ]
+    },
+    "decided_on_data_groupings": {
+     "estimate": 0.2998,
+     "interval": [
+      0.1673,
+      0.441
+     ]
+    },
+    "decided_on_random_twins": {
+     "estimate": 0.2837,
+     "interval": [
+      0.1564,
+      0.4213
+     ]
+    },
+    "data_groupings_among_decided": {
+     "estimate": 0.7517,
+     "interval": [
+      0.5702,
+      0.8682
+     ]
+    },
+    "random_twins_among_decided": {
+     "estimate": 0.0638,
+     "interval": [
+      0.0242,
+      0.1079
+     ]
+    },
+    "data_groupings_among_evaluated": {
+     "estimate": 0.5657,
+     "interval": [
+      0.3714,
+      0.7074
+     ]
+    },
+    "random_twins_among_evaluated": {
+     "estimate": 0.0455,
+     "interval": [
+      0.0152,
+      0.0793
+     ]
+    }
+   },
+   "protocol_minus_baseline": {
+    "data_groupings": {
+     "estimate": 0.0188,
+     "interval": [
+      -0.0277,
+      0.0713
+     ]
+    },
+    "random_twins": {
+     "estimate": 0.0142,
+     "interval": [
+      -0.0055,
+      0.0365
+     ]
+    },
+    "difference": {
+     "estimate": 0.0045,
+     "interval": [
+      -0.0454,
+      0.0552
+     ]
+    },
+    "data_groupings_among_decided": {
+     "estimate": -0.06,
+     "interval": [
+      -0.1435,
+      0.0457
+     ]
+    }
+   }
+  },
+  "rule_or_within_level": {
+   "all": {
+    "counts": {
+     "findings": 837,
+     "evaluated": 354,
+     "decided_on_data_groupings": 269,
+     "decided_on_random_twins": 254,
+     "refuted_on_data_groupings": 214,
+     "refuted_on_random_twins": 39
+    },
+    "data_groupings": {
+     "estimate": 0.2557,
+     "interval": [
+      0.1411,
+      0.3793
+     ]
+    },
+    "random_twins": {
+     "estimate": 0.0466,
+     "interval": [
+      0.0245,
+      0.0708
+     ]
+    },
+    "difference": {
+     "estimate": 0.2091,
+     "interval": [
+      0.103,
+      0.3228
+     ]
+    },
+    "decided_on_data_groupings": {
+     "estimate": 0.3214,
+     "interval": [
+      0.1838,
+      0.4653
+     ]
+    },
+    "decided_on_random_twins": {
+     "estimate": 0.3035,
+     "interval": [
+      0.1712,
+      0.4437
+     ]
+    },
+    "data_groupings_among_decided": {
+     "estimate": 0.7955,
+     "interval": [
+      0.7125,
+      0.8604
+     ]
+    },
+    "random_twins_among_decided": {
+     "estimate": 0.1535,
+     "interval": [
+      0.0938,
+      0.2586
+     ]
+    },
+    "data_groupings_among_evaluated": {
+     "estimate": 0.6045,
+     "interval": [
+      0.4379,
+      0.7321
+     ]
+    },
+    "random_twins_among_evaluated": {
+     "estimate": 0.1102,
+     "interval": [
+      0.0618,
+      0.1841
+     ]
+    }
+   },
+   "protocol": {
+    "counts": {
+     "findings": 340,
+     "evaluated": 156,
+     "decided_on_data_groupings": 120,
+     "decided_on_random_twins": 113,
+     "refuted_on_data_groupings": 87,
+     "refuted_on_random_twins": 18
+    },
+    "data_groupings": {
+     "estimate": 0.2559,
+     "interval": [
+      0.1441,
+      0.377
+     ]
+    },
+    "random_twins": {
+     "estimate": 0.0529,
+     "interval": [
+      0.0235,
+      0.0843
+     ]
+    },
+    "difference": {
+     "estimate": 0.2029,
+     "interval": [
+      0.0983,
+      0.3183
+     ]
+    },
+    "decided_on_data_groupings": {
+     "estimate": 0.3529,
+     "interval": [
+      0.2052,
+      0.5061
+     ]
+    },
+    "decided_on_random_twins": {
+     "estimate": 0.3324,
+     "interval": [
+      0.1899,
+      0.4827
+     ]
+    },
+    "data_groupings_among_decided": {
+     "estimate": 0.725,
+     "interval": [
+      0.6452,
+      0.8
+     ]
+    },
+    "random_twins_among_decided": {
+     "estimate": 0.1593,
+     "interval": [
+      0.0762,
+      0.2907
+     ]
+    },
+    "data_groupings_among_evaluated": {
+     "estimate": 0.5577,
+     "interval": [
+      0.3933,
+      0.693
+     ]
+    },
+    "random_twins_among_evaluated": {
+     "estimate": 0.1154,
+     "interval": [
+      0.0533,
+      0.2
+     ]
+    }
+   },
+   "baseline": {
+    "counts": {
+     "findings": 497,
+     "evaluated": 198,
+     "decided_on_data_groupings": 149,
+     "decided_on_random_twins": 141,
+     "refuted_on_data_groupings": 127,
+     "refuted_on_random_twins": 21
+    },
+    "data_groupings": {
+     "estimate": 0.2555,
+     "interval": [
+      0.1364,
+      0.384
+     ]
+    },
+    "random_twins": {
+     "estimate": 0.0423,
+     "interval": [
+      0.0201,
+      0.0671
+     ]
+    },
+    "difference": {
+     "estimate": 0.2133,
+     "interval": [
+      0.1048,
+      0.3313
+     ]
+    },
+    "decided_on_data_groupings": {
+     "estimate": 0.2998,
+     "interval": [
+      0.1673,
+      0.441
+     ]
+    },
+    "decided_on_random_twins": {
+     "estimate": 0.2837,
+     "interval": [
+      0.1564,
+      0.4213
+     ]
+    },
+    "data_groupings_among_decided": {
+     "estimate": 0.8523,
+     "interval": [
+      0.7518,
+      0.9252
+     ]
+    },
+    "random_twins_among_decided": {
+     "estimate": 0.1489,
+     "interval": [
+      0.0811,
+      0.25
+     ]
+    },
+    "data_groupings_among_evaluated": {
+     "estimate": 0.6414,
+     "interval": [
+      0.4679,
+      0.7734
+     ]
+    },
+    "random_twins_among_evaluated": {
+     "estimate": 0.1061,
+     "interval": [
+      0.0522,
+      0.1823
+     ]
+    }
+   },
+   "protocol_minus_baseline": {
+    "data_groupings": {
+     "estimate": 0.0003,
+     "interval": [
+      -0.0459,
+      0.0489
+     ]
+    },
+    "random_twins": {
+     "estimate": 0.0107,
+     "interval": [
+      -0.0166,
+      0.0357
+     ]
+    },
+    "difference": {
+     "estimate": -0.0103,
+     "interval": [
+      -0.0616,
+      0.0393
+     ]
+    },
+    "data_groupings_among_decided": {
+     "estimate": -0.1273,
+     "interval": [
+      -0.1987,
+      -0.0495
+     ]
+    }
+   }
+  }
+ },
+ "label_level": 0.5,
+ "labels": {
+  "rule": {
+   "all": {
+    "labelled_findings": 270,
+    "labelled_and_evaluated": 123,
+    "refuted": 67,
+    "kept": 28,
+    "named_among_labelled": {
+     "estimate": 0.2815,
+     "interval": [
+      0.2269,
+      0.3321
+     ]
+    },
+    "named_among_refuted": {
+     "estimate": 0.2985,
+     "interval": [
+      0.1642,
+      0.4444
+     ]
+    },
+    "named_among_kept": {
+     "estimate": 0.1786,
+     "interval": [
+      0.0,
+      0.3111
+     ]
+    },
+    "difference_pooled": {
+     "estimate": 0.1199,
+     "interval": [
+      -0.0573,
+      0.304
+     ]
+    },
+    "difference_within_task": {
+     "estimate": 0.2372,
+     "interval": [
+      0.0929,
+      0.3499
+     ]
+    },
+    "tasks_with_both": 8
+   },
+   "protocol": {
+    "labelled_findings": 205,
+    "labelled_and_evaluated": 96,
+    "refuted": 51,
+    "kept": 25,
+    "named_among_labelled": {
+     "estimate": 0.2537,
+     "interval": [
+      0.1912,
+      0.314
+     ]
+    },
+    "named_among_refuted": {
+     "estimate": 0.3137,
+     "interval": [
+      0.1667,
+      0.4706
+     ]
+    },
+    "named_among_kept": {
+     "estimate": 0.12,
+     "interval": [
+      0.0,
+      0.2571
+     ]
+    },
+    "difference_pooled": {
+     "estimate": 0.1937,
+     "interval": [
+      0.0,
+      0.3636
+     ]
+    },
+    "difference_within_task": {
+     "estimate": 0.3056,
+     "interval": [
+      0.1468,
+      0.4038
+     ]
+    },
+    "tasks_with_both": 8
+   },
+   "baseline": {
+    "labelled_findings": 65,
+    "labelled_and_evaluated": 27,
+    "refuted": 16,
+    "kept": 3,
+    "named_among_labelled": {
+     "estimate": 0.3692,
+     "interval": [
+      0.3333,
+      0.3971
+     ]
+    },
+    "named_among_refuted": {
+     "estimate": 0.25,
+     "interval": [
+      0.0909,
+      0.4545
+     ]
+    },
+    "named_among_kept": {
+     "estimate": 0.6667,
+     "interval": [
+      0.5,
+      1.0
+     ]
+    },
+    "difference_pooled": {
+     "estimate": -0.4167,
+     "interval": [
+      -0.8333,
+      -0.1
+     ]
+    },
+    "difference_within_task": {
+     "estimate": -0.75,
+     "interval": [
+      -0.75,
+      -0.75
+     ]
+    },
+    "tasks_with_both": 1
+   }
+  },
+  "rule_or_within_level": {
+   "all": {
+    "labelled_findings": 270,
+    "labelled_and_evaluated": 123,
+    "refuted": 71,
+    "kept": 24,
+    "named_among_labelled": {
+     "estimate": 0.2815,
+     "interval": [
+      0.2269,
+      0.3321
+     ]
+    },
+    "named_among_refuted": {
+     "estimate": 0.3099,
+     "interval": [
+      0.1842,
+      0.4478
+     ]
+    },
+    "named_among_kept": {
+     "estimate": 0.125,
+     "interval": [
+      0.0,
+      0.2381
+     ]
+    },
+    "difference_pooled": {
+     "estimate": 0.1849,
+     "interval": [
+      0.0667,
+      0.3171
+     ]
+    },
+    "difference_within_task": {
+     "estimate": 0.2249,
+     "interval": [
+      0.097,
+      0.3286
+     ]
+    },
+    "tasks_with_both": 9
+   },
+   "protocol": {
+    "labelled_findings": 205,
+    "labelled_and_evaluated": 96,
+    "refuted": 54,
+    "kept": 22,
+    "named_among_labelled": {
+     "estimate": 0.2537,
+     "interval": [
+      0.1912,
+      0.314
+     ]
+    },
+    "named_among_refuted": {
+     "estimate": 0.3333,
+     "interval": [
+      0.1935,
+      0.4884
+     ]
+    },
+    "named_among_kept": {
+     "estimate": 0.0455,
+     "interval": [
+      0.0,
+      0.1579
+     ]
+    },
+    "difference_pooled": {
+     "estimate": 0.2879,
+     "interval": [
+      0.1409,
+      0.4412
+     ]
+    },
+    "difference_within_task": {
+     "estimate": 0.3307,
+     "interval": [
+      0.1505,
+      0.5023
+     ]
+    },
+    "tasks_with_both": 9
+   },
+   "baseline": {
+    "labelled_findings": 65,
+    "labelled_and_evaluated": 27,
+    "refuted": 17,
+    "kept": 2,
+    "named_among_labelled": {
+     "estimate": 0.3692,
+     "interval": [
+      0.3333,
+      0.3971
+     ]
+    },
+    "named_among_refuted": {
+     "estimate": 0.2353,
+     "interval": [
+      0.0769,
+      0.4118
+     ]
+    },
+    "named_among_kept": {
+     "estimate": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ]
+    },
+    "difference_pooled": {
+     "estimate": -0.7647,
+     "interval": [
+      -0.9167,
+      -0.6
+     ]
+    },
+    "difference_within_task": {
+     "estimate": -0.8462,
+     "interval": [
+      -1.0,
+      -0.75
+     ]
+    },
+    "tasks_with_both": 2
+   }
+  }
+ },
+ "predictions": [
+  {
+   "id": "benchmark_findings.01",
+   "test": "benchmark_findings",
+   "primary": true,
+   "added_after_tuning_pass": false,
+   "setting": null,
+   "rule": "rule",
+   "claims": "from_text",
+   "grouping": "data_groupings_minus_random_twins",
+   "metric": "share_of_all_findings_refuted",
+   "bound": "lower_end",
+   "op": ">=",
+   "value": 0.0,
+   "observed": 0.103,
+   "status": "held",
+   "observed_on_the_first_run": 0.0898,
+   "status_on_the_first_run": "held"
+  },
+  {
+   "id": "benchmark_findings.02",
+   "test": "benchmark_findings",
+   "primary": false,
+   "added_after_tuning_pass": false,
+   "setting": null,
+   "rule": "rule",
+   "claims": "from_text",
+   "grouping": "random_twins",
+   "metric": "share_of_all_findings_refuted",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.05,
+   "observed": 0.0239,
+   "status": "held",
+   "observed_on_the_first_run": 0.0275,
+   "status_on_the_first_run": "held"
+  },
+  {
+   "id": "benchmark_findings.03",
+   "test": "benchmark_findings",
+   "primary": false,
+   "added_after_tuning_pass": false,
+   "setting": null,
+   "rule": null,
+   "claims": "from_text",
+   "grouping": "coverage",
+   "metric": "share_evaluated",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.27,
+   "observed": 0.4229,
+   "status": "held",
+   "observed_on_the_first_run": 0.4289,
+   "status_on_the_first_run": "held"
+  },
+  {
+   "id": "benchmark_findings.04",
+   "test": "benchmark_findings",
+   "primary": false,
+   "added_after_tuning_pass": false,
+   "setting": null,
+   "rule": "rule_or_within_level",
+   "claims": "from_text",
+   "grouping": "data_groupings_minus_random_twins",
+   "metric": "share_of_all_findings_refuted",
+   "bound": "lower_end",
+   "op": ">=",
+   "value": 0.0,
+   "observed": 0.103,
+   "status": "held",
+   "observed_on_the_first_run": 0.0884,
+   "status_on_the_first_run": "held"
+  },
+  {
+   "id": "benchmark_findings.05",
+   "test": "benchmark_findings",
+   "primary": false,
+   "added_after_tuning_pass": true,
+   "setting": null,
+   "rule": "rule",
+   "claims": "from_text",
+   "grouping": "data_groupings",
+   "metric": "share_refuted_among_decided",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.5,
+   "observed": 0.7249,
+   "status": "held",
+   "observed_on_the_first_run": 0.7143,
+   "status_on_the_first_run": "held"
+  },
+  {
+   "id": "benchmark_findings.06",
+   "test": "benchmark_findings",
+   "primary": false,
+   "added_after_tuning_pass": true,
+   "setting": null,
+   "rule": "rule",
+   "claims": "from_text",
+   "grouping": "data_groupings",
+   "metric": "share_decided",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.08,
+   "observed": 0.3214,
+   "status": "held",
+   "observed_on_the_first_run": 0.3094,
+   "status_on_the_first_run": "held"
+  }
+ ]
+}

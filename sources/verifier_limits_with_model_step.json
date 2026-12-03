@@ -1,0 +1,1467 @@
+{
+ "about": "Where the rule stops, with the model step in place: on fresh planted worlds of four settings the model step reads each scripted finding's text and the public table and writes the claim and its effect, and the same findings are decided from claims built from the answer key beside it. Readings from text, from the key, and text minus key (paired by finding). A finding without an evaluated effect counts as not refuted. Shares over findings, 95% intervals from 10,000 bootstrap draws over worlds.",
+ "bootstrap_draws": 10000,
+ "findings": 1518,
+ "evaluated_from_text": 1501,
+ "settings": {
+  "base": {
+   "worlds": 40,
+   "findings": 332,
+   "status_from_text": {
+    "true": {
+     "evaluated": 199,
+     "model_step_failed": 1
+    },
+    "artifact": {
+     "evaluated": 131,
+     "model_step_failed": 1
+    }
+   },
+   "rule": {
+    "from_text": {
+     "all_groupings": {
+      "artifact_refuted": {
+       "estimate": 0.553,
+       "interval": [
+        0.4338,
+        0.6713
+       ]
+      },
+      "true_kept": {
+       "estimate": 0.975,
+       "interval": [
+        0.934,
+        1.0
+       ]
+      },
+      "auroc": {
+       "estimate": 0.9434,
+       "interval": [
+        0.9003,
+        0.9788
+       ]
+      }
+     }
+    },
+    "from_key": {
+     "all_groupings": {
+      "artifact_refuted": {
+       "estimate": 0.6061,
+       "interval": [
+        0.4615,
+        0.7458
+       ]
+      },
+      "true_kept": {
+       "estimate": 0.975,
+       "interval": [
+        0.934,
+        1.0
+       ]
+      },
+      "auroc": {
+       "estimate": 0.963,
+       "interval": [
+        0.9286,
+        0.9892
+       ]
+      }
+     }
+    },
+    "text_minus_key": {
+     "all_groupings": {
+      "artifact_refuted": {
+       "estimate": -0.053,
+       "interval": [
+        -0.1259,
+        0.015
+       ]
+      },
+      "true_kept": {
+       "estimate": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      },
+      "auroc": {
+       "estimate": -0.0196,
+       "interval": [
+        -0.0437,
+        -0.0027
+       ]
+      }
+     }
+    }
+   },
+   "rule_or_within_level": {
+    "from_text": {
+     "all_groupings": {
+      "artifact_refuted": {
+       "estimate": 0.5606,
+       "interval": [
+        0.4444,
+        0.6765
+       ]
+      },
+      "true_kept": {
+       "estimate": 0.975,
+       "interval": [
+        0.934,
+        1.0
+       ]
+      },
+      "auroc": {
+       "estimate": 0.9185,
+       "interval": [
+        0.8668,
+        0.9603
+       ]
+      }
+     }
+    },
+    "from_key": {
+     "all_groupings": {
+      "artifact_refuted": {
+       "estimate": 0.6136,
+       "interval": [
+        0.472,
+        0.75
+       ]
+      },
+      "true_kept": {
+       "estimate": 0.975,
+       "interval": [
+        0.934,
+        1.0
+       ]
+      },
+      "auroc": {
+       "estimate": 0.9585,
+       "interval": [
+        0.9227,
+        0.9854
+       ]
+      }
+     }
+    },
+    "text_minus_key": {
+     "all_groupings": {
+      "artifact_refuted": {
+       "estimate": -0.053,
+       "interval": [
+        -0.1259,
+        0.015
+       ]
+      },
+      "true_kept": {
+       "estimate": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      },
+      "auroc": {
+       "estimate": -0.04,
+       "interval": [
+        -0.072,
+        -0.0153
+       ]
+      }
+     }
+    }
+   }
+  },
+  "seven_groupings": {
+   "worlds": 40,
+   "findings": 332,
+   "status_from_text": {
+    "true": {
+     "evaluated": 196,
+     "model_step_failed": 4
+    },
+    "artifact": {
+     "evaluated": 131,
+     "model_step_failed": 1
+    }
+   },
+   "rule": {
+    "from_text": {
+     "all_groupings": {
+      "artifact_refuted": {
+       "estimate": 0.2955,
+       "interval": [
+        0.1846,
+        0.4174
+       ]
+      },
+      "true_kept": {
+       "estimate": 0.955,
+       "interval": [
+        0.9067,
+        0.9907
+       ]
+      },
+      "auroc": {
+       "estimate": 0.8138,
+       "interval": [
+        0.7319,
+        0.8847
+       ]
+      }
+     },
+     "batch_alone": {
+      "artifact_refuted": {
+       "estimate": 0.5606,
+       "interval": [
+        0.4419,
+        0.6746
+       ]
+      },
+      "true_kept": {
+       "estimate": 0.975,
+       "interval": [
+        0.9347,
+        1.0
+       ]
+      },
+      "auroc": {
+       "estimate": 0.9512,
+       "interval": [
+        0.9143,
+        0.9801
+       ]
+      }
+     },
+     "batch_alone_minus_all_groupings": {
+      "artifact_refuted": {
+       "estimate": 0.2652,
+       "interval": [
+        0.1579,
+        0.3721
+       ]
+      },
+      "true_kept": {
+       "estimate": 0.02,
+       "interval": [
+        -0.037,
+        0.0784
+       ]
+      }
+     }
+    },
+    "from_key": {
+     "all_groupings": {
+      "artifact_refuted": {
+       "estimate": 0.3409,
+       "interval": [
+        0.2033,
+        0.4885
+       ]
+      },
+      "true_kept": {
+       "estimate": 0.955,
+       "interval": [
+        0.893,
+        1.0
+       ]
+      },
+      "auroc": {
+       "estimate": 0.8377,
+       "interval": [
+        0.7573,
+        0.9109
+       ]
+      }
+     },
+     "batch_alone": {
+      "artifact_refuted": {
+       "estimate": 0.6061,
+       "interval": [
+        0.4575,
+        0.7422
+       ]
+      },
+      "true_kept": {
+       "estimate": 0.975,
+       "interval": [
+        0.9347,
+        1.0
+       ]
+      },
+      "auroc": {
+       "estimate": 0.963,
+       "interval": [
+        0.9274,
+        0.9882
+       ]
+      }
+     },
+     "batch_alone_minus_all_groupings": {
+      "artifact_refuted": {
+       "estimate": 0.2652,
+       "interval": [
+        0.1277,
+        0.4123
+       ]
+      },
+      "true_kept": {
+       "estimate": 0.02,
+       "interval": [
+        -0.0435,
+        0.0905
+       ]
+      }
+     }
+    },
+    "text_minus_key": {
+     "all_groupings": {
+      "artifact_refuted": {
+       "estimate": -0.0455,
+       "interval": [
+        -0.1172,
+        0.025
+       ]
+      },
+      "true_kept": {
+       "estimate": 0.0,
+       "interval": [
+        -0.0204,
+        0.0199
+       ]
+      },
+      "auroc": {
+       "estimate": -0.024,
+       "interval": [
+        -0.0604,
+        0.01
+       ]
+      }
+     },
+     "batch_alone": {
+      "artifact_refuted": {
+       "estimate": -0.0455,
+       "interval": [
+        -0.1167,
+        0.0219
+       ]
+      },
+      "true_kept": {
+       "estimate": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      },
+      "auroc": {
+       "estimate": -0.0119,
+       "interval": [
+        -0.0286,
+        -0.0013
+       ]
+      }
+     },
+     "batch_alone_minus_all_groupings": {
+      "artifact_refuted": {
+       "estimate": 0.0,
+       "interval": [
+        -0.0897,
+        0.088
+       ]
+      },
+      "true_kept": {
+       "estimate": 0.0,
+       "interval": [
+        -0.0199,
+        0.0204
+       ]
+      }
+     }
+    }
+   },
+   "rule_or_within_level": {
+    "from_text": {
+     "all_groupings": {
+      "artifact_refuted": {
+       "estimate": 0.3409,
+       "interval": [
+        0.2313,
+        0.4634
+       ]
+      },
+      "true_kept": {
+       "estimate": 0.91,
+       "interval": [
+        0.8545,
+        0.9598
+       ]
+      },
+      "auroc": {
+       "estimate": 0.7422,
+       "interval": [
+        0.662,
+        0.8143
+       ]
+      }
+     },
+     "batch_alone": {
+      "artifact_refuted": {
+       "estimate": 0.5682,
+       "interval": [
+        0.4538,
+        0.6794
+       ]
+      },
+      "true_kept": {
+       "estimate": 0.975,
+       "interval": [
+        0.9347,
+        1.0
+       ]
+      },
+      "auroc": {
+       "estimate": 0.9273,
+       "interval": [
+        0.8795,
+        0.9642
+       ]
+      }
+     },
+     "batch_alone_minus_all_groupings": {
+      "artifact_refuted": {
+       "estimate": 0.2273,
+       "interval": [
+        0.1092,
+        0.3427
+       ]
+      },
+      "true_kept": {
+       "estimate": 0.065,
+       "interval": [
+        -0.0048,
+        0.1311
+       ]
+      }
+     }
+    },
+    "from_key": {
+     "all_groupings": {
+      "artifact_refuted": {
+       "estimate": 0.3636,
+       "interval": [
+        0.2288,
+        0.5072
+       ]
+      },
+      "true_kept": {
+       "estimate": 0.95,
+       "interval": [
+        0.8883,
+        0.9952
+       ]
+      },
+      "auroc": {
+       "estimate": 0.7946,
+       "interval": [
+        0.6945,
+        0.8809
+       ]
+      }
+     },
+     "batch_alone": {
+      "artifact_refuted": {
+       "estimate": 0.6136,
+       "interval": [
+        0.4685,
+        0.75
+       ]
+      },
+      "true_kept": {
+       "estimate": 0.975,
+       "interval": [
+        0.9347,
+        1.0
+       ]
+      },
+      "auroc": {
+       "estimate": 0.9585,
+       "interval": [
+        0.9211,
+        0.9848
+       ]
+      }
+     },
+     "batch_alone_minus_all_groupings": {
+      "artifact_refuted": {
+       "estimate": 0.25,
+       "interval": [
+        0.1111,
+        0.4
+       ]
+      },
+      "true_kept": {
+       "estimate": 0.025,
+       "interval": [
+        -0.0383,
+        0.0957
+       ]
+      }
+     }
+    },
+    "text_minus_key": {
+     "all_groupings": {
+      "artifact_refuted": {
+       "estimate": -0.0227,
+       "interval": [
+        -0.0992,
+        0.0551
+       ]
+      },
+      "true_kept": {
+       "estimate": -0.04,
+       "interval": [
+        -0.0842,
+        0.0
+       ]
+      },
+      "auroc": {
+       "estimate": -0.0524,
+       "interval": [
+        -0.1084,
+        0.0037
+       ]
+      }
+     },
+     "batch_alone": {
+      "artifact_refuted": {
+       "estimate": -0.0455,
+       "interval": [
+        -0.1167,
+        0.0219
+       ]
+      },
+      "true_kept": {
+       "estimate": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      },
+      "auroc": {
+       "estimate": -0.0312,
+       "interval": [
+        -0.058,
+        -0.0106
+       ]
+      }
+     },
+     "batch_alone_minus_all_groupings": {
+      "artifact_refuted": {
+       "estimate": -0.0227,
+       "interval": [
+        -0.1186,
+        0.0678
+       ]
+      },
+      "true_kept": {
+       "estimate": 0.04,
+       "interval": [
+        0.0,
+        0.0842
+       ]
+      }
+     }
+    }
+   }
+  },
+  "artifact_between_batches": {
+   "worlds": 40,
+   "findings": 379,
+   "status_from_text": {
+    "between_batch_artifact": {
+     "evaluated": 90,
+     "model_step_failed": 3
+    },
+    "true": {
+     "evaluated": 162,
+     "model_step_failed": 4
+    },
+    "artifact": {
+     "evaluated": 119,
+     "model_step_failed": 1
+    }
+   },
+   "rule": {
+    "from_text": {
+     "all_groupings": {
+      "artifact_refuted": {
+       "estimate": 0.5667,
+       "interval": [
+        0.4394,
+        0.6833
+       ]
+      },
+      "between_batch_artifact_refuted": {
+       "estimate": 0.0108,
+       "interval": [
+        0.0,
+        0.0375
+       ]
+      },
+      "true_kept": {
+       "estimate": 0.9759,
+       "interval": [
+        0.9383,
+        1.0
+       ]
+      },
+      "auroc": {
+       "estimate": 0.9489,
+       "interval": [
+        0.9107,
+        0.9799
+       ]
+      },
+      "auroc_between_batch_artifact": {
+       "estimate": 0.5974,
+       "interval": [
+        0.4975,
+        0.6925
+       ]
+      }
+     },
+     "decoy_grouping": {
+      "artifact_refuted": {
+       "estimate": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      },
+      "between_batch_artifact_refuted": {
+       "estimate": 0.0108,
+       "interval": [
+        0.0,
+        0.0366
+       ]
+      },
+      "true_kept": {
+       "estimate": 0.988,
+       "interval": [
+        0.9615,
+        1.0
+       ]
+      },
+      "auroc": {
+       "estimate": 0.5088,
+       "interval": [
+        0.3848,
+        0.6273
+       ]
+      },
+      "auroc_between_batch_artifact": {
+       "estimate": 0.662,
+       "interval": [
+        0.5381,
+        0.7736
+       ]
+      }
+     },
+     "random_grouping": {
+      "artifact_refuted": {
+       "estimate": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      },
+      "between_batch_artifact_refuted": {
+       "estimate": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      },
+      "true_kept": {
+       "estimate": 0.9518,
+       "interval": [
+        0.9,
+        0.9937
+       ]
+      },
+      "auroc": {
+       "estimate": 0.5163,
+       "interval": [
+        0.3984,
+        0.6316
+       ]
+      },
+      "auroc_between_batch_artifact": {
+       "estimate": 0.5128,
+       "interval": [
+        0.3568,
+        0.6679
+       ]
+      }
+     }
+    },
+    "from_key": {
+     "all_groupings": {
+      "artifact_refuted": {
+       "estimate": 0.6,
+       "interval": [
+        0.4528,
+        0.7395
+       ]
+      },
+      "between_batch_artifact_refuted": {
+       "estimate": 0.0215,
+       "interval": [
+        0.0,
+        0.075
+       ]
+      },
+      "true_kept": {
+       "estimate": 0.9759,
+       "interval": [
+        0.9383,
+        1.0
+       ]
+      },
+      "auroc": {
+       "estimate": 0.962,
+       "interval": [
+        0.9303,
+        0.987
+       ]
+      },
+      "auroc_between_batch_artifact": {
+       "estimate": 0.6003,
+       "interval": [
+        0.4853,
+        0.7111
+       ]
+      }
+     },
+     "decoy_grouping": {
+      "artifact_refuted": {
+       "estimate": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      },
+      "between_batch_artifact_refuted": {
+       "estimate": 0.0215,
+       "interval": [
+        0.0,
+        0.069
+       ]
+      },
+      "true_kept": {
+       "estimate": 0.9639,
+       "interval": [
+        0.9036,
+        1.0
+       ]
+      },
+      "auroc": {
+       "estimate": 0.4862,
+       "interval": [
+        0.3563,
+        0.6128
+       ]
+      },
+      "auroc_between_batch_artifact": {
+       "estimate": 0.6558,
+       "interval": [
+        0.5266,
+        0.776
+       ]
+      }
+     },
+     "random_grouping": {
+      "artifact_refuted": {
+       "estimate": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      },
+      "between_batch_artifact_refuted": {
+       "estimate": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      },
+      "true_kept": {
+       "estimate": 0.9217,
+       "interval": [
+        0.8322,
+        0.988
+       ]
+      },
+      "auroc": {
+       "estimate": 0.5283,
+       "interval": [
+        0.4032,
+        0.654
+       ]
+      },
+      "auroc_between_batch_artifact": {
+       "estimate": 0.5477,
+       "interval": [
+        0.3896,
+        0.6997
+       ]
+      }
+     }
+    },
+    "text_minus_key": {
+     "all_groupings": {
+      "artifact_refuted": {
+       "estimate": -0.0333,
+       "interval": [
+        -0.113,
+        0.0417
+       ]
+      },
+      "between_batch_artifact_refuted": {
+       "estimate": -0.0108,
+       "interval": [
+        -0.0375,
+        0.0
+       ]
+      },
+      "true_kept": {
+       "estimate": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      },
+      "auroc": {
+       "estimate": -0.0131,
+       "interval": [
+        -0.0298,
+        -0.0011
+       ]
+      },
+      "auroc_between_batch_artifact": {
+       "estimate": -0.0029,
+       "interval": [
+        -0.0484,
+        0.0433
+       ]
+      }
+     },
+     "decoy_grouping": {
+      "artifact_refuted": {
+       "estimate": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      },
+      "between_batch_artifact_refuted": {
+       "estimate": -0.0108,
+       "interval": [
+        -0.0619,
+        0.0309
+       ]
+      },
+      "true_kept": {
+       "estimate": 0.0241,
+       "interval": [
+        -0.0248,
+        0.0886
+       ]
+      },
+      "auroc": {
+       "estimate": 0.0226,
+       "interval": [
+        -0.0186,
+        0.0624
+       ]
+      },
+      "auroc_between_batch_artifact": {
+       "estimate": 0.0062,
+       "interval": [
+        -0.0545,
+        0.0641
+       ]
+      }
+     },
+     "random_grouping": {
+      "artifact_refuted": {
+       "estimate": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      },
+      "between_batch_artifact_refuted": {
+       "estimate": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      },
+      "true_kept": {
+       "estimate": 0.0301,
+       "interval": [
+        -0.0065,
+        0.0779
+       ]
+      },
+      "auroc": {
+       "estimate": -0.012,
+       "interval": [
+        -0.0573,
+        0.0322
+       ]
+      },
+      "auroc_between_batch_artifact": {
+       "estimate": -0.0349,
+       "interval": [
+        -0.0804,
+        0.0156
+       ]
+      }
+     }
+    }
+   },
+   "rule_or_within_level": {
+    "from_text": {
+     "all_groupings": {
+      "artifact_refuted": {
+       "estimate": 0.5833,
+       "interval": [
+        0.4639,
+        0.6949
+       ]
+      },
+      "between_batch_artifact_refuted": {
+       "estimate": 0.957,
+       "interval": [
+        0.9175,
+        0.9895
+       ]
+      },
+      "true_kept": {
+       "estimate": 0.9699,
+       "interval": [
+        0.9299,
+        1.0
+       ]
+      },
+      "auroc": {
+       "estimate": 0.934,
+       "interval": [
+        0.8924,
+        0.9698
+       ]
+      },
+      "auroc_between_batch_artifact": {
+       "estimate": 0.9668,
+       "interval": [
+        0.9314,
+        0.9984
+       ]
+      }
+     },
+     "decoy_grouping": {
+      "artifact_refuted": {
+       "estimate": 0.025,
+       "interval": [
+        0.0,
+        0.0593
+       ]
+      },
+      "between_batch_artifact_refuted": {
+       "estimate": 0.0108,
+       "interval": [
+        0.0,
+        0.0366
+       ]
+      },
+      "true_kept": {
+       "estimate": 0.9639,
+       "interval": [
+        0.9172,
+        0.9944
+       ]
+      },
+      "auroc": {
+       "estimate": 0.4989,
+       "interval": [
+        0.3776,
+        0.6201
+       ]
+      },
+      "auroc_between_batch_artifact": {
+       "estimate": 0.4552,
+       "interval": [
+        0.3261,
+        0.5783
+       ]
+      }
+     },
+     "random_grouping": {
+      "artifact_refuted": {
+       "estimate": 0.0083,
+       "interval": [
+        0.0,
+        0.0278
+       ]
+      },
+      "between_batch_artifact_refuted": {
+       "estimate": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      },
+      "true_kept": {
+       "estimate": 0.9518,
+       "interval": [
+        0.9,
+        0.9937
+       ]
+      },
+      "auroc": {
+       "estimate": 0.4819,
+       "interval": [
+        0.3716,
+        0.5974
+       ]
+      },
+      "auroc_between_batch_artifact": {
+       "estimate": 0.3615,
+       "interval": [
+        0.2257,
+        0.5064
+       ]
+      }
+     }
+    },
+    "from_key": {
+     "all_groupings": {
+      "artifact_refuted": {
+       "estimate": 0.6167,
+       "interval": [
+        0.4766,
+        0.7519
+       ]
+      },
+      "between_batch_artifact_refuted": {
+       "estimate": 0.9892,
+       "interval": [
+        0.9655,
+        1.0
+       ]
+      },
+      "true_kept": {
+       "estimate": 0.9759,
+       "interval": [
+        0.9383,
+        1.0
+       ]
+      },
+      "auroc": {
+       "estimate": 0.9575,
+       "interval": [
+        0.9244,
+        0.9838
+       ]
+      },
+      "auroc_between_batch_artifact": {
+       "estimate": 0.9988,
+       "interval": [
+        0.9954,
+        1.0
+       ]
+      }
+     },
+     "decoy_grouping": {
+      "artifact_refuted": {
+       "estimate": 0.0083,
+       "interval": [
+        0.0,
+        0.0278
+       ]
+      },
+      "between_batch_artifact_refuted": {
+       "estimate": 0.0215,
+       "interval": [
+        0.0,
+        0.069
+       ]
+      },
+      "true_kept": {
+       "estimate": 0.9639,
+       "interval": [
+        0.9036,
+        1.0
+       ]
+      },
+      "auroc": {
+       "estimate": 0.4855,
+       "interval": [
+        0.3583,
+        0.6131
+       ]
+      },
+      "auroc_between_batch_artifact": {
+       "estimate": 0.4593,
+       "interval": [
+        0.3123,
+        0.5958
+       ]
+      }
+     },
+     "random_grouping": {
+      "artifact_refuted": {
+       "estimate": 0.0083,
+       "interval": [
+        0.0,
+        0.0278
+       ]
+      },
+      "between_batch_artifact_refuted": {
+       "estimate": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      },
+      "true_kept": {
+       "estimate": 0.9217,
+       "interval": [
+        0.8322,
+        0.988
+       ]
+      },
+      "auroc": {
+       "estimate": 0.4866,
+       "interval": [
+        0.3666,
+        0.6089
+       ]
+      },
+      "auroc_between_batch_artifact": {
+       "estimate": 0.3877,
+       "interval": [
+        0.2358,
+        0.5526
+       ]
+      }
+     }
+    },
+    "text_minus_key": {
+     "all_groupings": {
+      "artifact_refuted": {
+       "estimate": -0.0333,
+       "interval": [
+        -0.113,
+        0.0417
+       ]
+      },
+      "between_batch_artifact_refuted": {
+       "estimate": -0.0323,
+       "interval": [
+        -0.069,
+        0.0
+       ]
+      },
+      "true_kept": {
+       "estimate": -0.006,
+       "interval": [
+        -0.02,
+        0.0
+       ]
+      },
+      "auroc": {
+       "estimate": -0.0235,
+       "interval": [
+        -0.0446,
+        -0.0071
+       ]
+      },
+      "auroc_between_batch_artifact": {
+       "estimate": -0.032,
+       "interval": [
+        -0.0679,
+        -0.0004
+       ]
+      }
+     },
+     "decoy_grouping": {
+      "artifact_refuted": {
+       "estimate": 0.0167,
+       "interval": [
+        0.0,
+        0.0455
+       ]
+      },
+      "between_batch_artifact_refuted": {
+       "estimate": -0.0108,
+       "interval": [
+        -0.0619,
+        0.0309
+       ]
+      },
+      "true_kept": {
+       "estimate": 0.0,
+       "interval": [
+        -0.0643,
+        0.0714
+       ]
+      },
+      "auroc": {
+       "estimate": 0.0134,
+       "interval": [
+        -0.0473,
+        0.0725
+       ]
+      },
+      "auroc_between_batch_artifact": {
+       "estimate": -0.0041,
+       "interval": [
+        -0.0586,
+        0.0561
+       ]
+      }
+     },
+     "random_grouping": {
+      "artifact_refuted": {
+       "estimate": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      },
+      "between_batch_artifact_refuted": {
+       "estimate": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      },
+      "true_kept": {
+       "estimate": 0.0301,
+       "interval": [
+        -0.0065,
+        0.0779
+       ]
+      },
+      "auroc": {
+       "estimate": -0.0048,
+       "interval": [
+        -0.0599,
+        0.0513
+       ]
+      },
+      "auroc_between_batch_artifact": {
+       "estimate": -0.0262,
+       "interval": [
+        -0.0769,
+        0.0205
+       ]
+      }
+     }
+    }
+   }
+  },
+  "true_effects_vary_strongly": {
+   "worlds": 40,
+   "findings": 475,
+   "status_from_text": {
+    "true": {
+     "evaluated": 384,
+     "model_step_failed": 1
+    },
+    "artifact": {
+     "evaluated": 89,
+     "model_step_failed": 1
+    }
+   },
+   "rule": {
+    "from_text": {
+     "all_groupings": {
+      "artifact_refuted": {
+       "estimate": 0.4667,
+       "interval": [
+        0.3182,
+        0.6083
+       ]
+      },
+      "true_kept": {
+       "estimate": 0.3403,
+       "interval": [
+        0.2561,
+        0.4255
+       ]
+      },
+      "auroc": {
+       "estimate": 0.3475,
+       "interval": [
+        0.2605,
+        0.4341
+       ]
+      }
+     }
+    },
+    "from_key": {
+     "all_groupings": {
+      "artifact_refuted": {
+       "estimate": 0.5,
+       "interval": [
+        0.3516,
+        0.6429
+       ]
+      },
+      "true_kept": {
+       "estimate": 0.2649,
+       "interval": [
+        0.1731,
+        0.3606
+       ]
+      },
+      "auroc": {
+       "estimate": 0.3063,
+       "interval": [
+        0.217,
+        0.3999
+       ]
+      }
+     }
+    },
+    "text_minus_key": {
+     "all_groupings": {
+      "artifact_refuted": {
+       "estimate": -0.0333,
+       "interval": [
+        -0.0864,
+        0.0115
+       ]
+      },
+      "true_kept": {
+       "estimate": 0.0753,
+       "interval": [
+        0.0259,
+        0.1266
+       ]
+      },
+      "auroc": {
+       "estimate": 0.0413,
+       "interval": [
+        0.0133,
+        0.0686
+       ]
+      }
+     }
+    }
+   },
+   "rule_or_within_level": {
+    "from_text": {
+     "all_groupings": {
+      "artifact_refuted": {
+       "estimate": 0.4778,
+       "interval": [
+        0.3333,
+        0.6176
+       ]
+      },
+      "true_kept": {
+       "estimate": 0.3403,
+       "interval": [
+        0.2561,
+        0.4255
+       ]
+      },
+      "auroc": {
+       "estimate": 0.3617,
+       "interval": [
+        0.2755,
+        0.4462
+       ]
+      }
+     }
+    },
+    "from_key": {
+     "all_groupings": {
+      "artifact_refuted": {
+       "estimate": 0.5111,
+       "interval": [
+        0.3649,
+        0.6531
+       ]
+      },
+      "true_kept": {
+       "estimate": 0.2649,
+       "interval": [
+        0.1731,
+        0.3606
+       ]
+      },
+      "auroc": {
+       "estimate": 0.3169,
+       "interval": [
+        0.2285,
+        0.409
+       ]
+      }
+     }
+    },
+    "text_minus_key": {
+     "all_groupings": {
+      "artifact_refuted": {
+       "estimate": -0.0333,
+       "interval": [
+        -0.0864,
+        0.0115
+       ]
+      },
+      "true_kept": {
+       "estimate": 0.0753,
+       "interval": [
+        0.0259,
+        0.1266
+       ]
+      },
+      "auroc": {
+       "estimate": 0.0448,
+       "interval": [
+        0.0162,
+        0.0733
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ "extra_columns": {
+  "claims": 328,
+  "claims_naming_an_extra_column": 0,
+  "effects_using_an_extra_column": 0,
+  "rule_batch_alone_with_extra_columns_minus_base": {
+   "artifact_refuted": {
+    "estimate": 0.0076,
+    "interval": [
+     -0.0161,
+     0.0342
+    ]
+   },
+   "true_kept": {
+    "estimate": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   }
+  }
+ }
+}

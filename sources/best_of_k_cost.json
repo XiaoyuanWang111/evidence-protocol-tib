@@ -1,0 +1,70 @@
+{
+ "arms": {
+  "baseline": {
+   "mean_over_all_runs": {
+    "calls_agent": 32.729166666666664,
+    "calls_referee": 0.0,
+    "calls_total": 32.729166666666664,
+    "output_tokens": 19637.541666666668,
+    "prompt_tokens": 1745171.6041666667
+   },
+   "mean_over_completed_runs": {
+    "calls_agent": 33.46590909090909,
+    "calls_referee": 0.0,
+    "calls_total": 33.46590909090909,
+    "output_tokens": 19858.636363636364,
+    "prompt_tokens": 1769185.2840909092
+   },
+   "run_status": {
+    "completed": 88,
+    "failed": 5,
+    "timed_out": 3
+   },
+   "runs": 96
+  },
+  "review_phases": {
+   "mean_over_all_runs": {
+    "calls_agent": 65.85416666666667,
+    "calls_referee": 55.979166666666664,
+    "calls_total": 121.83333333333333,
+    "output_tokens": 104030.19791666667,
+    "prompt_tokens": 5204135.53125
+   },
+   "mean_over_completed_runs": {
+    "calls_agent": 71.96385542168674,
+    "calls_referee": 64.74698795180723,
+    "calls_total": 136.710843373494,
+    "output_tokens": 116875.3734939759,
+    "prompt_tokens": 5770620.072289157
+   },
+   "run_status": {
+    "completed": 83,
+    "failed": 7,
+    "timed_out": 6
+   },
+   "runs": 96
+  },
+  "self_review": {
+   "mean_over_all_runs": {
+    "calls_agent": 52.583333333333336,
+    "calls_referee": 0.0,
+    "calls_total": 52.583333333333336,
+    "output_tokens": 38860.354166666664,
+    "prompt_tokens": 2938955.2291666665
+   },
+   "mean_over_completed_runs": {
+    "calls_agent": 54.1,
+    "calls_referee": 0.0,
+    "calls_total": 54.1,
+    "output_tokens": 40007.677777777775,
+    "prompt_tokens": 3021228.3777777776
+   },
+   "run_status": {
+    "completed": 90,
+    "failed": 3,
+    "timed_out": 3
+   },
+   "runs": 96
+  }
+ }
+}

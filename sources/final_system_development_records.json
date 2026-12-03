@@ -1,0 +1,202 @@
+{
+ "arm": "final",
+ "seed": "s0",
+ "rows": [
+  {
+   "task": "Astronomy_01_radio_burst_drift",
+   "root_exists": true,
+   "status": "completed",
+   "report": {
+    "identical": true,
+    "sections": 5,
+    "expected": 0,
+    "present": 0,
+    "expected_citing_kit": 0,
+    "present_citing_kit": 0,
+    "no_line": 5,
+    "present_equal_expected": true
+   },
+   "kit_copy": {
+    "exists": true,
+    "equal": true
+   },
+   "events": {
+    "records_lines_written": 2,
+    "final_asserted": 2,
+    "source": "root"
+   },
+   "check": {
+    "receipt": true,
+    "checks": 4,
+    "records_checks": 0,
+    "continued": 0,
+    "records_first_continued": 0,
+    "outcomes": {}
+   }
+  },
+  {
+   "task": "Chemistry_01_bond_enthalpy_domain",
+   "root_exists": true,
+   "status": "completed",
+   "report": {
+    "identical": true,
+    "sections": 5,
+    "expected": 4,
+    "present": 4,
+    "expected_citing_kit": 3,
+    "present_citing_kit": 3,
+    "no_line": 1,
+    "present_equal_expected": true
+   },
+   "kit_copy": {
+    "exists": true,
+    "equal": true
+   },
+   "events": {
+    "records_lines_written": 5,
+    "final_asserted": 5,
+    "source": "root"
+   },
+   "check": {
+    "receipt": true,
+    "checks": 6,
+    "records_checks": 2,
+    "continued": 2,
+    "records_first_continued": 1,
+    "outcomes": {
+     "selfreview:fixed_after_continuation": 1
+    }
+   }
+  },
+  {
+   "task": "EarthScience_01_glacial_fluvial_erosion",
+   "root_exists": true,
+   "status": "completed",
+   "report": {
+    "identical": true,
+    "sections": 5,
+    "expected": 3,
+    "present": 3,
+    "expected_citing_kit": 3,
+    "present_citing_kit": 3,
+    "no_line": 2,
+    "present_equal_expected": true
+   },
+   "kit_copy": {
+    "exists": true,
+    "equal": true
+   },
+   "events": {
+    "records_lines_written": 5,
+    "final_asserted": 5,
+    "source": "root"
+   },
+   "check": {
+    "receipt": true,
+    "checks": 4,
+    "records_checks": 0,
+    "continued": 0,
+    "records_first_continued": 0,
+    "outcomes": {}
+   }
+  },
+  {
+   "task": "Energy_01_photocatalytic_tradeoffs",
+   "root_exists": true,
+   "status": "completed",
+   "report": {
+    "identical": true,
+    "sections": 5,
+    "expected": 4,
+    "present": 4,
+    "expected_citing_kit": 0,
+    "present_citing_kit": 0,
+    "no_line": 1,
+    "present_equal_expected": true
+   },
+   "kit_copy": {
+    "exists": true,
+    "equal": true
+   },
+   "events": {
+    "records_lines_written": 5,
+    "final_asserted": 5,
+    "source": "root"
+   },
+   "check": {
+    "receipt": true,
+    "checks": 4,
+    "records_checks": 0,
+    "continued": 0,
+    "records_first_continued": 0,
+    "outcomes": {}
+   }
+  },
+  {
+   "task": "Information_02_network_path_boundaries",
+   "root_exists": true,
+   "status": "completed",
+   "report": {
+    "identical": true,
+    "sections": 5,
+    "expected": 5,
+    "present": 5,
+    "expected_citing_kit": 3,
+    "present_citing_kit": 3,
+    "no_line": 0,
+    "present_equal_expected": true
+   },
+   "kit_copy": {
+    "exists": true,
+    "equal": true
+   },
+   "events": {
+    "records_lines_written": 6,
+    "final_asserted": 6,
+    "source": "root"
+   },
+   "check": {
+    "receipt": true,
+    "checks": 4,
+    "records_checks": 0,
+    "continued": 0,
+    "records_first_continued": 0,
+    "outcomes": {}
+   }
+  },
+  {
+   "task": "Life_03_nutrient_response_kinetics",
+   "root_exists": false
+  },
+  {
+   "task": "Math_01_governing_equation_discovery",
+   "root_exists": false
+  },
+  {
+   "task": "Physics_01_dynamic_nuclear_polarization_echoes",
+   "root_exists": false
+  }
+ ],
+ "totals": {
+  "runs_read": 5,
+  "identical": 5,
+  "kit_copy_equal": 5,
+  "completed": 5,
+  "sections": 25,
+  "expected": 16,
+  "present": 16,
+  "expected_citing_kit": 9,
+  "runs_with_a_line": 4,
+  "runs_with_written_event": 5,
+  "checks": 22,
+  "records_checks": 2,
+  "runs_with_records_violation": 1,
+  "phases_continued": 2,
+  "records_first_continued": 1
+ },
+ "predictions": {
+  "read": true,
+  "reports_carry_tool_lines": true,
+  "runs_completed": true
+ }
+}

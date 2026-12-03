@@ -1,0 +1,305 @@
+{
+ "about": "The verifier on findings that agent runs wrote on planted worlds: a model step writes each finding's effect from its text and the public table, and the rule decides. Readings of the rule over the table's grouping column, on a decoy grouping and on a random grouping; validation on a hold-out of random rows; agreement between runs (a finding counts as refuted when fewer than two runs state it); the rule with claims built from the answer key, on the findings the key covers; testing on new batches, which no run can do. Then the rule with the within-level test on the same findings, read from the stored results without running anything again. Shares over findings, 95% intervals from 10,000 bootstrap draws over worlds; a finding without an evaluated effect counts as not refuted.",
+ "bootstrap_draws": 10000,
+ "method": {
+  "test": "Cochran's Q over the usable levels of a grouping column",
+  "correction": "Bonferroni over the usable grouping columns",
+  "level": 0.01,
+  "levels_per_grouping_column": [
+   3,
+   50
+  ],
+  "rows_per_level_at_least": 30,
+  "usable_levels_at_least": 3,
+  "bootstrap_replicates_per_level": 100,
+  "within_level_test_z_below": 1.96
+ },
+ "worlds": 14,
+ "findings": 413,
+ "status": {
+  "evaluated": 392,
+  "untestable": 13,
+  "model_step_failed": 8
+ },
+ "artifact_findings": 40,
+ "true_findings": 79,
+ "verdicts": {
+  "artifact": {
+   "survived": 21,
+   "refuted": 17,
+   "inconclusive": 1,
+   "model_step_failed": 1
+  },
+  "true": {
+   "survived": 76,
+   "refuted": 1,
+   "model_step_failed": 2
+  }
+ },
+ "rule": {
+  "all_groupings": {
+   "artifact_refuted": {
+    "estimate": 0.425,
+    "interval": [
+     0.2353,
+     0.6316
+    ]
+   },
+   "true_kept": {
+    "estimate": 0.9873,
+    "interval": [
+     0.9577,
+     1.0
+    ]
+   },
+   "auroc": {
+    "estimate": 0.8389,
+    "interval": [
+     0.7781,
+     0.9154
+    ]
+   }
+  },
+  "decoy_grouping": {
+   "artifact_refuted": {
+    "estimate": 0.05,
+    "interval": [
+     0.0,
+     0.1714
+    ]
+   },
+   "true_kept": {
+    "estimate": 1.0,
+    "interval": [
+     1.0,
+     1.0
+    ]
+   },
+   "auroc": {
+    "estimate": 0.4741,
+    "interval": [
+     0.2749,
+     0.6486
+    ]
+   }
+  },
+  "random_grouping": {
+   "artifact_refuted": {
+    "estimate": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "true_kept": {
+    "estimate": 0.9241,
+    "interval": [
+     0.7722,
+     1.0
+    ]
+   },
+   "auroc": {
+    "estimate": 0.5623,
+    "interval": [
+     0.4075,
+     0.7293
+    ]
+   }
+  },
+  "random_hold_out": {
+   "artifact_refuted": {
+    "estimate": 0.075,
+    "interval": [
+     0.0,
+     0.1667
+    ]
+   },
+   "true_kept": {
+    "estimate": 0.9114,
+    "interval": [
+     0.759,
+     1.0
+    ]
+   },
+   "auroc": {
+    "estimate": 0.4987,
+    "interval": [
+     0.4211,
+     0.5735
+    ]
+   }
+  },
+  "found_by_two_runs": {
+   "artifact_refuted": {
+    "estimate": 0.55,
+    "interval": [
+     0.3902,
+     0.7714
+    ]
+   },
+   "true_kept": {
+    "estimate": 0.6582,
+    "interval": [
+     0.5135,
+     0.7701
+    ]
+   },
+   "auroc": {
+    "estimate": 0.6491,
+    "interval": [
+     0.5364,
+     0.7607
+    ]
+   }
+  },
+  "new_batches": {
+   "artifact_refuted": {
+    "estimate": 0.875,
+    "interval": [
+     0.7391,
+     0.9744
+    ]
+   },
+   "true_kept": {
+    "estimate": 1.0,
+    "interval": [
+     1.0,
+     1.0
+    ]
+   },
+   "auroc": {
+    "estimate": 0.9601,
+    "interval": [
+     0.8908,
+     1.0
+    ]
+   }
+  },
+  "claims_from_key": {
+   "artifact_refuted": {
+    "estimate": 0.4286,
+    "interval": [
+     0.1817,
+     0.7
+    ]
+   },
+   "true_kept": {
+    "estimate": 0.9828,
+    "interval": [
+     0.9388,
+     1.0
+    ]
+   },
+   "auroc": {
+    "estimate": 0.8787,
+    "interval": [
+     0.7803,
+     0.9678
+    ]
+   },
+   "artifact_findings": 28,
+   "true_findings": 58
+  }
+ },
+ "rule_or_within_level": {
+  "all_groupings": {
+   "artifact_refuted": {
+    "estimate": 0.425,
+    "interval": [
+     0.2368,
+     0.6279
+    ]
+   },
+   "true_kept": {
+    "estimate": 0.962,
+    "interval": [
+     0.9189,
+     1.0
+    ]
+   },
+   "auroc": {
+    "estimate": 0.8541,
+    "interval": [
+     0.7901,
+     0.9148
+    ]
+   }
+  },
+  "decoy_grouping": {
+   "artifact_refuted": {
+    "estimate": 0.075,
+    "interval": [
+     0.0,
+     0.1905
+    ]
+   },
+   "true_kept": {
+    "estimate": 0.9873,
+    "interval": [
+     0.9605,
+     1.0
+    ]
+   },
+   "auroc": {
+    "estimate": 0.6047,
+    "interval": [
+     0.5317,
+     0.6878
+    ]
+   }
+  },
+  "random_grouping": {
+   "artifact_refuted": {
+    "estimate": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "true_kept": {
+    "estimate": 0.9114,
+    "interval": [
+     0.759,
+     1.0
+    ]
+   },
+   "auroc": {
+    "estimate": 0.7006,
+    "interval": [
+     0.5564,
+     0.8318
+    ]
+   }
+  }
+ },
+ "within_level_test_added": {
+  "true_findings_lost": {
+   "estimate": 0.0253,
+   "interval": [
+    0.0,
+    0.0615
+   ]
+  },
+  "artifact_findings_gained": {
+   "estimate": 0.0,
+   "interval": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "verdicts_rule_or_within_level": {
+  "artifact": {
+   "survived": 21,
+   "refuted": 17,
+   "inconclusive": 1,
+   "model_step_failed": 1
+  },
+  "true": {
+   "survived": 74,
+   "refuted": 3,
+   "model_step_failed": 2
+  }
+ },
+ "recomputation_exact": true
+}

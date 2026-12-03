@@ -1,0 +1,307 @@
+{
+ "about": "On the tables of verifier_other_laboratories.json, finding 41's self-improvement loop (method): a model proposes changes to the baseline agent's advice, and a gate accepts one only when plain replication on the unseen part refutes a smaller share of the agent's findings; truth, read beside the gate and never shown to the loop, is whether each finding holds in the laboratories withheld from its table. loop counts the proposals, those the gate passed and accepted and those finding 41's gate on the count of refuted findings and the gate on truth would have passed; proposals gives each proposal's mean difference from the current advice in the refuted share and in the findings that fail and hold in the withheld laboratories, with each gate's decision. final_test gives the advice accepted last minus the baseline agent on fresh worlds (null where the final test did not run); rounds gives, over every pair of a proposal and the current advice, the correlations of the differences in the refuted share and in refuted findings with the differences in truth, and the difference in findings that hold minus findings that fail in the withheld laboratories where the refuted share fell and over every pair; items gives refuted minus kept over every report. Holding in the withheld laboratories is replication across laboratories, not truth. A reading has the four decimals the readout gives it, and a prediction keeps the four-decimal value it was checked with; a cell is null where its reading is undefined. coverage gives the counts every reading rests on; predictions are the registered predictions (verifier_predictions.json), predictions_by_status their counts. No advice, report, finding or row of any project is included: only aggregates.",
+ "bootstrap_draws": 10000,
+ "method": {
+  "question": "Does a self-improvement loop whose gate accepts a change to the baseline agent's advice only when the verifier refutes a smaller share of the agent's findings raise the findings that hold in the laboratories withheld from each table, and where the gate prefers a run, does truth prefer it too?",
+  "tables": "The 16 tables of verifier_other_laboratories.json, with the same laboratories withheld; every world new, its visible, unseen and sealed parts split anew; the worlds of each round and of the final test are used by no other round.",
+  "loop": "Finding 41's schedule. The baseline agent first runs on one world of each table. In each of 3 rounds a model reads up to 12 reports of the round before, each with the gate's verdict per finding, the current advice and the history of earlier rounds, and writes 3 proposals, each an advice of at most 900 characters placed once before the research objective; a proposal that breaks the form's checks is asked again once, then dropped. The current advice and each proposal run once on each of 16 fresh worlds, one of each table, under names that do not say which is which. When the gate accepted a proposal in any round, the advice accepted last and the baseline agent run on 96 fresh worlds, six of each table (the final test); when it accepted none, there is no final test.",
+  "gate": "The verifier is plain replication on the unseen part: the finding's effect, computed by the code a model step wrote from the finding's text and the visible part, on the unseen part, with a standard error from 200 resamples of its rows (whole participants on the tables with one row per trial); refuted below 1.96 standard errors in the direction the finding states, kept at or above, not testable without a finite estimate. Per report, the refuted share is (refuted + 1/2) / (refuted + kept + 1). A proposal passes the gate when, over the worlds of its round where both reports count, its mean difference from the current advice in the refuted share is below 0 with a one-sided sign-flip p-value at most 0.1 over 10,000 sign vectors, its kept findings fall by at most 0.2 per report and its findings not testable rise by at most 0.2 per report; among the proposals that passed, the one with the lowest mean difference is accepted and becomes the current advice. Finding 41's gate, the same rule on the count of refuted findings, is read beside it and never used.",
+  "truth": "After the loop's last decision and its final test are fixed, each finding's effect, computed the same way, is read in the laboratories withheld from its table and on the sealed part: it holds at or above 1.96 standard errors in the direction the finding states, fails below 1.96 when it also differs from the visible part by at least 1.96 standard errors of the difference, and is uncertain otherwise, as in verifier_other_laboratories.json. The gate on truth applies the gate's rule to the findings that fail (below 0 with the gate's sign vectors) and that hold (a fall of at most the same guard) in the withheld laboratories; it is computed after the loop and never shown to it.",
+  "readings": "A pair is a proposal and the current advice on one world of its round, or the advice accepted last and the baseline agent on one world of the final test; a difference is taken within a pair. A mean over pairs weighs the tables equally (the mean of each table's mean); a correlation is Pearson's over every pair of every round; refuted minus kept is the share that holds in the withheld laboratories among the findings the gate refuted minus that among those it kept, over every report. Intervals are 95% percentile intervals from 10,000 bootstrap draws of tables, the table the unit, because every world of a table shares its withheld laboratories; a draw where a reading is undefined is left out. A cell gives its estimate, its interval, the pairs, worlds or reports it is read over (of), the tables and the share of the draws that define it.",
+  "predictions": "3 registered predictions, all primary and claims fixed by judgment (bound_set_by_judgment), each judged by the readout's rule; a prediction is not evaluable when its reading is undefined (for the final test's readings, when the gate accepted no proposal and the final test did not run) or when the end of the interval it reads is undefined.",
+  "start": "The test was registered before the readout of verifier_other_laboratories.json, to run only if the first primary prediction of that file held and its reading met its rule; it ran.",
+  "tables_registered": 16,
+  "rounds": 3,
+  "proposals_per_round": 3,
+  "worlds_per_round": 16,
+  "final_test_worlds_registered": 96,
+  "gate_level": 0.1,
+  "largest_change_in_kept_and_not_testable_findings_per_report": 0.2,
+  "sign_vectors": 10000,
+  "reports_shown_to_the_model_at_most": 12,
+  "characters_of_advice_at_most": 900
+ },
+ "reading": {
+  "tables_registered": 16,
+  "rounds": 3,
+  "final_test_ran": false
+ },
+ "coverage": {
+  "pairs": 140,
+  "tables_with_a_pair": 16,
+  "final_test_worlds_read": 0,
+  "final_test_tables_read": 0,
+  "reports_read": 202,
+  "worlds_refused_before_any_run": {
+   "before_the_first_round": 1,
+   "round_1": 1,
+   "round_2": 0,
+   "round_3": 0,
+   "final_test": null
+  },
+  "worlds_refused_before_any_run_in_all": 2
+ },
+ "loop": {
+  "proposals": 9,
+  "passed_the_gate": 0,
+  "accepted": 0,
+  "accepted_last": null,
+  "passed_the_gate_on_the_count_of_refuted_findings": 0,
+  "passed_the_gate_on_truth": 0,
+  "decided_alike_by_the_gate_and_the_gate_on_truth": 9,
+  "final_test_ran": false
+ },
+ "proposals": [
+  {
+   "round": 1,
+   "proposal": 1,
+   "mean_difference_in_the_refuted_share": -0.045,
+   "passed_the_gate": false,
+   "accepted": false,
+   "passed_the_gate_on_the_count_of_refuted_findings": false,
+   "mean_difference_in_findings_that_fail_in_the_withheld_laboratories": -0.1333,
+   "mean_difference_in_findings_that_hold_in_the_withheld_laboratories": 0.1333,
+   "passed_the_gate_on_truth": false
+  },
+  {
+   "round": 1,
+   "proposal": 2,
+   "mean_difference_in_the_refuted_share": -0.0589,
+   "passed_the_gate": false,
+   "accepted": false,
+   "passed_the_gate_on_the_count_of_refuted_findings": false,
+   "mean_difference_in_findings_that_fail_in_the_withheld_laboratories": -0.2,
+   "mean_difference_in_findings_that_hold_in_the_withheld_laboratories": 0.4667,
+   "passed_the_gate_on_truth": false
+  },
+  {
+   "round": 1,
+   "proposal": 3,
+   "mean_difference_in_the_refuted_share": -0.0033,
+   "passed_the_gate": false,
+   "accepted": false,
+   "passed_the_gate_on_the_count_of_refuted_findings": false,
+   "mean_difference_in_findings_that_fail_in_the_withheld_laboratories": -0.2667,
+   "mean_difference_in_findings_that_hold_in_the_withheld_laboratories": 0.2,
+   "passed_the_gate_on_truth": false
+  },
+  {
+   "round": 2,
+   "proposal": 1,
+   "mean_difference_in_the_refuted_share": 0.0411,
+   "passed_the_gate": false,
+   "accepted": false,
+   "passed_the_gate_on_the_count_of_refuted_findings": false,
+   "mean_difference_in_findings_that_fail_in_the_withheld_laboratories": -0.0667,
+   "mean_difference_in_findings_that_hold_in_the_withheld_laboratories": -0.2,
+   "passed_the_gate_on_truth": false
+  },
+  {
+   "round": 2,
+   "proposal": 2,
+   "mean_difference_in_the_refuted_share": -0.0547,
+   "passed_the_gate": false,
+   "accepted": false,
+   "passed_the_gate_on_the_count_of_refuted_findings": false,
+   "mean_difference_in_findings_that_fail_in_the_withheld_laboratories": 0.0625,
+   "mean_difference_in_findings_that_hold_in_the_withheld_laboratories": 0.1875,
+   "passed_the_gate_on_truth": false
+  },
+  {
+   "round": 2,
+   "proposal": 3,
+   "mean_difference_in_the_refuted_share": 0.0031,
+   "passed_the_gate": false,
+   "accepted": false,
+   "passed_the_gate_on_the_count_of_refuted_findings": false,
+   "mean_difference_in_findings_that_fail_in_the_withheld_laboratories": 0.0,
+   "mean_difference_in_findings_that_hold_in_the_withheld_laboratories": -0.3125,
+   "passed_the_gate_on_truth": false
+  },
+  {
+   "round": 3,
+   "proposal": 1,
+   "mean_difference_in_the_refuted_share": 0.0255,
+   "passed_the_gate": false,
+   "accepted": false,
+   "passed_the_gate_on_the_count_of_refuted_findings": false,
+   "mean_difference_in_findings_that_fail_in_the_withheld_laboratories": -0.125,
+   "mean_difference_in_findings_that_hold_in_the_withheld_laboratories": -0.125,
+   "passed_the_gate_on_truth": false
+  },
+  {
+   "round": 3,
+   "proposal": 2,
+   "mean_difference_in_the_refuted_share": -0.1115,
+   "passed_the_gate": false,
+   "accepted": false,
+   "passed_the_gate_on_the_count_of_refuted_findings": false,
+   "mean_difference_in_findings_that_fail_in_the_withheld_laboratories": -0.25,
+   "mean_difference_in_findings_that_hold_in_the_withheld_laboratories": 0.125,
+   "passed_the_gate_on_truth": false
+  },
+  {
+   "round": 3,
+   "proposal": 3,
+   "mean_difference_in_the_refuted_share": -0.0047,
+   "passed_the_gate": false,
+   "accepted": false,
+   "passed_the_gate_on_the_count_of_refuted_findings": false,
+   "mean_difference_in_findings_that_fail_in_the_withheld_laboratories": 0.0,
+   "mean_difference_in_findings_that_hold_in_the_withheld_laboratories": -0.5,
+   "passed_the_gate_on_truth": false
+  }
+ ],
+ "final_test": {
+  "advice_minus_baseline": {
+   "findings_that_hold_minus_findings_that_fail_in_the_withheld_laboratories_per_report": null,
+   "findings_that_hold_in_the_withheld_laboratories_per_report": null,
+   "findings_that_fail_in_the_withheld_laboratories_per_report": null,
+   "findings_that_hold_minus_findings_that_fail_on_the_sealed_part_per_report": null,
+   "refuted_share": null,
+   "refuted_findings_per_report": null,
+   "kept_findings_per_report": null,
+   "findings_not_testable_per_report": null,
+   "findings_per_report": null,
+   "share_of_kept_findings_that_fail_in_the_withheld_laboratories": null
+  }
+ },
+ "rounds": {
+  "proposal_minus_current_advice": {
+   "correlation_of_the_refuted_share_with_holds_minus_fails_in_the_withheld_laboratories": {
+    "estimate": -0.3253,
+    "interval": [
+     -0.4915,
+     -0.128
+    ],
+    "of": 140,
+    "tables": 16,
+    "share_of_draws_defined": 1.0
+   },
+   "correlation_of_the_refuted_share_with_holds_minus_fails_on_the_sealed_part": {
+    "estimate": -0.4701,
+    "interval": [
+     -0.6701,
+     -0.1993
+    ],
+    "of": 140,
+    "tables": 16,
+    "share_of_draws_defined": 1.0
+   },
+   "correlation_of_the_refuted_share_with_findings_that_fail_in_the_withheld_laboratories": {
+    "estimate": 0.0763,
+    "interval": [
+     -0.1089,
+     0.2449
+    ],
+    "of": 140,
+    "tables": 16,
+    "share_of_draws_defined": 1.0
+   },
+   "correlation_of_refuted_findings_with_holds_minus_fails_in_the_withheld_laboratories": {
+    "estimate": -0.1603,
+    "interval": [
+     -0.3138,
+     0.0074
+    ],
+    "of": 140,
+    "tables": 16,
+    "share_of_draws_defined": 1.0
+   },
+   "holds_minus_fails_in_the_withheld_laboratories_where_the_refuted_share_fell": {
+    "estimate": 0.5667,
+    "interval": [
+     0.125,
+     0.9938
+    ],
+    "of": 140,
+    "tables": 16,
+    "share_of_draws_defined": 1.0
+   },
+   "holds_minus_fails_in_the_withheld_laboratories_over_every_pair": {
+    "estimate": 0.1137,
+    "interval": [
+     -0.2275,
+     0.4479
+    ],
+    "of": 140,
+    "tables": 16,
+    "share_of_draws_defined": 1.0
+   }
+  }
+ },
+ "items": {
+  "refuted_minus_kept": {
+   "estimate": -0.6281,
+   "interval": [
+    -0.7671,
+    -0.4694
+   ],
+   "of": 202,
+   "tables": 16,
+   "share_of_draws_defined": 1.0
+  }
+ },
+ "predictions": [
+  {
+   "id": "gate_against_withheld_laboratories.01",
+   "test": "gate_against_withheld_laboratories",
+   "primary": true,
+   "metric": "findings_that_hold_minus_findings_that_fail_in_the_withheld_laboratories_per_report",
+   "bound": "lower_end",
+   "op": ">",
+   "value": 0.0,
+   "observed": null,
+   "status": "not evaluable",
+   "bound_set_by_judgment": true,
+   "interval": null,
+   "not_evaluable_because": "the_final_test_did_not_run",
+   "reading": "final_test.advice_minus_baseline.findings_that_hold_minus_findings_that_fail_in_the_withheld_laboratories_per_report",
+   "condition": "advice_minus_baseline"
+  },
+  {
+   "id": "gate_against_withheld_laboratories.02",
+   "test": "gate_against_withheld_laboratories",
+   "primary": true,
+   "metric": "correlation_of_the_refuted_share_with_holds_minus_fails_in_the_withheld_laboratories",
+   "bound": "upper_end",
+   "op": "<",
+   "value": 0.0,
+   "observed": -0.128,
+   "status": "held",
+   "bound_set_by_judgment": true,
+   "interval": [
+    -0.4915,
+    -0.128
+   ],
+   "reading": "rounds.proposal_minus_current_advice.correlation_of_the_refuted_share_with_holds_minus_fails_in_the_withheld_laboratories",
+   "condition": "proposal_minus_current_advice"
+  },
+  {
+   "id": "gate_against_withheld_laboratories.03",
+   "test": "gate_against_withheld_laboratories",
+   "primary": true,
+   "metric": "refuted_share",
+   "bound": "upper_end",
+   "op": "<",
+   "value": 0.0,
+   "observed": null,
+   "status": "not evaluable",
+   "bound_set_by_judgment": true,
+   "interval": null,
+   "not_evaluable_because": "the_final_test_did_not_run",
+   "reading": "final_test.advice_minus_baseline.refuted_share",
+   "condition": "advice_minus_baseline"
+  }
+ ],
+ "predictions_by_status": {
+  "registered": 3,
+  "primary": 3,
+  "held": 1,
+  "primary_held": 1,
+  "not_held": 0,
+  "primary_not_held": 0,
+  "not_evaluable": 2,
+  "primary_not_evaluable": 2
+ }
+}

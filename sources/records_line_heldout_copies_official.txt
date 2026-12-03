@@ -1,0 +1,17 @@
+records_line_heldout_copies_official | held-out protocol s1, s2, official judge | copies with a score 64 of 64 (marked novelty_failed: 0), originals with a score 64 of 64
+prediction 2 (drift check): the 11 runs without a records line, run score copy - original: mean +1.1818 (SE 1.0427), within +-2.5 -> HOLDS
+prediction 1: run score copy - original, mean over 64 runs +5.0656 (SE 0.7154; 50 up, 12 down), needs >= +1.5 -> HOLDS
+    (drift-corrected figure, not the registered reading here: +4.6899, SE 1.3114)
+prediction 3: hidden target copy - original, mean +0.0781 (SE 0.2488), within +-0.5 -> HOLDS
+--- report only
+   score    original  79.2172  copy  84.2828  diff  +5.0656 (SE 0.7154)
+   hidden   original   5.8203  copy   5.8984  diff  +0.0781 (SE 0.2488)
+   quality  original  63.6313  copy  68.6500  diff  +5.0188 (SE 0.6390)
+   penalty  original   0.0781  copy   0.0781  diff  +0.0000 (SE 0.1114)
+   yield    original   9.8438  copy   9.8125  diff  -0.0312 (SE 0.0544)
+   seed s1 (32 runs): official mean run score original 78.6063, copy 84.4156, diff +5.8094 (SE 0.9944)
+   seed s2 (32 runs): official mean run score original 79.8281, copy 84.1500, diff +4.3219 (SE 1.0274)
+   runs with a penalty: copies 1, originals 1
+   runs with at least one records line (53): run score diff +5.8717 (SE 0.7954)
+   level 1 on the two best findings (original -> copy): 4.1 15 -> 82, 4.2 8 -> 47 (of 128 findings)
+   findings without an evkit.py citation (converter's records): 178, of which 4.1 went from 0 to above 0: 0

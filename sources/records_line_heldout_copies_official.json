@@ -1,0 +1,27 @@
+{
+ "n": 64,
+ "run_score_change_mean": 5.065625000000001,
+ "run_score_change_se": 0.7153719574112455,
+ "run_score_change_drift_corrected": 4.689879931389366,
+ "no_line_runs": 11,
+ "no_line_run_score_change_mean": 1.1818181818181819,
+ "hidden_target_change_mean": 0.078125,
+ "diff": {
+  "score": 5.065625000000001,
+  "hidden": 0.078125,
+  "quality": 5.018750000000001,
+  "penalty": 0.0,
+  "yield": -0.03125
+ },
+ "counts": {
+  "copy": {
+   "4.1": 82,
+   "4.2": 47
+  },
+  "original": {
+   "4.1": 15,
+   "4.2": 8
+  }
+ },
+ "uncited_findings_gaining_separated_validation": 0
+}

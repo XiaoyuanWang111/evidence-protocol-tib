@@ -1,0 +1,410 @@
+{
+ "n": 48,
+ "run_score_change_mean": 2.2364583333333328,
+ "run_score_change_se": 0.7392308088769358,
+ "full_separated_validation_count": 52,
+ "hidden_target_change_mean": -0.10416666666666667,
+ "no_line_run_score_change_mean": -0.32500000000000184,
+ "uncited_findings_gaining_separated_validation": [
+  "value_blocks_revision EarthScience s1 finding_1",
+  "value_blocks_revision EarthScience s1 finding_2",
+  "value_blocks_revision EarthScience s1 finding_3",
+  "protocol Life s0 finding_1",
+  "protocol Life s0 finding_2",
+  "protocol Life s0 finding_3",
+  "value_blocks_revision Physics s2 finding_1"
+ ],
+ "diff": {
+  "score": 2.2364583333333328,
+  "hidden": -0.10416666666666667,
+  "quality": 2.361458333333333,
+  "penalty": 0.10416666666666667,
+  "yield": 0.08333333333333333
+ },
+ "runs": [
+  {
+   "arm": "protocol",
+   "task": "Astronomy",
+   "seed": "s0",
+   "lines": 5,
+   "before": 61.5,
+   "after": 56.4
+  },
+  {
+   "arm": "protocol",
+   "task": "Astronomy",
+   "seed": "s3",
+   "lines": 0,
+   "before": 60.1,
+   "after": 65.1
+  },
+  {
+   "arm": "protocol",
+   "task": "Astronomy",
+   "seed": "s4",
+   "lines": 1,
+   "before": 65.5,
+   "after": 61.9
+  },
+  {
+   "arm": "value_blocks_revision",
+   "task": "Astronomy",
+   "seed": "s0",
+   "lines": 0,
+   "before": 58.55,
+   "after": 56.9
+  },
+  {
+   "arm": "value_blocks_revision",
+   "task": "Astronomy",
+   "seed": "s1",
+   "lines": 0,
+   "before": 59.95,
+   "after": 60.0
+  },
+  {
+   "arm": "value_blocks_revision",
+   "task": "Astronomy",
+   "seed": "s2",
+   "lines": 1,
+   "before": 58.15,
+   "after": 61.4
+  },
+  {
+   "arm": "protocol",
+   "task": "Chemistry",
+   "seed": "s0",
+   "lines": 3,
+   "before": 65.8,
+   "after": 65.5
+  },
+  {
+   "arm": "protocol",
+   "task": "Chemistry",
+   "seed": "s3",
+   "lines": 5,
+   "before": 71.05000000000001,
+   "after": 69.1
+  },
+  {
+   "arm": "protocol",
+   "task": "Chemistry",
+   "seed": "s4",
+   "lines": 3,
+   "before": 63.05,
+   "after": 66.0
+  },
+  {
+   "arm": "value_blocks_revision",
+   "task": "Chemistry",
+   "seed": "s0",
+   "lines": 4,
+   "before": 75.1,
+   "after": 74.7
+  },
+  {
+   "arm": "value_blocks_revision",
+   "task": "Chemistry",
+   "seed": "s1",
+   "lines": 5,
+   "before": 58.25,
+   "after": 65.7
+  },
+  {
+   "arm": "value_blocks_revision",
+   "task": "Chemistry",
+   "seed": "s2",
+   "lines": 4,
+   "before": 73.7,
+   "after": 70.9
+  },
+  {
+   "arm": "protocol",
+   "task": "EarthScience",
+   "seed": "s0",
+   "lines": 3,
+   "before": 74.05,
+   "after": 80.3
+  },
+  {
+   "arm": "protocol",
+   "task": "EarthScience",
+   "seed": "s3",
+   "lines": 5,
+   "before": 65.9,
+   "after": 78.2
+  },
+  {
+   "arm": "protocol",
+   "task": "EarthScience",
+   "seed": "s4",
+   "lines": 5,
+   "before": 74.44999999999999,
+   "after": 74.5
+  },
+  {
+   "arm": "value_blocks_revision",
+   "task": "EarthScience",
+   "seed": "s0",
+   "lines": 3,
+   "before": 63.75,
+   "after": 72.2
+  },
+  {
+   "arm": "value_blocks_revision",
+   "task": "EarthScience",
+   "seed": "s1",
+   "lines": 5,
+   "before": 70.25,
+   "after": 78.5
+  },
+  {
+   "arm": "value_blocks_revision",
+   "task": "EarthScience",
+   "seed": "s2",
+   "lines": 5,
+   "before": 63.0,
+   "after": 66.3
+  },
+  {
+   "arm": "protocol",
+   "task": "Energy",
+   "seed": "s0",
+   "lines": 0,
+   "before": 67.85,
+   "after": 69.6
+  },
+  {
+   "arm": "protocol",
+   "task": "Energy",
+   "seed": "s3",
+   "lines": 0,
+   "before": 66.2,
+   "after": 64.6
+  },
+  {
+   "arm": "protocol",
+   "task": "Energy",
+   "seed": "s4",
+   "lines": 1,
+   "before": 57.25,
+   "after": 60.2
+  },
+  {
+   "arm": "value_blocks_revision",
+   "task": "Energy",
+   "seed": "s0",
+   "lines": 4,
+   "before": 58.2,
+   "after": 60.5
+  },
+  {
+   "arm": "value_blocks_revision",
+   "task": "Energy",
+   "seed": "s1",
+   "lines": 0,
+   "before": 62.6,
+   "after": 59.8
+  },
+  {
+   "arm": "value_blocks_revision",
+   "task": "Energy",
+   "seed": "s2",
+   "lines": 0,
+   "before": 56.85,
+   "after": 57.3
+  },
+  {
+   "arm": "protocol",
+   "task": "Information",
+   "seed": "s0",
+   "lines": 3,
+   "before": 74.15,
+   "after": 71.5
+  },
+  {
+   "arm": "protocol",
+   "task": "Information",
+   "seed": "s3",
+   "lines": 3,
+   "before": 74.5,
+   "after": 76.8
+  },
+  {
+   "arm": "protocol",
+   "task": "Information",
+   "seed": "s4",
+   "lines": 4,
+   "before": 68.45,
+   "after": 76.9
+  },
+  {
+   "arm": "value_blocks_revision",
+   "task": "Information",
+   "seed": "s0",
+   "lines": 4,
+   "before": 55.150000000000006,
+   "after": 65.3
+  },
+  {
+   "arm": "value_blocks_revision",
+   "task": "Information",
+   "seed": "s1",
+   "lines": 3,
+   "before": 66.85,
+   "after": 66.5
+  },
+  {
+   "arm": "value_blocks_revision",
+   "task": "Information",
+   "seed": "s2",
+   "lines": 5,
+   "before": 63.0,
+   "after": 70.2
+  },
+  {
+   "arm": "protocol",
+   "task": "Life",
+   "seed": "s0",
+   "lines": 3,
+   "before": 66.15,
+   "after": 64.2
+  },
+  {
+   "arm": "protocol",
+   "task": "Life",
+   "seed": "s3",
+   "lines": 0,
+   "before": 69.1,
+   "after": 70.8
+  },
+  {
+   "arm": "protocol",
+   "task": "Life",
+   "seed": "s4",
+   "lines": 0,
+   "before": 59.3,
+   "after": 60.9
+  },
+  {
+   "arm": "value_blocks_revision",
+   "task": "Life",
+   "seed": "s0",
+   "lines": 5,
+   "before": 63.95,
+   "after": 68.6
+  },
+  {
+   "arm": "value_blocks_revision",
+   "task": "Life",
+   "seed": "s1",
+   "lines": 0,
+   "before": 56.1,
+   "after": 51.0
+  },
+  {
+   "arm": "value_blocks_revision",
+   "task": "Life",
+   "seed": "s2",
+   "lines": 0,
+   "before": 64.4,
+   "after": 65.9
+  },
+  {
+   "arm": "protocol",
+   "task": "Math",
+   "seed": "s0",
+   "lines": 3,
+   "before": 55.95,
+   "after": 56.5
+  },
+  {
+   "arm": "protocol",
+   "task": "Math",
+   "seed": "s3",
+   "lines": 2,
+   "before": 60.25,
+   "after": 64.0
+  },
+  {
+   "arm": "protocol",
+   "task": "Math",
+   "seed": "s4",
+   "lines": 0,
+   "before": 53.95,
+   "after": 55.9
+  },
+  {
+   "arm": "value_blocks_revision",
+   "task": "Math",
+   "seed": "s0",
+   "lines": 5,
+   "before": 64.35,
+   "after": 66.6
+  },
+  {
+   "arm": "value_blocks_revision",
+   "task": "Math",
+   "seed": "s1",
+   "lines": 3,
+   "before": 74.25,
+   "after": 65.0
+  },
+  {
+   "arm": "value_blocks_revision",
+   "task": "Math",
+   "seed": "s2",
+   "lines": 3,
+   "before": 63.550000000000004,
+   "after": 62.1
+  },
+  {
+   "arm": "protocol",
+   "task": "Physics",
+   "seed": "s0",
+   "lines": 5,
+   "before": 56.7,
+   "after": 68.9
+  },
+  {
+   "arm": "protocol",
+   "task": "Physics",
+   "seed": "s3",
+   "lines": 5,
+   "before": 62.1,
+   "after": 73.0
+  },
+  {
+   "arm": "protocol",
+   "task": "Physics",
+   "seed": "s4",
+   "lines": 0,
+   "before": 61.8,
+   "after": 56.0
+  },
+  {
+   "arm": "value_blocks_revision",
+   "task": "Physics",
+   "seed": "s0",
+   "lines": 5,
+   "before": 52.5,
+   "after": 62.7
+  },
+  {
+   "arm": "value_blocks_revision",
+   "task": "Physics",
+   "seed": "s1",
+   "lines": 4,
+   "before": 56.3,
+   "after": 67.9
+  },
+  {
+   "arm": "value_blocks_revision",
+   "task": "Physics",
+   "seed": "s2",
+   "lines": 0,
+   "before": 59.2,
+   "after": 57.6
+  }
+ ]
+}

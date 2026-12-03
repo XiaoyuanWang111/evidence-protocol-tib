@@ -1,0 +1,26 @@
+{
+ "n": 64,
+ "run_score_change_mean": 3.835937500000001,
+ "run_score_change_se": 0.745087639951058,
+ "no_line_runs": 11,
+ "no_line_run_score_change_mean": -1.1999999999999977,
+ "hidden_target_change_mean": 0.0,
+ "diff": {
+  "score": 3.835937500000001,
+  "hidden": 0.0,
+  "quality": 3.9609375000000004,
+  "penalty": 0.15625,
+  "yield": 0.03125
+ },
+ "counts": {
+  "copy": {
+   "4.1": 84,
+   "4.2": 25
+  },
+  "original": {
+   "4.1": 14,
+   "4.2": 3
+  }
+ },
+ "uncited_findings_gaining_separated_validation": 0
+}

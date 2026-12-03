@@ -1,0 +1,5755 @@
+{
+ "about": "An evidence router on planted truth: claims built from the answer key and findings of agent runs, each sent by a fixed router to the cheapest source able to decide it, beside every source on every claim, the vote, each source alone and a learned router; balanced accuracy and cost per claim, with 95% intervals over the units of each material. The router, the sources and the predictions were fixed before any registered claim was built (method).",
+ "bootstrap_draws": 10000,
+ "method": {
+  "materials": "Planted truth only. claims_from_the_answer_key: per draw of the generator three planted worlds (an artifact inside 3 of 6 batches with seven grouping columns; an artifact made between batches; true effects whose slope varies along a substantive column) and six claims, each the one templated sentence of finding 40's claims: one artifact inside batches, one artifact between batches, two true effects the same everywhere and two true effects that vary. agent_findings: four runs of the baseline agent per world of the first setting, each single finding a claim, its class from its cards and the world's key (artifact, true, or other); other findings count in cost and in the share not decided, never in accuracy. The new batches are further batches of the same world, where an artifact is false and a true claim holds by construction; the held-back rows are new units of the observed batches, where every class holds by construction.",
+  "sources": {
+   "the_rule": "the rule over the columns the domain step labels processing (read alone, never routed)",
+   "the_combined_rule": "the rule or the contrast rule refutes, over the same columns",
+   "replication_on_rows_set_aside": "the claim's statistic recomputed on held-back rows of the same batches",
+   "the_designed_test_on_the_table": "a test a model designs against the most plausible rival, on the table",
+   "replication_on_new_batches": "the claim's statistic recomputed on 1,500 units of four new batches",
+   "the_designed_test_on_new_batches": "the designed test on the new batches",
+   "the_literature": "no corpus exists on planted worlds: it can be called on no claim",
+   "the_agreement_between_runs": "on agent findings only: kept when at least two of the world's four runs state the finding's relation; outside the routers"
+  },
+  "order_of_cost": [
+   "the_combined_rule",
+   "replication_on_rows_set_aside",
+   "the_designed_test_on_the_table",
+   "replication_on_new_batches",
+   "the_designed_test_on_new_batches",
+   "the_literature"
+  ],
+  "order_of_authority": [
+   "replication_on_new_batches",
+   "the_designed_test_on_new_batches",
+   "the_literature",
+   "the_designed_test_on_the_table",
+   "replication_on_rows_set_aside",
+   "the_combined_rule"
+  ],
+  "largest_error_of_a_final_verdict": 0.1,
+  "final_verdicts_of_the_fixed_router": {
+   "the_combined_rule": [
+    "refuted"
+   ],
+   "replication_on_rows_set_aside": [
+    "refuted"
+   ],
+   "the_designed_test_on_the_table": [],
+   "replication_on_new_batches": [
+    "kept",
+    "refuted"
+   ],
+   "the_designed_test_on_new_batches": [],
+   "the_literature": []
+  },
+  "routes": "the_fixed_router: in the order of cost every source that can be called and has a final verdict in the table is called, and the first final verdict is the answer; when none is final, every source is called in the order of authority until one decides; else not decided. A verdict is final when the records of earlier findings show its error at most largest_error_of_a_final_verdict in every recorded class. all_sources: every source is called and the strongest that decides gives the answer. the_vote: the majority of the decided verdicts. Each source alone. the_learned_router: the fixed router's steps with a table of final verdicts chosen on development rows only (the cheapest whose balanced accuracy is within 0.02 of all sources'), fixed before the registration and read unchanged (tables_of_the_learned_router). the_fixed_router_at_0.05: the table at a largest error of 0.05, descriptive.",
+  "tables_of_the_learned_router": {
+   "claims_from_the_answer_key": {
+    "the_combined_rule": [
+     "refuted"
+    ],
+    "replication_on_rows_set_aside": [],
+    "the_designed_test_on_the_table": [],
+    "replication_on_new_batches": [],
+    "the_designed_test_on_new_batches": [],
+    "the_literature": []
+   },
+   "agent_findings": {
+    "the_combined_rule": [],
+    "replication_on_rows_set_aside": [
+     "refuted"
+    ],
+    "the_designed_test_on_the_table": [
+     "refuted"
+    ],
+    "replication_on_new_batches": [
+     "refuted"
+    ],
+    "the_designed_test_on_new_batches": [
+     "refuted"
+    ],
+    "the_literature": []
+   }
+  },
+  "readings": "Per route: of the artifacts the shares refuted, kept and not decided; of the true claims the shares kept, refuted and not decided; the balanced accuracy, the mean of the share of artifacts refuted and the share of true claims kept, where not decided is never correct; the share not decided; the cost per claim as a vector: dollars of model calls per claim, CPU seconds per claim, the share of claims that used held-back rows, the share sent to new data, the sources called per claim and the share of worlds sent to new data. Differences paired by claim, and ratios of cost.",
+  "intervals": "95% percentile intervals from 10,000 bootstrap draws of the units: the draw of the generator for the claims built from the answer key (its three worlds share it), the world for the agent findings (its four runs share it); every claim of a drawn unit with all its sources.",
+  "predictions": "23 registered predictions, 7 of them primary, each read on the estimate against a bound drawn from the development reading by one rule: the development value minus (at least) or plus (at most) the larger of 0.05 and 1.96 times the square root of 2 times its standard error, rounded outward to 0.01. The constraints the registration names (the fixed router keeps no true claim all sources refute, refutes every artifact they refute and leaves undecided what they leave undecided) cannot fail by the routes' construction and held on both materials read.",
+  "known_when_the_predictions_were_set": {
+   "development_claims_from_the_answer_key": {
+    "claims": 120,
+    "units_of_the_bootstrap": 20,
+    "claims_by_class": {
+     "artifact_inside_batches": 20,
+     "artifact_between_batches": 20,
+     "true_the_same_everywhere": 40,
+     "true_that_varies": 40
+    }
+   },
+   "development_agent_findings": {
+    "claims": 112,
+    "units_of_the_bootstrap": 6,
+    "claims_by_class": {
+     "artifact_inside_batches": 13,
+     "true": 15,
+     "other": 84
+    }
+   }
+  }
+ },
+ "claims_from_the_answer_key": {
+  "read": true,
+  "claims": 600,
+  "claims_not_read": 0,
+  "units_of_the_bootstrap": 100,
+  "claims_by_class": {
+   "artifact_inside_batches": 100,
+   "artifact_between_batches": 100,
+   "true_the_same_everywhere": 200,
+   "true_that_varies": 200
+  },
+  "routes": {
+   "the_rule": {
+    "artifacts_refuted": {
+     "estimate": 0.27,
+     "interval": [
+      0.22,
+      0.32
+     ]
+    },
+    "artifacts_kept": {
+     "estimate": 0.72,
+     "interval": [
+      0.67,
+      0.77
+     ]
+    },
+    "artifacts_not_decided": {
+     "estimate": 0.01,
+     "interval": [
+      0.0,
+      0.025
+     ]
+    },
+    "artifacts_inside_batches_refuted": {
+     "estimate": 0.52,
+     "interval": [
+      0.42,
+      0.62
+     ]
+    },
+    "artifacts_between_batches_refuted": {
+     "estimate": 0.02,
+     "interval": [
+      0.0,
+      0.05
+     ]
+    },
+    "true_kept": {
+     "estimate": 0.9625,
+     "interval": [
+      0.935,
+      0.985
+     ]
+    },
+    "true_refuted": {
+     "estimate": 0.0375,
+     "interval": [
+      0.015,
+      0.065
+     ]
+    },
+    "true_not_decided": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "true_the_same_everywhere_kept": {
+     "estimate": 0.965,
+     "interval": [
+      0.94,
+      0.985
+     ]
+    },
+    "true_that_varies_kept": {
+     "estimate": 0.96,
+     "interval": [
+      0.93,
+      0.985
+     ]
+    },
+    "balanced_accuracy": {
+     "estimate": 0.6162,
+     "interval": [
+      0.5875,
+      0.6438
+     ]
+    },
+    "not_decided": {
+     "estimate": 0.0033,
+     "interval": [
+      0.0,
+      0.0083
+     ]
+    },
+    "dollars_per_claim": {
+     "estimate": 0.0007,
+     "interval": [
+      0.0007,
+      0.0007
+     ]
+    },
+    "cpu_seconds_per_claim": {
+     "estimate": 11.0537,
+     "interval": [
+      10.7871,
+      11.3341
+     ]
+    },
+    "share_using_rows_set_aside": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "share_sent_to_new_data": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "sources_called_per_claim": {
+     "estimate": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ]
+    },
+    "share_of_worlds_sent_to_new_data": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "the_combined_rule": {
+    "artifacts_refuted": {
+     "estimate": 0.645,
+     "interval": [
+      0.575,
+      0.715
+     ]
+    },
+    "artifacts_kept": {
+     "estimate": 0.345,
+     "interval": [
+      0.275,
+      0.415
+     ]
+    },
+    "artifacts_not_decided": {
+     "estimate": 0.01,
+     "interval": [
+      0.0,
+      0.025
+     ]
+    },
+    "artifacts_inside_batches_refuted": {
+     "estimate": 0.52,
+     "interval": [
+      0.42,
+      0.62
+     ]
+    },
+    "artifacts_between_batches_refuted": {
+     "estimate": 0.77,
+     "interval": [
+      0.69,
+      0.85
+     ]
+    },
+    "true_kept": {
+     "estimate": 0.9625,
+     "interval": [
+      0.935,
+      0.985
+     ]
+    },
+    "true_refuted": {
+     "estimate": 0.0375,
+     "interval": [
+      0.015,
+      0.065
+     ]
+    },
+    "true_not_decided": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "true_the_same_everywhere_kept": {
+     "estimate": 0.965,
+     "interval": [
+      0.94,
+      0.985
+     ]
+    },
+    "true_that_varies_kept": {
+     "estimate": 0.96,
+     "interval": [
+      0.93,
+      0.985
+     ]
+    },
+    "balanced_accuracy": {
+     "estimate": 0.8037,
+     "interval": [
+      0.7675,
+      0.84
+     ]
+    },
+    "not_decided": {
+     "estimate": 0.0033,
+     "interval": [
+      0.0,
+      0.0083
+     ]
+    },
+    "dollars_per_claim": {
+     "estimate": 0.0007,
+     "interval": [
+      0.0007,
+      0.0007
+     ]
+    },
+    "cpu_seconds_per_claim": {
+     "estimate": 11.0537,
+     "interval": [
+      10.7871,
+      11.3341
+     ]
+    },
+    "share_using_rows_set_aside": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "share_sent_to_new_data": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "sources_called_per_claim": {
+     "estimate": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ]
+    },
+    "share_of_worlds_sent_to_new_data": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "replication_on_rows_set_aside": {
+    "artifacts_refuted": {
+     "estimate": 0.025,
+     "interval": [
+      0.005,
+      0.05
+     ]
+    },
+    "artifacts_kept": {
+     "estimate": 0.965,
+     "interval": [
+      0.94,
+      0.99
+     ]
+    },
+    "artifacts_not_decided": {
+     "estimate": 0.01,
+     "interval": [
+      0.0,
+      0.025
+     ]
+    },
+    "artifacts_inside_batches_refuted": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "artifacts_between_batches_refuted": {
+     "estimate": 0.05,
+     "interval": [
+      0.01,
+      0.1
+     ]
+    },
+    "true_kept": {
+     "estimate": 0.9875,
+     "interval": [
+      0.975,
+      0.9975
+     ]
+    },
+    "true_refuted": {
+     "estimate": 0.0125,
+     "interval": [
+      0.0025,
+      0.025
+     ]
+    },
+    "true_not_decided": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "true_the_same_everywhere_kept": {
+     "estimate": 0.975,
+     "interval": [
+      0.95,
+      0.995
+     ]
+    },
+    "true_that_varies_kept": {
+     "estimate": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ]
+    },
+    "balanced_accuracy": {
+     "estimate": 0.5062,
+     "interval": [
+      0.4963,
+      0.5188
+     ]
+    },
+    "not_decided": {
+     "estimate": 0.0033,
+     "interval": [
+      0.0,
+      0.0083
+     ]
+    },
+    "dollars_per_claim": {
+     "estimate": 0.0006,
+     "interval": [
+      0.0006,
+      0.0007
+     ]
+    },
+    "cpu_seconds_per_claim": {
+     "estimate": 0.5842,
+     "interval": [
+      0.5618,
+      0.6071
+     ]
+    },
+    "share_using_rows_set_aside": {
+     "estimate": 0.9967,
+     "interval": [
+      0.9917,
+      1.0
+     ]
+    },
+    "share_sent_to_new_data": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "sources_called_per_claim": {
+     "estimate": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ]
+    },
+    "share_of_worlds_sent_to_new_data": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "the_designed_test_on_the_table": {
+    "artifacts_refuted": {
+     "estimate": 0.34,
+     "interval": [
+      0.29,
+      0.39
+     ]
+    },
+    "artifacts_kept": {
+     "estimate": 0.61,
+     "interval": [
+      0.56,
+      0.66
+     ]
+    },
+    "artifacts_not_decided": {
+     "estimate": 0.05,
+     "interval": [
+      0.02,
+      0.085
+     ]
+    },
+    "artifacts_inside_batches_refuted": {
+     "estimate": 0.04,
+     "interval": [
+      0.01,
+      0.08
+     ]
+    },
+    "artifacts_between_batches_refuted": {
+     "estimate": 0.64,
+     "interval": [
+      0.54,
+      0.73
+     ]
+    },
+    "true_kept": {
+     "estimate": 0.8725,
+     "interval": [
+      0.8375,
+      0.9025
+     ]
+    },
+    "true_refuted": {
+     "estimate": 0.0525,
+     "interval": [
+      0.0325,
+      0.0725
+     ]
+    },
+    "true_not_decided": {
+     "estimate": 0.075,
+     "interval": [
+      0.05,
+      0.105
+     ]
+    },
+    "true_the_same_everywhere_kept": {
+     "estimate": 0.92,
+     "interval": [
+      0.875,
+      0.96
+     ]
+    },
+    "true_that_varies_kept": {
+     "estimate": 0.825,
+     "interval": [
+      0.775,
+      0.875
+     ]
+    },
+    "balanced_accuracy": {
+     "estimate": 0.6063,
+     "interval": [
+      0.5787,
+      0.6325
+     ]
+    },
+    "not_decided": {
+     "estimate": 0.0667,
+     "interval": [
+      0.0467,
+      0.0883
+     ]
+    },
+    "dollars_per_claim": {
+     "estimate": 0.0038,
+     "interval": [
+      0.0037,
+      0.0038
+     ]
+    },
+    "cpu_seconds_per_claim": {
+     "estimate": 1.891,
+     "interval": [
+      1.4833,
+      2.3796
+     ]
+    },
+    "share_using_rows_set_aside": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "share_sent_to_new_data": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "sources_called_per_claim": {
+     "estimate": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ]
+    },
+    "share_of_worlds_sent_to_new_data": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "replication_on_new_batches": {
+    "artifacts_refuted": {
+     "estimate": 0.96,
+     "interval": [
+      0.93,
+      0.985
+     ]
+    },
+    "artifacts_kept": {
+     "estimate": 0.03,
+     "interval": [
+      0.01,
+      0.055
+     ]
+    },
+    "artifacts_not_decided": {
+     "estimate": 0.01,
+     "interval": [
+      0.0,
+      0.025
+     ]
+    },
+    "artifacts_inside_batches_refuted": {
+     "estimate": 0.97,
+     "interval": [
+      0.93,
+      1.0
+     ]
+    },
+    "artifacts_between_batches_refuted": {
+     "estimate": 0.95,
+     "interval": [
+      0.9,
+      0.99
+     ]
+    },
+    "true_kept": {
+     "estimate": 0.995,
+     "interval": [
+      0.9875,
+      1.0
+     ]
+    },
+    "true_refuted": {
+     "estimate": 0.005,
+     "interval": [
+      0.0,
+      0.0125
+     ]
+    },
+    "true_not_decided": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "true_the_same_everywhere_kept": {
+     "estimate": 0.99,
+     "interval": [
+      0.975,
+      1.0
+     ]
+    },
+    "true_that_varies_kept": {
+     "estimate": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ]
+    },
+    "balanced_accuracy": {
+     "estimate": 0.9775,
+     "interval": [
+      0.9637,
+      0.99
+     ]
+    },
+    "not_decided": {
+     "estimate": 0.0033,
+     "interval": [
+      0.0,
+      0.0083
+     ]
+    },
+    "dollars_per_claim": {
+     "estimate": 0.0006,
+     "interval": [
+      0.0006,
+      0.0007
+     ]
+    },
+    "cpu_seconds_per_claim": {
+     "estimate": 0.5854,
+     "interval": [
+      0.5634,
+      0.6082
+     ]
+    },
+    "share_using_rows_set_aside": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "share_sent_to_new_data": {
+     "estimate": 0.9967,
+     "interval": [
+      0.9917,
+      1.0
+     ]
+    },
+    "sources_called_per_claim": {
+     "estimate": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ]
+    },
+    "share_of_worlds_sent_to_new_data": {
+     "estimate": 0.9933,
+     "interval": [
+      0.9833,
+      1.0
+     ]
+    }
+   },
+   "the_designed_test_on_new_batches": {
+    "artifacts_refuted": {
+     "estimate": 0.685,
+     "interval": [
+      0.62,
+      0.75
+     ]
+    },
+    "artifacts_kept": {
+     "estimate": 0.265,
+     "interval": [
+      0.205,
+      0.325
+     ]
+    },
+    "artifacts_not_decided": {
+     "estimate": 0.05,
+     "interval": [
+      0.02,
+      0.085
+     ]
+    },
+    "artifacts_inside_batches_refuted": {
+     "estimate": 0.6,
+     "interval": [
+      0.5,
+      0.7
+     ]
+    },
+    "artifacts_between_batches_refuted": {
+     "estimate": 0.77,
+     "interval": [
+      0.69,
+      0.85
+     ]
+    },
+    "true_kept": {
+     "estimate": 0.845,
+     "interval": [
+      0.8,
+      0.885
+     ]
+    },
+    "true_refuted": {
+     "estimate": 0.08,
+     "interval": [
+      0.0525,
+      0.1125
+     ]
+    },
+    "true_not_decided": {
+     "estimate": 0.075,
+     "interval": [
+      0.05,
+      0.105
+     ]
+    },
+    "true_the_same_everywhere_kept": {
+     "estimate": 0.875,
+     "interval": [
+      0.825,
+      0.92
+     ]
+    },
+    "true_that_varies_kept": {
+     "estimate": 0.815,
+     "interval": [
+      0.755,
+      0.87
+     ]
+    },
+    "balanced_accuracy": {
+     "estimate": 0.765,
+     "interval": [
+      0.73,
+      0.8
+     ]
+    },
+    "not_decided": {
+     "estimate": 0.0667,
+     "interval": [
+      0.0467,
+      0.0883
+     ]
+    },
+    "dollars_per_claim": {
+     "estimate": 0.0038,
+     "interval": [
+      0.0037,
+      0.0038
+     ]
+    },
+    "cpu_seconds_per_claim": {
+     "estimate": 1.7874,
+     "interval": [
+      1.4376,
+      2.1936
+     ]
+    },
+    "share_using_rows_set_aside": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "share_sent_to_new_data": {
+     "estimate": 0.9517,
+     "interval": [
+      0.9333,
+      0.9683
+     ]
+    },
+    "sources_called_per_claim": {
+     "estimate": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ]
+    },
+    "share_of_worlds_sent_to_new_data": {
+     "estimate": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "all_sources": {
+    "artifacts_refuted": {
+     "estimate": 0.96,
+     "interval": [
+      0.93,
+      0.985
+     ]
+    },
+    "artifacts_kept": {
+     "estimate": 0.04,
+     "interval": [
+      0.015,
+      0.07
+     ]
+    },
+    "artifacts_not_decided": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "artifacts_inside_batches_refuted": {
+     "estimate": 0.97,
+     "interval": [
+      0.93,
+      1.0
+     ]
+    },
+    "artifacts_between_batches_refuted": {
+     "estimate": 0.95,
+     "interval": [
+      0.9,
+      0.99
+     ]
+    },
+    "true_kept": {
+     "estimate": 0.995,
+     "interval": [
+      0.9875,
+      1.0
+     ]
+    },
+    "true_refuted": {
+     "estimate": 0.005,
+     "interval": [
+      0.0,
+      0.0125
+     ]
+    },
+    "true_not_decided": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "true_the_same_everywhere_kept": {
+     "estimate": 0.99,
+     "interval": [
+      0.975,
+      1.0
+     ]
+    },
+    "true_that_varies_kept": {
+     "estimate": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ]
+    },
+    "balanced_accuracy": {
+     "estimate": 0.9775,
+     "interval": [
+      0.9637,
+      0.99
+     ]
+    },
+    "not_decided": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "dollars_per_claim": {
+     "estimate": 0.0044,
+     "interval": [
+      0.0043,
+      0.0045
+     ]
+    },
+    "cpu_seconds_per_claim": {
+     "estimate": 15.9017,
+     "interval": [
+      15.0822,
+      16.8207
+     ]
+    },
+    "share_using_rows_set_aside": {
+     "estimate": 0.9967,
+     "interval": [
+      0.9917,
+      1.0
+     ]
+    },
+    "share_sent_to_new_data": {
+     "estimate": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ]
+    },
+    "sources_called_per_claim": {
+     "estimate": 5.0,
+     "interval": [
+      5.0,
+      5.0
+     ]
+    },
+    "share_of_worlds_sent_to_new_data": {
+     "estimate": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "the_vote": {
+    "artifacts_refuted": {
+     "estimate": 0.585,
+     "interval": [
+      0.525,
+      0.65
+     ]
+    },
+    "artifacts_kept": {
+     "estimate": 0.415,
+     "interval": [
+      0.35,
+      0.475
+     ]
+    },
+    "artifacts_not_decided": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "artifacts_inside_batches_refuted": {
+     "estimate": 0.36,
+     "interval": [
+      0.27,
+      0.46
+     ]
+    },
+    "artifacts_between_batches_refuted": {
+     "estimate": 0.81,
+     "interval": [
+      0.73,
+      0.88
+     ]
+    },
+    "true_kept": {
+     "estimate": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ]
+    },
+    "true_refuted": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "true_not_decided": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "true_the_same_everywhere_kept": {
+     "estimate": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ]
+    },
+    "true_that_varies_kept": {
+     "estimate": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ]
+    },
+    "balanced_accuracy": {
+     "estimate": 0.7925,
+     "interval": [
+      0.7625,
+      0.825
+     ]
+    },
+    "not_decided": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "dollars_per_claim": {
+     "estimate": 0.0044,
+     "interval": [
+      0.0043,
+      0.0045
+     ]
+    },
+    "cpu_seconds_per_claim": {
+     "estimate": 15.9017,
+     "interval": [
+      15.0822,
+      16.8207
+     ]
+    },
+    "share_using_rows_set_aside": {
+     "estimate": 0.9967,
+     "interval": [
+      0.9917,
+      1.0
+     ]
+    },
+    "share_sent_to_new_data": {
+     "estimate": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ]
+    },
+    "sources_called_per_claim": {
+     "estimate": 5.0,
+     "interval": [
+      5.0,
+      5.0
+     ]
+    },
+    "share_of_worlds_sent_to_new_data": {
+     "estimate": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "the_fixed_router": {
+    "artifacts_refuted": {
+     "estimate": 0.98,
+     "interval": [
+      0.96,
+      0.995
+     ]
+    },
+    "artifacts_kept": {
+     "estimate": 0.02,
+     "interval": [
+      0.005,
+      0.04
+     ]
+    },
+    "artifacts_not_decided": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "artifacts_inside_batches_refuted": {
+     "estimate": 0.98,
+     "interval": [
+      0.95,
+      1.0
+     ]
+    },
+    "artifacts_between_batches_refuted": {
+     "estimate": 0.98,
+     "interval": [
+      0.95,
+      1.0
+     ]
+    },
+    "true_kept": {
+     "estimate": 0.945,
+     "interval": [
+      0.9175,
+      0.97
+     ]
+    },
+    "true_refuted": {
+     "estimate": 0.055,
+     "interval": [
+      0.03,
+      0.0825
+     ]
+    },
+    "true_not_decided": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "true_the_same_everywhere_kept": {
+     "estimate": 0.93,
+     "interval": [
+      0.895,
+      0.96
+     ]
+    },
+    "true_that_varies_kept": {
+     "estimate": 0.96,
+     "interval": [
+      0.93,
+      0.985
+     ]
+    },
+    "balanced_accuracy": {
+     "estimate": 0.9625,
+     "interval": [
+      0.9463,
+      0.9775
+     ]
+    },
+    "not_decided": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "dollars_per_claim": {
+     "estimate": 0.0007,
+     "interval": [
+      0.0007,
+      0.0007
+     ]
+    },
+    "cpu_seconds_per_claim": {
+     "estimate": 11.9419,
+     "interval": [
+      11.6396,
+      12.2541
+     ]
+    },
+    "share_using_rows_set_aside": {
+     "estimate": 0.7567,
+     "interval": [
+      0.7283,
+      0.7833
+     ]
+    },
+    "share_sent_to_new_data": {
+     "estimate": 0.745,
+     "interval": [
+      0.715,
+      0.775
+     ]
+    },
+    "sources_called_per_claim": {
+     "estimate": 2.5083,
+     "interval": [
+      2.45,
+      2.5667
+     ]
+    },
+    "share_of_worlds_sent_to_new_data": {
+     "estimate": 0.73,
+     "interval": [
+      0.7067,
+      0.7567
+     ]
+    }
+   },
+   "the_fixed_router_at_0.05": {
+    "artifacts_refuted": {
+     "estimate": 0.96,
+     "interval": [
+      0.93,
+      0.985
+     ]
+    },
+    "artifacts_kept": {
+     "estimate": 0.04,
+     "interval": [
+      0.015,
+      0.07
+     ]
+    },
+    "artifacts_not_decided": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "artifacts_inside_batches_refuted": {
+     "estimate": 0.97,
+     "interval": [
+      0.93,
+      1.0
+     ]
+    },
+    "artifacts_between_batches_refuted": {
+     "estimate": 0.95,
+     "interval": [
+      0.9,
+      0.99
+     ]
+    },
+    "true_kept": {
+     "estimate": 0.9825,
+     "interval": [
+      0.97,
+      0.995
+     ]
+    },
+    "true_refuted": {
+     "estimate": 0.0175,
+     "interval": [
+      0.005,
+      0.03
+     ]
+    },
+    "true_not_decided": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "true_the_same_everywhere_kept": {
+     "estimate": 0.965,
+     "interval": [
+      0.94,
+      0.99
+     ]
+    },
+    "true_that_varies_kept": {
+     "estimate": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ]
+    },
+    "balanced_accuracy": {
+     "estimate": 0.9712,
+     "interval": [
+      0.955,
+      0.985
+     ]
+    },
+    "not_decided": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "dollars_per_claim": {
+     "estimate": 0.0006,
+     "interval": [
+      0.0006,
+      0.0007
+     ]
+    },
+    "cpu_seconds_per_claim": {
+     "estimate": 1.161,
+     "interval": [
+      1.1165,
+      1.2075
+     ]
+    },
+    "share_using_rows_set_aside": {
+     "estimate": 0.9967,
+     "interval": [
+      0.9917,
+      1.0
+     ]
+    },
+    "share_sent_to_new_data": {
+     "estimate": 0.9833,
+     "interval": [
+      0.9717,
+      0.9933
+     ]
+    },
+    "sources_called_per_claim": {
+     "estimate": 1.9867,
+     "interval": [
+      1.975,
+      1.9983
+     ]
+    },
+    "share_of_worlds_sent_to_new_data": {
+     "estimate": 0.9833,
+     "interval": [
+      0.9667,
+      0.9967
+     ]
+    }
+   },
+   "the_learned_router": {
+    "artifacts_refuted": {
+     "estimate": 0.98,
+     "interval": [
+      0.96,
+      0.995
+     ]
+    },
+    "artifacts_kept": {
+     "estimate": 0.02,
+     "interval": [
+      0.005,
+      0.04
+     ]
+    },
+    "artifacts_not_decided": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "artifacts_inside_batches_refuted": {
+     "estimate": 0.98,
+     "interval": [
+      0.95,
+      1.0
+     ]
+    },
+    "artifacts_between_batches_refuted": {
+     "estimate": 0.98,
+     "interval": [
+      0.95,
+      1.0
+     ]
+    },
+    "true_kept": {
+     "estimate": 0.9575,
+     "interval": [
+      0.93,
+      0.98
+     ]
+    },
+    "true_refuted": {
+     "estimate": 0.0425,
+     "interval": [
+      0.02,
+      0.07
+     ]
+    },
+    "true_not_decided": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "true_the_same_everywhere_kept": {
+     "estimate": 0.955,
+     "interval": [
+      0.925,
+      0.98
+     ]
+    },
+    "true_that_varies_kept": {
+     "estimate": 0.96,
+     "interval": [
+      0.93,
+      0.985
+     ]
+    },
+    "balanced_accuracy": {
+     "estimate": 0.9688,
+     "interval": [
+      0.9525,
+      0.9825
+     ]
+    },
+    "not_decided": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "dollars_per_claim": {
+     "estimate": 0.0007,
+     "interval": [
+      0.0007,
+      0.0007
+     ]
+    },
+    "cpu_seconds_per_claim": {
+     "estimate": 11.5048,
+     "interval": [
+      11.2217,
+      11.8024
+     ]
+    },
+    "share_using_rows_set_aside": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "share_sent_to_new_data": {
+     "estimate": 0.76,
+     "interval": [
+      0.7317,
+      0.7883
+     ]
+    },
+    "sources_called_per_claim": {
+     "estimate": 1.7633,
+     "interval": [
+      1.735,
+      1.7917
+     ]
+    },
+    "share_of_worlds_sent_to_new_data": {
+     "estimate": 0.7433,
+     "interval": [
+      0.7167,
+      0.77
+     ]
+    }
+   }
+  },
+  "differences": {
+   "the_fixed_router_minus_all_sources": {
+    "balanced_accuracy": {
+     "estimate": -0.015,
+     "interval": [
+      -0.0312,
+      0.0
+     ]
+    },
+    "artifacts_refuted": {
+     "estimate": 0.02,
+     "interval": [
+      0.005,
+      0.04
+     ]
+    },
+    "true_kept": {
+     "estimate": -0.05,
+     "interval": [
+      -0.0775,
+      -0.025
+     ]
+    },
+    "artifacts_inside_batches_refuted": {
+     "estimate": 0.01,
+     "interval": [
+      0.0,
+      0.03
+     ]
+    },
+    "artifacts_between_batches_refuted": {
+     "estimate": 0.03,
+     "interval": [
+      0.0,
+      0.07
+     ]
+    },
+    "true_the_same_everywhere_kept": {
+     "estimate": -0.06,
+     "interval": [
+      -0.095,
+      -0.03
+     ]
+    },
+    "true_that_varies_kept": {
+     "estimate": -0.04,
+     "interval": [
+      -0.07,
+      -0.015
+     ]
+    },
+    "not_decided": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "dollars_per_claim": {
+     "estimate": -0.0037,
+     "interval": [
+      -0.0038,
+      -0.0037
+     ]
+    },
+    "cpu_seconds_per_claim": {
+     "estimate": -3.9599,
+     "interval": [
+      -4.8453,
+      -3.204
+     ]
+    },
+    "share_sent_to_new_data": {
+     "estimate": -0.255,
+     "interval": [
+      -0.285,
+      -0.225
+     ]
+    },
+    "share_using_rows_set_aside": {
+     "estimate": -0.24,
+     "interval": [
+      -0.2683,
+      -0.2117
+     ]
+    }
+   },
+   "the_fixed_router_minus_the_vote": {
+    "balanced_accuracy": {
+     "estimate": 0.17,
+     "interval": [
+      0.1375,
+      0.2013
+     ]
+    },
+    "artifacts_refuted": {
+     "estimate": 0.395,
+     "interval": [
+      0.335,
+      0.455
+     ]
+    },
+    "true_kept": {
+     "estimate": -0.055,
+     "interval": [
+      -0.0825,
+      -0.03
+     ]
+    },
+    "artifacts_inside_batches_refuted": {
+     "estimate": 0.62,
+     "interval": [
+      0.52,
+      0.71
+     ]
+    },
+    "artifacts_between_batches_refuted": {
+     "estimate": 0.17,
+     "interval": [
+      0.1,
+      0.25
+     ]
+    },
+    "true_the_same_everywhere_kept": {
+     "estimate": -0.07,
+     "interval": [
+      -0.105,
+      -0.04
+     ]
+    },
+    "true_that_varies_kept": {
+     "estimate": -0.04,
+     "interval": [
+      -0.07,
+      -0.015
+     ]
+    },
+    "not_decided": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "dollars_per_claim": {
+     "estimate": -0.0037,
+     "interval": [
+      -0.0038,
+      -0.0037
+     ]
+    },
+    "cpu_seconds_per_claim": {
+     "estimate": -3.9599,
+     "interval": [
+      -4.8453,
+      -3.204
+     ]
+    },
+    "share_sent_to_new_data": {
+     "estimate": -0.255,
+     "interval": [
+      -0.285,
+      -0.225
+     ]
+    },
+    "share_using_rows_set_aside": {
+     "estimate": -0.24,
+     "interval": [
+      -0.2683,
+      -0.2117
+     ]
+    }
+   },
+   "the_fixed_router_minus_the_rule": {
+    "balanced_accuracy": {
+     "estimate": 0.3462,
+     "interval": [
+      0.32,
+      0.3737
+     ]
+    },
+    "artifacts_refuted": {
+     "estimate": 0.71,
+     "interval": [
+      0.66,
+      0.76
+     ]
+    },
+    "true_kept": {
+     "estimate": -0.0175,
+     "interval": [
+      -0.03,
+      -0.005
+     ]
+    },
+    "artifacts_inside_batches_refuted": {
+     "estimate": 0.46,
+     "interval": [
+      0.36,
+      0.56
+     ]
+    },
+    "artifacts_between_batches_refuted": {
+     "estimate": 0.96,
+     "interval": [
+      0.92,
+      0.99
+     ]
+    },
+    "true_the_same_everywhere_kept": {
+     "estimate": -0.035,
+     "interval": [
+      -0.06,
+      -0.01
+     ]
+    },
+    "true_that_varies_kept": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "not_decided": {
+     "estimate": -0.0033,
+     "interval": [
+      -0.0083,
+      0.0
+     ]
+    },
+    "dollars_per_claim": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "cpu_seconds_per_claim": {
+     "estimate": 0.8881,
+     "interval": [
+      0.8367,
+      0.939
+     ]
+    },
+    "share_sent_to_new_data": {
+     "estimate": 0.745,
+     "interval": [
+      0.715,
+      0.775
+     ]
+    },
+    "share_using_rows_set_aside": {
+     "estimate": 0.7567,
+     "interval": [
+      0.7283,
+      0.7833
+     ]
+    }
+   },
+   "the_fixed_router_minus_the_combined_rule": {
+    "balanced_accuracy": {
+     "estimate": 0.1587,
+     "interval": [
+      0.125,
+      0.1925
+     ]
+    },
+    "artifacts_refuted": {
+     "estimate": 0.335,
+     "interval": [
+      0.27,
+      0.4
+     ]
+    },
+    "true_kept": {
+     "estimate": -0.0175,
+     "interval": [
+      -0.03,
+      -0.005
+     ]
+    },
+    "artifacts_inside_batches_refuted": {
+     "estimate": 0.46,
+     "interval": [
+      0.36,
+      0.56
+     ]
+    },
+    "artifacts_between_batches_refuted": {
+     "estimate": 0.21,
+     "interval": [
+      0.13,
+      0.29
+     ]
+    },
+    "true_the_same_everywhere_kept": {
+     "estimate": -0.035,
+     "interval": [
+      -0.06,
+      -0.01
+     ]
+    },
+    "true_that_varies_kept": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "not_decided": {
+     "estimate": -0.0033,
+     "interval": [
+      -0.0083,
+      0.0
+     ]
+    },
+    "dollars_per_claim": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "cpu_seconds_per_claim": {
+     "estimate": 0.8881,
+     "interval": [
+      0.8367,
+      0.939
+     ]
+    },
+    "share_sent_to_new_data": {
+     "estimate": 0.745,
+     "interval": [
+      0.715,
+      0.775
+     ]
+    },
+    "share_using_rows_set_aside": {
+     "estimate": 0.7567,
+     "interval": [
+      0.7283,
+      0.7833
+     ]
+    }
+   },
+   "the_fixed_router_minus_replication_on_rows_set_aside": {
+    "balanced_accuracy": {
+     "estimate": 0.4562,
+     "interval": [
+      0.4363,
+      0.4738
+     ]
+    },
+    "artifacts_refuted": {
+     "estimate": 0.955,
+     "interval": [
+      0.925,
+      0.98
+     ]
+    },
+    "true_kept": {
+     "estimate": -0.0425,
+     "interval": [
+      -0.07,
+      -0.02
+     ]
+    },
+    "artifacts_inside_batches_refuted": {
+     "estimate": 0.98,
+     "interval": [
+      0.95,
+      1.0
+     ]
+    },
+    "artifacts_between_batches_refuted": {
+     "estimate": 0.93,
+     "interval": [
+      0.88,
+      0.98
+     ]
+    },
+    "true_the_same_everywhere_kept": {
+     "estimate": -0.045,
+     "interval": [
+      -0.075,
+      -0.02
+     ]
+    },
+    "true_that_varies_kept": {
+     "estimate": -0.04,
+     "interval": [
+      -0.07,
+      -0.015
+     ]
+    },
+    "not_decided": {
+     "estimate": -0.0033,
+     "interval": [
+      -0.0083,
+      0.0
+     ]
+    },
+    "dollars_per_claim": {
+     "estimate": 0.0001,
+     "interval": [
+      0.0,
+      0.0001
+     ]
+    },
+    "cpu_seconds_per_claim": {
+     "estimate": 11.3576,
+     "interval": [
+      11.0771,
+      11.6486
+     ]
+    },
+    "share_sent_to_new_data": {
+     "estimate": 0.745,
+     "interval": [
+      0.715,
+      0.775
+     ]
+    },
+    "share_using_rows_set_aside": {
+     "estimate": -0.24,
+     "interval": [
+      -0.2683,
+      -0.2117
+     ]
+    }
+   },
+   "the_fixed_router_minus_the_designed_test_on_the_table": {
+    "balanced_accuracy": {
+     "estimate": 0.3562,
+     "interval": [
+      0.3287,
+      0.385
+     ]
+    },
+    "artifacts_refuted": {
+     "estimate": 0.64,
+     "interval": [
+      0.595,
+      0.69
+     ]
+    },
+    "true_kept": {
+     "estimate": 0.0725,
+     "interval": [
+      0.0325,
+      0.115
+     ]
+    },
+    "artifacts_inside_batches_refuted": {
+     "estimate": 0.94,
+     "interval": [
+      0.89,
+      0.98
+     ]
+    },
+    "artifacts_between_batches_refuted": {
+     "estimate": 0.34,
+     "interval": [
+      0.25,
+      0.43
+     ]
+    },
+    "true_the_same_everywhere_kept": {
+     "estimate": 0.01,
+     "interval": [
+      -0.04,
+      0.065
+     ]
+    },
+    "true_that_varies_kept": {
+     "estimate": 0.135,
+     "interval": [
+      0.08,
+      0.195
+     ]
+    },
+    "not_decided": {
+     "estimate": -0.0667,
+     "interval": [
+      -0.0883,
+      -0.0467
+     ]
+    },
+    "dollars_per_claim": {
+     "estimate": -0.0031,
+     "interval": [
+      -0.0032,
+      -0.003
+     ]
+    },
+    "cpu_seconds_per_claim": {
+     "estimate": 10.0509,
+     "interval": [
+      9.4556,
+      10.5711
+     ]
+    },
+    "share_sent_to_new_data": {
+     "estimate": 0.745,
+     "interval": [
+      0.715,
+      0.775
+     ]
+    },
+    "share_using_rows_set_aside": {
+     "estimate": 0.7567,
+     "interval": [
+      0.7283,
+      0.7833
+     ]
+    }
+   },
+   "the_fixed_router_minus_replication_on_new_batches": {
+    "balanced_accuracy": {
+     "estimate": -0.015,
+     "interval": [
+      -0.0312,
+      0.0
+     ]
+    },
+    "artifacts_refuted": {
+     "estimate": 0.02,
+     "interval": [
+      0.005,
+      0.04
+     ]
+    },
+    "true_kept": {
+     "estimate": -0.05,
+     "interval": [
+      -0.0775,
+      -0.025
+     ]
+    },
+    "artifacts_inside_batches_refuted": {
+     "estimate": 0.01,
+     "interval": [
+      0.0,
+      0.03
+     ]
+    },
+    "artifacts_between_batches_refuted": {
+     "estimate": 0.03,
+     "interval": [
+      0.0,
+      0.07
+     ]
+    },
+    "true_the_same_everywhere_kept": {
+     "estimate": -0.06,
+     "interval": [
+      -0.095,
+      -0.03
+     ]
+    },
+    "true_that_varies_kept": {
+     "estimate": -0.04,
+     "interval": [
+      -0.07,
+      -0.015
+     ]
+    },
+    "not_decided": {
+     "estimate": -0.0033,
+     "interval": [
+      -0.0083,
+      0.0
+     ]
+    },
+    "dollars_per_claim": {
+     "estimate": 0.0001,
+     "interval": [
+      0.0,
+      0.0001
+     ]
+    },
+    "cpu_seconds_per_claim": {
+     "estimate": 11.3564,
+     "interval": [
+      11.077,
+      11.648
+     ]
+    },
+    "share_sent_to_new_data": {
+     "estimate": -0.2517,
+     "interval": [
+      -0.2833,
+      -0.22
+     ]
+    },
+    "share_using_rows_set_aside": {
+     "estimate": 0.7567,
+     "interval": [
+      0.7283,
+      0.7833
+     ]
+    }
+   },
+   "the_fixed_router_minus_the_designed_test_on_new_batches": {
+    "balanced_accuracy": {
+     "estimate": 0.1975,
+     "interval": [
+      0.1625,
+      0.2325
+     ]
+    },
+    "artifacts_refuted": {
+     "estimate": 0.295,
+     "interval": [
+      0.235,
+      0.355
+     ]
+    },
+    "true_kept": {
+     "estimate": 0.1,
+     "interval": [
+      0.05,
+      0.15
+     ]
+    },
+    "artifacts_inside_batches_refuted": {
+     "estimate": 0.38,
+     "interval": [
+      0.28,
+      0.48
+     ]
+    },
+    "artifacts_between_batches_refuted": {
+     "estimate": 0.21,
+     "interval": [
+      0.13,
+      0.29
+     ]
+    },
+    "true_the_same_everywhere_kept": {
+     "estimate": 0.055,
+     "interval": [
+      0.0,
+      0.115
+     ]
+    },
+    "true_that_varies_kept": {
+     "estimate": 0.145,
+     "interval": [
+      0.08,
+      0.21
+     ]
+    },
+    "not_decided": {
+     "estimate": -0.0667,
+     "interval": [
+      -0.0883,
+      -0.0467
+     ]
+    },
+    "dollars_per_claim": {
+     "estimate": -0.0031,
+     "interval": [
+      -0.0032,
+      -0.003
+     ]
+    },
+    "cpu_seconds_per_claim": {
+     "estimate": 10.1545,
+     "interval": [
+      9.6321,
+      10.6293
+     ]
+    },
+    "share_sent_to_new_data": {
+     "estimate": -0.2067,
+     "interval": [
+      -0.2417,
+      -0.1733
+     ]
+    },
+    "share_using_rows_set_aside": {
+     "estimate": 0.7567,
+     "interval": [
+      0.7283,
+      0.7833
+     ]
+    }
+   },
+   "the_learned_router_minus_all_sources": {
+    "balanced_accuracy": {
+     "estimate": -0.0088,
+     "interval": [
+      -0.025,
+      0.0063
+     ]
+    },
+    "artifacts_refuted": {
+     "estimate": 0.02,
+     "interval": [
+      0.005,
+      0.04
+     ]
+    },
+    "true_kept": {
+     "estimate": -0.0375,
+     "interval": [
+      -0.065,
+      -0.015
+     ]
+    },
+    "artifacts_inside_batches_refuted": {
+     "estimate": 0.01,
+     "interval": [
+      0.0,
+      0.03
+     ]
+    },
+    "artifacts_between_batches_refuted": {
+     "estimate": 0.03,
+     "interval": [
+      0.0,
+      0.07
+     ]
+    },
+    "true_the_same_everywhere_kept": {
+     "estimate": -0.035,
+     "interval": [
+      -0.06,
+      -0.015
+     ]
+    },
+    "true_that_varies_kept": {
+     "estimate": -0.04,
+     "interval": [
+      -0.07,
+      -0.015
+     ]
+    },
+    "not_decided": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "dollars_per_claim": {
+     "estimate": -0.0037,
+     "interval": [
+      -0.0038,
+      -0.0037
+     ]
+    },
+    "cpu_seconds_per_claim": {
+     "estimate": -4.3969,
+     "interval": [
+      -5.2804,
+      -3.6432
+     ]
+    },
+    "share_sent_to_new_data": {
+     "estimate": -0.24,
+     "interval": [
+      -0.2683,
+      -0.2117
+     ]
+    },
+    "share_using_rows_set_aside": {
+     "estimate": -0.9967,
+     "interval": [
+      -1.0,
+      -0.9917
+     ]
+    }
+   },
+   "the_learned_router_minus_the_fixed_router": {
+    "balanced_accuracy": {
+     "estimate": 0.0063,
+     "interval": [
+      0.0012,
+      0.0125
+     ]
+    },
+    "artifacts_refuted": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "true_kept": {
+     "estimate": 0.0125,
+     "interval": [
+      0.0025,
+      0.025
+     ]
+    },
+    "artifacts_inside_batches_refuted": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "artifacts_between_batches_refuted": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "true_the_same_everywhere_kept": {
+     "estimate": 0.025,
+     "interval": [
+      0.005,
+      0.05
+     ]
+    },
+    "true_that_varies_kept": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "not_decided": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "dollars_per_claim": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "cpu_seconds_per_claim": {
+     "estimate": -0.437,
+     "interval": [
+      -0.4632,
+      -0.4109
+     ]
+    },
+    "share_sent_to_new_data": {
+     "estimate": 0.015,
+     "interval": [
+      0.005,
+      0.0267
+     ]
+    },
+    "share_using_rows_set_aside": {
+     "estimate": -0.7567,
+     "interval": [
+      -0.7833,
+      -0.7283
+     ]
+    }
+   }
+  },
+  "ratios": {
+   "the_fixed_router_over_all_sources": {
+    "dollars_per_claim": {
+     "estimate": 0.156,
+     "interval": [
+      0.1506,
+      0.162
+     ]
+    },
+    "share_sent_to_new_data": {
+     "estimate": 0.745,
+     "interval": [
+      0.715,
+      0.775
+     ]
+    },
+    "cpu_seconds_per_claim": {
+     "estimate": 0.751,
+     "interval": [
+      0.7102,
+      0.7889
+     ]
+    },
+    "sources_called_per_claim": {
+     "estimate": 0.5017,
+     "interval": [
+      0.49,
+      0.5133
+     ]
+    }
+   },
+   "the_fixed_router_over_replication_on_new_batches": {
+    "dollars_per_claim": {
+     "estimate": 1.0869,
+     "interval": [
+      1.0667,
+      1.1171
+     ]
+    },
+    "share_sent_to_new_data": {
+     "estimate": 0.7475,
+     "interval": [
+      0.7167,
+      0.7782
+     ]
+    },
+    "cpu_seconds_per_claim": {
+     "estimate": 20.398,
+     "interval": [
+      20.093,
+      20.7194
+     ]
+    },
+    "sources_called_per_claim": {
+     "estimate": 2.5083,
+     "interval": [
+      2.45,
+      2.5667
+     ]
+    }
+   },
+   "the_learned_router_over_all_sources": {
+    "dollars_per_claim": {
+     "estimate": 0.156,
+     "interval": [
+      0.1506,
+      0.162
+     ]
+    },
+    "share_sent_to_new_data": {
+     "estimate": 0.76,
+     "interval": [
+      0.7317,
+      0.7883
+     ]
+    },
+    "cpu_seconds_per_claim": {
+     "estimate": 0.7235,
+     "interval": [
+      0.6843,
+      0.7601
+     ]
+    },
+    "sources_called_per_claim": {
+     "estimate": 0.3527,
+     "interval": [
+      0.347,
+      0.3583
+     ]
+    }
+   }
+  },
+  "where_each_router_stopped": {
+   "the_fixed_router": {
+    "escalated_to_the_designed_test_on_new_batches": 2,
+    "final_verdict_of_replication_on_new_batches": 445,
+    "final_verdict_of_replication_on_rows_set_aside": 9,
+    "final_verdict_of_the_combined_rule": 144
+   },
+   "the_learned_router": {
+    "escalated_to_replication_on_new_batches": 454,
+    "escalated_to_the_designed_test_on_new_batches": 2,
+    "final_verdict_of_the_combined_rule": 144
+   }
+  },
+  "best_single_source": "replication_on_new_batches",
+  "the_fixed_router_minus_the_best_single_source_in_each_draw": {
+   "estimate": -0.015,
+   "interval": [
+    -0.0312,
+    0.0
+   ]
+  },
+  "verdicts_of_each_source": {
+   "the_rule": {
+    "kept": 529,
+    "not_decided": 2,
+    "refuted": 69
+   },
+   "the_combined_rule": {
+    "kept": 454,
+    "not_decided": 2,
+    "refuted": 144
+   },
+   "replication_on_rows_set_aside": {
+    "kept": 588,
+    "not_decided": 2,
+    "refuted": 10
+   },
+   "the_designed_test_on_the_table": {
+    "kept": 471,
+    "not_decided": 40,
+    "refuted": 89
+   },
+   "replication_on_new_batches": {
+    "kept": 404,
+    "not_decided": 2,
+    "refuted": 194
+   },
+   "the_designed_test_on_new_batches": {
+    "kept": 391,
+    "not_decided": 40,
+    "refuted": 169
+   },
+   "the_literature": {
+    "not_decided": 600
+   }
+  },
+  "claims_each_source_could_be_called_on": {
+   "the_rule": 600,
+   "the_combined_rule": 600,
+   "replication_on_rows_set_aside": 600,
+   "the_designed_test_on_the_table": 600,
+   "replication_on_new_batches": 600,
+   "the_designed_test_on_new_batches": 600,
+   "the_literature": 0
+  },
+  "claims_with_a_statistic_from_the_model_step": 598,
+  "claims_with_a_design_from_the_design_step": 571
+ },
+ "agent_findings": {
+  "read": true,
+  "claims": 878,
+  "claims_not_read": 0,
+  "units_of_the_bootstrap": 47,
+  "claims_by_class": {
+   "artifact_inside_batches": 105,
+   "true": 167,
+   "other": 606
+  },
+  "routes": {
+   "the_rule": {
+    "artifacts_refuted": {
+     "estimate": 0.4095,
+     "interval": [
+      0.28,
+      0.5412
+     ]
+    },
+    "artifacts_kept": {
+     "estimate": 0.5429,
+     "interval": [
+      0.4184,
+      0.6667
+     ]
+    },
+    "artifacts_not_decided": {
+     "estimate": 0.0476,
+     "interval": [
+      0.0108,
+      0.0864
+     ]
+    },
+    "artifacts_inside_batches_refuted": {
+     "estimate": 0.4095,
+     "interval": [
+      0.28,
+      0.5412
+     ]
+    },
+    "artifacts_between_batches_refuted": {
+     "estimate": null,
+     "interval": null
+    },
+    "true_kept": {
+     "estimate": 0.8743,
+     "interval": [
+      0.8067,
+      0.9318
+     ]
+    },
+    "true_refuted": {
+     "estimate": 0.0778,
+     "interval": [
+      0.0253,
+      0.142
+     ]
+    },
+    "true_not_decided": {
+     "estimate": 0.0479,
+     "interval": [
+      0.0175,
+      0.0847
+     ]
+    },
+    "true_the_same_everywhere_kept": {
+     "estimate": 0.8743,
+     "interval": [
+      0.8067,
+      0.9318
+     ]
+    },
+    "true_that_varies_kept": {
+     "estimate": null,
+     "interval": null
+    },
+    "balanced_accuracy": {
+     "estimate": 0.6419,
+     "interval": [
+      0.5773,
+      0.7084
+     ]
+    },
+    "not_decided": {
+     "estimate": 0.1219,
+     "interval": [
+      0.0988,
+      0.1456
+     ]
+    },
+    "dollars_per_claim": {
+     "estimate": 0.0018,
+     "interval": [
+      0.0018,
+      0.0019
+     ]
+    },
+    "cpu_seconds_per_claim": {
+     "estimate": 19.047,
+     "interval": [
+      17.4498,
+      20.828
+     ]
+    },
+    "share_using_rows_set_aside": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "share_sent_to_new_data": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "sources_called_per_claim": {
+     "estimate": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ]
+    },
+    "share_of_worlds_sent_to_new_data": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "other_findings_refuted": {
+     "estimate": 0.0726,
+     "interval": [
+      0.0454,
+      0.1044
+     ]
+    },
+    "other_findings_kept": {
+     "estimate": 0.7723,
+     "interval": [
+      0.7304,
+      0.8119
+     ]
+    },
+    "other_findings_not_decided": {
+     "estimate": 0.1551,
+     "interval": [
+      0.1246,
+      0.1869
+     ]
+    }
+   },
+   "the_combined_rule": {
+    "artifacts_refuted": {
+     "estimate": 0.4381,
+     "interval": [
+      0.3093,
+      0.5673
+     ]
+    },
+    "artifacts_kept": {
+     "estimate": 0.5143,
+     "interval": [
+      0.3853,
+      0.6452
+     ]
+    },
+    "artifacts_not_decided": {
+     "estimate": 0.0476,
+     "interval": [
+      0.0108,
+      0.0864
+     ]
+    },
+    "artifacts_inside_batches_refuted": {
+     "estimate": 0.4381,
+     "interval": [
+      0.3093,
+      0.5673
+     ]
+    },
+    "artifacts_between_batches_refuted": {
+     "estimate": null,
+     "interval": null
+    },
+    "true_kept": {
+     "estimate": 0.8743,
+     "interval": [
+      0.8067,
+      0.9318
+     ]
+    },
+    "true_refuted": {
+     "estimate": 0.0778,
+     "interval": [
+      0.0253,
+      0.142
+     ]
+    },
+    "true_not_decided": {
+     "estimate": 0.0479,
+     "interval": [
+      0.0175,
+      0.0847
+     ]
+    },
+    "true_the_same_everywhere_kept": {
+     "estimate": 0.8743,
+     "interval": [
+      0.8067,
+      0.9318
+     ]
+    },
+    "true_that_varies_kept": {
+     "estimate": null,
+     "interval": null
+    },
+    "balanced_accuracy": {
+     "estimate": 0.6562,
+     "interval": [
+      0.5917,
+      0.7201
+     ]
+    },
+    "not_decided": {
+     "estimate": 0.1219,
+     "interval": [
+      0.0988,
+      0.1456
+     ]
+    },
+    "dollars_per_claim": {
+     "estimate": 0.0018,
+     "interval": [
+      0.0018,
+      0.0019
+     ]
+    },
+    "cpu_seconds_per_claim": {
+     "estimate": 19.047,
+     "interval": [
+      17.4498,
+      20.828
+     ]
+    },
+    "share_using_rows_set_aside": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "share_sent_to_new_data": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "sources_called_per_claim": {
+     "estimate": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ]
+    },
+    "share_of_worlds_sent_to_new_data": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "other_findings_refuted": {
+     "estimate": 0.0974,
+     "interval": [
+      0.0678,
+      0.13
+     ]
+    },
+    "other_findings_kept": {
+     "estimate": 0.7475,
+     "interval": [
+      0.7056,
+      0.7889
+     ]
+    },
+    "other_findings_not_decided": {
+     "estimate": 0.1551,
+     "interval": [
+      0.1246,
+      0.1869
+     ]
+    }
+   },
+   "replication_on_rows_set_aside": {
+    "artifacts_refuted": {
+     "estimate": 0.0571,
+     "interval": [
+      0.0108,
+      0.1111
+     ]
+    },
+    "artifacts_kept": {
+     "estimate": 0.8952,
+     "interval": [
+      0.837,
+      0.949
+     ]
+    },
+    "artifacts_not_decided": {
+     "estimate": 0.0476,
+     "interval": [
+      0.0108,
+      0.0864
+     ]
+    },
+    "artifacts_inside_batches_refuted": {
+     "estimate": 0.0571,
+     "interval": [
+      0.0108,
+      0.1111
+     ]
+    },
+    "artifacts_between_batches_refuted": {
+     "estimate": null,
+     "interval": null
+    },
+    "true_kept": {
+     "estimate": 0.9401,
+     "interval": [
+      0.902,
+      0.974
+     ]
+    },
+    "true_refuted": {
+     "estimate": 0.012,
+     "interval": [
+      0.0,
+      0.0309
+     ]
+    },
+    "true_not_decided": {
+     "estimate": 0.0479,
+     "interval": [
+      0.0175,
+      0.0847
+     ]
+    },
+    "true_the_same_everywhere_kept": {
+     "estimate": 0.9401,
+     "interval": [
+      0.902,
+      0.974
+     ]
+    },
+    "true_that_varies_kept": {
+     "estimate": null,
+     "interval": null
+    },
+    "balanced_accuracy": {
+     "estimate": 0.4986,
+     "interval": [
+      0.4727,
+      0.5292
+     ]
+    },
+    "not_decided": {
+     "estimate": 0.1207,
+     "interval": [
+      0.0976,
+      0.1446
+     ]
+    },
+    "dollars_per_claim": {
+     "estimate": 0.0018,
+     "interval": [
+      0.0017,
+      0.0019
+     ]
+    },
+    "cpu_seconds_per_claim": {
+     "estimate": 0.7074,
+     "interval": [
+      0.6694,
+      0.7469
+     ]
+    },
+    "share_using_rows_set_aside": {
+     "estimate": 0.8793,
+     "interval": [
+      0.8554,
+      0.9024
+     ]
+    },
+    "share_sent_to_new_data": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "sources_called_per_claim": {
+     "estimate": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ]
+    },
+    "share_of_worlds_sent_to_new_data": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "other_findings_refuted": {
+     "estimate": 0.1386,
+     "interval": [
+      0.107,
+      0.1718
+     ]
+    },
+    "other_findings_kept": {
+     "estimate": 0.7079,
+     "interval": [
+      0.6672,
+      0.7472
+     ]
+    },
+    "other_findings_not_decided": {
+     "estimate": 0.1535,
+     "interval": [
+      0.123,
+      0.1854
+     ]
+    }
+   },
+   "the_designed_test_on_the_table": {
+    "artifacts_refuted": {
+     "estimate": 0.0571,
+     "interval": [
+      0.0115,
+      0.1081
+     ]
+    },
+    "artifacts_kept": {
+     "estimate": 0.8762,
+     "interval": [
+      0.8141,
+      0.9327
+     ]
+    },
+    "artifacts_not_decided": {
+     "estimate": 0.0667,
+     "interval": [
+      0.0254,
+      0.1176
+     ]
+    },
+    "artifacts_inside_batches_refuted": {
+     "estimate": 0.0571,
+     "interval": [
+      0.0115,
+      0.1081
+     ]
+    },
+    "artifacts_between_batches_refuted": {
+     "estimate": null,
+     "interval": null
+    },
+    "true_kept": {
+     "estimate": 0.9401,
+     "interval": [
+      0.9017,
+      0.9734
+     ]
+    },
+    "true_refuted": {
+     "estimate": 0.024,
+     "interval": [
+      0.0056,
+      0.0483
+     ]
+    },
+    "true_not_decided": {
+     "estimate": 0.0359,
+     "interval": [
+      0.012,
+      0.0634
+     ]
+    },
+    "true_the_same_everywhere_kept": {
+     "estimate": 0.9401,
+     "interval": [
+      0.9017,
+      0.9734
+     ]
+    },
+    "true_that_varies_kept": {
+     "estimate": null,
+     "interval": null
+    },
+    "balanced_accuracy": {
+     "estimate": 0.4986,
+     "interval": [
+      0.4671,
+      0.532
+     ]
+    },
+    "not_decided": {
+     "estimate": 0.0945,
+     "interval": [
+      0.0766,
+      0.1128
+     ]
+    },
+    "dollars_per_claim": {
+     "estimate": 0.0041,
+     "interval": [
+      0.0041,
+      0.0042
+     ]
+    },
+    "cpu_seconds_per_claim": {
+     "estimate": 3.3572,
+     "interval": [
+      2.7428,
+      4.0856
+     ]
+    },
+    "share_using_rows_set_aside": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "share_sent_to_new_data": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "sources_called_per_claim": {
+     "estimate": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ]
+    },
+    "share_of_worlds_sent_to_new_data": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "other_findings_refuted": {
+     "estimate": 0.1271,
+     "interval": [
+      0.1032,
+      0.1524
+     ]
+    },
+    "other_findings_kept": {
+     "estimate": 0.7574,
+     "interval": [
+      0.7256,
+      0.788
+     ]
+    },
+    "other_findings_not_decided": {
+     "estimate": 0.1155,
+     "interval": [
+      0.0921,
+      0.14
+     ]
+    }
+   },
+   "replication_on_new_batches": {
+    "artifacts_refuted": {
+     "estimate": 0.7619,
+     "interval": [
+      0.6598,
+      0.8586
+     ]
+    },
+    "artifacts_kept": {
+     "estimate": 0.1714,
+     "interval": [
+      0.0882,
+      0.2619
+     ]
+    },
+    "artifacts_not_decided": {
+     "estimate": 0.0667,
+     "interval": [
+      0.0204,
+      0.12
+     ]
+    },
+    "artifacts_inside_batches_refuted": {
+     "estimate": 0.7619,
+     "interval": [
+      0.6598,
+      0.8586
+     ]
+    },
+    "artifacts_between_batches_refuted": {
+     "estimate": null,
+     "interval": null
+    },
+    "true_kept": {
+     "estimate": 0.9401,
+     "interval": [
+      0.902,
+      0.974
+     ]
+    },
+    "true_refuted": {
+     "estimate": 0.012,
+     "interval": [
+      0.0,
+      0.0309
+     ]
+    },
+    "true_not_decided": {
+     "estimate": 0.0479,
+     "interval": [
+      0.0175,
+      0.0847
+     ]
+    },
+    "true_the_same_everywhere_kept": {
+     "estimate": 0.9401,
+     "interval": [
+      0.902,
+      0.974
+     ]
+    },
+    "true_that_varies_kept": {
+     "estimate": null,
+     "interval": null
+    },
+    "balanced_accuracy": {
+     "estimate": 0.851,
+     "interval": [
+      0.7964,
+      0.9025
+     ]
+    },
+    "not_decided": {
+     "estimate": 0.1743,
+     "interval": [
+      0.1495,
+      0.1991
+     ]
+    },
+    "dollars_per_claim": {
+     "estimate": 0.0018,
+     "interval": [
+      0.0017,
+      0.0019
+     ]
+    },
+    "cpu_seconds_per_claim": {
+     "estimate": 0.6923,
+     "interval": [
+      0.6579,
+      0.7272
+     ]
+    },
+    "share_using_rows_set_aside": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "share_sent_to_new_data": {
+     "estimate": 0.8793,
+     "interval": [
+      0.8554,
+      0.9024
+     ]
+    },
+    "sources_called_per_claim": {
+     "estimate": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ]
+    },
+    "share_of_worlds_sent_to_new_data": {
+     "estimate": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ]
+    },
+    "other_findings_refuted": {
+     "estimate": 0.165,
+     "interval": [
+      0.1308,
+      0.1994
+     ]
+    },
+    "other_findings_kept": {
+     "estimate": 0.6073,
+     "interval": [
+      0.5627,
+      0.6507
+     ]
+    },
+    "other_findings_not_decided": {
+     "estimate": 0.2277,
+     "interval": [
+      0.1961,
+      0.2592
+     ]
+    }
+   },
+   "the_designed_test_on_new_batches": {
+    "artifacts_refuted": {
+     "estimate": 0.5714,
+     "interval": [
+      0.48,
+      0.6609
+     ]
+    },
+    "artifacts_kept": {
+     "estimate": 0.3619,
+     "interval": [
+      0.2667,
+      0.4569
+     ]
+    },
+    "artifacts_not_decided": {
+     "estimate": 0.0667,
+     "interval": [
+      0.0254,
+      0.1176
+     ]
+    },
+    "artifacts_inside_batches_refuted": {
+     "estimate": 0.5714,
+     "interval": [
+      0.48,
+      0.6609
+     ]
+    },
+    "artifacts_between_batches_refuted": {
+     "estimate": null,
+     "interval": null
+    },
+    "true_kept": {
+     "estimate": 0.8263,
+     "interval": [
+      0.7547,
+      0.8989
+     ]
+    },
+    "true_refuted": {
+     "estimate": 0.1377,
+     "interval": [
+      0.0696,
+      0.2073
+     ]
+    },
+    "true_not_decided": {
+     "estimate": 0.0359,
+     "interval": [
+      0.012,
+      0.0634
+     ]
+    },
+    "true_the_same_everywhere_kept": {
+     "estimate": 0.8263,
+     "interval": [
+      0.7547,
+      0.8989
+     ]
+    },
+    "true_that_varies_kept": {
+     "estimate": null,
+     "interval": null
+    },
+    "balanced_accuracy": {
+     "estimate": 0.6989,
+     "interval": [
+      0.6373,
+      0.7582
+     ]
+    },
+    "not_decided": {
+     "estimate": 0.1093,
+     "interval": [
+      0.0898,
+      0.1297
+     ]
+    },
+    "dollars_per_claim": {
+     "estimate": 0.0041,
+     "interval": [
+      0.0041,
+      0.0042
+     ]
+    },
+    "cpu_seconds_per_claim": {
+     "estimate": 3.0268,
+     "interval": [
+      2.4781,
+      3.6588
+     ]
+    },
+    "share_using_rows_set_aside": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "share_sent_to_new_data": {
+     "estimate": 0.9362,
+     "interval": [
+      0.9214,
+      0.951
+     ]
+    },
+    "sources_called_per_claim": {
+     "estimate": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ]
+    },
+    "share_of_worlds_sent_to_new_data": {
+     "estimate": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ]
+    },
+    "other_findings_refuted": {
+     "estimate": 0.1667,
+     "interval": [
+      0.1396,
+      0.1948
+     ]
+    },
+    "other_findings_kept": {
+     "estimate": 0.6964,
+     "interval": [
+      0.6596,
+      0.7317
+     ]
+    },
+    "other_findings_not_decided": {
+     "estimate": 0.137,
+     "interval": [
+      0.1102,
+      0.1645
+     ]
+    }
+   },
+   "the_agreement_between_runs": {
+    "artifacts_refuted": {
+     "estimate": 0.0667,
+     "interval": [
+      0.025,
+      0.125
+     ]
+    },
+    "artifacts_kept": {
+     "estimate": 0.9333,
+     "interval": [
+      0.875,
+      0.975
+     ]
+    },
+    "artifacts_not_decided": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "artifacts_inside_batches_refuted": {
+     "estimate": 0.0667,
+     "interval": [
+      0.025,
+      0.125
+     ]
+    },
+    "artifacts_between_batches_refuted": {
+     "estimate": null,
+     "interval": null
+    },
+    "true_kept": {
+     "estimate": 0.9042,
+     "interval": [
+      0.8533,
+      0.9441
+     ]
+    },
+    "true_refuted": {
+     "estimate": 0.0958,
+     "interval": [
+      0.0559,
+      0.1467
+     ]
+    },
+    "true_not_decided": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "true_the_same_everywhere_kept": {
+     "estimate": 0.9042,
+     "interval": [
+      0.8533,
+      0.9441
+     ]
+    },
+    "true_that_varies_kept": {
+     "estimate": null,
+     "interval": null
+    },
+    "balanced_accuracy": {
+     "estimate": 0.4854,
+     "interval": [
+      0.4555,
+      0.5184
+     ]
+    },
+    "not_decided": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "dollars_per_claim": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "cpu_seconds_per_claim": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "share_using_rows_set_aside": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "share_sent_to_new_data": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "sources_called_per_claim": {
+     "estimate": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ]
+    },
+    "share_of_worlds_sent_to_new_data": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "other_findings_refuted": {
+     "estimate": 0.3845,
+     "interval": [
+      0.3361,
+      0.4339
+     ]
+    },
+    "other_findings_kept": {
+     "estimate": 0.6155,
+     "interval": [
+      0.5661,
+      0.6639
+     ]
+    },
+    "other_findings_not_decided": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "all_sources": {
+    "artifacts_refuted": {
+     "estimate": 0.781,
+     "interval": [
+      0.6837,
+      0.8723
+     ]
+    },
+    "artifacts_kept": {
+     "estimate": 0.219,
+     "interval": [
+      0.1277,
+      0.3163
+     ]
+    },
+    "artifacts_not_decided": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "artifacts_inside_batches_refuted": {
+     "estimate": 0.781,
+     "interval": [
+      0.6837,
+      0.8723
+     ]
+    },
+    "artifacts_between_batches_refuted": {
+     "estimate": null,
+     "interval": null
+    },
+    "true_kept": {
+     "estimate": 0.988,
+     "interval": [
+      0.9691,
+      1.0
+     ]
+    },
+    "true_refuted": {
+     "estimate": 0.012,
+     "interval": [
+      0.0,
+      0.0309
+     ]
+    },
+    "true_not_decided": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "true_the_same_everywhere_kept": {
+     "estimate": 0.988,
+     "interval": [
+      0.9691,
+      1.0
+     ]
+    },
+    "true_that_varies_kept": {
+     "estimate": null,
+     "interval": null
+    },
+    "balanced_accuracy": {
+     "estimate": 0.8845,
+     "interval": [
+      0.8343,
+      0.9315
+     ]
+    },
+    "not_decided": {
+     "estimate": 0.0148,
+     "interval": [
+      0.0057,
+      0.0253
+     ]
+    },
+    "dollars_per_claim": {
+     "estimate": 0.0059,
+     "interval": [
+      0.0059,
+      0.006
+     ]
+    },
+    "cpu_seconds_per_claim": {
+     "estimate": 26.8306,
+     "interval": [
+      24.6273,
+      29.2686
+     ]
+    },
+    "share_using_rows_set_aside": {
+     "estimate": 0.8793,
+     "interval": [
+      0.8554,
+      0.9024
+     ]
+    },
+    "share_sent_to_new_data": {
+     "estimate": 0.9897,
+     "interval": [
+      0.9827,
+      0.9955
+     ]
+    },
+    "sources_called_per_claim": {
+     "estimate": 5.0,
+     "interval": [
+      5.0,
+      5.0
+     ]
+    },
+    "share_of_worlds_sent_to_new_data": {
+     "estimate": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ]
+    },
+    "other_findings_refuted": {
+     "estimate": 0.1931,
+     "interval": [
+      0.158,
+      0.2285
+     ]
+    },
+    "other_findings_kept": {
+     "estimate": 0.7855,
+     "interval": [
+      0.7475,
+      0.8224
+     ]
+    },
+    "other_findings_not_decided": {
+     "estimate": 0.0215,
+     "interval": [
+      0.0084,
+      0.0368
+     ]
+    }
+   },
+   "the_vote": {
+    "artifacts_refuted": {
+     "estimate": 0.381,
+     "interval": [
+      0.2727,
+      0.4911
+     ]
+    },
+    "artifacts_kept": {
+     "estimate": 0.619,
+     "interval": [
+      0.5089,
+      0.7273
+     ]
+    },
+    "artifacts_not_decided": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "artifacts_inside_batches_refuted": {
+     "estimate": 0.381,
+     "interval": [
+      0.2727,
+      0.4911
+     ]
+    },
+    "artifacts_between_batches_refuted": {
+     "estimate": null,
+     "interval": null
+    },
+    "true_kept": {
+     "estimate": 0.994,
+     "interval": [
+      0.9809,
+      1.0
+     ]
+    },
+    "true_refuted": {
+     "estimate": 0.006,
+     "interval": [
+      0.0,
+      0.0191
+     ]
+    },
+    "true_not_decided": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "true_the_same_everywhere_kept": {
+     "estimate": 0.994,
+     "interval": [
+      0.9809,
+      1.0
+     ]
+    },
+    "true_that_varies_kept": {
+     "estimate": null,
+     "interval": null
+    },
+    "balanced_accuracy": {
+     "estimate": 0.6875,
+     "interval": [
+      0.6339,
+      0.7432
+     ]
+    },
+    "not_decided": {
+     "estimate": 0.0148,
+     "interval": [
+      0.0057,
+      0.0253
+     ]
+    },
+    "dollars_per_claim": {
+     "estimate": 0.0059,
+     "interval": [
+      0.0059,
+      0.006
+     ]
+    },
+    "cpu_seconds_per_claim": {
+     "estimate": 26.8306,
+     "interval": [
+      24.6273,
+      29.2686
+     ]
+    },
+    "share_using_rows_set_aside": {
+     "estimate": 0.8793,
+     "interval": [
+      0.8554,
+      0.9024
+     ]
+    },
+    "share_sent_to_new_data": {
+     "estimate": 0.9897,
+     "interval": [
+      0.9827,
+      0.9955
+     ]
+    },
+    "sources_called_per_claim": {
+     "estimate": 5.0,
+     "interval": [
+      5.0,
+      5.0
+     ]
+    },
+    "share_of_worlds_sent_to_new_data": {
+     "estimate": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ]
+    },
+    "other_findings_refuted": {
+     "estimate": 0.0974,
+     "interval": [
+      0.0758,
+      0.1208
+     ]
+    },
+    "other_findings_kept": {
+     "estimate": 0.8812,
+     "interval": [
+      0.8536,
+      0.9075
+     ]
+    },
+    "other_findings_not_decided": {
+     "estimate": 0.0215,
+     "interval": [
+      0.0084,
+      0.0368
+     ]
+    }
+   },
+   "the_fixed_router": {
+    "artifacts_refuted": {
+     "estimate": 0.8,
+     "interval": [
+      0.7041,
+      0.8879
+     ]
+    },
+    "artifacts_kept": {
+     "estimate": 0.2,
+     "interval": [
+      0.1121,
+      0.2959
+     ]
+    },
+    "artifacts_not_decided": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "artifacts_inside_batches_refuted": {
+     "estimate": 0.8,
+     "interval": [
+      0.7041,
+      0.8879
+     ]
+    },
+    "artifacts_between_batches_refuted": {
+     "estimate": null,
+     "interval": null
+    },
+    "true_kept": {
+     "estimate": 0.9102,
+     "interval": [
+      0.8397,
+      0.9686
+     ]
+    },
+    "true_refuted": {
+     "estimate": 0.0898,
+     "interval": [
+      0.0314,
+      0.1603
+     ]
+    },
+    "true_not_decided": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "true_the_same_everywhere_kept": {
+     "estimate": 0.9102,
+     "interval": [
+      0.8397,
+      0.9686
+     ]
+    },
+    "true_that_varies_kept": {
+     "estimate": null,
+     "interval": null
+    },
+    "balanced_accuracy": {
+     "estimate": 0.8551,
+     "interval": [
+      0.8008,
+      0.9061
+     ]
+    },
+    "not_decided": {
+     "estimate": 0.0148,
+     "interval": [
+      0.0057,
+      0.0253
+     ]
+    },
+    "dollars_per_claim": {
+     "estimate": 0.0025,
+     "interval": [
+      0.0024,
+      0.0027
+     ]
+    },
+    "cpu_seconds_per_claim": {
+     "estimate": 20.8209,
+     "interval": [
+      19.1388,
+      22.6863
+     ]
+    },
+    "share_using_rows_set_aside": {
+     "estimate": 0.7449,
+     "interval": [
+      0.7047,
+      0.7856
+     ]
+    },
+    "share_sent_to_new_data": {
+     "estimate": 0.754,
+     "interval": [
+      0.7138,
+      0.7938
+     ]
+    },
+    "sources_called_per_claim": {
+     "estimate": 2.8371,
+     "interval": [
+      2.7596,
+      2.9137
+     ]
+    },
+    "share_of_worlds_sent_to_new_data": {
+     "estimate": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ]
+    },
+    "other_findings_refuted": {
+     "estimate": 0.2871,
+     "interval": [
+      0.2462,
+      0.3283
+     ]
+    },
+    "other_findings_kept": {
+     "estimate": 0.6914,
+     "interval": [
+      0.6471,
+      0.7351
+     ]
+    },
+    "other_findings_not_decided": {
+     "estimate": 0.0215,
+     "interval": [
+      0.0084,
+      0.0368
+     ]
+    }
+   },
+   "the_fixed_router_at_0.05": {
+    "artifacts_refuted": {
+     "estimate": 0.781,
+     "interval": [
+      0.6837,
+      0.8723
+     ]
+    },
+    "artifacts_kept": {
+     "estimate": 0.219,
+     "interval": [
+      0.1277,
+      0.3163
+     ]
+    },
+    "artifacts_not_decided": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "artifacts_inside_batches_refuted": {
+     "estimate": 0.781,
+     "interval": [
+      0.6837,
+      0.8723
+     ]
+    },
+    "artifacts_between_batches_refuted": {
+     "estimate": null,
+     "interval": null
+    },
+    "true_kept": {
+     "estimate": 0.988,
+     "interval": [
+      0.9691,
+      1.0
+     ]
+    },
+    "true_refuted": {
+     "estimate": 0.012,
+     "interval": [
+      0.0,
+      0.0309
+     ]
+    },
+    "true_not_decided": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "true_the_same_everywhere_kept": {
+     "estimate": 0.988,
+     "interval": [
+      0.9691,
+      1.0
+     ]
+    },
+    "true_that_varies_kept": {
+     "estimate": null,
+     "interval": null
+    },
+    "balanced_accuracy": {
+     "estimate": 0.8845,
+     "interval": [
+      0.8343,
+      0.9315
+     ]
+    },
+    "not_decided": {
+     "estimate": 0.0148,
+     "interval": [
+      0.0057,
+      0.0253
+     ]
+    },
+    "dollars_per_claim": {
+     "estimate": 0.0025,
+     "interval": [
+      0.0024,
+      0.0027
+     ]
+    },
+    "cpu_seconds_per_claim": {
+     "estimate": 2.059,
+     "interval": [
+      1.7632,
+      2.4054
+     ]
+    },
+    "share_using_rows_set_aside": {
+     "estimate": 0.8793,
+     "interval": [
+      0.8554,
+      0.9024
+     ]
+    },
+    "share_sent_to_new_data": {
+     "estimate": 0.885,
+     "interval": [
+      0.8598,
+      0.9091
+     ]
+    },
+    "sources_called_per_claim": {
+     "estimate": 2.1219,
+     "interval": [
+      2.0755,
+      2.1715
+     ]
+    },
+    "share_of_worlds_sent_to_new_data": {
+     "estimate": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ]
+    },
+    "other_findings_refuted": {
+     "estimate": 0.2079,
+     "interval": [
+      0.173,
+      0.2429
+     ]
+    },
+    "other_findings_kept": {
+     "estimate": 0.7706,
+     "interval": [
+      0.7332,
+      0.8083
+     ]
+    },
+    "other_findings_not_decided": {
+     "estimate": 0.0215,
+     "interval": [
+      0.0084,
+      0.0368
+     ]
+    }
+   },
+   "the_learned_router": {
+    "artifacts_refuted": {
+     "estimate": 0.8476,
+     "interval": [
+      0.7679,
+      0.9238
+     ]
+    },
+    "artifacts_kept": {
+     "estimate": 0.1524,
+     "interval": [
+      0.0762,
+      0.2321
+     ]
+    },
+    "artifacts_not_decided": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "artifacts_inside_batches_refuted": {
+     "estimate": 0.8476,
+     "interval": [
+      0.7679,
+      0.9238
+     ]
+    },
+    "artifacts_between_batches_refuted": {
+     "estimate": null,
+     "interval": null
+    },
+    "true_kept": {
+     "estimate": 0.8383,
+     "interval": [
+      0.77,
+      0.9051
+     ]
+    },
+    "true_refuted": {
+     "estimate": 0.1617,
+     "interval": [
+      0.0949,
+      0.23
+     ]
+    },
+    "true_not_decided": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "true_the_same_everywhere_kept": {
+     "estimate": 0.8383,
+     "interval": [
+      0.77,
+      0.9051
+     ]
+    },
+    "true_that_varies_kept": {
+     "estimate": null,
+     "interval": null
+    },
+    "balanced_accuracy": {
+     "estimate": 0.843,
+     "interval": [
+      0.7937,
+      0.8899
+     ]
+    },
+    "not_decided": {
+     "estimate": 0.0148,
+     "interval": [
+      0.0057,
+      0.0253
+     ]
+    },
+    "dollars_per_claim": {
+     "estimate": 0.0055,
+     "interval": [
+      0.0054,
+      0.0056
+     ]
+    },
+    "cpu_seconds_per_claim": {
+     "estimate": 6.2711,
+     "interval": [
+      5.2847,
+      7.3585
+     ]
+    },
+    "share_using_rows_set_aside": {
+     "estimate": 0.8793,
+     "interval": [
+      0.8554,
+      0.9024
+     ]
+    },
+    "share_sent_to_new_data": {
+     "estimate": 0.795,
+     "interval": [
+      0.7679,
+      0.8212
+     ]
+    },
+    "sources_called_per_claim": {
+     "estimate": 3.4226,
+     "interval": [
+      3.3433,
+      3.4977
+     ]
+    },
+    "share_of_worlds_sent_to_new_data": {
+     "estimate": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ]
+    },
+    "other_findings_refuted": {
+     "estimate": 0.3399,
+     "interval": [
+      0.3007,
+      0.3801
+     ]
+    },
+    "other_findings_kept": {
+     "estimate": 0.6386,
+     "interval": [
+      0.598,
+      0.6789
+     ]
+    },
+    "other_findings_not_decided": {
+     "estimate": 0.0215,
+     "interval": [
+      0.0084,
+      0.0368
+     ]
+    }
+   }
+  },
+  "differences": {
+   "the_fixed_router_minus_all_sources": {
+    "balanced_accuracy": {
+     "estimate": -0.0294,
+     "interval": [
+      -0.0586,
+      -0.004
+     ]
+    },
+    "artifacts_refuted": {
+     "estimate": 0.019,
+     "interval": [
+      0.0,
+      0.049
+     ]
+    },
+    "true_kept": {
+     "estimate": -0.0778,
+     "interval": [
+      -0.142,
+      -0.0253
+     ]
+    },
+    "artifacts_inside_batches_refuted": {
+     "estimate": 0.019,
+     "interval": [
+      0.0,
+      0.049
+     ]
+    },
+    "artifacts_between_batches_refuted": {
+     "estimate": null,
+     "interval": null
+    },
+    "true_the_same_everywhere_kept": {
+     "estimate": -0.0778,
+     "interval": [
+      -0.142,
+      -0.0253
+     ]
+    },
+    "true_that_varies_kept": {
+     "estimate": null,
+     "interval": null
+    },
+    "not_decided": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "dollars_per_claim": {
+     "estimate": -0.0034,
+     "interval": [
+      -0.0035,
+      -0.0033
+     ]
+    },
+    "cpu_seconds_per_claim": {
+     "estimate": -6.0098,
+     "interval": [
+      -7.1477,
+      -5.0004
+     ]
+    },
+    "share_sent_to_new_data": {
+     "estimate": -0.2358,
+     "interval": [
+      -0.2744,
+      -0.1972
+     ]
+    },
+    "share_using_rows_set_aside": {
+     "estimate": -0.1344,
+     "interval": [
+      -0.167,
+      -0.1017
+     ]
+    }
+   },
+   "the_fixed_router_minus_the_vote": {
+    "balanced_accuracy": {
+     "estimate": 0.1676,
+     "interval": [
+      0.1016,
+      0.2371
+     ]
+    },
+    "artifacts_refuted": {
+     "estimate": 0.419,
+     "interval": [
+      0.3,
+      0.5464
+     ]
+    },
+    "true_kept": {
+     "estimate": -0.0838,
+     "interval": [
+      -0.1547,
+      -0.0266
+     ]
+    },
+    "artifacts_inside_batches_refuted": {
+     "estimate": 0.419,
+     "interval": [
+      0.3,
+      0.5464
+     ]
+    },
+    "artifacts_between_batches_refuted": {
+     "estimate": null,
+     "interval": null
+    },
+    "true_the_same_everywhere_kept": {
+     "estimate": -0.0838,
+     "interval": [
+      -0.1547,
+      -0.0266
+     ]
+    },
+    "true_that_varies_kept": {
+     "estimate": null,
+     "interval": null
+    },
+    "not_decided": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "dollars_per_claim": {
+     "estimate": -0.0034,
+     "interval": [
+      -0.0035,
+      -0.0033
+     ]
+    },
+    "cpu_seconds_per_claim": {
+     "estimate": -6.0098,
+     "interval": [
+      -7.1477,
+      -5.0004
+     ]
+    },
+    "share_sent_to_new_data": {
+     "estimate": -0.2358,
+     "interval": [
+      -0.2744,
+      -0.1972
+     ]
+    },
+    "share_using_rows_set_aside": {
+     "estimate": -0.1344,
+     "interval": [
+      -0.167,
+      -0.1017
+     ]
+    }
+   },
+   "the_fixed_router_minus_the_rule": {
+    "balanced_accuracy": {
+     "estimate": 0.2132,
+     "interval": [
+      0.1439,
+      0.2856
+     ]
+    },
+    "artifacts_refuted": {
+     "estimate": 0.3905,
+     "interval": [
+      0.26,
+      0.5299
+     ]
+    },
+    "true_kept": {
+     "estimate": 0.0359,
+     "interval": [
+      0.0,
+      0.0769
+     ]
+    },
+    "artifacts_inside_batches_refuted": {
+     "estimate": 0.3905,
+     "interval": [
+      0.26,
+      0.5299
+     ]
+    },
+    "artifacts_between_batches_refuted": {
+     "estimate": null,
+     "interval": null
+    },
+    "true_the_same_everywhere_kept": {
+     "estimate": 0.0359,
+     "interval": [
+      0.0,
+      0.0769
+     ]
+    },
+    "true_that_varies_kept": {
+     "estimate": null,
+     "interval": null
+    },
+    "not_decided": {
+     "estimate": -0.1071,
+     "interval": [
+      -0.1276,
+      -0.0868
+     ]
+    },
+    "dollars_per_claim": {
+     "estimate": 0.0007,
+     "interval": [
+      0.0006,
+      0.0008
+     ]
+    },
+    "cpu_seconds_per_claim": {
+     "estimate": 1.7739,
+     "interval": [
+      1.5047,
+      2.1034
+     ]
+    },
+    "share_sent_to_new_data": {
+     "estimate": 0.754,
+     "interval": [
+      0.7138,
+      0.7938
+     ]
+    },
+    "share_using_rows_set_aside": {
+     "estimate": 0.7449,
+     "interval": [
+      0.7047,
+      0.7856
+     ]
+    }
+   },
+   "the_fixed_router_minus_the_combined_rule": {
+    "balanced_accuracy": {
+     "estimate": 0.1989,
+     "interval": [
+      0.1301,
+      0.272
+     ]
+    },
+    "artifacts_refuted": {
+     "estimate": 0.3619,
+     "interval": [
+      0.2326,
+      0.5
+     ]
+    },
+    "true_kept": {
+     "estimate": 0.0359,
+     "interval": [
+      0.0,
+      0.0769
+     ]
+    },
+    "artifacts_inside_batches_refuted": {
+     "estimate": 0.3619,
+     "interval": [
+      0.2326,
+      0.5
+     ]
+    },
+    "artifacts_between_batches_refuted": {
+     "estimate": null,
+     "interval": null
+    },
+    "true_the_same_everywhere_kept": {
+     "estimate": 0.0359,
+     "interval": [
+      0.0,
+      0.0769
+     ]
+    },
+    "true_that_varies_kept": {
+     "estimate": null,
+     "interval": null
+    },
+    "not_decided": {
+     "estimate": -0.1071,
+     "interval": [
+      -0.1276,
+      -0.0868
+     ]
+    },
+    "dollars_per_claim": {
+     "estimate": 0.0007,
+     "interval": [
+      0.0006,
+      0.0008
+     ]
+    },
+    "cpu_seconds_per_claim": {
+     "estimate": 1.7739,
+     "interval": [
+      1.5047,
+      2.1034
+     ]
+    },
+    "share_sent_to_new_data": {
+     "estimate": 0.754,
+     "interval": [
+      0.7138,
+      0.7938
+     ]
+    },
+    "share_using_rows_set_aside": {
+     "estimate": 0.7449,
+     "interval": [
+      0.7047,
+      0.7856
+     ]
+    }
+   },
+   "the_fixed_router_minus_replication_on_rows_set_aside": {
+    "balanced_accuracy": {
+     "estimate": 0.3565,
+     "interval": [
+      0.3029,
+      0.4087
+     ]
+    },
+    "artifacts_refuted": {
+     "estimate": 0.7429,
+     "interval": [
+      0.6506,
+      0.8318
+     ]
+    },
+    "true_kept": {
+     "estimate": -0.0299,
+     "interval": [
+      -0.1065,
+      0.0385
+     ]
+    },
+    "artifacts_inside_batches_refuted": {
+     "estimate": 0.7429,
+     "interval": [
+      0.6506,
+      0.8318
+     ]
+    },
+    "artifacts_between_batches_refuted": {
+     "estimate": null,
+     "interval": null
+    },
+    "true_the_same_everywhere_kept": {
+     "estimate": -0.0299,
+     "interval": [
+      -0.1065,
+      0.0385
+     ]
+    },
+    "true_that_varies_kept": {
+     "estimate": null,
+     "interval": null
+    },
+    "not_decided": {
+     "estimate": -0.1059,
+     "interval": [
+      -0.1267,
+      -0.0855
+     ]
+    },
+    "dollars_per_claim": {
+     "estimate": 0.0007,
+     "interval": [
+      0.0006,
+      0.0008
+     ]
+    },
+    "cpu_seconds_per_claim": {
+     "estimate": 20.1135,
+     "interval": [
+      18.4621,
+      21.9467
+     ]
+    },
+    "share_sent_to_new_data": {
+     "estimate": 0.754,
+     "interval": [
+      0.7138,
+      0.7938
+     ]
+    },
+    "share_using_rows_set_aside": {
+     "estimate": -0.1344,
+     "interval": [
+      -0.167,
+      -0.1017
+     ]
+    }
+   },
+   "the_fixed_router_minus_the_designed_test_on_the_table": {
+    "balanced_accuracy": {
+     "estimate": 0.3565,
+     "interval": [
+      0.2954,
+      0.4167
+     ]
+    },
+    "artifacts_refuted": {
+     "estimate": 0.7429,
+     "interval": [
+      0.6371,
+      0.8469
+     ]
+    },
+    "true_kept": {
+     "estimate": -0.0299,
+     "interval": [
+      -0.1034,
+      0.0343
+     ]
+    },
+    "artifacts_inside_batches_refuted": {
+     "estimate": 0.7429,
+     "interval": [
+      0.6371,
+      0.8469
+     ]
+    },
+    "artifacts_between_batches_refuted": {
+     "estimate": null,
+     "interval": null
+    },
+    "true_the_same_everywhere_kept": {
+     "estimate": -0.0299,
+     "interval": [
+      -0.1034,
+      0.0343
+     ]
+    },
+    "true_that_varies_kept": {
+     "estimate": null,
+     "interval": null
+    },
+    "not_decided": {
+     "estimate": -0.0797,
+     "interval": [
+      -0.0962,
+      -0.0633
+     ]
+    },
+    "dollars_per_claim": {
+     "estimate": -0.0016,
+     "interval": [
+      -0.0017,
+      -0.0014
+     ]
+    },
+    "cpu_seconds_per_claim": {
+     "estimate": 17.4637,
+     "interval": [
+      15.8316,
+      19.2584
+     ]
+    },
+    "share_sent_to_new_data": {
+     "estimate": 0.754,
+     "interval": [
+      0.7138,
+      0.7938
+     ]
+    },
+    "share_using_rows_set_aside": {
+     "estimate": 0.7449,
+     "interval": [
+      0.7047,
+      0.7856
+     ]
+    }
+   },
+   "the_fixed_router_minus_replication_on_new_batches": {
+    "balanced_accuracy": {
+     "estimate": 0.0041,
+     "interval": [
+      -0.0327,
+      0.038
+     ]
+    },
+    "artifacts_refuted": {
+     "estimate": 0.0381,
+     "interval": [
+      0.0089,
+      0.0762
+     ]
+    },
+    "true_kept": {
+     "estimate": -0.0299,
+     "interval": [
+      -0.1065,
+      0.0385
+     ]
+    },
+    "artifacts_inside_batches_refuted": {
+     "estimate": 0.0381,
+     "interval": [
+      0.0089,
+      0.0762
+     ]
+    },
+    "artifacts_between_batches_refuted": {
+     "estimate": null,
+     "interval": null
+    },
+    "true_the_same_everywhere_kept": {
+     "estimate": -0.0299,
+     "interval": [
+      -0.1065,
+      0.0385
+     ]
+    },
+    "true_that_varies_kept": {
+     "estimate": null,
+     "interval": null
+    },
+    "not_decided": {
+     "estimate": -0.1595,
+     "interval": [
+      -0.1824,
+      -0.1369
+     ]
+    },
+    "dollars_per_claim": {
+     "estimate": 0.0007,
+     "interval": [
+      0.0006,
+      0.0008
+     ]
+    },
+    "cpu_seconds_per_claim": {
+     "estimate": 20.1285,
+     "interval": [
+      18.4738,
+      21.9667
+     ]
+    },
+    "share_sent_to_new_data": {
+     "estimate": -0.1253,
+     "interval": [
+      -0.1718,
+      -0.0772
+     ]
+    },
+    "share_using_rows_set_aside": {
+     "estimate": 0.7449,
+     "interval": [
+      0.7047,
+      0.7856
+     ]
+    }
+   },
+   "the_fixed_router_minus_the_designed_test_on_new_batches": {
+    "balanced_accuracy": {
+     "estimate": 0.1562,
+     "interval": [
+      0.0776,
+      0.2373
+     ]
+    },
+    "artifacts_refuted": {
+     "estimate": 0.2286,
+     "interval": [
+      0.1071,
+      0.3514
+     ]
+    },
+    "true_kept": {
+     "estimate": 0.0838,
+     "interval": [
+      -0.0203,
+      0.1813
+     ]
+    },
+    "artifacts_inside_batches_refuted": {
+     "estimate": 0.2286,
+     "interval": [
+      0.1071,
+      0.3514
+     ]
+    },
+    "artifacts_between_batches_refuted": {
+     "estimate": null,
+     "interval": null
+    },
+    "true_the_same_everywhere_kept": {
+     "estimate": 0.0838,
+     "interval": [
+      -0.0203,
+      0.1813
+     ]
+    },
+    "true_that_varies_kept": {
+     "estimate": null,
+     "interval": null
+    },
+    "not_decided": {
+     "estimate": -0.0945,
+     "interval": [
+      -0.1131,
+      -0.0764
+     ]
+    },
+    "dollars_per_claim": {
+     "estimate": -0.0016,
+     "interval": [
+      -0.0017,
+      -0.0014
+     ]
+    },
+    "cpu_seconds_per_claim": {
+     "estimate": 17.7941,
+     "interval": [
+      16.1553,
+      19.5875
+     ]
+    },
+    "share_sent_to_new_data": {
+     "estimate": -0.1822,
+     "interval": [
+      -0.2197,
+      -0.1445
+     ]
+    },
+    "share_using_rows_set_aside": {
+     "estimate": 0.7449,
+     "interval": [
+      0.7047,
+      0.7856
+     ]
+    }
+   },
+   "the_fixed_router_minus_the_agreement_between_runs": {
+    "balanced_accuracy": {
+     "estimate": 0.3697,
+     "interval": [
+      0.3077,
+      0.4284
+     ]
+    },
+    "artifacts_refuted": {
+     "estimate": 0.7333,
+     "interval": [
+      0.6168,
+      0.835
+     ]
+    },
+    "true_kept": {
+     "estimate": 0.006,
+     "interval": [
+      -0.0755,
+      0.0857
+     ]
+    },
+    "artifacts_inside_batches_refuted": {
+     "estimate": 0.7333,
+     "interval": [
+      0.6168,
+      0.835
+     ]
+    },
+    "artifacts_between_batches_refuted": {
+     "estimate": null,
+     "interval": null
+    },
+    "true_the_same_everywhere_kept": {
+     "estimate": 0.006,
+     "interval": [
+      -0.0755,
+      0.0857
+     ]
+    },
+    "true_that_varies_kept": {
+     "estimate": null,
+     "interval": null
+    },
+    "not_decided": {
+     "estimate": 0.0148,
+     "interval": [
+      0.0057,
+      0.0253
+     ]
+    },
+    "dollars_per_claim": {
+     "estimate": 0.0025,
+     "interval": [
+      0.0024,
+      0.0027
+     ]
+    },
+    "cpu_seconds_per_claim": {
+     "estimate": 20.8209,
+     "interval": [
+      19.1388,
+      22.6863
+     ]
+    },
+    "share_sent_to_new_data": {
+     "estimate": 0.754,
+     "interval": [
+      0.7138,
+      0.7938
+     ]
+    },
+    "share_using_rows_set_aside": {
+     "estimate": 0.7449,
+     "interval": [
+      0.7047,
+      0.7856
+     ]
+    }
+   },
+   "the_learned_router_minus_all_sources": {
+    "balanced_accuracy": {
+     "estimate": -0.0415,
+     "interval": [
+      -0.0846,
+      0.0041
+     ]
+    },
+    "artifacts_refuted": {
+     "estimate": 0.0667,
+     "interval": [
+      0.02,
+      0.1228
+     ]
+    },
+    "true_kept": {
+     "estimate": -0.1497,
+     "interval": [
+      -0.2188,
+      -0.0819
+     ]
+    },
+    "artifacts_inside_batches_refuted": {
+     "estimate": 0.0667,
+     "interval": [
+      0.02,
+      0.1228
+     ]
+    },
+    "artifacts_between_batches_refuted": {
+     "estimate": null,
+     "interval": null
+    },
+    "true_the_same_everywhere_kept": {
+     "estimate": -0.1497,
+     "interval": [
+      -0.2188,
+      -0.0819
+     ]
+    },
+    "true_that_varies_kept": {
+     "estimate": null,
+     "interval": null
+    },
+    "not_decided": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "dollars_per_claim": {
+     "estimate": -0.0005,
+     "interval": [
+      -0.0006,
+      -0.0004
+     ]
+    },
+    "cpu_seconds_per_claim": {
+     "estimate": -20.5595,
+     "interval": [
+      -22.5803,
+      -18.699
+     ]
+    },
+    "share_sent_to_new_data": {
+     "estimate": -0.1948,
+     "interval": [
+      -0.2226,
+      -0.168
+     ]
+    },
+    "share_using_rows_set_aside": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "the_learned_router_minus_the_fixed_router": {
+    "balanced_accuracy": {
+     "estimate": -0.0121,
+     "interval": [
+      -0.0618,
+      0.0398
+     ]
+    },
+    "artifacts_refuted": {
+     "estimate": 0.0476,
+     "interval": [
+      -0.0096,
+      0.1101
+     ]
+    },
+    "true_kept": {
+     "estimate": -0.0719,
+     "interval": [
+      -0.1619,
+      0.0244
+     ]
+    },
+    "artifacts_inside_batches_refuted": {
+     "estimate": 0.0476,
+     "interval": [
+      -0.0096,
+      0.1101
+     ]
+    },
+    "artifacts_between_batches_refuted": {
+     "estimate": null,
+     "interval": null
+    },
+    "true_the_same_everywhere_kept": {
+     "estimate": -0.0719,
+     "interval": [
+      -0.1619,
+      0.0244
+     ]
+    },
+    "true_that_varies_kept": {
+     "estimate": null,
+     "interval": null
+    },
+    "not_decided": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "dollars_per_claim": {
+     "estimate": 0.0029,
+     "interval": [
+      0.0028,
+      0.0031
+     ]
+    },
+    "cpu_seconds_per_claim": {
+     "estimate": -14.5497,
+     "interval": [
+      -16.4642,
+      -12.7446
+     ]
+    },
+    "share_sent_to_new_data": {
+     "estimate": 0.041,
+     "interval": [
+      0.0056,
+      0.0773
+     ]
+    },
+    "share_using_rows_set_aside": {
+     "estimate": 0.1344,
+     "interval": [
+      0.1017,
+      0.167
+     ]
+    }
+   }
+  },
+  "ratios": {
+   "the_fixed_router_over_all_sources": {
+    "dollars_per_claim": {
+     "estimate": 0.4285,
+     "interval": [
+      0.4078,
+      0.4488
+     ]
+    },
+    "share_sent_to_new_data": {
+     "estimate": 0.7618,
+     "interval": [
+      0.7225,
+      0.8009
+     ]
+    },
+    "cpu_seconds_per_claim": {
+     "estimate": 0.776,
+     "interval": [
+      0.7444,
+      0.8059
+     ]
+    },
+    "sources_called_per_claim": {
+     "estimate": 0.5674,
+     "interval": [
+      0.5519,
+      0.5827
+     ]
+    }
+   },
+   "the_fixed_router_over_replication_on_new_batches": {
+    "dollars_per_claim": {
+     "estimate": 1.4089,
+     "interval": [
+      1.3506,
+      1.4683
+     ]
+    },
+    "share_sent_to_new_data": {
+     "estimate": 0.8575,
+     "interval": [
+      0.8071,
+      0.9113
+     ]
+    },
+    "cpu_seconds_per_claim": {
+     "estimate": 30.0735,
+     "interval": [
+      28.4423,
+      31.7829
+     ]
+    },
+    "sources_called_per_claim": {
+     "estimate": 2.8371,
+     "interval": [
+      2.7596,
+      2.9137
+     ]
+    }
+   },
+   "the_learned_router_over_all_sources": {
+    "dollars_per_claim": {
+     "estimate": 0.9237,
+     "interval": [
+      0.9062,
+      0.9404
+     ]
+    },
+    "share_sent_to_new_data": {
+     "estimate": 0.8032,
+     "interval": [
+      0.7754,
+      0.8301
+     ]
+    },
+    "cpu_seconds_per_claim": {
+     "estimate": 0.2337,
+     "interval": [
+      0.202,
+      0.2667
+     ]
+    },
+    "sources_called_per_claim": {
+     "estimate": 0.6845,
+     "interval": [
+      0.6687,
+      0.6995
+     ]
+    }
+   }
+  },
+  "where_each_router_stopped": {
+   "the_fixed_router": {
+    "escalated_to_replication_on_rows_set_aside": 9,
+    "escalated_to_the_designed_test_on_new_batches": 112,
+    "escalated_to_the_designed_test_on_the_table": 13,
+    "final_verdict_of_replication_on_new_batches": 524,
+    "final_verdict_of_replication_on_rows_set_aside": 89,
+    "final_verdict_of_the_combined_rule": 118,
+    "none_decided": 13
+   },
+   "the_learned_router": {
+    "escalated_to_replication_on_new_batches": 434,
+    "escalated_to_replication_on_rows_set_aside": 9,
+    "escalated_to_the_designed_test_on_new_batches": 89,
+    "escalated_to_the_designed_test_on_the_table": 11,
+    "final_verdict_of_replication_on_new_batches": 86,
+    "final_verdict_of_replication_on_rows_set_aside": 92,
+    "final_verdict_of_the_designed_test_on_new_batches": 65,
+    "final_verdict_of_the_designed_test_on_the_table": 79,
+    "none_decided": 13
+   }
+  },
+  "best_single_source": "replication_on_new_batches",
+  "the_fixed_router_minus_the_best_single_source_in_each_draw": {
+   "estimate": 0.0041,
+   "interval": [
+    -0.0327,
+    0.038
+   ]
+  },
+  "verdicts_of_each_source": {
+   "the_rule": {
+    "kept": 671,
+    "not_decided": 107,
+    "refuted": 100
+   },
+   "the_combined_rule": {
+    "kept": 653,
+    "not_decided": 107,
+    "refuted": 118
+   },
+   "replication_on_rows_set_aside": {
+    "kept": 680,
+    "not_decided": 106,
+    "refuted": 92
+   },
+   "the_designed_test_on_the_table": {
+    "kept": 708,
+    "not_decided": 83,
+    "refuted": 87
+   },
+   "replication_on_new_batches": {
+    "kept": 543,
+    "not_decided": 153,
+    "refuted": 182
+   },
+   "the_designed_test_on_new_batches": {
+    "kept": 598,
+    "not_decided": 96,
+    "refuted": 184
+   },
+   "the_literature": {
+    "not_decided": 878
+   },
+   "the_agreement_between_runs": {
+    "kept": 622,
+    "refuted": 256
+   }
+  },
+  "claims_each_source_could_be_called_on": {
+   "the_rule": 878,
+   "the_combined_rule": 878,
+   "replication_on_rows_set_aside": 878,
+   "the_designed_test_on_the_table": 878,
+   "replication_on_new_batches": 878,
+   "the_designed_test_on_new_batches": 878,
+   "the_literature": 0,
+   "the_agreement_between_runs": 878
+  },
+  "claims_with_a_statistic_from_the_model_step": 772,
+  "claims_with_a_design_from_the_design_step": 822
+ },
+ "predictions": [
+  {
+   "id": "router.01",
+   "test": "router",
+   "primary": true,
+   "material": "claims_from_the_answer_key",
+   "metric": "balanced_accuracy",
+   "bound": "estimate",
+   "op": ">=",
+   "value": -0.06,
+   "observed": -0.015,
+   "status": "held",
+   "development_estimate": -0.0062,
+   "interval": [
+    -0.0312,
+    0.0
+   ],
+   "reading": "claims_from_the_answer_key/differences/the_fixed_router_minus_all_sources/balanced_accuracy"
+  },
+  {
+   "id": "router.02",
+   "test": "router",
+   "primary": true,
+   "material": "claims_from_the_answer_key",
+   "metric": "dollars_per_claim",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.22,
+   "observed": 0.156,
+   "status": "held",
+   "development_estimate": 0.1627,
+   "interval": [
+    0.1506,
+    0.162
+   ],
+   "reading": "claims_from_the_answer_key/ratios/the_fixed_router_over_all_sources/dollars_per_claim"
+  },
+  {
+   "id": "router.03",
+   "test": "router",
+   "primary": true,
+   "material": "claims_from_the_answer_key",
+   "metric": "share_sent_to_new_data",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.89,
+   "observed": 0.745,
+   "status": "held",
+   "development_estimate": 0.8167,
+   "interval": [
+    0.715,
+    0.775
+   ],
+   "reading": "claims_from_the_answer_key/ratios/the_fixed_router_over_all_sources/share_sent_to_new_data"
+  },
+  {
+   "id": "router.04",
+   "test": "router",
+   "primary": true,
+   "material": "claims_from_the_answer_key",
+   "metric": "balanced_accuracy",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.06,
+   "observed": -0.015,
+   "status": "held",
+   "development_estimate": 0.0062,
+   "interval": [
+    -0.0312,
+    0.0
+   ],
+   "reading": "claims_from_the_answer_key/differences/the_fixed_router_minus_replication_on_new_batches/balanced_accuracy"
+  },
+  {
+   "id": "router.05",
+   "test": "router",
+   "primary": false,
+   "material": "claims_from_the_answer_key",
+   "metric": "balanced_accuracy",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.13,
+   "observed": 0.1587,
+   "status": "held",
+   "development_estimate": 0.2375,
+   "interval": [
+    0.125,
+    0.1925
+   ],
+   "reading": "claims_from_the_answer_key/differences/the_fixed_router_minus_the_combined_rule/balanced_accuracy"
+  },
+  {
+   "id": "router.06",
+   "test": "router",
+   "primary": false,
+   "material": "claims_from_the_answer_key",
+   "metric": "not_decided",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.05,
+   "observed": 0.0,
+   "status": "held",
+   "development_estimate": 0.0,
+   "interval": [
+    0.0,
+    0.0
+   ],
+   "reading": "claims_from_the_answer_key/routes/the_fixed_router/not_decided"
+  },
+  {
+   "id": "router.07",
+   "test": "router",
+   "primary": false,
+   "material": "claims_from_the_answer_key",
+   "metric": "balanced_accuracy",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.95,
+   "observed": 0.9775,
+   "status": "held",
+   "development_estimate": 1.0,
+   "interval": [
+    0.9637,
+    0.99
+   ],
+   "reading": "claims_from_the_answer_key/routes/all_sources/balanced_accuracy"
+  },
+  {
+   "id": "router.08",
+   "test": "router",
+   "primary": false,
+   "material": "claims_from_the_answer_key",
+   "metric": "balanced_accuracy",
+   "bound": "estimate",
+   "op": ">=",
+   "value": -0.06,
+   "observed": -0.0088,
+   "status": "held",
+   "development_estimate": -0.0062,
+   "interval": [
+    -0.025,
+    0.0063
+   ],
+   "reading": "claims_from_the_answer_key/differences/the_learned_router_minus_all_sources/balanced_accuracy"
+  },
+  {
+   "id": "router.09",
+   "test": "router",
+   "primary": false,
+   "material": "claims_from_the_answer_key",
+   "metric": "share_sent_to_new_data",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.89,
+   "observed": 0.76,
+   "status": "held",
+   "development_estimate": 0.8167,
+   "interval": [
+    0.7317,
+    0.7883
+   ],
+   "reading": "claims_from_the_answer_key/ratios/the_learned_router_over_all_sources/share_sent_to_new_data"
+  },
+  {
+   "id": "router.10",
+   "test": "router",
+   "primary": false,
+   "material": "claims_from_the_answer_key",
+   "metric": "artifacts_refuted",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.05,
+   "observed": 0.025,
+   "status": "held",
+   "development_estimate": 0.0,
+   "interval": [
+    0.005,
+    0.05
+   ],
+   "reading": "claims_from_the_answer_key/routes/replication_on_rows_set_aside/artifacts_refuted"
+  },
+  {
+   "id": "router.11",
+   "test": "router",
+   "primary": false,
+   "material": "claims_from_the_answer_key",
+   "metric": "share_sent_to_new_data",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.91,
+   "observed": 0.7475,
+   "status": "held",
+   "development_estimate": 0.8235,
+   "interval": [
+    0.7167,
+    0.7782
+   ],
+   "reading": "claims_from_the_answer_key/ratios/the_fixed_router_over_replication_on_new_batches/share_sent_to_new_data"
+  },
+  {
+   "id": "router.12",
+   "test": "router",
+   "primary": true,
+   "material": "agent_findings",
+   "metric": "balanced_accuracy",
+   "bound": "estimate",
+   "op": ">=",
+   "value": -0.23,
+   "observed": -0.0294,
+   "status": "held",
+   "development_estimate": -0.0667,
+   "interval": [
+    -0.0586,
+    -0.004
+   ],
+   "reading": "agent_findings/differences/the_fixed_router_minus_all_sources/balanced_accuracy"
+  },
+  {
+   "id": "router.13",
+   "test": "router",
+   "primary": true,
+   "material": "agent_findings",
+   "metric": "dollars_per_claim",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.57,
+   "observed": 0.4285,
+   "status": "held",
+   "development_estimate": 0.4594,
+   "interval": [
+    0.4078,
+    0.4488
+   ],
+   "reading": "agent_findings/ratios/the_fixed_router_over_all_sources/dollars_per_claim"
+  },
+  {
+   "id": "router.14",
+   "test": "router",
+   "primary": true,
+   "material": "agent_findings",
+   "metric": "share_sent_to_new_data",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.87,
+   "observed": 0.7618,
+   "status": "held",
+   "development_estimate": 0.75,
+   "interval": [
+    0.7225,
+    0.8009
+   ],
+   "reading": "agent_findings/ratios/the_fixed_router_over_all_sources/share_sent_to_new_data"
+  },
+  {
+   "id": "router.15",
+   "test": "router",
+   "primary": false,
+   "material": "agent_findings",
+   "metric": "balanced_accuracy",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.1,
+   "observed": 0.0041,
+   "status": "held",
+   "development_estimate": -0.0667,
+   "interval": [
+    -0.0327,
+    0.038
+   ],
+   "reading": "agent_findings/differences/the_fixed_router_minus_replication_on_new_batches/balanced_accuracy"
+  },
+  {
+   "id": "router.16",
+   "test": "router",
+   "primary": false,
+   "material": "agent_findings",
+   "metric": "balanced_accuracy",
+   "bound": "estimate",
+   "op": ">=",
+   "value": -0.11,
+   "observed": 0.1989,
+   "status": "held",
+   "development_estimate": 0.1974,
+   "interval": [
+    0.1301,
+    0.272
+   ],
+   "reading": "agent_findings/differences/the_fixed_router_minus_the_combined_rule/balanced_accuracy"
+  },
+  {
+   "id": "router.17",
+   "test": "router",
+   "primary": false,
+   "material": "agent_findings",
+   "metric": "balanced_accuracy",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.24,
+   "observed": 0.3697,
+   "status": "held",
+   "development_estimate": 0.5231,
+   "interval": [
+    0.3077,
+    0.4284
+   ],
+   "reading": "agent_findings/differences/the_fixed_router_minus_the_agreement_between_runs/balanced_accuracy"
+  },
+  {
+   "id": "router.18",
+   "test": "router",
+   "primary": false,
+   "material": "agent_findings",
+   "metric": "balanced_accuracy",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.72,
+   "observed": 0.8845,
+   "status": "held",
+   "development_estimate": 0.8897,
+   "interval": [
+    0.8343,
+    0.9315
+   ],
+   "reading": "agent_findings/routes/all_sources/balanced_accuracy"
+  },
+  {
+   "id": "router.19",
+   "test": "router",
+   "primary": false,
+   "material": "agent_findings",
+   "metric": "not_decided",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.07,
+   "observed": 0.0148,
+   "status": "held",
+   "development_estimate": 0.0179,
+   "interval": [
+    0.0057,
+    0.0253
+   ],
+   "reading": "agent_findings/routes/the_fixed_router/not_decided"
+  },
+  {
+   "id": "router.20",
+   "test": "router",
+   "primary": false,
+   "material": "agent_findings",
+   "metric": "balanced_accuracy",
+   "bound": "estimate",
+   "op": ">=",
+   "value": -0.23,
+   "observed": -0.0415,
+   "status": "held",
+   "development_estimate": -0.0667,
+   "interval": [
+    -0.0846,
+    0.0041
+   ],
+   "reading": "agent_findings/differences/the_learned_router_minus_all_sources/balanced_accuracy"
+  },
+  {
+   "id": "router.21",
+   "test": "router",
+   "primary": false,
+   "material": "agent_findings",
+   "metric": "balanced_accuracy",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.72,
+   "observed": 0.851,
+   "status": "held",
+   "development_estimate": 0.8897,
+   "interval": [
+    0.7964,
+    0.9025
+   ],
+   "reading": "agent_findings/routes/replication_on_new_batches/balanced_accuracy"
+  },
+  {
+   "id": "router.22",
+   "test": "router",
+   "primary": false,
+   "material": "agent_findings",
+   "metric": "balanced_accuracy",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.23,
+   "observed": 0.6562,
+   "status": "held",
+   "development_estimate": 0.6256,
+   "interval": [
+    0.5917,
+    0.7201
+   ],
+   "reading": "agent_findings/routes/the_combined_rule/balanced_accuracy"
+  },
+  {
+   "id": "router.23",
+   "test": "router",
+   "primary": false,
+   "material": "agent_findings",
+   "metric": "balanced_accuracy",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.04,
+   "observed": 0.4854,
+   "status": "held",
+   "development_estimate": 0.3,
+   "interval": [
+    0.4555,
+    0.5184
+   ],
+   "reading": "agent_findings/routes/the_agreement_between_runs/balanced_accuracy"
+  }
+ ],
+ "predictions_by_status": {
+  "registered": 23,
+  "primary": 7,
+  "held": 23,
+  "primary_held": 7,
+  "not_held": 0,
+  "primary_not_held": 0,
+  "not_evaluable": 0,
+  "primary_not_evaluable": 0
+ }
+}

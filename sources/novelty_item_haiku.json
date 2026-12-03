@@ -1,0 +1,46 @@
+{
+ "findings": 372,
+ "item_by_match": {
+  "matched": {
+   "findings": 66,
+   "mean_judge_score": 44.121212121212125,
+   "mean_points": 5.181818181818182,
+   "status": {
+    "reference_card_frozen_search_assessed": 57,
+    "semantic_contract_failed_after_retry": 9
+   },
+   "with_points_on_the_item": 57
+  },
+  "unmatched": {
+   "findings": 306,
+   "mean_judge_score": 40.19934640522876,
+   "mean_points": 0.0,
+   "status": {
+    "search_failed_after_provider_fallback": 306
+   },
+   "with_points_on_the_item": 0
+  }
+ },
+ "runs": [
+  "baseline:s0",
+  "protocol:s1",
+  "protocol:s2"
+ ],
+ "runs_without_a_file": 15,
+ "scoring_files": 78,
+ "separation": {
+  "item_alone": {
+   "matched_higher": 0.9386252045826514,
+   "pairs": 611
+  },
+  "judge_score": {
+   "matched_higher": 0.599836333878887,
+   "pairs": 611
+  },
+  "judge_score_without_the_item": {
+   "matched_higher": 0.4656301145662848,
+   "pairs": 611
+  }
+ },
+ "tasks": 32
+}

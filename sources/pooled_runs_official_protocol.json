@@ -1,0 +1,227 @@
+{
+ "tasks": 32,
+ "runs": [
+  "protocol:s1",
+  "protocol:s2",
+  "protocol:s7"
+ ],
+ "m": 5,
+ "tau": 0.6,
+ "bootstrap_draws": 10000,
+ "readings": {
+  "single": {
+   "mean": 5.755208333333333,
+   "interval": [
+    4.661458333333334,
+    6.848958333333333
+   ]
+  },
+  "pooled_k1": {
+   "mean": 5.755208333333333,
+   "interval": [
+    4.661458333333333,
+    6.848958333333334
+   ]
+  },
+  "pooled_k2": {
+   "mean": 7.057291666666667,
+   "interval": [
+    5.9375,
+    8.125
+   ]
+  },
+  "pooled_k3": {
+   "mean": 7.734375,
+   "interval": [
+    6.640625,
+    8.671875
+   ]
+  },
+  "run_quality": {
+   "mean": 5.46875,
+   "interval": [
+    4.21875,
+    6.71875
+   ]
+  },
+  "run_central": {
+   "mean": 6.015625,
+   "interval": [
+    4.609375,
+    7.34375
+   ]
+  },
+  "run_oracle": {
+   "mean": 7.421875,
+   "interval": [
+    6.328125,
+    8.4375
+   ]
+  },
+  "find_consensus": {
+   "mean": 4.84375,
+   "interval": [
+    3.671875,
+    6.015625
+   ]
+  },
+  "find_judge": {
+   "mean": 4.296875,
+   "interval": [
+    2.96875,
+    5.625
+   ]
+  },
+  "find_sepval": {
+   "mean": 4.53125,
+   "interval": [
+    3.203125,
+    5.859375
+   ]
+  },
+  "find_position": {
+   "mean": 5.15625,
+   "interval": [
+    3.90625,
+    6.40625
+   ]
+  },
+  "find_random": {
+   "mean": 4.63515625,
+   "interval": [
+    3.8166666666666664,
+    5.420833333333333
+   ]
+  },
+  "find_all": {
+   "mean": 7.734375,
+   "interval": [
+    6.640625,
+    8.671875
+   ]
+  }
+ },
+ "differences_from_single": {
+  "pooled_k1": {
+   "mean": 0.0,
+   "interval": [
+    0.0,
+    0.0
+   ]
+  },
+  "pooled_k2": {
+   "mean": 1.3020833333333333,
+   "interval": [
+    0.9375,
+    1.6666666666666665
+   ]
+  },
+  "pooled_k3": {
+   "mean": 1.9791666666666665,
+   "interval": [
+    1.4583333333333333,
+    2.5260416666666665
+   ]
+  },
+  "run_quality": {
+   "mean": -0.2864583333333334,
+   "interval": [
+    -0.9635416666666667,
+    0.3645833333333332
+   ]
+  },
+  "run_central": {
+   "mean": 0.2604166666666666,
+   "interval": [
+    -0.3906250000000001,
+    0.9635416666666665
+   ]
+  },
+  "run_oracle": {
+   "mean": 1.6666666666666665,
+   "interval": [
+    1.1979166666666665,
+    2.161458333333333
+   ]
+  },
+  "find_consensus": {
+   "mean": -0.9114583333333335,
+   "interval": [
+    -1.7187500000000002,
+    -0.10416666666666685
+   ]
+  },
+  "find_judge": {
+   "mean": -1.4583333333333335,
+   "interval": [
+    -2.447916666666667,
+    -0.46875000000000006
+   ]
+  },
+  "find_sepval": {
+   "mean": -1.2239583333333335,
+   "interval": [
+    -2.2395833333333335,
+    -0.2343750000000001
+   ]
+  },
+  "find_position": {
+   "mean": -0.5989583333333335,
+   "interval": [
+    -1.6927083333333335,
+    0.39062499999999983
+   ]
+  },
+  "find_random": {
+   "mean": -1.1200520833333336,
+   "interval": [
+    -1.4372395833333336,
+    -0.8143229166666668
+   ]
+  },
+  "find_all": {
+   "mean": 1.9791666666666665,
+   "interval": [
+    1.4583333333333333,
+    2.5260416666666665
+   ]
+  }
+ },
+ "share_of_oracle_gain": {
+  "run_quality": -0.1718749999999998,
+  "run_central": 0.15625000000000014,
+  "run_oracle": 1.0,
+  "find_consensus": -0.46052631578947345,
+  "find_judge": -0.7368421052631576,
+  "find_sepval": -0.6184210526315788,
+  "find_position": -0.30263157894736825,
+  "find_random": -0.5659210526315789,
+  "find_all": 1.0
+ },
+ "card_classes": {
+  "always full": 19,
+  "mixed": 35,
+  "never": 10
+ },
+ "within_task_correlation_quality_hidden": {
+  "tasks_with_variance": 24,
+  "mean": -0.05346133330160005
+ },
+ "within_task_correlation_central_hidden": {
+  "tasks_with_variance": 24,
+  "mean": 0.13563387735857596
+ },
+ "closeness_of_a_matched_finding_to_another_run": {
+  "other_run_matched_the_card": {
+   "pairs": 136,
+   "mean": 0.16511353266789916
+  },
+  "other_run_missed_the_card": {
+   "pairs": 28,
+   "mean": 0.1079621662165577
+  }
+ },
+ "findings_per_task_pooled": 14.6875,
+ "runs_whose_hidden_is_not_the_card_mean": 0,
+ "tasks_left_out_for_a_missing_run": 0
+}

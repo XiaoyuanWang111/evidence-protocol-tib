@@ -1,0 +1,103 @@
+{
+ "about": "Recomputing what several runs share, against the core quantities of the hidden cards read by code, on the 32 held-out tasks: the registered validity checks that are read before any contrast. Check (a): on the judgments of the registered judge scoring that name a finding for a card with a testable core quantity, the named finding's net share of those quantities when the judge set the card's core flag minus when it did not, and the agreement (kappa) between stating every testable quantity and the flag. Check (b): the chance level of every text set in a contrast. Check (c): how many of the cards' core quantities a numeric match can test. If (a) or (c) fails, no contrast is read. Aggregates only.",
+ "protocol_runs": {
+  "interpretable": false,
+  "check_a": {
+   "judgments": 28,
+   "judgments_with_flag": 6,
+   "judgments_without_flag": 22,
+   "net_share_with_flag": 0.9444,
+   "net_share_without_flag": 0.3348,
+   "difference": {
+    "estimate": 0.6096,
+    "interval": [
+     0.3194,
+     0.9105
+    ]
+   },
+   "kappa": 0.3824,
+   "agreement": {
+    "stated_and_flag_set": 6,
+    "stated_and_flag_not_set": 9,
+    "not_stated_and_flag_set": 0,
+    "not_stated_and_flag_not_set": 13
+   },
+   "thresholds": {
+    "difference_at_least": 0.2,
+    "lower_end_above": 0.0,
+    "kappa_at_least": 0.4,
+    "judgments_of_each_kind_at_least": 5
+   },
+   "passed": false
+  },
+  "check_b": {
+   "passed": true
+  },
+  "check_c": {
+   "tasks": 32,
+   "cards": 64,
+   "core_quantities": 143,
+   "testable_core_quantities": 32,
+   "tasks_with_a_testable_core_quantity": 17,
+   "testable_share": 0.2238,
+   "tasks_testable_share": 0.5312,
+   "card_files_parsed_share": 1.0,
+   "thresholds": {
+    "testable_share_at_least": 0.3,
+    "tasks_testable_share_at_least": 0.6,
+    "card_files_parsed_share_at_least": 0.9
+   },
+   "passed": false
+  }
+ },
+ "baseline_runs": {
+  "interpretable": false,
+  "check_a": {
+   "judgments": 147,
+   "judgments_with_flag": 25,
+   "judgments_without_flag": 122,
+   "net_share_with_flag": 0.8067,
+   "net_share_without_flag": 0.4044,
+   "difference": {
+    "estimate": 0.4023,
+    "interval": [
+     0.2114,
+     0.5999
+    ]
+   },
+   "kappa": 0.255,
+   "agreement": {
+    "stated_and_flag_set": 22,
+    "stated_and_flag_not_set": 52,
+    "not_stated_and_flag_set": 3,
+    "not_stated_and_flag_not_set": 70
+   },
+   "thresholds": {
+    "difference_at_least": 0.2,
+    "lower_end_above": 0.0,
+    "kappa_at_least": 0.4,
+    "judgments_of_each_kind_at_least": 5
+   },
+   "passed": false
+  },
+  "check_b": {
+   "passed": true
+  },
+  "check_c": {
+   "tasks": 32,
+   "cards": 64,
+   "core_quantities": 143,
+   "testable_core_quantities": 32,
+   "tasks_with_a_testable_core_quantity": 17,
+   "testable_share": 0.2238,
+   "tasks_testable_share": 0.5312,
+   "card_files_parsed_share": 1.0,
+   "thresholds": {
+    "testable_share_at_least": 0.3,
+    "tasks_testable_share_at_least": 0.6,
+    "card_files_parsed_share_at_least": 0.9
+   },
+   "passed": false
+  }
+ }
+}

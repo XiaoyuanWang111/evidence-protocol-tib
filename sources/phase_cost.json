@@ -1,0 +1,389 @@
+{
+ "differences": {
+  "baseline_review_phases - baseline": {
+   "by_measure": {
+    "calls_agent": {
+     "interval": [
+      28.0,
+      40.78125
+     ],
+     "mean": 34.34375
+    },
+    "calls_referee": {
+     "interval": [
+      69.1875,
+      81.09375
+     ],
+     "mean": 75.0625
+    },
+    "calls_total": {
+     "interval": [
+      101.0,
+      118.0625
+     ],
+     "mean": 109.40625
+    },
+    "minutes": {
+     "interval": [
+      19.332578590729167,
+      46.16078559541666
+     ],
+     "mean": 32.665289322916664
+    },
+    "output_tokens": {
+     "interval": [
+      101342.30390625,
+      118438.57265625
+     ],
+     "mean": 109933.03125
+    },
+    "prompt_tokens": {
+     "interval": [
+      5567634.35390625,
+      6962952.509374999
+     ],
+     "mean": 6261108.8125
+    },
+    "tool_calls": {
+     "interval": [
+      31.62421875,
+      44.84453124999999
+     ],
+     "mean": 38.09375
+    }
+   },
+   "tasks": 32
+  },
+  "earlier_protocol - baseline": {
+   "by_measure": {
+    "calls_agent": {
+     "interval": [
+      61.625,
+      75.53203124999999
+     ],
+     "mean": 68.375
+    },
+    "calls_referee": {
+     "interval": [
+      63.75,
+      74.9375
+     ],
+     "mean": 69.21875
+    },
+    "calls_total": {
+     "interval": [
+      128.96875,
+      146.28125
+     ],
+     "mean": 137.59375
+    },
+    "minutes": {
+     "interval": [
+      31.150468995611977,
+      59.407375826692714
+     ],
+     "mean": 45.38220839791667
+    },
+    "output_tokens": {
+     "interval": [
+      101580.35234375,
+      119699.31328125
+     ],
+     "mean": 110695.9375
+    },
+    "prompt_tokens": {
+     "interval": [
+      8305591.8125,
+      9943694.5046875
+     ],
+     "mean": 9115482.90625
+    },
+    "tool_calls": {
+     "interval": [
+      69.53046875,
+      83.71875
+     ],
+     "mean": 76.4375
+    }
+   },
+   "tasks": 32
+  },
+  "earlier_protocol - baseline_review_phases": {
+   "by_measure": {
+    "calls_agent": {
+     "interval": [
+      26.40625,
+      41.71875
+     ],
+     "mean": 34.03125
+    },
+    "calls_referee": {
+     "interval": [
+      -11.28125,
+      -0.46796875000001137
+     ],
+     "mean": -5.84375
+    },
+    "calls_total": {
+     "interval": [
+      19.81171875,
+      36.3125
+     ],
+     "mean": 28.1875
+    },
+    "minutes": {
+     "interval": [
+      -3.067990434557295,
+      26.890969776302086
+     ],
+     "mean": 12.716919075000002
+    },
+    "output_tokens": {
+     "interval": [
+      -7231.171875,
+      8546.94765625
+     ],
+     "mean": 762.90625
+    },
+    "prompt_tokens": {
+     "interval": [
+      2107632.31953125,
+      3615456.56484375
+     ],
+     "mean": 2854374.09375
+    },
+    "tool_calls": {
+     "interval": [
+      30.53125,
+      46.09375
+     ],
+     "mean": 38.34375
+    }
+   },
+   "tasks": 32
+  }
+ },
+ "ratios": {
+  "baseline_review_phases / baseline": {
+   "by_measure": {
+    "calls_agent": {
+     "interval": [
+      1.830711937697653,
+      2.3887114785622003
+     ],
+     "ratio_of_means": 2.08704253214639
+    },
+    "calls_total": {
+     "interval": [
+      4.008347638787149,
+      4.9978100714546505
+     ],
+     "ratio_of_means": 4.462908011869437
+    },
+    "minutes": {
+     "interval": [
+      1.767779131141094,
+      4.580889708678212
+     ],
+     "ratio_of_means": 2.8445673558586977
+    },
+    "output_tokens": {
+     "interval": [
+      5.231364104412982,
+      6.433760665284159
+     ],
+     "ratio_of_means": 5.799665183139638
+    },
+    "prompt_tokens": {
+     "interval": [
+      3.550560563440626,
+      4.634437241417743
+     ],
+     "ratio_of_means": 4.040539749557131
+    },
+    "tool_calls": {
+     "interval": [
+      1.783719743711438,
+      2.249555352295527
+     ],
+     "ratio_of_means": 1.9975450081833062
+    }
+   },
+   "tasks": 32
+  },
+  "earlier_protocol / baseline": {
+   "by_measure": {
+    "calls_agent": {
+     "interval": [
+      2.8439834691869863,
+      3.520917936961613
+     ],
+     "ratio_of_means": 3.1641938674579624
+    },
+    "calls_total": {
+     "interval": [
+      4.8654453409608385,
+      5.9109060987649205
+     ],
+     "ratio_of_means": 5.355093966369931
+    },
+    "minutes": {
+     "interval": [
+      2.266645047843024,
+      5.548227001324609
+     ],
+     "ratio_of_means": 3.5626756071266614
+    },
+    "output_tokens": {
+     "interval": [
+      5.192906141192667,
+      6.533261758830936
+     ],
+     "ratio_of_means": 5.832973593946555
+    },
+    "prompt_tokens": {
+     "interval": [
+      4.815809147534959,
+      6.159824525637867
+     ],
+     "ratio_of_means": 5.426690054887412
+    },
+    "tool_calls": {
+     "interval": [
+      2.733175518311333,
+      3.3013108766233765
+     ],
+     "ratio_of_means": 3.0016366612111294
+    }
+   },
+   "tasks": 32
+  },
+  "earlier_protocol / baseline_review_phases": {
+   "by_measure": {
+    "calls_agent": {
+     "interval": [
+      1.3809079700153666,
+      1.6598284457478005
+     ],
+     "ratio_of_means": 1.5161137440758294
+    },
+    "calls_referee": {
+     "interval": [
+      0.8544146136842867,
+      0.9937357668005935
+     ],
+     "ratio_of_means": 0.9221482098251457
+    },
+    "calls_total": {
+     "interval": [
+      1.1367549686558478,
+      1.2643008351249296
+     ],
+     "ratio_of_means": 1.1999113475177305
+    },
+    "minutes": {
+     "interval": [
+      0.9485872711515189,
+      1.590943841035335
+     ],
+     "ratio_of_means": 1.2524490235005128
+    },
+    "output_tokens": {
+     "interval": [
+      0.9469659252424825,
+      1.0664685509032952
+     ],
+     "ratio_of_means": 1.0057431609851804
+    },
+    "prompt_tokens": {
+     "interval": [
+      1.2424586460050966,
+      1.451033760848172
+     ],
+     "ratio_of_means": 1.3430606778419174
+    },
+    "tool_calls": {
+     "interval": [
+      1.3839979503350412,
+      1.626884874289175
+     ],
+     "ratio_of_means": 1.5026628430970914
+    }
+   },
+   "tasks": 32
+  }
+ },
+ "resamples": 10000,
+ "systems": {
+  "baseline": {
+   "mean": {
+    "calls_agent": 31.59375,
+    "calls_referee": 0.0,
+    "calls_total": 31.59375,
+    "minutes": 17.70891652135417,
+    "output_tokens": 22904.3125,
+    "prompt_tokens": 2059209.65625,
+    "tool_calls": 38.1875
+   },
+   "mean_sessions": 1.0,
+   "median_minutes_over_runs": 10.12301815,
+   "of_which_equal_call_counts": 0,
+   "referee_count_from": {
+    "none": 32
+   },
+   "run_status": {
+    "completed": 32
+   },
+   "runs": 32,
+   "runs_with_record_and_ledger": 0,
+   "seed": "s0"
+  },
+  "baseline_review_phases": {
+   "mean": {
+    "calls_agent": 65.9375,
+    "calls_referee": 75.0625,
+    "calls_total": 141.0,
+    "minutes": 50.37420584427083,
+    "output_tokens": 132837.34375,
+    "prompt_tokens": 8320318.46875,
+    "tool_calls": 76.28125
+   },
+   "mean_sessions": 1.0,
+   "median_minutes_over_runs": 40.98291249166667,
+   "of_which_equal_call_counts": 32,
+   "referee_count_from": {
+    "record": 32
+   },
+   "run_status": {
+    "completed": 32
+   },
+   "runs": 32,
+   "runs_with_record_and_ledger": 32,
+   "seed": "s0"
+  },
+  "earlier_protocol": {
+   "mean": {
+    "calls_agent": 99.96875,
+    "calls_referee": 69.21875,
+    "calls_total": 169.1875,
+    "minutes": 63.09112491927083,
+    "output_tokens": 133600.25,
+    "prompt_tokens": 11174692.5625,
+    "tool_calls": 114.625
+   },
+   "mean_sessions": 1.0,
+   "median_minutes_over_runs": 54.1238015,
+   "of_which_equal_call_counts": 32,
+   "referee_count_from": {
+    "record": 32
+   },
+   "run_status": {
+    "completed": 32
+   },
+   "runs": 32,
+   "runs_with_record_and_ledger": 32,
+   "seed": "s0"
+  }
+ },
+ "tasks": 32
+}

@@ -1,0 +1,4 @@
+guard_ledger_check | arm final (own kit evkit_records) | seed s7 | counts only
+  s7   {"env_stops": 0, "foreign_kit_calls": 0, "ledgers": 32, "pythonpath_calls": 11, "run_roots": 32, "runs_flagged": 2, "tool_calls": 5329}
+  foreign kit names in logged arguments: {}
+guard check: FLAGGED OR INCOMPLETE: see the counts

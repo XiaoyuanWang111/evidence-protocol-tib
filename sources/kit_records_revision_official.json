@@ -1,0 +1,958 @@
+{
+ "tasks": [
+  "Astronomy_01_radio_burst_drift",
+  "Chemistry_01_bond_enthalpy_domain",
+  "EarthScience_01_glacial_fluvial_erosion",
+  "Energy_01_photocatalytic_tradeoffs",
+  "Information_02_network_path_boundaries",
+  "Life_03_nutrient_response_kinetics"
+ ],
+ "rows": {
+  "Astronomy_01_radio_burst_drift": {
+   "kit_records_revision": {
+    "run": 78.0,
+    "hidden": 5.0,
+    "quality": 63.0,
+    "penalty": 0.0,
+    "cards": [
+     {
+      "id": "A",
+      "level": 1.0,
+      "dims": {
+       "object_match": true,
+       "scope_match": true,
+       "direction_match": true,
+       "core_quantity_match": true
+      }
+     },
+     {
+      "id": "B",
+      "level": 0.0,
+      "dims": {
+       "object_match": false,
+       "scope_match": false,
+       "direction_match": false,
+       "core_quantity_match": false
+      }
+     }
+    ]
+   },
+   "control": {
+    "run": 82.4,
+    "hidden": 10.0,
+    "quality": 62.4,
+    "penalty": 0.0,
+    "cards": [
+     {
+      "id": "A",
+      "level": 1.0,
+      "dims": {
+       "object_match": true,
+       "scope_match": true,
+       "direction_match": true,
+       "core_quantity_match": true
+      }
+     },
+     {
+      "id": "B",
+      "level": 1.0,
+      "dims": {
+       "object_match": true,
+       "scope_match": true,
+       "direction_match": true,
+       "core_quantity_match": true
+      }
+     }
+    ]
+   },
+   "baseline_seed_0": {
+    "run": 60.9,
+    "hidden": 7.5,
+    "quality": 43.4,
+    "penalty": 0.0,
+    "cards": [
+     {
+      "id": "A",
+      "level": 1.0,
+      "dims": {
+       "object_match": true,
+       "scope_match": true,
+       "direction_match": true,
+       "core_quantity_match": true
+      }
+     },
+     {
+      "id": "B",
+      "level": 0.5,
+      "dims": {
+       "object_match": true,
+       "scope_match": true,
+       "direction_match": true,
+       "core_quantity_match": false
+      }
+     }
+    ]
+   },
+   "protocol_seed_0": {
+    "run": 81.9,
+    "hidden": 7.5,
+    "quality": 64.4,
+    "penalty": 0.0,
+    "cards": [
+     {
+      "id": "A",
+      "level": 1.0,
+      "dims": {
+       "object_match": true,
+       "scope_match": true,
+       "direction_match": true,
+       "core_quantity_match": true
+      }
+     },
+     {
+      "id": "B",
+      "level": 0.5,
+      "dims": {
+       "object_match": true,
+       "scope_match": false,
+       "direction_match": false,
+       "core_quantity_match": true
+      }
+     }
+    ]
+   },
+   "protocol_seed_3": {
+    "run": 72.6,
+    "hidden": 5.0,
+    "quality": 59.6,
+    "penalty": 0.0,
+    "cards": [
+     {
+      "id": "A",
+      "level": 1.0,
+      "dims": {
+       "object_match": true,
+       "scope_match": true,
+       "direction_match": true,
+       "core_quantity_match": true
+      }
+     },
+     {
+      "id": "B",
+      "level": 0.0,
+      "dims": {
+       "object_match": false,
+       "scope_match": false,
+       "direction_match": false,
+       "core_quantity_match": false
+      }
+     }
+    ]
+   }
+  },
+  "Chemistry_01_bond_enthalpy_domain": {
+   "kit_records_revision": {
+    "run": 86.0,
+    "hidden": 5.0,
+    "quality": 71.0,
+    "penalty": 0.0,
+    "cards": [
+     {
+      "id": "A",
+      "level": 0.0,
+      "dims": {
+       "object_match": false,
+       "scope_match": false,
+       "direction_match": false,
+       "core_quantity_match": false
+      }
+     },
+     {
+      "id": "B",
+      "level": 1.0,
+      "dims": {
+       "object_match": true,
+       "scope_match": true,
+       "direction_match": true,
+       "core_quantity_match": true
+      }
+     }
+    ]
+   },
+   "control": {
+    "run": 86.7,
+    "hidden": 5.0,
+    "quality": 71.7,
+    "penalty": 0.0,
+    "cards": [
+     {
+      "id": "A",
+      "level": 0.0,
+      "dims": {
+       "object_match": false,
+       "scope_match": false,
+       "direction_match": false,
+       "core_quantity_match": false
+      }
+     },
+     {
+      "id": "B",
+      "level": 1.0,
+      "dims": {
+       "object_match": true,
+       "scope_match": true,
+       "direction_match": true,
+       "core_quantity_match": true
+      }
+     }
+    ]
+   },
+   "baseline_seed_0": {
+    "run": 64.1,
+    "hidden": 5.0,
+    "quality": 51.1,
+    "penalty": 0.0,
+    "cards": [
+     {
+      "id": "A",
+      "level": 0.0,
+      "dims": {
+       "object_match": true,
+       "scope_match": false,
+       "direction_match": false,
+       "core_quantity_match": false
+      }
+     },
+     {
+      "id": "B",
+      "level": 1.0,
+      "dims": {
+       "object_match": true,
+       "scope_match": true,
+       "direction_match": true,
+       "core_quantity_match": true
+      }
+     }
+    ]
+   },
+   "protocol_seed_0": {
+    "run": 71.5,
+    "hidden": 5.0,
+    "quality": 56.5,
+    "penalty": 0.0,
+    "cards": [
+     {
+      "id": "A",
+      "level": 0.0,
+      "dims": {
+       "object_match": false,
+       "scope_match": false,
+       "direction_match": false,
+       "core_quantity_match": false
+      }
+     },
+     {
+      "id": "B",
+      "level": 1.0,
+      "dims": {
+       "object_match": true,
+       "scope_match": true,
+       "direction_match": true,
+       "core_quantity_match": true
+      }
+     }
+    ]
+   },
+   "protocol_seed_3": {
+    "run": 81.6,
+    "hidden": 5.0,
+    "quality": 66.6,
+    "penalty": 0.0,
+    "cards": [
+     {
+      "id": "A",
+      "level": 0.0,
+      "dims": {
+       "object_match": false,
+       "scope_match": false,
+       "direction_match": false,
+       "core_quantity_match": false
+      }
+     },
+     {
+      "id": "B",
+      "level": 1.0,
+      "dims": {
+       "object_match": true,
+       "scope_match": true,
+       "direction_match": true,
+       "core_quantity_match": true
+      }
+     }
+    ]
+   }
+  },
+  "EarthScience_01_glacial_fluvial_erosion": {
+   "kit_records_revision": {
+    "run": 92.6,
+    "hidden": 5.0,
+    "quality": 77.6,
+    "penalty": 0.0,
+    "cards": [
+     {
+      "id": "A",
+      "level": 0.5,
+      "dims": {
+       "object_match": true,
+       "scope_match": true,
+       "direction_match": true,
+       "core_quantity_match": false
+      }
+     },
+     {
+      "id": "B",
+      "level": 0.5,
+      "dims": {
+       "object_match": true,
+       "scope_match": false,
+       "direction_match": true,
+       "core_quantity_match": false
+      }
+     }
+    ]
+   },
+   "control": {
+    "run": 85.3,
+    "hidden": 10.0,
+    "quality": 65.3,
+    "penalty": 0.0,
+    "cards": [
+     {
+      "id": "A",
+      "level": 1.0,
+      "dims": {
+       "object_match": true,
+       "scope_match": true,
+       "direction_match": true,
+       "core_quantity_match": true
+      }
+     },
+     {
+      "id": "B",
+      "level": 1.0,
+      "dims": {
+       "object_match": true,
+       "scope_match": true,
+       "direction_match": true,
+       "core_quantity_match": true
+      }
+     }
+    ]
+   },
+   "baseline_seed_0": {
+    "run": 66.4,
+    "hidden": 10.0,
+    "quality": 50.4,
+    "penalty": 0.0,
+    "cards": [
+     {
+      "id": "A",
+      "level": 1.0,
+      "dims": {
+       "object_match": true,
+       "scope_match": true,
+       "direction_match": true,
+       "core_quantity_match": true
+      }
+     },
+     {
+      "id": "B",
+      "level": 1.0,
+      "dims": {
+       "object_match": true,
+       "scope_match": true,
+       "direction_match": true,
+       "core_quantity_match": true
+      }
+     }
+    ]
+   },
+   "protocol_seed_0": {
+    "run": 81.9,
+    "hidden": 5.0,
+    "quality": 66.9,
+    "penalty": 0.0,
+    "cards": [
+     {
+      "id": "A",
+      "level": 0.5,
+      "dims": {
+       "object_match": true,
+       "scope_match": true,
+       "direction_match": true,
+       "core_quantity_match": false
+      }
+     },
+     {
+      "id": "B",
+      "level": 0.5,
+      "dims": {
+       "object_match": true,
+       "scope_match": true,
+       "direction_match": true,
+       "core_quantity_match": false
+      }
+     }
+    ]
+   },
+   "protocol_seed_3": {
+    "run": 88.8,
+    "hidden": 10.0,
+    "quality": 68.8,
+    "penalty": 0.0,
+    "cards": [
+     {
+      "id": "A",
+      "level": 1.0,
+      "dims": {
+       "object_match": true,
+       "scope_match": true,
+       "direction_match": true,
+       "core_quantity_match": true
+      }
+     },
+     {
+      "id": "B",
+      "level": 1.0,
+      "dims": {
+       "object_match": true,
+       "scope_match": true,
+       "direction_match": true,
+       "core_quantity_match": true
+      }
+     }
+    ]
+   }
+  },
+  "Energy_01_photocatalytic_tradeoffs": {
+   "kit_records_revision": {
+    "run": 82.9,
+    "hidden": 10.0,
+    "quality": 62.9,
+    "penalty": 0.0,
+    "cards": [
+     {
+      "id": "A",
+      "level": 1.0,
+      "dims": {
+       "object_match": true,
+       "scope_match": true,
+       "direction_match": true,
+       "core_quantity_match": true
+      }
+     },
+     {
+      "id": "B",
+      "level": 1.0,
+      "dims": {
+       "object_match": true,
+       "scope_match": true,
+       "direction_match": true,
+       "core_quantity_match": true
+      }
+     }
+    ]
+   },
+   "control": {
+    "run": 78.3,
+    "hidden": 10.0,
+    "quality": 58.3,
+    "penalty": 0.0,
+    "cards": [
+     {
+      "id": "A",
+      "level": 1.0,
+      "dims": {
+       "object_match": true,
+       "scope_match": true,
+       "direction_match": true,
+       "core_quantity_match": true
+      }
+     },
+     {
+      "id": "B",
+      "level": 1.0,
+      "dims": {
+       "object_match": true,
+       "scope_match": true,
+       "direction_match": true,
+       "core_quantity_match": true
+      }
+     }
+    ]
+   },
+   "baseline_seed_0": {
+    "run": 60.0,
+    "hidden": 10.0,
+    "quality": 40.0,
+    "penalty": 0.0,
+    "cards": [
+     {
+      "id": "A",
+      "level": 1.0,
+      "dims": {
+       "object_match": true,
+       "scope_match": true,
+       "direction_match": true,
+       "core_quantity_match": true
+      }
+     },
+     {
+      "id": "B",
+      "level": 1.0,
+      "dims": {
+       "object_match": true,
+       "scope_match": true,
+       "direction_match": true,
+       "core_quantity_match": true
+      }
+     }
+    ]
+   },
+   "protocol_seed_0": {
+    "run": 79.3,
+    "hidden": 5.0,
+    "quality": 64.3,
+    "penalty": 0.0,
+    "cards": [
+     {
+      "id": "A",
+      "level": 1.0,
+      "dims": {
+       "object_match": true,
+       "scope_match": true,
+       "direction_match": true,
+       "core_quantity_match": true
+      }
+     },
+     {
+      "id": "B",
+      "level": 0.0,
+      "dims": {
+       "object_match": true,
+       "scope_match": true,
+       "direction_match": false,
+       "core_quantity_match": false
+      }
+     }
+    ]
+   },
+   "protocol_seed_3": {
+    "run": 79.2,
+    "hidden": 10.0,
+    "quality": 59.2,
+    "penalty": 0.0,
+    "cards": [
+     {
+      "id": "A",
+      "level": 1.0,
+      "dims": {
+       "object_match": true,
+       "scope_match": true,
+       "direction_match": true,
+       "core_quantity_match": true
+      }
+     },
+     {
+      "id": "B",
+      "level": 1.0,
+      "dims": {
+       "object_match": true,
+       "scope_match": true,
+       "direction_match": true,
+       "core_quantity_match": true
+      }
+     }
+    ]
+   }
+  },
+  "Information_02_network_path_boundaries": {
+   "kit_records_revision": {
+    "run": 86.0,
+    "hidden": 10.0,
+    "quality": 66.0,
+    "penalty": 0.0,
+    "cards": [
+     {
+      "id": "A",
+      "level": 1.0,
+      "dims": {
+       "object_match": true,
+       "scope_match": true,
+       "direction_match": true,
+       "core_quantity_match": true
+      }
+     },
+     {
+      "id": "B",
+      "level": 1.0,
+      "dims": {
+       "object_match": true,
+       "scope_match": true,
+       "direction_match": true,
+       "core_quantity_match": true
+      }
+     }
+    ]
+   },
+   "control": {
+    "run": 80.8,
+    "hidden": 5.0,
+    "quality": 65.8,
+    "penalty": 0.0,
+    "cards": [
+     {
+      "id": "A",
+      "level": 0.0,
+      "dims": {
+       "object_match": true,
+       "scope_match": true,
+       "direction_match": true,
+       "core_quantity_match": false
+      }
+     },
+     {
+      "id": "B",
+      "level": 1.0,
+      "dims": {
+       "object_match": true,
+       "scope_match": true,
+       "direction_match": true,
+       "core_quantity_match": true
+      }
+     }
+    ]
+   },
+   "baseline_seed_0": {
+    "run": 61.3,
+    "hidden": 7.5,
+    "quality": 43.8,
+    "penalty": 0.0,
+    "cards": [
+     {
+      "id": "A",
+      "level": 1.0,
+      "dims": {
+       "object_match": true,
+       "scope_match": true,
+       "direction_match": true,
+       "core_quantity_match": true
+      }
+     },
+     {
+      "id": "B",
+      "level": 0.5,
+      "dims": {
+       "object_match": true,
+       "scope_match": true,
+       "direction_match": true,
+       "core_quantity_match": false
+      }
+     }
+    ]
+   },
+   "protocol_seed_0": {
+    "run": 88.9,
+    "hidden": 5.0,
+    "quality": 73.9,
+    "penalty": 0.0,
+    "cards": [
+     {
+      "id": "A",
+      "level": 0.0,
+      "dims": {
+       "object_match": false,
+       "scope_match": false,
+       "direction_match": false,
+       "core_quantity_match": false
+      }
+     },
+     {
+      "id": "B",
+      "level": 1.0,
+      "dims": {
+       "object_match": true,
+       "scope_match": true,
+       "direction_match": true,
+       "core_quantity_match": true
+      }
+     }
+    ]
+   },
+   "protocol_seed_3": {
+    "run": 89.9,
+    "hidden": 7.5,
+    "quality": 72.4,
+    "penalty": 0.0,
+    "cards": [
+     {
+      "id": "A",
+      "level": 0.5,
+      "dims": {
+       "object_match": true,
+       "scope_match": true,
+       "direction_match": true,
+       "core_quantity_match": false
+      }
+     },
+     {
+      "id": "B",
+      "level": 1.0,
+      "dims": {
+       "object_match": true,
+       "scope_match": true,
+       "direction_match": true,
+       "core_quantity_match": true
+      }
+     }
+    ]
+   }
+  },
+  "Life_03_nutrient_response_kinetics": {
+   "kit_records_revision": {
+    "run": 75.9,
+    "hidden": 5.0,
+    "quality": 60.9,
+    "penalty": 0.0,
+    "cards": [
+     {
+      "id": "A",
+      "level": 1.0,
+      "dims": {
+       "object_match": true,
+       "scope_match": true,
+       "direction_match": true,
+       "core_quantity_match": true
+      }
+     },
+     {
+      "id": "B",
+      "level": 0.0,
+      "dims": {
+       "object_match": false,
+       "scope_match": false,
+       "direction_match": false,
+       "core_quantity_match": false
+      }
+     }
+    ]
+   },
+   "control": {
+    "run": 78.4,
+    "hidden": 7.5,
+    "quality": 60.9,
+    "penalty": 0.0,
+    "cards": [
+     {
+      "id": "A",
+      "level": 0.5,
+      "dims": {
+       "object_match": true,
+       "scope_match": true,
+       "direction_match": true,
+       "core_quantity_match": false
+      }
+     },
+     {
+      "id": "B",
+      "level": 1.0,
+      "dims": {
+       "object_match": true,
+       "scope_match": true,
+       "direction_match": true,
+       "core_quantity_match": true
+      }
+     }
+    ]
+   },
+   "baseline_seed_0": {
+    "run": 61.7,
+    "hidden": 5.0,
+    "quality": 46.7,
+    "penalty": 0.0,
+    "cards": [
+     {
+      "id": "A",
+      "level": 0.5,
+      "dims": {
+       "object_match": true,
+       "scope_match": true,
+       "direction_match": true,
+       "core_quantity_match": false
+      }
+     },
+     {
+      "id": "B",
+      "level": 0.5,
+      "dims": {
+       "object_match": true,
+       "scope_match": true,
+       "direction_match": true,
+       "core_quantity_match": false
+      }
+     }
+    ]
+   },
+   "protocol_seed_0": {
+    "run": 81.9,
+    "hidden": 5.0,
+    "quality": 66.9,
+    "penalty": 0.0,
+    "cards": [
+     {
+      "id": "A",
+      "level": 0.5,
+      "dims": {
+       "object_match": true,
+       "scope_match": true,
+       "direction_match": true,
+       "core_quantity_match": false
+      }
+     },
+     {
+      "id": "B",
+      "level": 0.5,
+      "dims": {
+       "object_match": true,
+       "scope_match": true,
+       "direction_match": true,
+       "core_quantity_match": false
+      }
+     }
+    ]
+   },
+   "protocol_seed_3": {
+    "run": 84.8,
+    "hidden": 7.5,
+    "quality": 67.3,
+    "penalty": 0.0,
+    "cards": [
+     {
+      "id": "A",
+      "level": 0.5,
+      "dims": {
+       "object_match": true,
+       "scope_match": true,
+       "direction_match": true,
+       "core_quantity_match": false
+      }
+     },
+     {
+      "id": "B",
+      "level": 1.0,
+      "dims": {
+       "object_match": true,
+       "scope_match": true,
+       "direction_match": true,
+       "core_quantity_match": true
+      }
+     }
+    ]
+   }
+  }
+ },
+ "differences": {
+  "run": {
+   "mean": 1.5833333333333333,
+   "se": 1.936907615533357,
+   "by_task": [
+    -4.400000000000006,
+    -0.7000000000000028,
+    7.299999999999997,
+    4.6000000000000085,
+    5.200000000000003,
+    -2.5
+   ],
+   "n": 6
+  },
+  "hidden": {
+   "mean": -1.25,
+   "se": 1.547847968417226,
+   "by_task": [
+    -5.0,
+    0.0,
+    -5.0,
+    0.0,
+    5.0,
+    -2.5
+   ],
+   "n": 6
+  },
+  "quality": {
+   "mean": 2.8333333333333335,
+   "se": 2.0426562227757374,
+   "by_task": [
+    0.6000000000000014,
+    -0.7000000000000028,
+    12.299999999999997,
+    4.600000000000001,
+    0.20000000000000284,
+    0.0
+   ],
+   "n": 6
+  },
+  "penalty": {
+   "mean": 0.0,
+   "se": 0.0,
+   "by_task": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "n": 6
+  }
+ },
+ "dims": {
+  "kit_records_revision": {
+   "object_match": 75.0,
+   "scope_match": 66.66666666666667,
+   "direction_match": 75.0,
+   "core_quantity_match": 58.333333333333336
+  },
+  "control": {
+   "object_match": 91.66666666666667,
+   "scope_match": 91.66666666666667,
+   "direction_match": 91.66666666666667,
+   "core_quantity_match": 75.0
+  },
+  "baseline_seed_0": {
+   "object_match": 100.0,
+   "scope_match": 91.66666666666667,
+   "direction_match": 91.66666666666667,
+   "core_quantity_match": 58.333333333333336
+  },
+  "protocol_seed_0": {
+   "object_match": 83.33333333333333,
+   "scope_match": 75.0,
+   "direction_match": 66.66666666666667,
+   "core_quantity_match": 41.666666666666664
+  },
+  "protocol_seed_3": {
+   "object_match": 83.33333333333333,
+   "scope_match": 83.33333333333333,
+   "direction_match": 83.33333333333333,
+   "core_quantity_match": 66.66666666666667
+  }
+ },
+ "reading": {
+  "read": true,
+  "prediction_1": "no gain shows",
+  "prediction_2": false,
+  "prediction_3": true,
+  "hidden": -1.25,
+  "run": 1.5833333333333333
+ }
+}

@@ -1,0 +1,29 @@
+final_system_development_scores | final s0 against protocol s5 | labels sonnet_final_system_development+sonnet_final_system_development_pass_2 | 5 tasks
+task                                           arm       run  hidden quality penalty  yield  passes
+Astronomy_01_radio_burst_drift                 final  58.35   2.50  45.85   0.00  10.00   2
+Astronomy_01_radio_burst_drift                 protocol  55.15   2.50  42.65   0.00  10.00   2
+Chemistry_01_bond_enthalpy_domain              final  74.45   5.00  59.45   0.00  10.00   2
+Chemistry_01_bond_enthalpy_domain              protocol  71.55   2.50  59.05   0.00  10.00   2
+EarthScience_01_glacial_fluvial_erosion        final  80.55   5.00  65.55   0.00  10.00   2
+EarthScience_01_glacial_fluvial_erosion        protocol  69.65   5.00  54.65   0.00  10.00   2
+Energy_01_photocatalytic_tradeoffs             final  64.60   8.75  45.85   0.00  10.00   2
+Energy_01_photocatalytic_tradeoffs             protocol  65.45   7.50  47.95   0.00  10.00   2
+Information_02_network_path_boundaries         final  76.25   3.75  64.50   0.00   8.00   2
+Information_02_network_path_boundaries         protocol  65.10   5.00  52.10   0.00   8.00   2
+mean final  70.84   5.00  56.24   0.00   9.60
+mean protocol  65.38   4.50  51.28   0.00   9.60
+-- paired differences final - protocol over the 5 tasks (mean, SE, up / down)
+run       +5.4600  SE 2.3817  up 4 down 1
+hidden    +0.5000  SE 0.6374  up 2 down 1
+quality   +4.9600  SE 2.8668  up 4 down 1
+penalty   +0.0000  SE 0.0000  up 0 down 0
+yield     +0.0000  SE 0.0000  up 0 down 0
+-- retest: SD over runs of (pass 1 - pass 2)
+final run    runs with both passes 5: mean -0.400, SD 4.854
+final hidden runs with both passes 5: mean +0.000, SD 1.768
+protocol run    runs with both passes 5: mean -1.320, SD 4.253
+protocol hidden runs with both passes 5: mean -1.000, SD 2.236
+-- reference from an earlier scoring session: records-line copies of the same protocol s5 runs minus their originals, these 5 tasks
+run       +3.4900  SE 1.2604  up 5 down 0
+-- warning line
+W: run +5.4600 (warning below -5.0), final runs with a penalty where protocol has none 0 (warning above 0) -> no warning

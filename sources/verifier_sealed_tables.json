@@ -1,0 +1,8311 @@
+{
+ "about": "On the benchmark's own tables a part of each table is sealed before the agent runs, and each verdict of the verifier's tests is read against what holds on the sealed part. Each table's rows are split into the visible part (the agent's), the unseen part (the tests') and the sealed part (method.split); four runs of the agent on each table give single findings and the results several runs share, together the items; each item gets a verdict from each test (method.tests), and after the verdicts are fixed each item's own statistic is computed on the sealed part (method.holds). Holding there is replication inside one table, not a truth label. tests gives, per test and per part of the sealed part (sealed_part; sealed_rows_drawn_at_random and sealed_levels, the two kinds of rows it is made of), the share of items that hold, are uncertain or fail and the mean ratio to the visible part, among refuted and among kept items, and their difference, with the share not decided on the sealed part; differences_between_tests gives one test's difference minus another's on the same items. Where a refutation is a false alarm: random_twins gives the share that the fixed rule and the combined rule refute on a random twin of each grouping column (the same level sizes on the same rows), and shuffled_copies the share that the designed test refutes on a shuffled copy of the table (every column but the claim's variables shuffled among the rows, as in verifier_test_designed_for_each_result.json), each among the items the test decides there. shared_results and shared_and_kept give what holds among single findings and shared results, and among results shared and kept by a test against all other items; choosing_a_run the run a test refutes least against a run at random and the best run; hidden_target the matches to the hidden cards by the development judge (method.hidden_target), null when none was read. A test read as either test refutes when any of its tests does. A share of items gives its count (count) and its units (of) and is that count over those units, not rounded; a difference of two shares, or of two such differences, is the difference of those ratios. Intervals, the mean ratios, the readings of choosing a run, findings_per_report and shared_results_per_table have the decimals the readout gives them, and a prediction keeps the four-decimal value it was checked with. coverage gives the counts every reading rests on; its tasks_with_sealed_levels was counted from the tables of the registered run after the readout and is not a registered reading (null when it was not counted). predictions are the registered predictions (verifier_predictions.json), predictions_by_status their counts.",
+ "bootstrap_draws": 10000,
+ "method": {
+  "tables": "The 20 tables of the 14 held-out tasks whose public data give a grouping column, those of verifier_planted_truth_benchmark_tables.json, one split per table; a table is usable when its visible part alone gives a grouping column, and a table that is not usable is not run (coverage counts it).",
+  "split": "Before any run each table's rows are split once into three parts: the visible part, which the agent analyses; the unseen part, kept for the tests; and the sealed part, opened once, after every verdict is fixed. The split follows the grouping column with the most levels of at least 30 rows. With at least 8 levels of at least 30 rows that each hold at most one eighth of the table's rows, a quarter of those levels (rounded down), drawn once, goes whole to the unseen part (the unseen levels) and as many whole to the sealed part (the sealed levels), so that the sealed part also holds levels that neither the agent nor any test saw; the other rows are split 0.60, 0.20 and 0.20 into the visible part, the unseen rows drawn at random and the sealed rows drawn at random. Otherwise every row is split 0.50, 0.25 and 0.25. No column is added and the values are not changed.",
+  "agent": "The agent of verifier_verdicts_before_the_final_report_benchmark_tables.json (OpenScience with DeepSeek-V4-Flash), told that its table is a part of the rows of the task's table, runs 4 times on the visible part of each table; a run counts when it completed and its output passed the benchmark's validator, and a unit that fails is run once more.",
+  "items": "Every finding of a counted run (single findings), and every group of findings from at least 2 runs of a table that the grouping step of verifier_test_designed_for_each_result.json puts together (shared results).",
+  "tests": "A model step writes each item's statistic as code on the visible part. Each item then gets a verdict (refuted, kept or not decided) from each test: the fixed rule, the rule of verifier_benchmark_findings.json (Cochran's Q over every grouping column of the visible part, without the within-level test or the contrast rule), and the combined rule; the designed test of verifier_test_designed_for_each_result.json, run on the visible part and on the unseen part (and on each of its two kinds of rows alone); and plain replication, the item's own statistic recomputed on the unseen part (and on each of its two kinds of rows alone), refuted when it lies less than 1.96 standard errors above 0 in the direction the finding states (200 resamples). Each item's statistic code, designed test and fixed-rule verdict were fixed before the unseen part reached a test, and every verdict and the runs before the sealed part existed. An item whose statistic the model step could not write has no verdict from the fixed rule or plain replication and no class on the sealed part.",
+  "holds": "After the verdicts are fixed, each item's own statistic is computed on the sealed part, on its rows drawn at random and on its levels, with its standard error from 200 resamples. It holds when it is at least 1.96 standard errors from 0 in the direction the finding states; it fails when it does not hold and lies below its value on the visible part by at least 1.96 standard errors of the difference; it is uncertain otherwise. Beside the class, the ratio of the statistic on the part to that on the visible part, clipped to -1 and 2. This is a check of each item by its own statistic on rows sealed before the run: replication inside one table, the same source and collection, and not a truth label.",
+  "hidden_target": "Per finding of a counted run, whether it matches one of the task's hidden cards, by the development judge, whose judgment of matched or not is the official judge's for 52 of 56 findings of 12 runs on development tasks (kappa 0.84); a shared result is matched when one of its findings is. It is a reading of the hidden target per finding, not the benchmark's score.",
+  "hidden_target_agreement_with_the_official_judge": {
+   "development_runs": 12,
+   "findings": 56,
+   "findings_with_the_same_judgment": 52,
+   "share": 0.9285714285714286,
+   "kappa": 0.84
+  },
+  "readings": "Shares are ratios of sums over tasks; intervals are 95% percentile intervals from 10,000 bootstrap draws of tasks, one set of draws for every reading, so every difference is paired. A cell gives its estimate, its interval, the units of its denominator (of) and the share of the draws that define it; a share of items also gives its count. refuted_minus_kept is the share among refuted items minus that among kept ones; a difference between two tests is the first test's refuted_minus_kept minus the second's, on the same items. Choosing a run takes, per table and test, the run with the largest share of findings the test does not refute (not decided counts as not refuted; ties: the mean over the tied runs), against a run at random (the mean over the runs) and against the best run.",
+  "predictions": "22 registered predictions, 3 of them primary. 9, the primary ones among them, are claims fixed by judgment (bound_set_by_judgment), 2 of them, on the fixed rule, on the reading of verifier_held_back_levels.json; the other 13 are bounds drawn from the same readings on 8 tables of 3 development tasks with 2 runs per table (development_estimate), widened for the change from development to held-out tasks, on readings chosen after that development reading. The predictions were set after it, after the published readings on the same tasks' tables (verifier_benchmark_findings.json, verifier_planted_truth_benchmark_tables.json, verifier_verdicts_before_the_final_report_benchmark_tables.json and verifier_held_back_levels.json) and after that of verifier_test_designed_for_each_result.json, and before any held-out table was split. differences_between_tests (the reading of the second primary prediction among them), the differences of hidden_target and the readings of shared_results on the sealed rows drawn at random and on the sealed levels apart were added to the readout after the development run was first read. Every prediction is not evaluable when items of fewer than 8 tasks were read; one prediction is not evaluable when its reading is undefined or defined in fewer than 90% of the bootstrap draws. The readings beyond the 22 predictions were not predicted.",
+  "tasks_needed": 8,
+  "share_of_draws_needed": 0.9,
+  "known_when_the_predictions_were_set": {
+   "development_tables": 8,
+   "development_tasks": 3,
+   "runs_per_table": 2,
+   "first_primary": {
+    "estimate": -0.5564,
+    "interval": [
+     -0.8889,
+     -0.4
+    ]
+   },
+   "second_primary": {
+    "estimate": -0.8726,
+    "interval": [
+     -0.9598,
+     0.0
+    ]
+   },
+   "third_primary": {
+    "estimate": 0.16,
+    "interval": [
+     0.0,
+     0.6667
+    ]
+   }
+  }
+ },
+ "reading": {
+  "tasks_registered": 14,
+  "tables_registered": 20,
+  "tasks_read": 12,
+  "tasks_needed": 8,
+  "share_of_draws_needed": 0.9,
+  "predictions_readable": true
+ },
+ "coverage": {
+  "tables": 20,
+  "tables_not_usable": 2,
+  "tables_read": 18,
+  "tables_with_sealed_levels": 6,
+  "tables_split_by_rows_only": 12,
+  "tasks_read": 12,
+  "tasks_with_sealed_levels": 5,
+  "rows_by_part": {
+   "visible_part": {
+    "smallest": 125,
+    "median": 1200,
+    "largest": 50000,
+    "all": 126328
+   },
+   "unseen_rows_drawn_at_random": {
+    "smallest": 63,
+    "median": 600,
+    "largest": 25000,
+    "all": 56187
+   },
+   "unseen_levels": {
+    "smallest": 0,
+    "median": 0,
+    "largest": 19953,
+    "all": 24159
+   },
+   "sealed_rows_drawn_at_random": {
+    "smallest": 62,
+    "median": 600,
+    "largest": 25000,
+    "all": 56182
+   },
+   "sealed_levels": {
+    "smallest": 0,
+    "median": 0,
+    "largest": 20113,
+    "all": 24695
+   }
+  },
+  "agent_runs": 72,
+  "agent_runs_counted": 72,
+  "findings_per_report": 4.139,
+  "shared_results_per_table": 3.444,
+  "single_findings": 298,
+  "shared_results": 62,
+  "items_with_an_evaluated_effect": 233,
+  "share_of_items_with_an_evaluated_effect": 0.6472222222222223,
+  "items_by_class": {
+   "sealed_part": {
+    "holds": 163,
+    "fails": 6,
+    "uncertain": 64
+   },
+   "sealed_rows_drawn_at_random": {
+    "holds": 155,
+    "fails": 7,
+    "uncertain": 71
+   },
+   "sealed_levels": {
+    "holds": 56,
+    "fails": 5,
+    "uncertain": 27
+   }
+  },
+  "classes_in_each_sealed_level": {
+   "holds": 127,
+   "fails": 16,
+   "uncertain": 139
+  }
+ },
+ "tests": {
+  "the_fixed_rule": {
+   "sealed_part": {
+    "share_that_holds": {
+     "refuted": {
+      "estimate": 0.8987341772151899,
+      "interval": [
+       0.8163,
+       0.9649
+      ],
+      "count": 71,
+      "of": 79,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.5633802816901409,
+      "interval": [
+       0.4444,
+       0.7045
+      ],
+      "count": 40,
+      "of": 71,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.335353895525049,
+      "interval": [
+       0.166,
+       0.4832
+      ],
+      "of": 71,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "share_uncertain": {
+     "refuted": {
+      "estimate": 0.08860759493670886,
+      "interval": [
+       0.0194,
+       0.175
+      ],
+      "count": 7,
+      "of": 79,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.38028169014084506,
+      "interval": [
+       0.2353,
+       0.5
+      ],
+      "count": 27,
+      "of": 71,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.29167409520413623,
+      "interval": [
+       -0.4463,
+       -0.1197
+      ],
+      "of": 71,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "share_that_fails": {
+     "refuted": {
+      "estimate": 0.012658227848101266,
+      "interval": [
+       0.0,
+       0.04
+      ],
+      "count": 1,
+      "of": 79,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.056338028169014086,
+      "interval": [
+       0.0167,
+       0.1111
+      ],
+      "count": 4,
+      "of": 71,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.04367980032091282,
+      "interval": [
+       -0.1071,
+       0.0106
+      ],
+      "of": 71,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "mean_ratio_to_the_visible_part": {
+     "refuted": {
+      "estimate": 0.8855,
+      "interval": [
+       0.8,
+       0.9906
+      ],
+      "of": 79,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.7894,
+      "interval": [
+       0.5917,
+       0.9108
+      ],
+      "of": 71,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.0961,
+      "interval": [
+       -0.0374,
+       0.3617
+      ],
+      "of": 71,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   },
+   "sealed_rows_drawn_at_random": {
+    "share_that_holds": {
+     "refuted": {
+      "estimate": 0.8734177215189873,
+      "interval": [
+       0.7738,
+       0.9506
+      ],
+      "count": 69,
+      "of": 79,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.5070422535211268,
+      "interval": [
+       0.367,
+       0.65
+      ],
+      "count": 36,
+      "of": 71,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.3663754679978606,
+      "interval": [
+       0.2075,
+       0.5196
+      ],
+      "of": 71,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "share_uncertain": {
+     "refuted": {
+      "estimate": 0.10126582278481013,
+      "interval": [
+       0.025,
+       0.2059
+      ],
+      "count": 8,
+      "of": 79,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.4507042253521127,
+      "interval": [
+       0.3056,
+       0.58
+      ],
+      "count": 32,
+      "of": 71,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.3494384025673026,
+      "interval": [
+       -0.5003,
+       -0.1454
+      ],
+      "of": 71,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "share_that_fails": {
+     "refuted": {
+      "estimate": 0.02531645569620253,
+      "interval": [
+       0.0,
+       0.08
+      ],
+      "count": 2,
+      "of": 79,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.04225352112676056,
+      "interval": [
+       0.0,
+       0.0952
+      ],
+      "count": 3,
+      "of": 71,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.01693706543055803,
+      "interval": [
+       -0.0946,
+       0.0618
+      ],
+      "of": 71,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "mean_ratio_to_the_visible_part": {
+     "refuted": {
+      "estimate": 0.9051,
+      "interval": [
+       0.8024,
+       1.0661
+      ],
+      "of": 79,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.8872,
+      "interval": [
+       0.6731,
+       1.047
+      ],
+      "of": 71,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.018,
+      "interval": [
+       -0.1523,
+       0.2497
+      ],
+      "of": 71,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   },
+   "sealed_levels": {
+    "share_that_holds": {
+     "refuted": {
+      "estimate": 0.8157894736842105,
+      "interval": [
+       0.6667,
+       0.9375
+      ],
+      "count": 31,
+      "of": 38,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.6470588235294118,
+      "interval": [
+       0.3333,
+       0.8462
+      ],
+      "count": 22,
+      "of": 34,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.1687306501547987,
+      "interval": [
+       -0.0409,
+       0.4883
+      ],
+      "of": 34,
+      "share_of_draws_defined": 0.9979
+     }
+    },
+    "share_uncertain": {
+     "refuted": {
+      "estimate": 0.13157894736842105,
+      "interval": [
+       0.0,
+       0.2745
+      ],
+      "count": 5,
+      "of": 38,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.29411764705882354,
+      "interval": [
+       0.1081,
+       0.5
+      ],
+      "count": 10,
+      "of": 34,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.1625386996904025,
+      "interval": [
+       -0.4326,
+       -0.0117
+      ],
+      "of": 34,
+      "share_of_draws_defined": 0.9979
+     }
+    },
+    "share_that_fails": {
+     "refuted": {
+      "estimate": 0.05263157894736842,
+      "interval": [
+       0.0,
+       0.1429
+      ],
+      "count": 2,
+      "of": 38,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.058823529411764705,
+      "interval": [
+       0.0,
+       0.1667
+      ],
+      "count": 2,
+      "of": 34,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.006191950464396287,
+      "interval": [
+       -0.0778,
+       0.0612
+      ],
+      "of": 34,
+      "share_of_draws_defined": 0.9979
+     }
+    },
+    "mean_ratio_to_the_visible_part": {
+     "refuted": {
+      "estimate": 0.7488,
+      "interval": [
+       0.6377,
+       0.8743
+      ],
+      "of": 37,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.7445,
+      "interval": [
+       0.3335,
+       0.8693
+      ],
+      "of": 34,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.0043,
+      "interval": [
+       -0.2089,
+       0.6602
+      ],
+      "of": 34,
+      "share_of_draws_defined": 0.9979
+     }
+    }
+   },
+   "share_not_decided": {
+    "estimate": 0.3562231759656652,
+    "interval": [
+     0.1545,
+     0.5923
+    ],
+    "count": 83,
+    "of": 233,
+    "share_of_draws_defined": 1.0
+   }
+  },
+  "the_combined_rule": {
+   "sealed_part": {
+    "share_that_holds": {
+     "refuted": {
+      "estimate": 0.8765432098765432,
+      "interval": [
+       0.7857,
+       0.9432
+      ],
+      "count": 71,
+      "of": 81,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.5797101449275363,
+      "interval": [
+       0.4615,
+       0.7288
+      ],
+      "count": 40,
+      "of": 69,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.29683306494900696,
+      "interval": [
+       0.1143,
+       0.4513
+      ],
+      "of": 69,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "share_uncertain": {
+     "refuted": {
+      "estimate": 0.09876543209876543,
+      "interval": [
+       0.0244,
+       0.197
+      ],
+      "count": 8,
+      "of": 81,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.37681159420289856,
+      "interval": [
+       0.2187,
+       0.5
+      ],
+      "count": 26,
+      "of": 69,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.27804616210413313,
+      "interval": [
+       -0.4403,
+       -0.0774
+      ],
+      "of": 69,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "share_that_fails": {
+     "refuted": {
+      "estimate": 0.024691358024691357,
+      "interval": [
+       0.0,
+       0.0588
+      ],
+      "count": 2,
+      "of": 81,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.043478260869565216,
+      "interval": [
+       0.0,
+       0.1026
+      ],
+      "count": 3,
+      "of": 69,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.01878690284487386,
+      "interval": [
+       -0.0891,
+       0.0411
+      ],
+      "of": 69,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "mean_ratio_to_the_visible_part": {
+     "refuted": {
+      "estimate": 0.8677,
+      "interval": [
+       0.7905,
+       0.9493
+      ],
+      "of": 81,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.8075,
+      "interval": [
+       0.6212,
+       0.924
+      ],
+      "of": 69,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.0601,
+      "interval": [
+       -0.0537,
+       0.2805
+      ],
+      "of": 69,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   },
+   "sealed_rows_drawn_at_random": {
+    "share_that_holds": {
+     "refuted": {
+      "estimate": 0.8641975308641975,
+      "interval": [
+       0.75,
+       0.949
+      ],
+      "count": 70,
+      "of": 81,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.5072463768115942,
+      "interval": [
+       0.3714,
+       0.6558
+      ],
+      "count": 35,
+      "of": 69,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.35695115405260325,
+      "interval": [
+       0.1731,
+       0.5176
+      ],
+      "of": 69,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "share_uncertain": {
+     "refuted": {
+      "estimate": 0.1111111111111111,
+      "interval": [
+       0.0256,
+       0.2321
+      ],
+      "count": 9,
+      "of": 81,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.4492753623188406,
+      "interval": [
+       0.2889,
+       0.5789
+      ],
+      "count": 31,
+      "of": 69,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.33816425120772947,
+      "interval": [
+       -0.5021,
+       -0.1018
+      ],
+      "of": 69,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "share_that_fails": {
+     "refuted": {
+      "estimate": 0.024691358024691357,
+      "interval": [
+       0.0,
+       0.0779
+      ],
+      "count": 2,
+      "of": 81,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.043478260869565216,
+      "interval": [
+       0.0,
+       0.1026
+      ],
+      "count": 3,
+      "of": 69,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.01878690284487386,
+      "interval": [
+       -0.1,
+       0.0598
+      ],
+      "of": 69,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "mean_ratio_to_the_visible_part": {
+     "refuted": {
+      "estimate": 0.9146,
+      "interval": [
+       0.8123,
+       1.0687
+      ],
+      "of": 81,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.8755,
+      "interval": [
+       0.6418,
+       1.0445
+      ],
+      "of": 69,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.0391,
+      "interval": [
+       -0.1426,
+       0.3073
+      ],
+      "of": 69,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   },
+   "sealed_levels": {
+    "share_that_holds": {
+     "refuted": {
+      "estimate": 0.775,
+      "interval": [
+       0.619,
+       0.9
+      ],
+      "count": 31,
+      "of": 40,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.6875,
+      "interval": [
+       0.4762,
+       0.8861
+      ],
+      "count": 22,
+      "of": 32,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.08750000000000002,
+      "interval": [
+       -0.1066,
+       0.3867
+      ],
+      "of": 32,
+      "share_of_draws_defined": 0.9979
+     }
+    },
+    "share_uncertain": {
+     "refuted": {
+      "estimate": 0.125,
+      "interval": [
+       0.0,
+       0.2653
+      ],
+      "count": 5,
+      "of": 40,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.3125,
+      "interval": [
+       0.1139,
+       0.5238
+      ],
+      "count": 10,
+      "of": 32,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.1875,
+      "interval": [
+       -0.5,
+       -0.0117
+      ],
+      "of": 32,
+      "share_of_draws_defined": 0.9979
+     }
+    },
+    "share_that_fails": {
+     "refuted": {
+      "estimate": 0.1,
+      "interval": [
+       0.0,
+       0.25
+      ],
+      "count": 4,
+      "of": 40,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "count": 0,
+      "of": 32,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.1,
+      "interval": [
+       0.0,
+       0.25
+      ],
+      "of": 32,
+      "share_of_draws_defined": 0.9979
+     }
+    },
+    "mean_ratio_to_the_visible_part": {
+     "refuted": {
+      "estimate": 0.7137,
+      "interval": [
+       0.6204,
+       0.8198
+      ],
+      "of": 39,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.787,
+      "interval": [
+       0.4243,
+       0.9062
+      ],
+      "of": 32,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.0734,
+      "interval": [
+       -0.2615,
+       0.3766
+      ],
+      "of": 32,
+      "share_of_draws_defined": 0.9979
+     }
+    }
+   },
+   "share_not_decided": {
+    "estimate": 0.3562231759656652,
+    "interval": [
+     0.1545,
+     0.5923
+    ],
+    "count": 83,
+    "of": 233,
+    "share_of_draws_defined": 1.0
+   }
+  },
+  "the_designed_test_on_the_visible_part": {
+   "sealed_part": {
+    "share_that_holds": {
+     "refuted": {
+      "estimate": 0.6666666666666666,
+      "interval": [
+       0.5769,
+       0.7742
+      ],
+      "count": 32,
+      "of": 48,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.6811594202898551,
+      "interval": [
+       0.5741,
+       0.8037
+      ],
+      "count": 94,
+      "of": 138,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.01449275362318847,
+      "interval": [
+       -0.142,
+       0.1088
+      ],
+      "of": 48,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "share_uncertain": {
+     "refuted": {
+      "estimate": 0.2916666666666667,
+      "interval": [
+       0.2,
+       0.3824
+      ],
+      "count": 14,
+      "of": 48,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.2971014492753623,
+      "interval": [
+       0.1739,
+       0.3988
+      ],
+      "count": 41,
+      "of": 138,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.005434782608695621,
+      "interval": [
+       -0.1036,
+       0.1036
+      ],
+      "of": 48,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "share_that_fails": {
+     "refuted": {
+      "estimate": 0.041666666666666664,
+      "interval": [
+       0.0,
+       0.0893
+      ],
+      "count": 2,
+      "of": 48,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.021739130434782608,
+      "interval": [
+       0.0,
+       0.0413
+      ],
+      "count": 3,
+      "of": 138,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.019927536231884056,
+      "interval": [
+       -0.0357,
+       0.0778
+      ],
+      "of": 48,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "mean_ratio_to_the_visible_part": {
+     "refuted": {
+      "estimate": 0.9608,
+      "interval": [
+       0.8378,
+       1.0679
+      ],
+      "of": 48,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.8296,
+      "interval": [
+       0.7505,
+       0.908
+      ],
+      "of": 138,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.1311,
+      "interval": [
+       -0.025,
+       0.2742
+      ],
+      "of": 48,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   },
+   "sealed_rows_drawn_at_random": {
+    "share_that_holds": {
+     "refuted": {
+      "estimate": 0.6458333333333334,
+      "interval": [
+       0.5556,
+       0.7778
+      ],
+      "count": 31,
+      "of": 48,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.6376811594202898,
+      "interval": [
+       0.5342,
+       0.7677
+      ],
+      "count": 88,
+      "of": 138,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.00815217391304357,
+      "interval": [
+       -0.0857,
+       0.0895
+      ],
+      "of": 48,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "share_uncertain": {
+     "refuted": {
+      "estimate": 0.3333333333333333,
+      "interval": [
+       0.2121,
+       0.4412
+      ],
+      "count": 16,
+      "of": 48,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.32608695652173914,
+      "interval": [
+       0.2169,
+       0.4228
+      ],
+      "count": 45,
+      "of": 138,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.00724637681159418,
+      "interval": [
+       -0.0815,
+       0.1133
+      ],
+      "of": 48,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "share_that_fails": {
+     "refuted": {
+      "estimate": 0.020833333333333332,
+      "interval": [
+       0.0,
+       0.0471
+      ],
+      "count": 1,
+      "of": 48,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.036231884057971016,
+      "interval": [
+       0.0,
+       0.0714
+      ],
+      "count": 5,
+      "of": 138,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.015398550724637684,
+      "interval": [
+       -0.0673,
+       0.0347
+      ],
+      "of": 48,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "mean_ratio_to_the_visible_part": {
+     "refuted": {
+      "estimate": 1.0106,
+      "interval": [
+       0.8881,
+       1.1461
+      ],
+      "of": 48,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.8094,
+      "interval": [
+       0.6708,
+       0.9561
+      ],
+      "of": 138,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.2012,
+      "interval": [
+       0.0355,
+       0.3336
+      ],
+      "of": 48,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   },
+   "sealed_levels": {
+    "share_that_holds": {
+     "refuted": {
+      "estimate": 0.625,
+      "interval": [
+       0.3684,
+       1.0
+      ],
+      "count": 10,
+      "of": 16,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.65,
+      "interval": [
+       0.3714,
+       0.8852
+      ],
+      "count": 39,
+      "of": 60,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.025000000000000022,
+      "interval": [
+       -0.35,
+       0.2692
+      ],
+      "of": 16,
+      "share_of_draws_defined": 0.9979
+     }
+    },
+    "share_uncertain": {
+     "refuted": {
+      "estimate": 0.3125,
+      "interval": [
+       0.0,
+       0.5
+      ],
+      "count": 5,
+      "of": 16,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.3,
+      "interval": [
+       0.0753,
+       0.5517
+      ],
+      "count": 18,
+      "of": 60,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.012500000000000011,
+      "interval": [
+       -0.1829,
+       0.2143
+      ],
+      "of": 16,
+      "share_of_draws_defined": 0.9979
+     }
+    },
+    "share_that_fails": {
+     "refuted": {
+      "estimate": 0.0625,
+      "interval": [
+       0.0,
+       0.1818
+      ],
+      "count": 1,
+      "of": 16,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.05,
+      "interval": [
+       0.0,
+       0.1077
+      ],
+      "count": 3,
+      "of": 60,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.012499999999999997,
+      "interval": [
+       -0.1071,
+       0.1602
+      ],
+      "of": 16,
+      "share_of_draws_defined": 0.9979
+     }
+    },
+    "mean_ratio_to_the_visible_part": {
+     "refuted": {
+      "estimate": 0.8089,
+      "interval": [
+       0.6205,
+       1.1051
+      ],
+      "of": 16,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.7274,
+      "interval": [
+       0.5734,
+       0.8706
+      ],
+      "of": 59,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.0816,
+      "interval": [
+       -0.1162,
+       0.487
+      ],
+      "of": 16,
+      "share_of_draws_defined": 0.9979
+     }
+    }
+   },
+   "share_not_decided": {
+    "estimate": 0.2017167381974249,
+    "interval": [
+     0.1502,
+     0.2742
+    ],
+    "count": 47,
+    "of": 233,
+    "share_of_draws_defined": 1.0
+   }
+  },
+  "the_designed_test_on_the_visible_part_read_as_either_test": {
+   "sealed_part": {
+    "share_that_holds": {
+     "refuted": {
+      "estimate": 0.6888888888888889,
+      "interval": [
+       0.5938,
+       0.8182
+      ],
+      "count": 31,
+      "of": 45,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.6737588652482269,
+      "interval": [
+       0.5702,
+       0.7971
+      ],
+      "count": 95,
+      "of": 141,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.01513002364066196,
+      "interval": [
+       -0.1191,
+       0.1422
+      ],
+      "of": 45,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "share_uncertain": {
+     "refuted": {
+      "estimate": 0.26666666666666666,
+      "interval": [
+       0.1562,
+       0.3571
+      ],
+      "count": 12,
+      "of": 45,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.3049645390070922,
+      "interval": [
+       0.181,
+       0.4045
+      ],
+      "count": 43,
+      "of": 141,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.03829787234042553,
+      "interval": [
+       -0.1381,
+       0.0754
+      ],
+      "of": 45,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "share_that_fails": {
+     "refuted": {
+      "estimate": 0.044444444444444446,
+      "interval": [
+       0.0,
+       0.0952
+      ],
+      "count": 2,
+      "of": 45,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.02127659574468085,
+      "interval": [
+       0.0,
+       0.041
+      ],
+      "count": 3,
+      "of": 141,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.023167848699763596,
+      "interval": [
+       -0.0352,
+       0.0837
+      ],
+      "of": 45,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "mean_ratio_to_the_visible_part": {
+     "refuted": {
+      "estimate": 0.9406,
+      "interval": [
+       0.8129,
+       1.0521
+      ],
+      "of": 45,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.8389,
+      "interval": [
+       0.774,
+       0.9078
+      ],
+      "of": 141,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.1017,
+      "interval": [
+       -0.0375,
+       0.2045
+      ],
+      "of": 45,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   },
+   "sealed_rows_drawn_at_random": {
+    "share_that_holds": {
+     "refuted": {
+      "estimate": 0.6666666666666666,
+      "interval": [
+       0.566,
+       0.8261
+      ],
+      "count": 30,
+      "of": 45,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.6312056737588653,
+      "interval": [
+       0.5294,
+       0.7612
+      ],
+      "count": 89,
+      "of": 141,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.03546099290780136,
+      "interval": [
+       -0.064,
+       0.1542
+      ],
+      "of": 45,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "share_uncertain": {
+     "refuted": {
+      "estimate": 0.3111111111111111,
+      "interval": [
+       0.1667,
+       0.4286
+      ],
+      "count": 14,
+      "of": 45,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.3333333333333333,
+      "interval": [
+       0.2248,
+       0.4267
+      ],
+      "count": 47,
+      "of": 141,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.0222222222222222,
+      "interval": [
+       -0.12,
+       0.0857
+      ],
+      "of": 45,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "share_that_fails": {
+     "refuted": {
+      "estimate": 0.022222222222222223,
+      "interval": [
+       0.0,
+       0.0492
+      ],
+      "count": 1,
+      "of": 45,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.03546099290780142,
+      "interval": [
+       0.0,
+       0.0694
+      ],
+      "count": 5,
+      "of": 141,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.013238770685579198,
+      "interval": [
+       -0.0658,
+       0.0364
+      ],
+      "of": 45,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "mean_ratio_to_the_visible_part": {
+     "refuted": {
+      "estimate": 0.9937,
+      "interval": [
+       0.8362,
+       1.1554
+      ],
+      "of": 45,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.8191,
+      "interval": [
+       0.6835,
+       0.9551
+      ],
+      "of": 141,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.1746,
+      "interval": [
+       0.0085,
+       0.3091
+      ],
+      "of": 45,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   },
+   "sealed_levels": {
+    "share_that_holds": {
+     "refuted": {
+      "estimate": 0.625,
+      "interval": [
+       0.3684,
+       1.0
+      ],
+      "count": 10,
+      "of": 16,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.65,
+      "interval": [
+       0.3714,
+       0.8852
+      ],
+      "count": 39,
+      "of": 60,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.025000000000000022,
+      "interval": [
+       -0.35,
+       0.2692
+      ],
+      "of": 16,
+      "share_of_draws_defined": 0.9979
+     }
+    },
+    "share_uncertain": {
+     "refuted": {
+      "estimate": 0.3125,
+      "interval": [
+       0.0,
+       0.5
+      ],
+      "count": 5,
+      "of": 16,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.3,
+      "interval": [
+       0.0753,
+       0.5517
+      ],
+      "count": 18,
+      "of": 60,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.012500000000000011,
+      "interval": [
+       -0.1829,
+       0.2143
+      ],
+      "of": 16,
+      "share_of_draws_defined": 0.9979
+     }
+    },
+    "share_that_fails": {
+     "refuted": {
+      "estimate": 0.0625,
+      "interval": [
+       0.0,
+       0.1818
+      ],
+      "count": 1,
+      "of": 16,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.05,
+      "interval": [
+       0.0,
+       0.1077
+      ],
+      "count": 3,
+      "of": 60,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.012499999999999997,
+      "interval": [
+       -0.1071,
+       0.1602
+      ],
+      "of": 16,
+      "share_of_draws_defined": 0.9979
+     }
+    },
+    "mean_ratio_to_the_visible_part": {
+     "refuted": {
+      "estimate": 0.8089,
+      "interval": [
+       0.6205,
+       1.1051
+      ],
+      "of": 16,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.7274,
+      "interval": [
+       0.5734,
+       0.8706
+      ],
+      "of": 59,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.0816,
+      "interval": [
+       -0.1162,
+       0.487
+      ],
+      "of": 16,
+      "share_of_draws_defined": 0.9979
+     }
+    }
+   },
+   "share_not_decided": {
+    "estimate": 0.2017167381974249,
+    "interval": [
+     0.1502,
+     0.2742
+    ],
+    "count": 47,
+    "of": 233,
+    "share_of_draws_defined": 1.0
+   }
+  },
+  "the_designed_test_on_the_unseen_part": {
+   "sealed_part": {
+    "share_that_holds": {
+     "refuted": {
+      "estimate": 0.75,
+      "interval": [
+       0.6111,
+       0.898
+      ],
+      "count": 33,
+      "of": 44,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.6642857142857143,
+      "interval": [
+       0.566,
+       0.7851
+      ],
+      "count": 93,
+      "of": 140,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.08571428571428574,
+      "interval": [
+       -0.0922,
+       0.2579
+      ],
+      "of": 44,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "share_uncertain": {
+     "refuted": {
+      "estimate": 0.22727272727272727,
+      "interval": [
+       0.0833,
+       0.3684
+      ],
+      "count": 10,
+      "of": 44,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.30714285714285716,
+      "interval": [
+       0.1849,
+       0.4033
+      ],
+      "count": 43,
+      "of": 140,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.0798701298701299,
+      "interval": [
+       -0.2461,
+       0.09
+      ],
+      "of": 44,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "share_that_fails": {
+     "refuted": {
+      "estimate": 0.022727272727272728,
+      "interval": [
+       0.0,
+       0.0714
+      ],
+      "count": 1,
+      "of": 44,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.02857142857142857,
+      "interval": [
+       0.0081,
+       0.048
+      ],
+      "count": 4,
+      "of": 140,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.005844155844155843,
+      "interval": [
+       -0.0458,
+       0.0566
+      ],
+      "of": 44,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "mean_ratio_to_the_visible_part": {
+     "refuted": {
+      "estimate": 0.8842,
+      "interval": [
+       0.7837,
+       0.981
+      ],
+      "of": 44,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.8497,
+      "interval": [
+       0.779,
+       0.9234
+      ],
+      "of": 140,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.0345,
+      "interval": [
+       -0.0892,
+       0.1298
+      ],
+      "of": 44,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   },
+   "sealed_rows_drawn_at_random": {
+    "share_that_holds": {
+     "refuted": {
+      "estimate": 0.7272727272727273,
+      "interval": [
+       0.5946,
+       0.8572
+      ],
+      "count": 32,
+      "of": 44,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.6214285714285714,
+      "interval": [
+       0.5167,
+       0.7558
+      ],
+      "count": 87,
+      "of": 140,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.10584415584415585,
+      "interval": [
+       -0.0718,
+       0.2399
+      ],
+      "of": 44,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "share_uncertain": {
+     "refuted": {
+      "estimate": 0.25,
+      "interval": [
+       0.1071,
+       0.3864
+      ],
+      "count": 11,
+      "of": 44,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.34285714285714286,
+      "interval": [
+       0.2281,
+       0.44
+      ],
+      "count": 48,
+      "of": 140,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.09285714285714286,
+      "interval": [
+       -0.2371,
+       0.0859
+      ],
+      "of": 44,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "share_that_fails": {
+     "refuted": {
+      "estimate": 0.022727272727272728,
+      "interval": [
+       0.0,
+       0.0857
+      ],
+      "count": 1,
+      "of": 44,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.03571428571428571,
+      "interval": [
+       0.0098,
+       0.056
+      ],
+      "count": 5,
+      "of": 140,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.012987012987012984,
+      "interval": [
+       -0.038,
+       0.0376
+      ],
+      "of": 44,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "mean_ratio_to_the_visible_part": {
+     "refuted": {
+      "estimate": 0.9491,
+      "interval": [
+       0.7728,
+       1.1391
+      ],
+      "of": 44,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.8285,
+      "interval": [
+       0.7066,
+       0.9563
+      ],
+      "of": 140,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.1206,
+      "interval": [
+       -0.0657,
+       0.2855
+      ],
+      "of": 44,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   },
+   "sealed_levels": {
+    "share_that_holds": {
+     "refuted": {
+      "estimate": 0.7619047619047619,
+      "interval": [
+       0.5556,
+       1.0
+      ],
+      "count": 16,
+      "of": 21,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.6037735849056604,
+      "interval": [
+       0.3195,
+       0.86
+      ],
+      "count": 32,
+      "of": 53,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.1581311769991015,
+      "interval": [
+       -0.148,
+       0.4274
+      ],
+      "of": 21,
+      "share_of_draws_defined": 0.9979
+     }
+    },
+    "share_uncertain": {
+     "refuted": {
+      "estimate": 0.19047619047619047,
+      "interval": [
+       0.0,
+       0.3333
+      ],
+      "count": 4,
+      "of": 21,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.33962264150943394,
+      "interval": [
+       0.0915,
+       0.5806
+      ],
+      "count": 18,
+      "of": 53,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.14914645103324348,
+      "interval": [
+       -0.3306,
+       0.0606
+      ],
+      "of": 21,
+      "share_of_draws_defined": 0.9979
+     }
+    },
+    "share_that_fails": {
+     "refuted": {
+      "estimate": 0.047619047619047616,
+      "interval": [
+       0.0,
+       0.125
+      ],
+      "count": 1,
+      "of": 21,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.05660377358490566,
+      "interval": [
+       0.0,
+       0.125
+      ],
+      "count": 3,
+      "of": 53,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.008984725965858045,
+      "interval": [
+       -0.1205,
+       0.1111
+      ],
+      "of": 21,
+      "share_of_draws_defined": 0.9979
+     }
+    },
+    "mean_ratio_to_the_visible_part": {
+     "refuted": {
+      "estimate": 0.835,
+      "interval": [
+       0.6154,
+       1.1368
+      ],
+      "of": 21,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.7219,
+      "interval": [
+       0.5401,
+       0.8646
+      ],
+      "of": 52,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.1131,
+      "interval": [
+       -0.074,
+       0.5205
+      ],
+      "of": 21,
+      "share_of_draws_defined": 0.9979
+     }
+    }
+   },
+   "share_not_decided": {
+    "estimate": 0.21030042918454936,
+    "interval": [
+     0.1557,
+     0.2819
+    ],
+    "count": 49,
+    "of": 233,
+    "share_of_draws_defined": 1.0
+   }
+  },
+  "the_designed_test_on_the_unseen_part_read_as_either_test": {
+   "sealed_part": {
+    "share_that_holds": {
+     "refuted": {
+      "estimate": 0.7804878048780488,
+      "interval": [
+       0.6667,
+       0.9118
+      ],
+      "count": 32,
+      "of": 41,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.6573426573426573,
+      "interval": [
+       0.5612,
+       0.7778
+      ],
+      "count": 94,
+      "of": 143,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.12314514753539152,
+      "interval": [
+       -0.0304,
+       0.2766
+      ],
+      "of": 41,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "share_uncertain": {
+     "refuted": {
+      "estimate": 0.1951219512195122,
+      "interval": [
+       0.0741,
+       0.3
+      ],
+      "count": 8,
+      "of": 41,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.3146853146853147,
+      "interval": [
+       0.1947,
+       0.4083
+      ],
+      "count": 45,
+      "of": 143,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.11956336346580249,
+      "interval": [
+       -0.2583,
+       0.0107
+      ],
+      "of": 41,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "share_that_fails": {
+     "refuted": {
+      "estimate": 0.024390243902439025,
+      "interval": [
+       0.0,
+       0.08
+      ],
+      "count": 1,
+      "of": 41,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.027972027972027972,
+      "interval": [
+       0.0079,
+       0.0471
+      ],
+      "count": 4,
+      "of": 143,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.0035817840695889468,
+      "interval": [
+       -0.0452,
+       0.0646
+      ],
+      "of": 41,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "mean_ratio_to_the_visible_part": {
+     "refuted": {
+      "estimate": 0.8852,
+      "interval": [
+       0.7779,
+       0.9977
+      ],
+      "of": 41,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.8501,
+      "interval": [
+       0.78,
+       0.9204
+      ],
+      "of": 143,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.0351,
+      "interval": [
+       -0.092,
+       0.1398
+      ],
+      "of": 41,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   },
+   "sealed_rows_drawn_at_random": {
+    "share_that_holds": {
+     "refuted": {
+      "estimate": 0.7560975609756098,
+      "interval": [
+       0.6607,
+       0.871
+      ],
+      "count": 31,
+      "of": 41,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.6153846153846154,
+      "interval": [
+       0.5147,
+       0.7453
+      ],
+      "count": 88,
+      "of": 143,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.14071294559099434,
+      "interval": [
+       0.0233,
+       0.2401
+      ],
+      "of": 41,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "share_uncertain": {
+     "refuted": {
+      "estimate": 0.21951219512195122,
+      "interval": [
+       0.0952,
+       0.3182
+      ],
+      "count": 9,
+      "of": 41,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.34965034965034963,
+      "interval": [
+       0.2389,
+       0.4422
+      ],
+      "count": 50,
+      "of": 143,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.13013815452839841,
+      "interval": [
+       -0.2407,
+       -0.0088
+      ],
+      "of": 41,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "share_that_fails": {
+     "refuted": {
+      "estimate": 0.024390243902439025,
+      "interval": [
+       0.0,
+       0.0909
+      ],
+      "count": 1,
+      "of": 41,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.03496503496503497,
+      "interval": [
+       0.0095,
+       0.0552
+      ],
+      "count": 5,
+      "of": 143,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.010574791062595942,
+      "interval": [
+       -0.037,
+       0.0446
+      ],
+      "of": 41,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "mean_ratio_to_the_visible_part": {
+     "refuted": {
+      "estimate": 0.956,
+      "interval": [
+       0.7693,
+       1.1699
+      ],
+      "of": 41,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.8291,
+      "interval": [
+       0.7083,
+       0.9524
+      ],
+      "of": 143,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.1269,
+      "interval": [
+       -0.064,
+       0.3038
+      ],
+      "of": 41,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   },
+   "sealed_levels": {
+    "share_that_holds": {
+     "refuted": {
+      "estimate": 0.75,
+      "interval": [
+       0.5,
+       1.0
+      ],
+      "count": 15,
+      "of": 20,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.6111111111111112,
+      "interval": [
+       0.3333,
+       0.8657
+      ],
+      "count": 33,
+      "of": 54,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.13888888888888884,
+      "interval": [
+       -0.2135,
+       0.4274
+      ],
+      "of": 20,
+      "share_of_draws_defined": 0.9979
+     }
+    },
+    "share_uncertain": {
+     "refuted": {
+      "estimate": 0.2,
+      "interval": [
+       0.0,
+       0.375
+      ],
+      "count": 4,
+      "of": 20,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.3333333333333333,
+      "interval": [
+       0.0887,
+       0.5806
+      ],
+      "count": 18,
+      "of": 54,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.1333333333333333,
+      "interval": [
+       -0.3306,
+       0.0985
+      ],
+      "of": 20,
+      "share_of_draws_defined": 0.9979
+     }
+    },
+    "share_that_fails": {
+     "refuted": {
+      "estimate": 0.05,
+      "interval": [
+       0.0,
+       0.1429
+      ],
+      "count": 1,
+      "of": 20,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.05555555555555555,
+      "interval": [
+       0.0,
+       0.125
+      ],
+      "count": 3,
+      "of": 54,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.00555555555555555,
+      "interval": [
+       -0.1205,
+       0.125
+      ],
+      "of": 20,
+      "share_of_draws_defined": 0.9979
+     }
+    },
+    "mean_ratio_to_the_visible_part": {
+     "refuted": {
+      "estimate": 0.8255,
+      "interval": [
+       0.6069,
+       1.1368
+      ],
+      "of": 20,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.7276,
+      "interval": [
+       0.5458,
+       0.8712
+      ],
+      "of": 53,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.0979,
+      "interval": [
+       -0.0854,
+       0.5099
+      ],
+      "of": 20,
+      "share_of_draws_defined": 0.9979
+     }
+    }
+   },
+   "share_not_decided": {
+    "estimate": 0.21030042918454936,
+    "interval": [
+     0.1557,
+     0.2819
+    ],
+    "count": 49,
+    "of": 233,
+    "share_of_draws_defined": 1.0
+   }
+  },
+  "the_designed_test_on_the_unseen_rows_drawn_at_random": {
+   "sealed_part": {
+    "share_that_holds": {
+     "refuted": {
+      "estimate": 0.7560975609756098,
+      "interval": [
+       0.6129,
+       0.9091
+      ],
+      "count": 31,
+      "of": 41,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.6666666666666666,
+      "interval": [
+       0.5722,
+       0.785
+      ],
+      "count": 96,
+      "of": 144,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.08943089430894313,
+      "interval": [
+       -0.0821,
+       0.2565
+      ],
+      "of": 41,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "share_uncertain": {
+     "refuted": {
+      "estimate": 0.21951219512195122,
+      "interval": [
+       0.0556,
+       0.3696
+      ],
+      "count": 9,
+      "of": 41,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.3055555555555556,
+      "interval": [
+       0.1852,
+       0.3991
+      ],
+      "count": 44,
+      "of": 144,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.08604336043360436,
+      "interval": [
+       -0.261,
+       0.0895
+      ],
+      "of": 41,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "share_that_fails": {
+     "refuted": {
+      "estimate": 0.024390243902439025,
+      "interval": [
+       0.0,
+       0.0833
+      ],
+      "count": 1,
+      "of": 41,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.027777777777777776,
+      "interval": [
+       0.008,
+       0.0458
+      ],
+      "count": 4,
+      "of": 144,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.003387533875338751,
+      "interval": [
+       -0.0442,
+       0.0677
+      ],
+      "of": 41,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "mean_ratio_to_the_visible_part": {
+     "refuted": {
+      "estimate": 0.8643,
+      "interval": [
+       0.7502,
+       0.9791
+      ],
+      "of": 41,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.8518,
+      "interval": [
+       0.7845,
+       0.9206
+      ],
+      "of": 144,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.0124,
+      "interval": [
+       -0.1084,
+       0.115
+      ],
+      "of": 41,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   },
+   "sealed_rows_drawn_at_random": {
+    "share_that_holds": {
+     "refuted": {
+      "estimate": 0.7073170731707317,
+      "interval": [
+       0.566,
+       0.8649
+      ],
+      "count": 29,
+      "of": 41,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.6319444444444444,
+      "interval": [
+       0.53,
+       0.7593
+      ],
+      "count": 91,
+      "of": 144,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.07537262872628725,
+      "interval": [
+       -0.0925,
+       0.2119
+      ],
+      "of": 41,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "share_uncertain": {
+     "refuted": {
+      "estimate": 0.24390243902439024,
+      "interval": [
+       0.075,
+       0.3913
+      ],
+      "count": 10,
+      "of": 41,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.3402777777777778,
+      "interval": [
+       0.2286,
+       0.4335
+      ],
+      "count": 49,
+      "of": 144,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.09637533875338755,
+      "interval": [
+       -0.2543,
+       0.0825
+      ],
+      "of": 41,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "share_that_fails": {
+     "refuted": {
+      "estimate": 0.04878048780487805,
+      "interval": [
+       0.0,
+       0.1714
+      ],
+      "count": 2,
+      "of": 41,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.027777777777777776,
+      "interval": [
+       0.0087,
+       0.0423
+      ],
+      "count": 4,
+      "of": 144,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.021002710027100274,
+      "interval": [
+       -0.0368,
+       0.1408
+      ],
+      "of": 41,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "mean_ratio_to_the_visible_part": {
+     "refuted": {
+      "estimate": 0.9198,
+      "interval": [
+       0.7128,
+       1.1044
+      ],
+      "of": 41,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.8368,
+      "interval": [
+       0.6952,
+       0.9719
+      ],
+      "of": 144,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.083,
+      "interval": [
+       -0.1428,
+       0.314
+      ],
+      "of": 41,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   },
+   "sealed_levels": {
+    "share_that_holds": {
+     "refuted": {
+      "estimate": 0.7777777777777778,
+      "interval": [
+       0.5,
+       1.0
+      ],
+      "count": 14,
+      "of": 18,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.5964912280701754,
+      "interval": [
+       0.3488,
+       0.8108
+      ],
+      "count": 34,
+      "of": 57,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.18128654970760238,
+      "interval": [
+       -0.0879,
+       0.3888
+      ],
+      "of": 18,
+      "share_of_draws_defined": 0.9979
+     }
+    },
+    "share_uncertain": {
+     "refuted": {
+      "estimate": 0.1111111111111111,
+      "interval": [
+       0.0,
+       0.2667
+      ],
+      "count": 2,
+      "of": 18,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.3684210526315789,
+      "interval": [
+       0.1486,
+       0.6047
+      ],
+      "count": 21,
+      "of": 57,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.2573099415204678,
+      "interval": [
+       -0.52,
+       -0.0505
+      ],
+      "of": 18,
+      "share_of_draws_defined": 0.9979
+     }
+    },
+    "share_that_fails": {
+     "refuted": {
+      "estimate": 0.1111111111111111,
+      "interval": [
+       0.0,
+       0.3077
+      ],
+      "count": 2,
+      "of": 18,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.03508771929824561,
+      "interval": [
+       0.0,
+       0.0714
+      ],
+      "count": 2,
+      "of": 57,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.07602339181286549,
+      "interval": [
+       -0.045,
+       0.2744
+      ],
+      "of": 18,
+      "share_of_draws_defined": 0.9979
+     }
+    },
+    "mean_ratio_to_the_visible_part": {
+     "refuted": {
+      "estimate": 0.8921,
+      "interval": [
+       0.6581,
+       1.1696
+      ],
+      "of": 18,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.6967,
+      "interval": [
+       0.4819,
+       0.8524
+      ],
+      "of": 56,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.1954,
+      "interval": [
+       -0.0219,
+       0.6029
+      ],
+      "of": 18,
+      "share_of_draws_defined": 0.9979
+     }
+    }
+   },
+   "share_not_decided": {
+    "estimate": 0.20600858369098712,
+    "interval": [
+     0.1472,
+     0.2796
+    ],
+    "count": 48,
+    "of": 233,
+    "share_of_draws_defined": 1.0
+   }
+  },
+  "the_designed_test_on_the_unseen_rows_drawn_at_random_read_as_either_test": {
+   "sealed_part": {
+    "share_that_holds": {
+     "refuted": {
+      "estimate": 0.8055555555555556,
+      "interval": [
+       0.6923,
+       0.9546
+      ],
+      "count": 29,
+      "of": 36,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.6577181208053692,
+      "interval": [
+       0.5602,
+       0.7792
+      ],
+      "count": 98,
+      "of": 149,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.1478374347501864,
+      "interval": [
+       0.0019,
+       0.3307
+      ],
+      "of": 36,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "share_uncertain": {
+     "refuted": {
+      "estimate": 0.16666666666666666,
+      "interval": [
+       0.0,
+       0.2903
+      ],
+      "count": 6,
+      "of": 36,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.31543624161073824,
+      "interval": [
+       0.1929,
+       0.4104
+      ],
+      "count": 47,
+      "of": 149,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.1487695749440716,
+      "interval": [
+       -0.3333,
+       0.0065
+      ],
+      "of": 36,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "share_that_fails": {
+     "refuted": {
+      "estimate": 0.027777777777777776,
+      "interval": [
+       0.0,
+       0.0938
+      ],
+      "count": 1,
+      "of": 36,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.026845637583892617,
+      "interval": [
+       0.0078,
+       0.0441
+      ],
+      "count": 4,
+      "of": 149,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.0009321401938851594,
+      "interval": [
+       -0.0427,
+       0.0782
+      ],
+      "of": 36,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "mean_ratio_to_the_visible_part": {
+     "refuted": {
+      "estimate": 0.8837,
+      "interval": [
+       0.7351,
+       1.0154
+      ],
+      "of": 36,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.8476,
+      "interval": [
+       0.7869,
+       0.9142
+      ],
+      "of": 149,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.0362,
+      "interval": [
+       -0.1127,
+       0.1465
+      ],
+      "of": 36,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   },
+   "sealed_rows_drawn_at_random": {
+    "share_that_holds": {
+     "refuted": {
+      "estimate": 0.75,
+      "interval": [
+       0.6176,
+       0.8947
+      ],
+      "count": 27,
+      "of": 36,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.6241610738255033,
+      "interval": [
+       0.5214,
+       0.75
+      ],
+      "count": 93,
+      "of": 149,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.12583892617449666,
+      "interval": [
+       -0.0199,
+       0.2714
+      ],
+      "of": 36,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "share_uncertain": {
+     "refuted": {
+      "estimate": 0.19444444444444445,
+      "interval": [
+       0.0476,
+       0.3043
+      ],
+      "count": 7,
+      "of": 36,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.348993288590604,
+      "interval": [
+       0.2368,
+       0.4433
+      ],
+      "count": 52,
+      "of": 149,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.15454884414615958,
+      "interval": [
+       -0.2975,
+       -0.0186
+      ],
+      "of": 36,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "share_that_fails": {
+     "refuted": {
+      "estimate": 0.05555555555555555,
+      "interval": [
+       0.0,
+       0.2
+      ],
+      "count": 2,
+      "of": 36,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.026845637583892617,
+      "interval": [
+       0.0085,
+       0.0408
+      ],
+      "count": 4,
+      "of": 149,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.028709917971662936,
+      "interval": [
+       -0.0355,
+       0.1759
+      ],
+      "of": 36,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "mean_ratio_to_the_visible_part": {
+     "refuted": {
+      "estimate": 0.918,
+      "interval": [
+       0.7054,
+       1.1115
+      ],
+      "of": 36,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.84,
+      "interval": [
+       0.7115,
+       0.9678
+      ],
+      "of": 149,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.078,
+      "interval": [
+       -0.1344,
+       0.2734
+      ],
+      "of": 36,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   },
+   "sealed_levels": {
+    "share_that_holds": {
+     "refuted": {
+      "estimate": 0.8,
+      "interval": [
+       0.5789,
+       1.0
+      ],
+      "count": 12,
+      "of": 15,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.6,
+      "interval": [
+       0.3443,
+       0.8205
+      ],
+      "count": 36,
+      "of": 60,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.20000000000000007,
+      "interval": [
+       -0.1027,
+       0.5581
+      ],
+      "of": 15,
+      "share_of_draws_defined": 0.9979
+     }
+    },
+    "share_uncertain": {
+     "refuted": {
+      "estimate": 0.13333333333333333,
+      "interval": [
+       0.0,
+       0.2778
+      ],
+      "count": 2,
+      "of": 15,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.35,
+      "interval": [
+       0.1389,
+       0.5745
+      ],
+      "count": 21,
+      "of": 60,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.21666666666666665,
+      "interval": [
+       -0.4643,
+       -0.0333
+      ],
+      "of": 15,
+      "share_of_draws_defined": 0.9979
+     }
+    },
+    "share_that_fails": {
+     "refuted": {
+      "estimate": 0.06666666666666667,
+      "interval": [
+       0.0,
+       0.1875
+      ],
+      "count": 1,
+      "of": 15,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.05,
+      "interval": [
+       0.0,
+       0.1034
+      ],
+      "count": 3,
+      "of": 60,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.016666666666666663,
+      "interval": [
+       -0.1034,
+       0.1667
+      ],
+      "of": 15,
+      "share_of_draws_defined": 0.9979
+     }
+    },
+    "mean_ratio_to_the_visible_part": {
+     "refuted": {
+      "estimate": 0.8869,
+      "interval": [
+       0.7602,
+       1.0616
+      ],
+      "of": 15,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.708,
+      "interval": [
+       0.5324,
+       0.8502
+      ],
+      "of": 59,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.179,
+      "interval": [
+       -0.0173,
+       0.4603
+      ],
+      "of": 15,
+      "share_of_draws_defined": 0.9979
+     }
+    }
+   },
+   "share_not_decided": {
+    "estimate": 0.20600858369098712,
+    "interval": [
+     0.1472,
+     0.2796
+    ],
+    "count": 48,
+    "of": 233,
+    "share_of_draws_defined": 1.0
+   }
+  },
+  "the_designed_test_on_the_unseen_levels": {
+   "sealed_part": {
+    "share_that_holds": {
+     "refuted": {
+      "estimate": 0.7391304347826086,
+      "interval": [
+       0.625,
+       0.8708
+      ],
+      "count": 17,
+      "of": 23,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.6730769230769231,
+      "interval": [
+       0.4182,
+       0.9091
+      ],
+      "count": 35,
+      "of": 52,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.06605351170568552,
+      "interval": [
+       -0.1507,
+       0.3016
+      ],
+      "of": 23,
+      "share_of_draws_defined": 0.9979
+     }
+    },
+    "share_uncertain": {
+     "refuted": {
+      "estimate": 0.13043478260869565,
+      "interval": [
+       0.0,
+       0.2727
+      ],
+      "count": 3,
+      "of": 23,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.3269230769230769,
+      "interval": [
+       0.0909,
+       0.5818
+      ],
+      "count": 17,
+      "of": 52,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.19648829431438128,
+      "interval": [
+       -0.4896,
+       -0.0036
+      ],
+      "of": 23,
+      "share_of_draws_defined": 0.9979
+     }
+    },
+    "share_that_fails": {
+     "refuted": {
+      "estimate": 0.13043478260869565,
+      "interval": [
+       0.0,
+       0.25
+      ],
+      "count": 3,
+      "of": 23,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "count": 0,
+      "of": 52,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.13043478260869565,
+      "interval": [
+       0.0,
+       0.25
+      ],
+      "of": 23,
+      "share_of_draws_defined": 0.9979
+     }
+    },
+    "mean_ratio_to_the_visible_part": {
+     "refuted": {
+      "estimate": 0.7574,
+      "interval": [
+       0.5712,
+       0.8837
+      ],
+      "of": 23,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.7918,
+      "interval": [
+       0.5131,
+       0.9341
+      ],
+      "of": 52,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.0344,
+      "interval": [
+       -0.2605,
+       0.2838
+      ],
+      "of": 23,
+      "share_of_draws_defined": 0.9979
+     }
+    }
+   },
+   "sealed_rows_drawn_at_random": {
+    "share_that_holds": {
+     "refuted": {
+      "estimate": 0.7391304347826086,
+      "interval": [
+       0.4706,
+       0.9167
+      ],
+      "count": 17,
+      "of": 23,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.5384615384615384,
+      "interval": [
+       0.3,
+       0.759
+      ],
+      "count": 28,
+      "of": 52,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.2006688963210702,
+      "interval": [
+       0.05,
+       0.2987
+      ],
+      "of": 23,
+      "share_of_draws_defined": 0.9979
+     }
+    },
+    "share_uncertain": {
+     "refuted": {
+      "estimate": 0.17391304347826086,
+      "interval": [
+       0.0,
+       0.3333
+      ],
+      "count": 4,
+      "of": 23,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.4230769230769231,
+      "interval": [
+       0.2143,
+       0.7
+      ],
+      "count": 22,
+      "of": 52,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.2491638795986622,
+      "interval": [
+       -0.3783,
+       -0.1109
+      ],
+      "of": 23,
+      "share_of_draws_defined": 0.9979
+     }
+    },
+    "share_that_fails": {
+     "refuted": {
+      "estimate": 0.08695652173913043,
+      "interval": [
+       0.0,
+       0.3333
+      ],
+      "count": 2,
+      "of": 23,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.038461538461538464,
+      "interval": [
+       0.0,
+       0.1455
+      ],
+      "count": 2,
+      "of": 52,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.04849498327759197,
+      "interval": [
+       -0.0024,
+       0.25
+      ],
+      "of": 23,
+      "share_of_draws_defined": 0.9979
+     }
+    },
+    "mean_ratio_to_the_visible_part": {
+     "refuted": {
+      "estimate": 0.9984,
+      "interval": [
+       0.4838,
+       1.2273
+      ],
+      "of": 23,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.6763,
+      "interval": [
+       0.2263,
+       1.0198
+      ],
+      "of": 52,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.3221,
+      "interval": [
+       0.1149,
+       0.4867
+      ],
+      "of": 23,
+      "share_of_draws_defined": 0.9979
+     }
+    }
+   },
+   "sealed_levels": {
+    "share_that_holds": {
+     "refuted": {
+      "estimate": 0.6521739130434783,
+      "interval": [
+       0.3889,
+       0.8571
+      ],
+      "count": 15,
+      "of": 23,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.6730769230769231,
+      "interval": [
+       0.4182,
+       0.9091
+      ],
+      "count": 35,
+      "of": 52,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.020903010033444858,
+      "interval": [
+       -0.2712,
+       0.1667
+      ],
+      "of": 23,
+      "share_of_draws_defined": 0.9979
+     }
+    },
+    "share_uncertain": {
+     "refuted": {
+      "estimate": 0.2608695652173913,
+      "interval": [
+       0.0,
+       0.5
+      ],
+      "count": 6,
+      "of": 23,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.28846153846153844,
+      "interval": [
+       0.0909,
+       0.5
+      ],
+      "count": 15,
+      "of": 52,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.02759197324414714,
+      "interval": [
+       -0.1429,
+       0.1457
+      ],
+      "of": 23,
+      "share_of_draws_defined": 0.9979
+     }
+    },
+    "share_that_fails": {
+     "refuted": {
+      "estimate": 0.08695652173913043,
+      "interval": [
+       0.0,
+       0.1667
+      ],
+      "count": 2,
+      "of": 23,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.038461538461538464,
+      "interval": [
+       0.0,
+       0.1176
+      ],
+      "count": 2,
+      "of": 52,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.04849498327759197,
+      "interval": [
+       -0.1,
+       0.1642
+      ],
+      "of": 23,
+      "share_of_draws_defined": 0.9979
+     }
+    },
+    "mean_ratio_to_the_visible_part": {
+     "refuted": {
+      "estimate": 0.7562,
+      "interval": [
+       0.5294,
+       1.0623
+      ],
+      "of": 23,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.7577,
+      "interval": [
+       0.5833,
+       0.8648
+      ],
+      "of": 52,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.0015,
+      "interval": [
+       -0.2717,
+       0.4581
+      ],
+      "of": 23,
+      "share_of_draws_defined": 0.9979
+     }
+    }
+   },
+   "share_not_decided": {
+    "estimate": 0.6781115879828327,
+    "interval": [
+     0.4924,
+     0.8656
+    ],
+    "count": 158,
+    "of": 233,
+    "share_of_draws_defined": 1.0
+   }
+  },
+  "the_designed_test_on_the_unseen_levels_read_as_either_test": {
+   "sealed_part": {
+    "share_that_holds": {
+     "refuted": {
+      "estimate": 0.7619047619047619,
+      "interval": [
+       0.5882,
+       0.8889
+      ],
+      "count": 16,
+      "of": 21,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.6666666666666666,
+      "interval": [
+       0.4,
+       0.9104
+      ],
+      "count": 36,
+      "of": 54,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.09523809523809523,
+      "interval": [
+       -0.1894,
+       0.3648
+      ],
+      "of": 21,
+      "share_of_draws_defined": 0.9979
+     }
+    },
+    "share_uncertain": {
+     "refuted": {
+      "estimate": 0.09523809523809523,
+      "interval": [
+       0.0,
+       0.2105
+      ],
+      "count": 2,
+      "of": 21,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.3333333333333333,
+      "interval": [
+       0.0896,
+       0.6
+      ],
+      "count": 18,
+      "of": 54,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.23809523809523808,
+      "interval": [
+       -0.5263,
+       0.0049
+      ],
+      "of": 21,
+      "share_of_draws_defined": 0.9979
+     }
+    },
+    "share_that_fails": {
+     "refuted": {
+      "estimate": 0.14285714285714285,
+      "interval": [
+       0.0,
+       0.2727
+      ],
+      "count": 3,
+      "of": 21,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "count": 0,
+      "of": 54,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.14285714285714285,
+      "interval": [
+       0.0,
+       0.2727
+      ],
+      "of": 21,
+      "share_of_draws_defined": 0.9979
+     }
+    },
+    "mean_ratio_to_the_visible_part": {
+     "refuted": {
+      "estimate": 0.7617,
+      "interval": [
+       0.5469,
+       0.9494
+      ],
+      "of": 21,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.7888,
+      "interval": [
+       0.52,
+       0.9301
+      ],
+      "of": 54,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.0271,
+      "interval": [
+       -0.2973,
+       0.3092
+      ],
+      "of": 21,
+      "share_of_draws_defined": 0.9979
+     }
+    }
+   },
+   "sealed_rows_drawn_at_random": {
+    "share_that_holds": {
+     "refuted": {
+      "estimate": 0.7619047619047619,
+      "interval": [
+       0.4667,
+       0.9286
+      ],
+      "count": 16,
+      "of": 21,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.5370370370370371,
+      "interval": [
+       0.2727,
+       0.7692
+      ],
+      "count": 29,
+      "of": 54,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.22486772486772477,
+      "interval": [
+       0.0029,
+       0.4103
+      ],
+      "of": 21,
+      "share_of_draws_defined": 0.9979
+     }
+    },
+    "share_uncertain": {
+     "refuted": {
+      "estimate": 0.14285714285714285,
+      "interval": [
+       0.0,
+       0.2745
+      ],
+      "count": 3,
+      "of": 21,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.42592592592592593,
+      "interval": [
+       0.209,
+       0.7273
+      ],
+      "count": 23,
+      "of": 54,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.2830687830687831,
+      "interval": [
+       -0.4545,
+       -0.0829
+      ],
+      "of": 21,
+      "share_of_draws_defined": 0.9979
+     }
+    },
+    "share_that_fails": {
+     "refuted": {
+      "estimate": 0.09523809523809523,
+      "interval": [
+       0.0,
+       0.3333
+      ],
+      "count": 2,
+      "of": 21,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.037037037037037035,
+      "interval": [
+       0.0,
+       0.1429
+      ],
+      "count": 2,
+      "of": 54,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.0582010582010582,
+      "interval": [
+       0.0,
+       0.25
+      ],
+      "of": 21,
+      "share_of_draws_defined": 0.9979
+     }
+    },
+    "mean_ratio_to_the_visible_part": {
+     "refuted": {
+      "estimate": 0.9528,
+      "interval": [
+       0.4838,
+       1.2223
+      ],
+      "of": 21,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.7059,
+      "interval": [
+       0.2263,
+       1.0248
+      ],
+      "of": 54,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.2468,
+      "interval": [
+       0.0807,
+       0.3498
+      ],
+      "of": 21,
+      "share_of_draws_defined": 0.9979
+     }
+    }
+   },
+   "sealed_levels": {
+    "share_that_holds": {
+     "refuted": {
+      "estimate": 0.6666666666666666,
+      "interval": [
+       0.3077,
+       0.88
+      ],
+      "count": 14,
+      "of": 21,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.6666666666666666,
+      "interval": [
+       0.4,
+       0.9104
+      ],
+      "count": 36,
+      "of": 54,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.0,
+      "interval": [
+       -0.3555,
+       0.2782
+      ],
+      "of": 21,
+      "share_of_draws_defined": 0.9979
+     }
+    },
+    "share_uncertain": {
+     "refuted": {
+      "estimate": 0.23809523809523808,
+      "interval": [
+       0.0,
+       0.5455
+      ],
+      "count": 5,
+      "of": 21,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.2962962962962963,
+      "interval": [
+       0.0896,
+       0.5455
+      ],
+      "count": 16,
+      "of": 54,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.0582010582010582,
+      "interval": [
+       -0.2663,
+       0.2235
+      ],
+      "of": 21,
+      "share_of_draws_defined": 0.9979
+     }
+    },
+    "share_that_fails": {
+     "refuted": {
+      "estimate": 0.09523809523809523,
+      "interval": [
+       0.0,
+       0.1818
+      ],
+      "count": 2,
+      "of": 21,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.037037037037037035,
+      "interval": [
+       0.0,
+       0.1154
+      ],
+      "count": 2,
+      "of": 54,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.0582010582010582,
+      "interval": [
+       -0.0976,
+       0.1818
+      ],
+      "of": 21,
+      "share_of_draws_defined": 0.9979
+     }
+    },
+    "mean_ratio_to_the_visible_part": {
+     "refuted": {
+      "estimate": 0.7571,
+      "interval": [
+       0.5033,
+       1.1441
+      ],
+      "of": 21,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.7573,
+      "interval": [
+       0.5901,
+       0.8706
+      ],
+      "of": 54,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.0002,
+      "interval": [
+       -0.2717,
+       0.4987
+      ],
+      "of": 21,
+      "share_of_draws_defined": 0.9979
+     }
+    }
+   },
+   "share_not_decided": {
+    "estimate": 0.6781115879828327,
+    "interval": [
+     0.4924,
+     0.8656
+    ],
+    "count": 158,
+    "of": 233,
+    "share_of_draws_defined": 1.0
+   }
+  },
+  "plain_replication_on_the_unseen_part": {
+   "sealed_part": {
+    "share_that_holds": {
+     "refuted": {
+      "estimate": 0.18032786885245902,
+      "interval": [
+       0.0833,
+       0.2712
+      ],
+      "count": 11,
+      "of": 61,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.9741935483870968,
+      "interval": [
+       0.9318,
+       1.0
+      ],
+      "count": 151,
+      "of": 155,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.7938656795346378,
+      "interval": [
+       -0.8889,
+       -0.7129
+      ],
+      "of": 61,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "share_uncertain": {
+     "refuted": {
+      "estimate": 0.7377049180327869,
+      "interval": [
+       0.6176,
+       0.8358
+      ],
+      "count": 45,
+      "of": 61,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.01935483870967742,
+      "interval": [
+       0.0,
+       0.0511
+      ],
+      "count": 3,
+      "of": 155,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.7183500793231095,
+      "interval": [
+       0.6116,
+       0.8072
+      ],
+      "of": 61,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "share_that_fails": {
+     "refuted": {
+      "estimate": 0.08196721311475409,
+      "interval": [
+       0.0303,
+       0.175
+      ],
+      "count": 5,
+      "of": 61,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.0064516129032258064,
+      "interval": [
+       0.0,
+       0.017
+      ],
+      "count": 1,
+      "of": 155,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.07551560021152828,
+      "interval": [
+       0.02,
+       0.1714
+      ],
+      "of": 61,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "mean_ratio_to_the_visible_part": {
+     "refuted": {
+      "estimate": 0.6468,
+      "interval": [
+       0.452,
+       0.7563
+      ],
+      "of": 61,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.9404,
+      "interval": [
+       0.8809,
+       1.0006
+      ],
+      "of": 155,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.2936,
+      "interval": [
+       -0.4715,
+       -0.1931
+      ],
+      "of": 61,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   },
+   "sealed_rows_drawn_at_random": {
+    "share_that_holds": {
+     "refuted": {
+      "estimate": 0.19672131147540983,
+      "interval": [
+       0.0769,
+       0.3333
+      ],
+      "count": 12,
+      "of": 61,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.9096774193548387,
+      "interval": [
+       0.8511,
+       0.9754
+      ],
+      "count": 141,
+      "of": 155,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.7129561078794289,
+      "interval": [
+       -0.8496,
+       -0.5819
+      ],
+      "of": 61,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "share_uncertain": {
+     "refuted": {
+      "estimate": 0.7540983606557377,
+      "interval": [
+       0.6182,
+       0.8659
+      ],
+      "count": 46,
+      "of": 61,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.06451612903225806,
+      "interval": [
+       0.0092,
+       0.12
+      ],
+      "count": 10,
+      "of": 155,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.6895822316234796,
+      "interval": [
+       0.5655,
+       0.7971
+      ],
+      "of": 61,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "share_that_fails": {
+     "refuted": {
+      "estimate": 0.04918032786885246,
+      "interval": [
+       0.0,
+       0.1042
+      ],
+      "count": 3,
+      "of": 61,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.025806451612903226,
+      "interval": [
+       0.0,
+       0.0636
+      ],
+      "count": 4,
+      "of": 155,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.023373876255949232,
+      "interval": [
+       -0.0446,
+       0.098
+      ],
+      "of": 61,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "mean_ratio_to_the_visible_part": {
+     "refuted": {
+      "estimate": 0.5801,
+      "interval": [
+       0.3085,
+       0.8452
+      ],
+      "of": 61,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.9831,
+      "interval": [
+       0.9029,
+       1.063
+      ],
+      "of": 155,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.4029,
+      "interval": [
+       -0.6959,
+       -0.1608
+      ],
+      "of": 61,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   },
+   "sealed_levels": {
+    "share_that_holds": {
+     "refuted": {
+      "estimate": 0.09090909090909091,
+      "interval": [
+       0.0,
+       0.1905
+      ],
+      "count": 2,
+      "of": 22,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.8709677419354839,
+      "interval": [
+       0.6383,
+       1.0
+      ],
+      "count": 54,
+      "of": 62,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.7800586510263929,
+      "interval": [
+       -1.0,
+       -0.4561
+      ],
+      "of": 22,
+      "share_of_draws_defined": 0.9979
+     }
+    },
+    "share_uncertain": {
+     "refuted": {
+      "estimate": 0.7272727272727273,
+      "interval": [
+       0.5217,
+       1.0
+      ],
+      "count": 16,
+      "of": 22,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.11290322580645161,
+      "interval": [
+       0.0,
+       0.3
+      ],
+      "count": 7,
+      "of": 62,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.6143695014662757,
+      "interval": [
+       0.2818,
+       0.8983
+      ],
+      "of": 22,
+      "share_of_draws_defined": 0.9979
+     }
+    },
+    "share_that_fails": {
+     "refuted": {
+      "estimate": 0.18181818181818182,
+      "interval": [
+       0.0,
+       0.3571
+      ],
+      "count": 4,
+      "of": 22,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.016129032258064516,
+      "interval": [
+       0.0,
+       0.0682
+      ],
+      "count": 1,
+      "of": 62,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.16568914956011732,
+      "interval": [
+       0.0,
+       0.3414
+      ],
+      "of": 22,
+      "share_of_draws_defined": 0.9979
+     }
+    },
+    "mean_ratio_to_the_visible_part": {
+     "refuted": {
+      "estimate": 0.4286,
+      "interval": [
+       -0.3179,
+       0.7009
+      ],
+      "of": 22,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.8309,
+      "interval": [
+       0.6905,
+       0.9872
+      ],
+      "of": 61,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.4023,
+      "interval": [
+       -1.2872,
+       -0.0277
+      ],
+      "of": 22,
+      "share_of_draws_defined": 0.9979
+     }
+    }
+   },
+   "share_not_decided": {
+    "estimate": 0.07296137339055794,
+    "interval": [
+     0.0209,
+     0.1342
+    ],
+    "count": 17,
+    "of": 233,
+    "share_of_draws_defined": 1.0
+   }
+  },
+  "plain_replication_on_the_unseen_rows_drawn_at_random": {
+   "sealed_part": {
+    "share_that_holds": {
+     "refuted": {
+      "estimate": 0.25757575757575757,
+      "interval": [
+       0.1875,
+       0.3409
+      ],
+      "count": 17,
+      "of": 66,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.9731543624161074,
+      "interval": [
+       0.9394,
+       1.0
+      ],
+      "count": 145,
+      "of": 149,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.7155786048403499,
+      "interval": [
+       -0.8027,
+       -0.6191
+      ],
+      "of": 66,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "share_uncertain": {
+     "refuted": {
+      "estimate": 0.6818181818181818,
+      "interval": [
+       0.58,
+       0.75
+      ],
+      "count": 45,
+      "of": 66,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.013422818791946308,
+      "interval": [
+       0.0,
+       0.0369
+      ],
+      "count": 2,
+      "of": 149,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.6683953630262355,
+      "interval": [
+       0.5714,
+       0.7429
+      ],
+      "of": 66,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "share_that_fails": {
+     "refuted": {
+      "estimate": 0.06060606060606061,
+      "interval": [
+       0.0172,
+       0.1228
+      ],
+      "count": 4,
+      "of": 66,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.013422818791946308,
+      "interval": [
+       0.0,
+       0.0278
+      ],
+      "count": 2,
+      "of": 149,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.0471832418141143,
+      "interval": [
+       -0.0016,
+       0.1136
+      ],
+      "of": 66,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "mean_ratio_to_the_visible_part": {
+     "refuted": {
+      "estimate": 0.7,
+      "interval": [
+       0.5208,
+       0.8142
+      ],
+      "of": 66,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.9299,
+      "interval": [
+       0.8635,
+       0.9967
+      ],
+      "of": 149,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.2298,
+      "interval": [
+       -0.4035,
+       -0.1113
+      ],
+      "of": 66,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   },
+   "sealed_rows_drawn_at_random": {
+    "share_that_holds": {
+     "refuted": {
+      "estimate": 0.18181818181818182,
+      "interval": [
+       0.058,
+       0.3191
+      ],
+      "count": 12,
+      "of": 66,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.9463087248322147,
+      "interval": [
+       0.9086,
+       0.9906
+      ],
+      "count": 141,
+      "of": 149,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.764490543014033,
+      "interval": [
+       -0.9042,
+       -0.6186
+      ],
+      "of": 66,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "share_uncertain": {
+     "refuted": {
+      "estimate": 0.7727272727272727,
+      "interval": [
+       0.6341,
+       0.8929
+      ],
+      "count": 51,
+      "of": 66,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.026845637583892617,
+      "interval": [
+       0.0,
+       0.05
+      ],
+      "count": 4,
+      "of": 149,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.7458816351433801,
+      "interval": [
+       0.6099,
+       0.862
+      ],
+      "of": 66,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "share_that_fails": {
+     "refuted": {
+      "estimate": 0.045454545454545456,
+      "interval": [
+       0.0,
+       0.0984
+      ],
+      "count": 3,
+      "of": 66,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.026845637583892617,
+      "interval": [
+       0.0,
+       0.0657
+      ],
+      "count": 4,
+      "of": 149,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.01860890787065284,
+      "interval": [
+       -0.0467,
+       0.0933
+      ],
+      "of": 66,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "mean_ratio_to_the_visible_part": {
+     "refuted": {
+      "estimate": 0.6533,
+      "interval": [
+       0.3933,
+       0.9145
+      ],
+      "of": 66,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.9708,
+      "interval": [
+       0.8959,
+       1.0427
+      ],
+      "of": 149,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.3175,
+      "interval": [
+       -0.5943,
+       -0.0801
+      ],
+      "of": 66,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   },
+   "sealed_levels": {
+    "share_that_holds": {
+     "refuted": {
+      "estimate": 0.2962962962962963,
+      "interval": [
+       0.15,
+       0.4286
+      ],
+      "count": 8,
+      "of": 27,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.8571428571428571,
+      "interval": [
+       0.5897,
+       1.0
+      ],
+      "count": 48,
+      "of": 56,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.5608465608465608,
+      "interval": [
+       -0.8333,
+       -0.2445
+      ],
+      "of": 27,
+      "share_of_draws_defined": 0.9979
+     }
+    },
+    "share_uncertain": {
+     "refuted": {
+      "estimate": 0.6296296296296297,
+      "interval": [
+       0.5,
+       0.7619
+      ],
+      "count": 17,
+      "of": 27,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.10714285714285714,
+      "interval": [
+       0.0,
+       0.3333
+      ],
+      "count": 6,
+      "of": 56,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.5224867724867726,
+      "interval": [
+       0.236,
+       0.75
+      ],
+      "of": 27,
+      "share_of_draws_defined": 0.9979
+     }
+    },
+    "share_that_fails": {
+     "refuted": {
+      "estimate": 0.07407407407407407,
+      "interval": [
+       0.0,
+       0.1429
+      ],
+      "count": 2,
+      "of": 27,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.03571428571428571,
+      "interval": [
+       0.0,
+       0.087
+      ],
+      "count": 2,
+      "of": 56,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.03835978835978836,
+      "interval": [
+       -0.0357,
+       0.125
+      ],
+      "of": 27,
+      "share_of_draws_defined": 0.9979
+     }
+    },
+    "mean_ratio_to_the_visible_part": {
+     "refuted": {
+      "estimate": 0.6401,
+      "interval": [
+       0.051,
+       0.8764
+      ],
+      "of": 27,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.7788,
+      "interval": [
+       0.6274,
+       0.9699
+      ],
+      "of": 55,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.1386,
+      "interval": [
+       -0.8135,
+       0.1768
+      ],
+      "of": 27,
+      "share_of_draws_defined": 0.9979
+     }
+    }
+   },
+   "share_not_decided": {
+    "estimate": 0.07725321888412018,
+    "interval": [
+     0.021,
+     0.1412
+    ],
+    "count": 18,
+    "of": 233,
+    "share_of_draws_defined": 1.0
+   }
+  },
+  "plain_replication_on_the_unseen_levels": {
+   "sealed_part": {
+    "share_that_holds": {
+     "refuted": {
+      "estimate": 0.18181818181818182,
+      "interval": [
+       0.0769,
+       0.3571
+      ],
+      "count": 4,
+      "of": 22,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.9811320754716981,
+      "interval": [
+       0.9032,
+       1.0
+      ],
+      "count": 52,
+      "of": 53,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.7993138936535162,
+      "interval": [
+       -0.9167,
+       -0.625
+      ],
+      "of": 22,
+      "share_of_draws_defined": 0.9979
+     }
+    },
+    "share_uncertain": {
+     "refuted": {
+      "estimate": 0.7272727272727273,
+      "interval": [
+       0.4,
+       0.9167
+      ],
+      "count": 16,
+      "of": 22,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.018867924528301886,
+      "interval": [
+       0.0,
+       0.0968
+      ],
+      "count": 1,
+      "of": 53,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.7084048027444254,
+      "interval": [
+       0.4,
+       0.8816
+      ],
+      "of": 22,
+      "share_of_draws_defined": 0.9979
+     }
+    },
+    "share_that_fails": {
+     "refuted": {
+      "estimate": 0.09090909090909091,
+      "interval": [
+       0.0,
+       0.2727
+      ],
+      "count": 2,
+      "of": 22,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "count": 0,
+      "of": 53,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.09090909090909091,
+      "interval": [
+       0.0,
+       0.2727
+      ],
+      "of": 22,
+      "share_of_draws_defined": 0.9979
+     }
+    },
+    "mean_ratio_to_the_visible_part": {
+     "refuted": {
+      "estimate": 0.5083,
+      "interval": [
+       -0.1122,
+       0.8172
+      ],
+      "of": 22,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.8915,
+      "interval": [
+       0.7616,
+       1.0273
+      ],
+      "of": 53,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.3832,
+      "interval": [
+       -0.8687,
+       -0.1444
+      ],
+      "of": 22,
+      "share_of_draws_defined": 0.9979
+     }
+    }
+   },
+   "sealed_rows_drawn_at_random": {
+    "share_that_holds": {
+     "refuted": {
+      "estimate": 0.22727272727272727,
+      "interval": [
+       0.0,
+       0.55
+      ],
+      "count": 5,
+      "of": 22,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.8113207547169812,
+      "interval": [
+       0.6538,
+       0.8936
+      ],
+      "count": 43,
+      "of": 53,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.5840480274442539,
+      "interval": [
+       -0.7273,
+       -0.3121
+      ],
+      "of": 22,
+      "share_of_draws_defined": 0.9979
+     }
+    },
+    "share_uncertain": {
+     "refuted": {
+      "estimate": 0.7272727272727273,
+      "interval": [
+       0.4,
+       0.9167
+      ],
+      "count": 16,
+      "of": 22,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.1509433962264151,
+      "interval": [
+       0.0571,
+       0.3182
+      ],
+      "count": 8,
+      "of": 53,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.5763293310463122,
+      "interval": [
+       0.2839,
+       0.6992
+      ],
+      "of": 22,
+      "share_of_draws_defined": 0.9979
+     }
+    },
+    "share_that_fails": {
+     "refuted": {
+      "estimate": 0.045454545454545456,
+      "interval": [
+       0.0,
+       0.1875
+      ],
+      "count": 1,
+      "of": 22,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.03773584905660377,
+      "interval": [
+       0.0,
+       0.1463
+      ],
+      "count": 2,
+      "of": 53,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.007718696397941684,
+      "interval": [
+       -0.03,
+       0.0822
+      ],
+      "of": 22,
+      "share_of_draws_defined": 0.9979
+     }
+    },
+    "mean_ratio_to_the_visible_part": {
+     "refuted": {
+      "estimate": 0.4269,
+      "interval": [
+       -0.0768,
+       1.0334
+      ],
+      "of": 22,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.9631,
+      "interval": [
+       0.5357,
+       1.1521
+      ],
+      "of": 53,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.5361,
+      "interval": [
+       -0.9145,
+       0.0001
+      ],
+      "of": 22,
+      "share_of_draws_defined": 0.9979
+     }
+    }
+   },
+   "sealed_levels": {
+    "share_that_holds": {
+     "refuted": {
+      "estimate": 0.13636363636363635,
+      "interval": [
+       0.0,
+       0.3333
+      ],
+      "count": 3,
+      "of": 22,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 1.0,
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "count": 53,
+      "of": 53,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.8636363636363636,
+      "interval": [
+       -1.0,
+       -0.6667
+      ],
+      "of": 22,
+      "share_of_draws_defined": 0.9979
+     }
+    },
+    "share_uncertain": {
+     "refuted": {
+      "estimate": 0.6363636363636364,
+      "interval": [
+       0.3571,
+       0.9
+      ],
+      "count": 14,
+      "of": 22,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "count": 0,
+      "of": 53,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.6363636363636364,
+      "interval": [
+       0.3571,
+       0.9
+      ],
+      "of": 22,
+      "share_of_draws_defined": 0.9979
+     }
+    },
+    "share_that_fails": {
+     "refuted": {
+      "estimate": 0.22727272727272727,
+      "interval": [
+       0.0,
+       0.4286
+      ],
+      "count": 5,
+      "of": 22,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "count": 0,
+      "of": 53,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.22727272727272727,
+      "interval": [
+       0.0,
+       0.4286
+      ],
+      "of": 22,
+      "share_of_draws_defined": 0.9979
+     }
+    },
+    "mean_ratio_to_the_visible_part": {
+     "refuted": {
+      "estimate": 0.4483,
+      "interval": [
+       0.054,
+       0.7007
+      ],
+      "of": 22,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.9199,
+      "interval": [
+       0.8296,
+       1.083
+      ],
+      "of": 53,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.4716,
+      "interval": [
+       -0.895,
+       -0.1519
+      ],
+      "of": 22,
+      "share_of_draws_defined": 0.9979
+     }
+    }
+   },
+   "share_not_decided": {
+    "estimate": 0.6781115879828327,
+    "interval": [
+     0.4775,
+     0.87
+    ],
+    "count": 158,
+    "of": 233,
+    "share_of_draws_defined": 1.0
+   }
+  }
+ },
+ "differences_between_tests": {
+  "plain_replication_on_the_unseen_part_minus_the_designed_test_on_the_unseen_part": {
+   "sealed_part": {
+    "share_that_holds": {
+     "estimate": -0.8795799652489236,
+     "interval": [
+      -1.1051,
+      -0.6658
+     ],
+     "of": 44,
+     "share_of_draws_defined": 1.0
+    },
+    "mean_ratio_to_the_visible_part": {
+     "estimate": -0.3281,
+     "interval": [
+      -0.5551,
+      -0.1516
+     ],
+     "of": 44,
+     "share_of_draws_defined": 1.0
+    }
+   },
+   "sealed_rows_drawn_at_random": {
+    "share_that_holds": {
+     "estimate": -0.8188002637235847,
+     "interval": [
+      -1.0404,
+      -0.6126
+     ],
+     "of": 44,
+     "share_of_draws_defined": 1.0
+    },
+    "mean_ratio_to_the_visible_part": {
+     "estimate": -0.5236,
+     "interval": [
+      -0.9137,
+      -0.1774
+     ],
+     "of": 44,
+     "share_of_draws_defined": 1.0
+    }
+   },
+   "sealed_levels": {
+    "share_that_holds": {
+     "estimate": -0.9381898280254944,
+     "interval": [
+      -1.1729,
+      -0.6844
+     ],
+     "of": 21,
+     "share_of_draws_defined": 0.9979
+    },
+    "mean_ratio_to_the_visible_part": {
+     "estimate": -0.5154,
+     "interval": [
+      -1.7202,
+      0.0023
+     ],
+     "of": 21,
+     "share_of_draws_defined": 0.9979
+    }
+   }
+  },
+  "plain_replication_on_the_unseen_part_minus_the_designed_test_on_the_visible_part": {
+   "sealed_part": {
+    "share_that_holds": {
+     "estimate": -0.7793729259114494,
+     "interval": [
+      -0.9676,
+      -0.6072
+     ],
+     "of": 48,
+     "share_of_draws_defined": 1.0
+    },
+    "mean_ratio_to_the_visible_part": {
+     "estimate": -0.4247,
+     "interval": [
+      -0.5501,
+      -0.288
+     ],
+     "of": 48,
+     "share_of_draws_defined": 1.0
+    }
+   },
+   "sealed_rows_drawn_at_random": {
+    "share_that_holds": {
+     "estimate": -0.7211082817924724,
+     "interval": [
+      -0.8767,
+      -0.5803
+     ],
+     "of": 48,
+     "share_of_draws_defined": 1.0
+    },
+    "mean_ratio_to_the_visible_part": {
+     "estimate": -0.6041,
+     "interval": [
+      -0.9482,
+      -0.3191
+     ],
+     "of": 48,
+     "share_of_draws_defined": 1.0
+    }
+   },
+   "sealed_levels": {
+    "share_that_holds": {
+     "estimate": -0.7550586510263929,
+     "interval": [
+      -1.0699,
+      -0.4026
+     ],
+     "of": 16,
+     "share_of_draws_defined": 0.9979
+    },
+    "mean_ratio_to_the_visible_part": {
+     "estimate": -0.4839,
+     "interval": [
+      -1.6698,
+      0.0665
+     ],
+     "of": 16,
+     "share_of_draws_defined": 0.9979
+    }
+   }
+  },
+  "plain_replication_on_the_unseen_part_minus_the_fixed_rule": {
+   "sealed_part": {
+    "share_that_holds": {
+     "estimate": -1.129219575059687,
+     "interval": [
+      -1.3091,
+      -0.9563
+     ],
+     "of": 61,
+     "share_of_draws_defined": 1.0
+    },
+    "mean_ratio_to_the_visible_part": {
+     "estimate": -0.3896,
+     "interval": [
+      -0.7876,
+      -0.1747
+     ],
+     "of": 61,
+     "share_of_draws_defined": 1.0
+    }
+   },
+   "sealed_rows_drawn_at_random": {
+    "share_that_holds": {
+     "estimate": -1.0793315758772895,
+     "interval": [
+      -1.3081,
+      -0.8824
+     ],
+     "of": 61,
+     "share_of_draws_defined": 1.0
+    },
+    "mean_ratio_to_the_visible_part": {
+     "estimate": -0.4209,
+     "interval": [
+      -0.8701,
+      -0.09
+     ],
+     "of": 61,
+     "share_of_draws_defined": 1.0
+    }
+   },
+   "sealed_levels": {
+    "share_that_holds": {
+     "estimate": -0.9487893011811916,
+     "interval": [
+      -1.3514,
+      -0.5632
+     ],
+     "of": 22,
+     "share_of_draws_defined": 0.9979
+    },
+    "mean_ratio_to_the_visible_part": {
+     "estimate": -0.4066,
+     "interval": [
+      -1.492,
+      0.006
+     ],
+     "of": 22,
+     "share_of_draws_defined": 0.9979
+    }
+   }
+  },
+  "the_designed_test_on_the_unseen_part_minus_the_designed_test_on_the_visible_part": {
+   "sealed_part": {
+    "share_that_holds": {
+     "estimate": 0.10020703933747421,
+     "interval": [
+      0.0038,
+      0.1894
+     ],
+     "of": 44,
+     "share_of_draws_defined": 1.0
+    },
+    "mean_ratio_to_the_visible_part": {
+     "estimate": -0.0966,
+     "interval": [
+      -0.2912,
+      0.0851
+     ],
+     "of": 44,
+     "share_of_draws_defined": 1.0
+    }
+   },
+   "sealed_rows_drawn_at_random": {
+    "share_that_holds": {
+     "estimate": 0.09769198193111228,
+     "interval": [
+      -0.0157,
+      0.199
+     ],
+     "of": 44,
+     "share_of_draws_defined": 1.0
+    },
+    "mean_ratio_to_the_visible_part": {
+     "estimate": -0.0805,
+     "interval": [
+      -0.2896,
+      0.1192
+     ],
+     "of": 44,
+     "share_of_draws_defined": 1.0
+    }
+   },
+   "sealed_levels": {
+    "share_that_holds": {
+     "estimate": 0.18313117699910153,
+     "interval": [
+      0.0357,
+      0.2661
+     ],
+     "of": 16,
+     "share_of_draws_defined": 0.9979
+    },
+    "mean_ratio_to_the_visible_part": {
+     "estimate": 0.0315,
+     "interval": [
+      -0.0618,
+      0.1452
+     ],
+     "of": 16,
+     "share_of_draws_defined": 0.9979
+    }
+   }
+  },
+  "the_designed_test_on_the_unseen_part_minus_the_fixed_rule": {
+   "sealed_part": {
+    "share_that_holds": {
+     "estimate": -0.24963960981076327,
+     "interval": [
+      -0.4593,
+      -0.0336
+     ],
+     "of": 44,
+     "share_of_draws_defined": 1.0
+    },
+    "mean_ratio_to_the_visible_part": {
+     "estimate": -0.0615,
+     "interval": [
+      -0.3313,
+      0.0757
+     ],
+     "of": 44,
+     "share_of_draws_defined": 1.0
+    }
+   },
+   "sealed_rows_drawn_at_random": {
+    "share_that_holds": {
+     "estimate": -0.26053131215370473,
+     "interval": [
+      -0.4728,
+      -0.0581
+     ],
+     "of": 44,
+     "share_of_draws_defined": 1.0
+    },
+    "mean_ratio_to_the_visible_part": {
+     "estimate": 0.1027,
+     "interval": [
+      -0.1618,
+      0.2818
+     ],
+     "of": 44,
+     "share_of_draws_defined": 1.0
+    }
+   },
+   "sealed_levels": {
+    "share_that_holds": {
+     "estimate": -0.010599473155697203,
+     "interval": [
+      -0.4307,
+      0.3202
+     ],
+     "of": 21,
+     "share_of_draws_defined": 0.9979
+    },
+    "mean_ratio_to_the_visible_part": {
+     "estimate": 0.1088,
+     "interval": [
+      -0.2795,
+      0.2893
+     ],
+     "of": 21,
+     "share_of_draws_defined": 0.9979
+    }
+   }
+  },
+  "the_combined_rule_minus_the_fixed_rule": {
+   "sealed_part": {
+    "share_that_holds": {
+     "estimate": -0.03852083057604205,
+     "interval": [
+      -0.1136,
+      0.0
+     ],
+     "of": 69,
+     "share_of_draws_defined": 1.0
+    },
+    "mean_ratio_to_the_visible_part": {
+     "estimate": -0.036,
+     "interval": [
+      -0.1085,
+      0.0
+     ],
+     "of": 69,
+     "share_of_draws_defined": 1.0
+    }
+   },
+   "sealed_rows_drawn_at_random": {
+    "share_that_holds": {
+     "estimate": -0.009424313945257334,
+     "interval": [
+      -0.065,
+      0.0206
+     ],
+     "of": 69,
+     "share_of_draws_defined": 1.0
+    },
+    "mean_ratio_to_the_visible_part": {
+     "estimate": 0.0211,
+     "interval": [
+      -0.0054,
+      0.0943
+     ],
+     "of": 69,
+     "share_of_draws_defined": 1.0
+    }
+   },
+   "sealed_levels": {
+    "share_that_holds": {
+     "estimate": -0.08123065015479869,
+     "interval": [
+      -0.2124,
+      0.0
+     ],
+     "of": 32,
+     "share_of_draws_defined": 0.9979
+    },
+    "mean_ratio_to_the_visible_part": {
+     "estimate": -0.0777,
+     "interval": [
+      -0.2264,
+      0.0
+     ],
+     "of": 32,
+     "share_of_draws_defined": 0.9979
+    }
+   }
+  }
+ },
+ "random_twins": {
+  "the_fixed_rule": {
+   "share_refuted_on_the_twin": {
+    "estimate": 0.09027777777777778,
+    "interval": [
+     0.0258,
+     0.1742
+    ],
+    "count": 13,
+    "of": 144,
+    "share_of_draws_defined": 1.0
+   },
+   "share_refuted_on_the_twin_among_items_that_hold_on_the_sealed_part": {
+    "estimate": 0.08333333333333333,
+    "interval": [
+     0.0284,
+     0.1667
+    ],
+    "count": 9,
+    "of": 108,
+    "share_of_draws_defined": 1.0
+   }
+  },
+  "the_combined_rule": {
+   "share_refuted_on_the_twin": {
+    "estimate": 0.125,
+    "interval": [
+     0.0714,
+     0.1974
+    ],
+    "count": 18,
+    "of": 144,
+    "share_of_draws_defined": 1.0
+   },
+   "share_refuted_on_the_twin_among_items_that_hold_on_the_sealed_part": {
+    "estimate": 0.12962962962962962,
+    "interval": [
+     0.0752,
+     0.2133
+    ],
+    "count": 14,
+    "of": 108,
+    "share_of_draws_defined": 1.0
+   }
+  }
+ },
+ "shuffled_copies": {
+  "the_designed_test_on_the_visible_part": {
+   "share_refuted_on_the_shuffled_copy": {
+    "estimate": 0.26595744680851063,
+    "interval": [
+     0.1711,
+     0.3614
+    ],
+    "count": 25,
+    "of": 94,
+    "share_of_draws_defined": 1.0
+   },
+   "share_refuted_on_the_shuffled_copy_among_items_that_hold_on_the_sealed_part": {
+    "estimate": 0.2898550724637681,
+    "interval": [
+     0.2,
+     0.375
+    ],
+    "count": 20,
+    "of": 69,
+    "share_of_draws_defined": 1.0
+   }
+  },
+  "the_designed_test_on_the_visible_part_read_as_either_test": {
+   "share_refuted_on_the_shuffled_copy": {
+    "estimate": 0.26595744680851063,
+    "interval": [
+     0.1711,
+     0.3614
+    ],
+    "count": 25,
+    "of": 94,
+    "share_of_draws_defined": 1.0
+   },
+   "share_refuted_on_the_shuffled_copy_among_items_that_hold_on_the_sealed_part": {
+    "estimate": 0.2898550724637681,
+    "interval": [
+     0.2,
+     0.375
+    ],
+    "count": 20,
+    "of": 69,
+    "share_of_draws_defined": 1.0
+   }
+  },
+  "the_designed_test_on_the_unseen_part": {
+   "share_refuted_on_the_shuffled_copy": {
+    "estimate": 0.24210526315789474,
+    "interval": [
+     0.1512,
+     0.3429
+    ],
+    "count": 23,
+    "of": 95,
+    "share_of_draws_defined": 1.0
+   },
+   "share_refuted_on_the_shuffled_copy_among_items_that_hold_on_the_sealed_part": {
+    "estimate": 0.2857142857142857,
+    "interval": [
+     0.193,
+     0.3704
+    ],
+    "count": 20,
+    "of": 70,
+    "share_of_draws_defined": 1.0
+   }
+  },
+  "the_designed_test_on_the_unseen_part_read_as_either_test": {
+   "share_refuted_on_the_shuffled_copy": {
+    "estimate": 0.24210526315789474,
+    "interval": [
+     0.1512,
+     0.3429
+    ],
+    "count": 23,
+    "of": 95,
+    "share_of_draws_defined": 1.0
+   },
+   "share_refuted_on_the_shuffled_copy_among_items_that_hold_on_the_sealed_part": {
+    "estimate": 0.2857142857142857,
+    "interval": [
+     0.193,
+     0.3704
+    ],
+    "count": 20,
+    "of": 70,
+    "share_of_draws_defined": 1.0
+   }
+  }
+ },
+ "shared_results": {
+  "single_findings_in_no_shared_result": {
+   "sealed_part": {
+    "share_that_fails": {
+     "estimate": 0.045454545454545456,
+     "interval": [
+      0.0149,
+      0.0909
+     ],
+     "count": 4,
+     "of": 88,
+     "share_of_draws_defined": 1.0
+    },
+    "share_that_holds": {
+     "estimate": 0.5681818181818182,
+     "interval": [
+      0.4701,
+      0.7143
+     ],
+     "count": 50,
+     "of": 88,
+     "share_of_draws_defined": 1.0
+    }
+   },
+   "sealed_rows_drawn_at_random": {
+    "share_that_holds": {
+     "estimate": 0.5454545454545454,
+     "interval": [
+      0.4274,
+      0.7317
+     ],
+     "count": 48,
+     "of": 88,
+     "share_of_draws_defined": 1.0
+    }
+   },
+   "sealed_levels": {
+    "share_that_holds": {
+     "estimate": 0.3783783783783784,
+     "interval": [
+      0.2195,
+      0.575
+     ],
+     "count": 14,
+     "of": 37,
+     "share_of_draws_defined": 0.992
+    }
+   }
+  },
+  "single_findings_in_a_shared_result": {
+   "sealed_part": {
+    "share_that_fails": {
+     "estimate": 0.018867924528301886,
+     "interval": [
+      0.0,
+      0.04
+     ],
+     "count": 2,
+     "of": 106,
+     "share_of_draws_defined": 1.0
+    },
+    "share_that_holds": {
+     "estimate": 0.7735849056603774,
+     "interval": [
+      0.6857,
+      0.8824
+     ],
+     "count": 82,
+     "of": 106,
+     "share_of_draws_defined": 1.0
+    }
+   }
+  },
+  "shared_results": {
+   "sealed_part": {
+    "share_that_fails": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "count": 0,
+     "of": 39,
+     "share_of_draws_defined": 1.0
+    },
+    "share_that_holds": {
+     "estimate": 0.7948717948717948,
+     "interval": [
+      0.6977,
+      0.9032
+     ],
+     "count": 31,
+     "of": 39,
+     "share_of_draws_defined": 1.0
+    }
+   },
+   "sealed_rows_drawn_at_random": {
+    "share_that_holds": {
+     "estimate": 0.717948717948718,
+     "interval": [
+      0.6061,
+      0.8485
+     ],
+     "count": 28,
+     "of": 39,
+     "share_of_draws_defined": 1.0
+    }
+   },
+   "sealed_levels": {
+    "share_that_holds": {
+     "estimate": 0.7692307692307693,
+     "interval": [
+      0.4444,
+      1.0
+     ],
+     "count": 10,
+     "of": 13,
+     "share_of_draws_defined": 0.9979
+    }
+   }
+  },
+  "single_findings_in_a_shared_result_minus_those_in_none": {
+   "sealed_part": {
+    "share_that_fails": {
+     "estimate": -0.02658662092624357,
+     "interval": [
+      -0.0816,
+      0.0155
+     ],
+     "of": 88,
+     "share_of_draws_defined": 1.0
+    },
+    "share_that_holds": {
+     "estimate": 0.20540308747855918,
+     "interval": [
+      0.0307,
+      0.3615
+     ],
+     "of": 88,
+     "share_of_draws_defined": 1.0
+    }
+   }
+  },
+  "shared_results_minus_single_findings_in_none": {
+   "sealed_part": {
+    "share_that_fails": {
+     "estimate": -0.045454545454545456,
+     "interval": [
+      -0.0909,
+      -0.0149
+     ],
+     "of": 39,
+     "share_of_draws_defined": 1.0
+    },
+    "share_that_holds": {
+     "estimate": 0.2266899766899766,
+     "interval": [
+      0.0476,
+      0.3846
+     ],
+     "of": 39,
+     "share_of_draws_defined": 1.0
+    }
+   },
+   "sealed_rows_drawn_at_random": {
+    "share_that_holds": {
+     "estimate": 0.17249417249417254,
+     "interval": [
+      -0.0333,
+      0.3685
+     ],
+     "of": 39,
+     "share_of_draws_defined": 1.0
+    }
+   },
+   "sealed_levels": {
+    "share_that_holds": {
+     "estimate": 0.3908523908523909,
+     "interval": [
+      0.1619,
+      0.5571
+     ],
+     "of": 13,
+     "share_of_draws_defined": 0.992
+    }
+   }
+  }
+ },
+ "shared_and_kept": {
+  "the_fixed_rule": {
+   "shared_and_kept": {
+    "sealed_part": {
+     "share_that_fails": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "count": 0,
+      "of": 11,
+      "share_of_draws_defined": 1.0
+     },
+     "share_that_holds": {
+      "estimate": 0.5454545454545454,
+      "interval": [
+       0.2857,
+       1.0
+      ],
+      "count": 6,
+      "of": 11,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   },
+   "all_other_items": {
+    "sealed_part": {
+     "share_that_fails": {
+      "estimate": 0.02702702702702703,
+      "interval": [
+       0.0131,
+       0.0422
+      ],
+      "count": 6,
+      "of": 222,
+      "share_of_draws_defined": 1.0
+     },
+     "share_that_holds": {
+      "estimate": 0.7072072072072072,
+      "interval": [
+       0.6273,
+       0.7987
+      ],
+      "count": 157,
+      "of": 222,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   },
+   "shared_and_kept_minus_all_other_items": {
+    "sealed_part": {
+     "share_that_fails": {
+      "estimate": -0.02702702702702703,
+      "interval": [
+       -0.0422,
+       -0.0131
+      ],
+      "of": 11,
+      "share_of_draws_defined": 1.0
+     },
+     "share_that_holds": {
+      "estimate": -0.16175266175266179,
+      "interval": [
+       -0.4467,
+       0.2629
+      ],
+      "of": 11,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   }
+  },
+  "the_combined_rule": {
+   "shared_and_kept": {
+    "sealed_part": {
+     "share_that_fails": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "count": 0,
+      "of": 11,
+      "share_of_draws_defined": 1.0
+     },
+     "share_that_holds": {
+      "estimate": 0.5454545454545454,
+      "interval": [
+       0.2857,
+       1.0
+      ],
+      "count": 6,
+      "of": 11,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   },
+   "all_other_items": {
+    "sealed_part": {
+     "share_that_fails": {
+      "estimate": 0.02702702702702703,
+      "interval": [
+       0.0131,
+       0.0422
+      ],
+      "count": 6,
+      "of": 222,
+      "share_of_draws_defined": 1.0
+     },
+     "share_that_holds": {
+      "estimate": 0.7072072072072072,
+      "interval": [
+       0.6273,
+       0.7987
+      ],
+      "count": 157,
+      "of": 222,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   },
+   "shared_and_kept_minus_all_other_items": {
+    "sealed_part": {
+     "share_that_fails": {
+      "estimate": -0.02702702702702703,
+      "interval": [
+       -0.0422,
+       -0.0131
+      ],
+      "of": 11,
+      "share_of_draws_defined": 1.0
+     },
+     "share_that_holds": {
+      "estimate": -0.16175266175266179,
+      "interval": [
+       -0.4467,
+       0.2629
+      ],
+      "of": 11,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   }
+  },
+  "the_designed_test_on_the_visible_part": {
+   "shared_and_kept": {
+    "sealed_part": {
+     "share_that_fails": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "count": 0,
+      "of": 28,
+      "share_of_draws_defined": 1.0
+     },
+     "share_that_holds": {
+      "estimate": 0.7857142857142857,
+      "interval": [
+       0.64,
+       0.9167
+      ],
+      "count": 22,
+      "of": 28,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   },
+   "all_other_items": {
+    "sealed_part": {
+     "share_that_fails": {
+      "estimate": 0.02926829268292683,
+      "interval": [
+       0.0141,
+       0.0463
+      ],
+      "count": 6,
+      "of": 205,
+      "share_of_draws_defined": 1.0
+     },
+     "share_that_holds": {
+      "estimate": 0.6878048780487804,
+      "interval": [
+       0.6079,
+       0.7828
+      ],
+      "count": 141,
+      "of": 205,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   },
+   "shared_and_kept_minus_all_other_items": {
+    "sealed_part": {
+     "share_that_fails": {
+      "estimate": -0.02926829268292683,
+      "interval": [
+       -0.0463,
+       -0.0141
+      ],
+      "of": 28,
+      "share_of_draws_defined": 1.0
+     },
+     "share_that_holds": {
+      "estimate": 0.09790940766550527,
+      "interval": [
+       -0.0754,
+       0.2518
+      ],
+      "of": 28,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   }
+  },
+  "the_designed_test_on_the_visible_part_read_as_either_test": {
+   "shared_and_kept": {
+    "sealed_part": {
+     "share_that_fails": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "count": 0,
+      "of": 29,
+      "share_of_draws_defined": 1.0
+     },
+     "share_that_holds": {
+      "estimate": 0.7931034482758621,
+      "interval": [
+       0.6486,
+       0.9231
+      ],
+      "count": 23,
+      "of": 29,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   },
+   "all_other_items": {
+    "sealed_part": {
+     "share_that_fails": {
+      "estimate": 0.029411764705882353,
+      "interval": [
+       0.0142,
+       0.0465
+      ],
+      "count": 6,
+      "of": 204,
+      "share_of_draws_defined": 1.0
+     },
+     "share_that_holds": {
+      "estimate": 0.6862745098039216,
+      "interval": [
+       0.6057,
+       0.7817
+      ],
+      "count": 140,
+      "of": 204,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   },
+   "shared_and_kept_minus_all_other_items": {
+    "sealed_part": {
+     "share_that_fails": {
+      "estimate": -0.029411764705882353,
+      "interval": [
+       -0.0465,
+       -0.0142
+      ],
+      "of": 29,
+      "share_of_draws_defined": 1.0
+     },
+     "share_that_holds": {
+      "estimate": 0.10682893847194053,
+      "interval": [
+       -0.0671,
+       0.2601
+      ],
+      "of": 29,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   }
+  },
+  "the_designed_test_on_the_unseen_part": {
+   "shared_and_kept": {
+    "sealed_part": {
+     "share_that_fails": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "count": 0,
+      "of": 27,
+      "share_of_draws_defined": 1.0
+     },
+     "share_that_holds": {
+      "estimate": 0.7777777777777778,
+      "interval": [
+       0.64,
+       0.9474
+      ],
+      "count": 21,
+      "of": 27,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   },
+   "all_other_items": {
+    "sealed_part": {
+     "share_that_fails": {
+      "estimate": 0.02912621359223301,
+      "interval": [
+       0.0143,
+       0.0449
+      ],
+      "count": 6,
+      "of": 206,
+      "share_of_draws_defined": 1.0
+     },
+     "share_that_holds": {
+      "estimate": 0.6893203883495146,
+      "interval": [
+       0.6056,
+       0.7895
+      ],
+      "count": 142,
+      "of": 206,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   },
+   "shared_and_kept_minus_all_other_items": {
+    "sealed_part": {
+     "share_that_fails": {
+      "estimate": -0.02912621359223301,
+      "interval": [
+       -0.0449,
+       -0.0143
+      ],
+      "of": 27,
+      "share_of_draws_defined": 1.0
+     },
+     "share_that_holds": {
+      "estimate": 0.0884573894282632,
+      "interval": [
+       -0.0957,
+       0.2878
+      ],
+      "of": 27,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   }
+  },
+  "the_designed_test_on_the_unseen_part_read_as_either_test": {
+   "shared_and_kept": {
+    "sealed_part": {
+     "share_that_fails": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "count": 0,
+      "of": 27,
+      "share_of_draws_defined": 1.0
+     },
+     "share_that_holds": {
+      "estimate": 0.7777777777777778,
+      "interval": [
+       0.64,
+       0.9474
+      ],
+      "count": 21,
+      "of": 27,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   },
+   "all_other_items": {
+    "sealed_part": {
+     "share_that_fails": {
+      "estimate": 0.02912621359223301,
+      "interval": [
+       0.0143,
+       0.0449
+      ],
+      "count": 6,
+      "of": 206,
+      "share_of_draws_defined": 1.0
+     },
+     "share_that_holds": {
+      "estimate": 0.6893203883495146,
+      "interval": [
+       0.6056,
+       0.7895
+      ],
+      "count": 142,
+      "of": 206,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   },
+   "shared_and_kept_minus_all_other_items": {
+    "sealed_part": {
+     "share_that_fails": {
+      "estimate": -0.02912621359223301,
+      "interval": [
+       -0.0449,
+       -0.0143
+      ],
+      "of": 27,
+      "share_of_draws_defined": 1.0
+     },
+     "share_that_holds": {
+      "estimate": 0.0884573894282632,
+      "interval": [
+       -0.0957,
+       0.2878
+      ],
+      "of": 27,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   }
+  },
+  "the_designed_test_on_the_unseen_rows_drawn_at_random": {
+   "shared_and_kept": {
+    "sealed_part": {
+     "share_that_fails": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "count": 0,
+      "of": 28,
+      "share_of_draws_defined": 1.0
+     },
+     "share_that_holds": {
+      "estimate": 0.7857142857142857,
+      "interval": [
+       0.647,
+       0.9524
+      ],
+      "count": 22,
+      "of": 28,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   },
+   "all_other_items": {
+    "sealed_part": {
+     "share_that_fails": {
+      "estimate": 0.02926829268292683,
+      "interval": [
+       0.0143,
+       0.0457
+      ],
+      "count": 6,
+      "of": 205,
+      "share_of_draws_defined": 1.0
+     },
+     "share_that_holds": {
+      "estimate": 0.6878048780487804,
+      "interval": [
+       0.6057,
+       0.7849
+      ],
+      "count": 141,
+      "of": 205,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   },
+   "shared_and_kept_minus_all_other_items": {
+    "sealed_part": {
+     "share_that_fails": {
+      "estimate": -0.02926829268292683,
+      "interval": [
+       -0.0457,
+       -0.0143
+      ],
+      "of": 28,
+      "share_of_draws_defined": 1.0
+     },
+     "share_that_holds": {
+      "estimate": 0.09790940766550527,
+      "interval": [
+       -0.0763,
+       0.2922
+      ],
+      "of": 28,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   }
+  },
+  "the_designed_test_on_the_unseen_rows_drawn_at_random_read_as_either_test": {
+   "shared_and_kept": {
+    "sealed_part": {
+     "share_that_fails": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "count": 0,
+      "of": 28,
+      "share_of_draws_defined": 1.0
+     },
+     "share_that_holds": {
+      "estimate": 0.7857142857142857,
+      "interval": [
+       0.647,
+       0.9524
+      ],
+      "count": 22,
+      "of": 28,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   },
+   "all_other_items": {
+    "sealed_part": {
+     "share_that_fails": {
+      "estimate": 0.02926829268292683,
+      "interval": [
+       0.0143,
+       0.0457
+      ],
+      "count": 6,
+      "of": 205,
+      "share_of_draws_defined": 1.0
+     },
+     "share_that_holds": {
+      "estimate": 0.6878048780487804,
+      "interval": [
+       0.6057,
+       0.7849
+      ],
+      "count": 141,
+      "of": 205,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   },
+   "shared_and_kept_minus_all_other_items": {
+    "sealed_part": {
+     "share_that_fails": {
+      "estimate": -0.02926829268292683,
+      "interval": [
+       -0.0457,
+       -0.0143
+      ],
+      "of": 28,
+      "share_of_draws_defined": 1.0
+     },
+     "share_that_holds": {
+      "estimate": 0.09790940766550527,
+      "interval": [
+       -0.0763,
+       0.2922
+      ],
+      "of": 28,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   }
+  },
+  "the_designed_test_on_the_unseen_levels": {
+   "shared_and_kept": {
+    "sealed_part": {
+     "share_that_fails": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "count": 0,
+      "of": 8,
+      "share_of_draws_defined": 0.9979
+     },
+     "share_that_holds": {
+      "estimate": 0.875,
+      "interval": [
+       0.6364,
+       1.0
+      ],
+      "count": 7,
+      "of": 8,
+      "share_of_draws_defined": 0.9979
+     }
+    }
+   },
+   "all_other_items": {
+    "sealed_part": {
+     "share_that_fails": {
+      "estimate": 0.02666666666666667,
+      "interval": [
+       0.0128,
+       0.0417
+      ],
+      "count": 6,
+      "of": 225,
+      "share_of_draws_defined": 1.0
+     },
+     "share_that_holds": {
+      "estimate": 0.6933333333333334,
+      "interval": [
+       0.6193,
+       0.784
+      ],
+      "count": 156,
+      "of": 225,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   },
+   "shared_and_kept_minus_all_other_items": {
+    "sealed_part": {
+     "share_that_fails": {
+      "estimate": -0.02666666666666667,
+      "interval": [
+       -0.0417,
+       -0.0128
+      ],
+      "of": 8,
+      "share_of_draws_defined": 0.9979
+     },
+     "share_that_holds": {
+      "estimate": 0.18166666666666664,
+      "interval": [
+       -0.0702,
+       0.368
+      ],
+      "of": 8,
+      "share_of_draws_defined": 0.9979
+     }
+    }
+   }
+  },
+  "the_designed_test_on_the_unseen_levels_read_as_either_test": {
+   "shared_and_kept": {
+    "sealed_part": {
+     "share_that_fails": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "count": 0,
+      "of": 9,
+      "share_of_draws_defined": 0.9979
+     },
+     "share_that_holds": {
+      "estimate": 0.7777777777777778,
+      "interval": [
+       0.4667,
+       1.0
+      ],
+      "count": 7,
+      "of": 9,
+      "share_of_draws_defined": 0.9979
+     }
+    }
+   },
+   "all_other_items": {
+    "sealed_part": {
+     "share_that_fails": {
+      "estimate": 0.026785714285714284,
+      "interval": [
+       0.0129,
+       0.0419
+      ],
+      "count": 6,
+      "of": 224,
+      "share_of_draws_defined": 1.0
+     },
+     "share_that_holds": {
+      "estimate": 0.6964285714285714,
+      "interval": [
+       0.6207,
+       0.7865
+      ],
+      "count": 156,
+      "of": 224,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   },
+   "shared_and_kept_minus_all_other_items": {
+    "sealed_part": {
+     "share_that_fails": {
+      "estimate": -0.026785714285714284,
+      "interval": [
+       -0.0419,
+       -0.0129
+      ],
+      "of": 9,
+      "share_of_draws_defined": 0.9979
+     },
+     "share_that_holds": {
+      "estimate": 0.0813492063492064,
+      "interval": [
+       -0.2472,
+       0.368
+      ],
+      "of": 9,
+      "share_of_draws_defined": 0.9979
+     }
+    }
+   }
+  },
+  "plain_replication_on_the_unseen_part": {
+   "shared_and_kept": {
+    "sealed_part": {
+     "share_that_fails": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "count": 0,
+      "of": 28,
+      "share_of_draws_defined": 1.0
+     },
+     "share_that_holds": {
+      "estimate": 0.9642857142857143,
+      "interval": [
+       0.907,
+       1.0
+      ],
+      "count": 27,
+      "of": 28,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   },
+   "all_other_items": {
+    "sealed_part": {
+     "share_that_fails": {
+      "estimate": 0.02926829268292683,
+      "interval": [
+       0.0141,
+       0.0462
+      ],
+      "count": 6,
+      "of": 205,
+      "share_of_draws_defined": 1.0
+     },
+     "share_that_holds": {
+      "estimate": 0.6634146341463415,
+      "interval": [
+       0.5894,
+       0.7576
+      ],
+      "count": 136,
+      "of": 205,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   },
+   "shared_and_kept_minus_all_other_items": {
+    "sealed_part": {
+     "share_that_fails": {
+      "estimate": -0.02926829268292683,
+      "interval": [
+       -0.0462,
+       -0.0141
+      ],
+      "of": 28,
+      "share_of_draws_defined": 1.0
+     },
+     "share_that_holds": {
+      "estimate": 0.3008710801393728,
+      "interval": [
+       0.2039,
+       0.3983
+      ],
+      "of": 28,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   }
+  },
+  "plain_replication_on_the_unseen_rows_drawn_at_random": {
+   "shared_and_kept": {
+    "sealed_part": {
+     "share_that_fails": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "count": 0,
+      "of": 26,
+      "share_of_draws_defined": 1.0
+     },
+     "share_that_holds": {
+      "estimate": 0.9615384615384616,
+      "interval": [
+       0.8966,
+       1.0
+      ],
+      "count": 25,
+      "of": 26,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   },
+   "all_other_items": {
+    "sealed_part": {
+     "share_that_fails": {
+      "estimate": 0.028985507246376812,
+      "interval": [
+       0.0141,
+       0.0457
+      ],
+      "count": 6,
+      "of": 207,
+      "share_of_draws_defined": 1.0
+     },
+     "share_that_holds": {
+      "estimate": 0.6666666666666666,
+      "interval": [
+       0.5914,
+       0.7616
+      ],
+      "count": 138,
+      "of": 207,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   },
+   "shared_and_kept_minus_all_other_items": {
+    "sealed_part": {
+     "share_that_fails": {
+      "estimate": -0.028985507246376812,
+      "interval": [
+       -0.0457,
+       -0.0141
+      ],
+      "of": 26,
+      "share_of_draws_defined": 1.0
+     },
+     "share_that_holds": {
+      "estimate": 0.29487179487179493,
+      "interval": [
+       0.1905,
+       0.3977
+      ],
+      "of": 26,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   }
+  },
+  "plain_replication_on_the_unseen_levels": {
+   "shared_and_kept": {
+    "sealed_part": {
+     "share_that_fails": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "count": 0,
+      "of": 10,
+      "share_of_draws_defined": 0.9919
+     },
+     "share_that_holds": {
+      "estimate": 1.0,
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "count": 10,
+      "of": 10,
+      "share_of_draws_defined": 0.9919
+     }
+    }
+   },
+   "all_other_items": {
+    "sealed_part": {
+     "share_that_fails": {
+      "estimate": 0.026905829596412557,
+      "interval": [
+       0.0128,
+       0.0428
+      ],
+      "count": 6,
+      "of": 223,
+      "share_of_draws_defined": 1.0
+     },
+     "share_that_holds": {
+      "estimate": 0.6860986547085202,
+      "interval": [
+       0.6189,
+       0.7723
+      ],
+      "count": 153,
+      "of": 223,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   },
+   "shared_and_kept_minus_all_other_items": {
+    "sealed_part": {
+     "share_that_fails": {
+      "estimate": -0.026905829596412557,
+      "interval": [
+       -0.0428,
+       -0.0129
+      ],
+      "of": 10,
+      "share_of_draws_defined": 0.9919
+     },
+     "share_that_holds": {
+      "estimate": 0.31390134529147984,
+      "interval": [
+       0.2278,
+       0.3808
+      ],
+      "of": 10,
+      "share_of_draws_defined": 0.9919
+     }
+    }
+   }
+  }
+ },
+ "choosing_a_run": {
+  "the_fixed_rule": {
+   "findings_that_hold_minus_findings_that_fail_per_report": {
+    "chosen_run": {
+     "estimate": 1.6759,
+     "interval": [
+      1.0307,
+      2.5147
+     ],
+     "of": 18,
+     "share_of_draws_defined": 1.0
+    },
+    "a_run_at_random": {
+     "estimate": 1.75,
+     "interval": [
+      1.3,
+      2.3
+     ],
+     "of": 18,
+     "share_of_draws_defined": 1.0
+    },
+    "best_run": {
+     "estimate": 2.6111,
+     "interval": [
+      1.96,
+      3.3529
+     ],
+     "of": 18,
+     "share_of_draws_defined": 1.0
+    },
+    "chosen_run_minus_a_run_at_random": {
+     "estimate": -0.0741,
+     "interval": [
+      -0.4342,
+      0.2941
+     ],
+     "of": 18,
+     "share_of_draws_defined": 1.0
+    },
+    "chosen_run_minus_the_best_run": {
+     "estimate": -0.9352,
+     "interval": [
+      -1.4941,
+      -0.5046
+     ],
+     "of": 18,
+     "share_of_draws_defined": 1.0
+    }
+   },
+   "findings_matched_to_a_card_per_report": {
+    "chosen_run": {
+     "estimate": 0.6574,
+     "interval": [
+      0.3333,
+      1.1012
+     ],
+     "of": 18,
+     "share_of_draws_defined": 1.0
+    },
+    "a_run_at_random": {
+     "estimate": 0.5972,
+     "interval": [
+      0.2935,
+      1.0167
+     ],
+     "of": 18,
+     "share_of_draws_defined": 1.0
+    },
+    "best_run": {
+     "estimate": 0.8333,
+     "interval": [
+      0.4286,
+      1.3889
+     ],
+     "of": 18,
+     "share_of_draws_defined": 1.0
+    },
+    "chosen_run_minus_a_run_at_random": {
+     "estimate": 0.0602,
+     "interval": [
+      -0.0128,
+      0.1579
+     ],
+     "of": 18,
+     "share_of_draws_defined": 1.0
+    },
+    "chosen_run_minus_the_best_run": {
+     "estimate": -0.1759,
+     "interval": [
+      -0.3722,
+      -0.025
+     ],
+     "of": 18,
+     "share_of_draws_defined": 1.0
+    }
+   }
+  },
+  "the_combined_rule": {
+   "findings_that_hold_minus_findings_that_fail_per_report": {
+    "chosen_run": {
+     "estimate": 1.6157,
+     "interval": [
+      0.9767,
+      2.4306
+     ],
+     "of": 18,
+     "share_of_draws_defined": 1.0
+    },
+    "a_run_at_random": {
+     "estimate": 1.75,
+     "interval": [
+      1.3,
+      2.3
+     ],
+     "of": 18,
+     "share_of_draws_defined": 1.0
+    },
+    "best_run": {
+     "estimate": 2.6111,
+     "interval": [
+      1.96,
+      3.3529
+     ],
+     "of": 18,
+     "share_of_draws_defined": 1.0
+    },
+    "chosen_run_minus_a_run_at_random": {
+     "estimate": -0.1343,
+     "interval": [
+      -0.5065,
+      0.2389
+     ],
+     "of": 18,
+     "share_of_draws_defined": 1.0
+    },
+    "chosen_run_minus_the_best_run": {
+     "estimate": -0.9954,
+     "interval": [
+      -1.5577,
+      -0.5875
+     ],
+     "of": 18,
+     "share_of_draws_defined": 1.0
+    }
+   },
+   "findings_matched_to_a_card_per_report": {
+    "chosen_run": {
+     "estimate": 0.6574,
+     "interval": [
+      0.3333,
+      1.1012
+     ],
+     "of": 18,
+     "share_of_draws_defined": 1.0
+    },
+    "a_run_at_random": {
+     "estimate": 0.5972,
+     "interval": [
+      0.2935,
+      1.0167
+     ],
+     "of": 18,
+     "share_of_draws_defined": 1.0
+    },
+    "best_run": {
+     "estimate": 0.8333,
+     "interval": [
+      0.4286,
+      1.3889
+     ],
+     "of": 18,
+     "share_of_draws_defined": 1.0
+    },
+    "chosen_run_minus_a_run_at_random": {
+     "estimate": 0.0602,
+     "interval": [
+      -0.0128,
+      0.1579
+     ],
+     "of": 18,
+     "share_of_draws_defined": 1.0
+    },
+    "chosen_run_minus_the_best_run": {
+     "estimate": -0.1759,
+     "interval": [
+      -0.3722,
+      -0.025
+     ],
+     "of": 18,
+     "share_of_draws_defined": 1.0
+    }
+   }
+  },
+  "the_designed_test_on_the_visible_part": {
+   "findings_that_hold_minus_findings_that_fail_per_report": {
+    "chosen_run": {
+     "estimate": 1.8704,
+     "interval": [
+      1.3824,
+      2.4896
+     ],
+     "of": 18,
+     "share_of_draws_defined": 1.0
+    },
+    "a_run_at_random": {
+     "estimate": 1.75,
+     "interval": [
+      1.3,
+      2.3
+     ],
+     "of": 18,
+     "share_of_draws_defined": 1.0
+    },
+    "best_run": {
+     "estimate": 2.6111,
+     "interval": [
+      1.96,
+      3.3529
+     ],
+     "of": 18,
+     "share_of_draws_defined": 1.0
+    },
+    "chosen_run_minus_a_run_at_random": {
+     "estimate": 0.1204,
+     "interval": [
+      -0.0614,
+      0.4314
+     ],
+     "of": 18,
+     "share_of_draws_defined": 1.0
+    },
+    "chosen_run_minus_the_best_run": {
+     "estimate": -0.7407,
+     "interval": [
+      -1.0357,
+      -0.4615
+     ],
+     "of": 18,
+     "share_of_draws_defined": 1.0
+    }
+   },
+   "findings_matched_to_a_card_per_report": {
+    "chosen_run": {
+     "estimate": 0.5463,
+     "interval": [
+      0.2727,
+      0.9207
+     ],
+     "of": 18,
+     "share_of_draws_defined": 1.0
+    },
+    "a_run_at_random": {
+     "estimate": 0.5972,
+     "interval": [
+      0.2935,
+      1.0167
+     ],
+     "of": 18,
+     "share_of_draws_defined": 1.0
+    },
+    "best_run": {
+     "estimate": 0.8333,
+     "interval": [
+      0.4286,
+      1.3889
+     ],
+     "of": 18,
+     "share_of_draws_defined": 1.0
+    },
+    "chosen_run_minus_a_run_at_random": {
+     "estimate": -0.0509,
+     "interval": [
+      -0.1354,
+      0.0167
+     ],
+     "of": 18,
+     "share_of_draws_defined": 1.0
+    },
+    "chosen_run_minus_the_best_run": {
+     "estimate": -0.287,
+     "interval": [
+      -0.5439,
+      -0.0942
+     ],
+     "of": 18,
+     "share_of_draws_defined": 1.0
+    }
+   }
+  },
+  "the_designed_test_on_the_unseen_part": {
+   "findings_that_hold_minus_findings_that_fail_per_report": {
+    "chosen_run": {
+     "estimate": 1.7083,
+     "interval": [
+      1.2631,
+      2.2444
+     ],
+     "of": 18,
+     "share_of_draws_defined": 1.0
+    },
+    "a_run_at_random": {
+     "estimate": 1.75,
+     "interval": [
+      1.3,
+      2.3
+     ],
+     "of": 18,
+     "share_of_draws_defined": 1.0
+    },
+    "best_run": {
+     "estimate": 2.6111,
+     "interval": [
+      1.96,
+      3.3529
+     ],
+     "of": 18,
+     "share_of_draws_defined": 1.0
+    },
+    "chosen_run_minus_a_run_at_random": {
+     "estimate": -0.0417,
+     "interval": [
+      -0.1389,
+      0.0655
+     ],
+     "of": 18,
+     "share_of_draws_defined": 1.0
+    },
+    "chosen_run_minus_the_best_run": {
+     "estimate": -0.9028,
+     "interval": [
+      -1.2292,
+      -0.6166
+     ],
+     "of": 18,
+     "share_of_draws_defined": 1.0
+    }
+   },
+   "findings_matched_to_a_card_per_report": {
+    "chosen_run": {
+     "estimate": 0.5278,
+     "interval": [
+      0.2424,
+      0.9222
+     ],
+     "of": 18,
+     "share_of_draws_defined": 1.0
+    },
+    "a_run_at_random": {
+     "estimate": 0.5972,
+     "interval": [
+      0.2935,
+      1.0167
+     ],
+     "of": 18,
+     "share_of_draws_defined": 1.0
+    },
+    "best_run": {
+     "estimate": 0.8333,
+     "interval": [
+      0.4286,
+      1.3889
+     ],
+     "of": 18,
+     "share_of_draws_defined": 1.0
+    },
+    "chosen_run_minus_a_run_at_random": {
+     "estimate": -0.0694,
+     "interval": [
+      -0.1343,
+      -0.0098
+     ],
+     "of": 18,
+     "share_of_draws_defined": 1.0
+    },
+    "chosen_run_minus_the_best_run": {
+     "estimate": -0.3056,
+     "interval": [
+      -0.5392,
+      -0.131
+     ],
+     "of": 18,
+     "share_of_draws_defined": 1.0
+    }
+   }
+  },
+  "plain_replication_on_the_unseen_part": {
+   "findings_that_hold_minus_findings_that_fail_per_report": {
+    "chosen_run": {
+     "estimate": 1.9352,
+     "interval": [
+      1.3966,
+      2.6056
+     ],
+     "of": 18,
+     "share_of_draws_defined": 1.0
+    },
+    "a_run_at_random": {
+     "estimate": 1.75,
+     "interval": [
+      1.3,
+      2.3
+     ],
+     "of": 18,
+     "share_of_draws_defined": 1.0
+    },
+    "best_run": {
+     "estimate": 2.6111,
+     "interval": [
+      1.96,
+      3.3529
+     ],
+     "of": 18,
+     "share_of_draws_defined": 1.0
+    },
+    "chosen_run_minus_a_run_at_random": {
+     "estimate": 0.1852,
+     "interval": [
+      -0.0521,
+      0.4815
+     ],
+     "of": 18,
+     "share_of_draws_defined": 1.0
+    },
+    "chosen_run_minus_the_best_run": {
+     "estimate": -0.6759,
+     "interval": [
+      -1.0333,
+      -0.3611
+     ],
+     "of": 18,
+     "share_of_draws_defined": 1.0
+    }
+   },
+   "findings_matched_to_a_card_per_report": {
+    "chosen_run": {
+     "estimate": 0.5741,
+     "interval": [
+      0.2564,
+      1.0156
+     ],
+     "of": 18,
+     "share_of_draws_defined": 1.0
+    },
+    "a_run_at_random": {
+     "estimate": 0.5972,
+     "interval": [
+      0.2935,
+      1.0167
+     ],
+     "of": 18,
+     "share_of_draws_defined": 1.0
+    },
+    "best_run": {
+     "estimate": 0.8333,
+     "interval": [
+      0.4286,
+      1.3889
+     ],
+     "of": 18,
+     "share_of_draws_defined": 1.0
+    },
+    "chosen_run_minus_a_run_at_random": {
+     "estimate": -0.0231,
+     "interval": [
+      -0.0944,
+      0.0392
+     ],
+     "of": 18,
+     "share_of_draws_defined": 1.0
+    },
+    "chosen_run_minus_the_best_run": {
+     "estimate": -0.2593,
+     "interval": [
+      -0.4584,
+      -0.0952
+     ],
+     "of": 18,
+     "share_of_draws_defined": 1.0
+    }
+   }
+  }
+ },
+ "hidden_target": {
+  "by_test": {
+   "the_fixed_rule": {
+    "share_matched_to_a_card": {
+     "refuted": {
+      "estimate": 0.26582278481012656,
+      "interval": [
+       0.0847,
+       0.52
+      ],
+      "count": 21,
+      "of": 79,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.1267605633802817,
+      "interval": [
+       0.0,
+       0.2553
+      ],
+      "count": 9,
+      "of": 71,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.13906222142984487,
+      "interval": [
+       -0.0238,
+       0.3695
+      ],
+      "of": 71,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   },
+   "the_combined_rule": {
+    "share_matched_to_a_card": {
+     "refuted": {
+      "estimate": 0.25925925925925924,
+      "interval": [
+       0.0826,
+       0.5094
+      ],
+      "count": 21,
+      "of": 81,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.13043478260869565,
+      "interval": [
+       0.0,
+       0.2619
+      ],
+      "count": 9,
+      "of": 69,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.1288244766505636,
+      "interval": [
+       -0.0295,
+       0.3547
+      ],
+      "of": 69,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   },
+   "the_designed_test_on_the_visible_part": {
+    "share_matched_to_a_card": {
+     "refuted": {
+      "estimate": 0.11428571428571428,
+      "interval": [
+       0.027,
+       0.2979
+      ],
+      "count": 8,
+      "of": 70,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.18357487922705315,
+      "interval": [
+       0.086,
+       0.2996
+      ],
+      "count": 38,
+      "of": 207,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.06928916494133887,
+      "interval": [
+       -0.1509,
+       0.0415
+      ],
+      "of": 70,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   },
+   "the_designed_test_on_the_visible_part_read_as_either_test": {
+    "share_matched_to_a_card": {
+     "refuted": {
+      "estimate": 0.1076923076923077,
+      "interval": [
+       0.027,
+       0.2895
+      ],
+      "count": 7,
+      "of": 65,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.18396226415094338,
+      "interval": [
+       0.0849,
+       0.3022
+      ],
+      "count": 39,
+      "of": 212,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.07626995645863568,
+      "interval": [
+       -0.1575,
+       0.0427
+      ],
+      "of": 65,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   },
+   "the_designed_test_on_the_unseen_part": {
+    "share_matched_to_a_card": {
+     "refuted": {
+      "estimate": 0.11290322580645161,
+      "interval": [
+       0.0263,
+       0.25
+      ],
+      "count": 7,
+      "of": 62,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.1813953488372093,
+      "interval": [
+       0.0833,
+       0.3091
+      ],
+      "count": 39,
+      "of": 215,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.0684921230307577,
+      "interval": [
+       -0.1488,
+       0.0168
+      ],
+      "of": 62,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   },
+   "the_designed_test_on_the_unseen_part_read_as_either_test": {
+    "share_matched_to_a_card": {
+     "refuted": {
+      "estimate": 0.1206896551724138,
+      "interval": [
+       0.0274,
+       0.2857
+      ],
+      "count": 7,
+      "of": 58,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.1780821917808219,
+      "interval": [
+       0.0822,
+       0.3007
+      ],
+      "count": 39,
+      "of": 219,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.05739253660840811,
+      "interval": [
+       -0.1357,
+       0.0434
+      ],
+      "of": 58,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   },
+   "the_designed_test_on_the_unseen_rows_drawn_at_random": {
+    "share_matched_to_a_card": {
+     "refuted": {
+      "estimate": 0.12280701754385964,
+      "interval": [
+       0.029,
+       0.2692
+      ],
+      "count": 7,
+      "of": 57,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.18099547511312217,
+      "interval": [
+       0.0814,
+       0.3102
+      ],
+      "count": 40,
+      "of": 221,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.058188457569262525,
+      "interval": [
+       -0.1416,
+       0.0318
+      ],
+      "of": 57,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   },
+   "the_designed_test_on_the_unseen_rows_drawn_at_random_read_as_either_test": {
+    "share_matched_to_a_card": {
+     "refuted": {
+      "estimate": 0.13725490196078433,
+      "interval": [
+       0.0317,
+       0.3158
+      ],
+      "count": 7,
+      "of": 51,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.1762114537444934,
+      "interval": [
+       0.0798,
+       0.2989
+      ],
+      "count": 40,
+      "of": 227,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.038956551783709076,
+      "interval": [
+       -0.1203,
+       0.0697
+      ],
+      "of": 51,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   },
+   "the_designed_test_on_the_unseen_levels": {
+    "share_matched_to_a_card": {
+     "refuted": {
+      "estimate": 0.12,
+      "interval": [
+       0.0,
+       0.3214
+      ],
+      "count": 3,
+      "of": 25,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.06944444444444445,
+      "interval": [
+       0.0,
+       0.25
+      ],
+      "count": 5,
+      "of": 72,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.05055555555555555,
+      "interval": [
+       0.0,
+       0.1436
+      ],
+      "of": 25,
+      "share_of_draws_defined": 0.9979
+     }
+    }
+   },
+   "the_designed_test_on_the_unseen_levels_read_as_either_test": {
+    "share_matched_to_a_card": {
+     "refuted": {
+      "estimate": 0.13043478260869565,
+      "interval": [
+       0.0,
+       0.3333
+      ],
+      "count": 3,
+      "of": 23,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.06756756756756757,
+      "interval": [
+       0.0,
+       0.2419
+      ],
+      "count": 5,
+      "of": 74,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": 0.06286721504112808,
+      "interval": [
+       0.0,
+       0.1436
+      ],
+      "of": 23,
+      "share_of_draws_defined": 0.9979
+     }
+    }
+   },
+   "plain_replication_on_the_unseen_part": {
+    "share_matched_to_a_card": {
+     "refuted": {
+      "estimate": 0.14754098360655737,
+      "interval": [
+       0.0282,
+       0.2632
+      ],
+      "count": 9,
+      "of": 61,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.21935483870967742,
+      "interval": [
+       0.0804,
+       0.3917
+      ],
+      "count": 34,
+      "of": 155,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.07181385510312005,
+      "interval": [
+       -0.2578,
+       0.0958
+      ],
+      "of": 61,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   },
+   "plain_replication_on_the_unseen_rows_drawn_at_random": {
+    "share_matched_to_a_card": {
+     "refuted": {
+      "estimate": 0.15151515151515152,
+      "interval": [
+       0.0426,
+       0.2826
+      ],
+      "count": 10,
+      "of": 66,
+      "share_of_draws_defined": 1.0
+     },
+     "kept": {
+      "estimate": 0.2214765100671141,
+      "interval": [
+       0.084,
+       0.3868
+      ],
+      "count": 33,
+      "of": 149,
+      "share_of_draws_defined": 1.0
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.06996135855196259,
+      "interval": [
+       -0.2294,
+       0.0872
+      ],
+      "of": 66,
+      "share_of_draws_defined": 1.0
+     }
+    }
+   },
+   "plain_replication_on_the_unseen_levels": {
+    "share_matched_to_a_card": {
+     "refuted": {
+      "estimate": 0.045454545454545456,
+      "interval": [
+       0.0,
+       0.2143
+      ],
+      "count": 1,
+      "of": 22,
+      "share_of_draws_defined": 0.9979
+     },
+     "kept": {
+      "estimate": 0.1320754716981132,
+      "interval": [
+       0.0,
+       0.3256
+      ],
+      "count": 7,
+      "of": 53,
+      "share_of_draws_defined": 0.9979
+     },
+     "refuted_minus_kept": {
+      "estimate": -0.08662092624356775,
+      "interval": [
+       -0.1833,
+       0.0
+      ],
+      "of": 22,
+      "share_of_draws_defined": 0.9979
+     }
+    }
+   }
+  },
+  "by_class": {
+   "sealed_part": {
+    "share_matched_to_a_card": {
+     "among_items_that_hold": {
+      "estimate": 0.22699386503067484,
+      "interval": [
+       0.0979,
+       0.3852
+      ],
+      "count": 37,
+      "of": 163,
+      "share_of_draws_defined": 1.0
+     },
+     "among_items_that_fail": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "count": 0,
+      "of": 6,
+      "share_of_draws_defined": 0.9999
+     },
+     "among_items_uncertain": {
+      "estimate": 0.15625,
+      "interval": [
+       0.0541,
+       0.2927
+      ],
+      "count": 10,
+      "of": 64,
+      "share_of_draws_defined": 1.0
+     },
+     "among_items_that_do_not_hold": {
+      "estimate": 0.14285714285714285,
+      "interval": [
+       0.0484,
+       0.2632
+      ],
+      "count": 10,
+      "of": 70,
+      "share_of_draws_defined": 1.0
+     },
+     "among_items_that_hold_minus_among_those_that_do_not": {
+      "estimate": 0.08413672217353199,
+      "interval": [
+       -0.0321,
+       0.2182
+      ],
+      "of": 70,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "share_that_holds": {
+     "among_items_matched": {
+      "estimate": 0.7872340425531915,
+      "interval": [
+       0.6364,
+       0.9211
+      ],
+      "count": 37,
+      "of": 47,
+      "share_of_draws_defined": 0.9999
+     },
+     "among_items_not_matched": {
+      "estimate": 0.6774193548387096,
+      "interval": [
+       0.5954,
+       0.7654
+      ],
+      "count": 126,
+      "of": 186,
+      "share_of_draws_defined": 1.0
+     },
+     "matched_minus_not_matched": {
+      "estimate": 0.10981468771448188,
+      "interval": [
+       -0.0543,
+       0.2453
+      ],
+      "of": 47,
+      "share_of_draws_defined": 0.9999
+     }
+    }
+   },
+   "sealed_rows_drawn_at_random": {
+    "share_matched_to_a_card": {
+     "among_items_that_hold": {
+      "estimate": 0.22580645161290322,
+      "interval": [
+       0.1022,
+       0.3707
+      ],
+      "count": 35,
+      "of": 155,
+      "share_of_draws_defined": 1.0
+     },
+     "among_items_that_fail": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "count": 0,
+      "of": 7,
+      "share_of_draws_defined": 0.9987
+     },
+     "among_items_uncertain": {
+      "estimate": 0.16901408450704225,
+      "interval": [
+       0.0673,
+       0.3421
+      ],
+      "count": 12,
+      "of": 71,
+      "share_of_draws_defined": 1.0
+     },
+     "among_items_that_do_not_hold": {
+      "estimate": 0.15384615384615385,
+      "interval": [
+       0.0619,
+       0.3099
+      ],
+      "count": 12,
+      "of": 78,
+      "share_of_draws_defined": 1.0
+     },
+     "among_items_that_hold_minus_among_those_that_do_not": {
+      "estimate": 0.07196029776674936,
+      "interval": [
+       -0.0362,
+       0.1759
+      ],
+      "of": 78,
+      "share_of_draws_defined": 1.0
+     }
+    },
+    "share_that_holds": {
+     "among_items_matched": {
+      "estimate": 0.7446808510638298,
+      "interval": [
+       0.625,
+       0.8511
+      ],
+      "count": 35,
+      "of": 47,
+      "share_of_draws_defined": 0.9999
+     },
+     "among_items_not_matched": {
+      "estimate": 0.6451612903225806,
+      "interval": [
+       0.5604,
+       0.7597
+      ],
+      "count": 120,
+      "of": 186,
+      "share_of_draws_defined": 1.0
+     },
+     "matched_minus_not_matched": {
+      "estimate": 0.09951956074124912,
+      "interval": [
+       -0.05,
+       0.235
+      ],
+      "of": 47,
+      "share_of_draws_defined": 0.9999
+     }
+    }
+   },
+   "sealed_levels": {
+    "share_matched_to_a_card": {
+     "among_items_that_hold": {
+      "estimate": 0.14285714285714285,
+      "interval": [
+       0.0,
+       0.3478
+      ],
+      "count": 8,
+      "of": 56,
+      "share_of_draws_defined": 0.9979
+     },
+     "among_items_that_fail": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "count": 0,
+      "of": 5,
+      "share_of_draws_defined": 0.9673
+     },
+     "among_items_uncertain": {
+      "estimate": 0.037037037037037035,
+      "interval": [
+       0.0,
+       0.2727
+      ],
+      "count": 1,
+      "of": 27,
+      "share_of_draws_defined": 0.9979
+     },
+     "among_items_that_do_not_hold": {
+      "estimate": 0.03125,
+      "interval": [
+       0.0,
+       0.2143
+      ],
+      "count": 1,
+      "of": 32,
+      "share_of_draws_defined": 0.9979
+     },
+     "among_items_that_hold_minus_among_those_that_do_not": {
+      "estimate": 0.11160714285714285,
+      "interval": [
+       0.0,
+       0.2407
+      ],
+      "of": 32,
+      "share_of_draws_defined": 0.9979
+     }
+    },
+    "share_that_holds": {
+     "among_items_matched": {
+      "estimate": 0.8888888888888888,
+      "interval": [
+       0.8889,
+       0.8889
+      ],
+      "count": 8,
+      "of": 9,
+      "share_of_draws_defined": 0.6544
+     },
+     "among_items_not_matched": {
+      "estimate": 0.6075949367088608,
+      "interval": [
+       0.375,
+       0.8413
+      ],
+      "count": 48,
+      "of": 79,
+      "share_of_draws_defined": 0.9979
+     },
+     "matched_minus_not_matched": {
+      "estimate": 0.28129395218002806,
+      "interval": [
+       0.0254,
+       0.4624
+      ],
+      "of": 9,
+      "share_of_draws_defined": 0.6544
+     }
+    }
+   }
+  }
+ },
+ "predictions": [
+  {
+   "id": "sealed_tables.01",
+   "test": "sealed_tables",
+   "primary": true,
+   "metric": "refuted_minus_kept",
+   "bound": "upper_end",
+   "op": "<",
+   "value": 0.0,
+   "observed": -0.7129,
+   "status": "held",
+   "development_estimate": -0.5564,
+   "bound_set_by_judgment": true,
+   "interval": [
+    -0.8889,
+    -0.7129
+   ],
+   "reading": "tests.plain_replication_on_the_unseen_part.sealed_part.share_that_holds.refuted_minus_kept"
+  },
+  {
+   "id": "sealed_tables.02",
+   "test": "sealed_tables",
+   "primary": true,
+   "metric": "difference_of_refuted_minus_kept",
+   "bound": "upper_end",
+   "op": "<",
+   "value": 0.0,
+   "observed": -0.6658,
+   "status": "held",
+   "development_estimate": -0.8726,
+   "bound_set_by_judgment": true,
+   "interval": [
+    -1.1051,
+    -0.6658
+   ],
+   "reading": "differences_between_tests.plain_replication_on_the_unseen_part_minus_the_designed_test_on_the_unseen_part.sealed_part.share_that_holds"
+  },
+  {
+   "id": "sealed_tables.03",
+   "test": "sealed_tables",
+   "primary": true,
+   "metric": "share_that_holds",
+   "bound": "lower_end",
+   "op": ">",
+   "value": 0.0,
+   "observed": 0.0476,
+   "status": "held",
+   "development_estimate": 0.16,
+   "bound_set_by_judgment": true,
+   "interval": [
+    0.0476,
+    0.3846
+   ],
+   "reading": "shared_results.shared_results_minus_single_findings_in_none.sealed_part.share_that_holds"
+  },
+  {
+   "id": "sealed_tables.04",
+   "test": "sealed_tables",
+   "primary": false,
+   "metric": "refuted_minus_kept",
+   "bound": "estimate",
+   "op": ">=",
+   "value": -0.1,
+   "observed": 0.3354,
+   "status": "held",
+   "development_estimate": -0.0217,
+   "bound_set_by_judgment": true,
+   "interval": [
+    0.166,
+    0.4832
+   ],
+   "reading": "tests.the_fixed_rule.sealed_part.share_that_holds.refuted_minus_kept"
+  },
+  {
+   "id": "sealed_tables.05",
+   "test": "sealed_tables",
+   "primary": false,
+   "metric": "refuted_minus_kept",
+   "bound": "estimate",
+   "op": ">=",
+   "value": -0.1,
+   "observed": 0.0857,
+   "status": "held",
+   "development_estimate": 0.3162,
+   "bound_set_by_judgment": true,
+   "interval": [
+    -0.0922,
+    0.2579
+   ],
+   "reading": "tests.the_designed_test_on_the_unseen_part.sealed_part.share_that_holds.refuted_minus_kept"
+  },
+  {
+   "id": "sealed_tables.06",
+   "test": "sealed_tables",
+   "primary": false,
+   "metric": "chosen_run_minus_a_run_at_random",
+   "bound": "estimate",
+   "op": ">",
+   "value": 0.0,
+   "observed": 0.1852,
+   "status": "held",
+   "development_estimate": 0.5625,
+   "bound_set_by_judgment": true,
+   "interval": [
+    -0.0521,
+    0.4815
+   ],
+   "reading": "choosing_a_run.plain_replication_on_the_unseen_part.findings_that_hold_minus_findings_that_fail_per_report.chosen_run_minus_a_run_at_random"
+  },
+  {
+   "id": "sealed_tables.07",
+   "test": "sealed_tables",
+   "primary": false,
+   "metric": "share_that_holds",
+   "bound": "lower_end",
+   "op": ">",
+   "value": 0.0,
+   "observed": 0.2039,
+   "status": "held",
+   "development_estimate": 0.2451,
+   "bound_set_by_judgment": true,
+   "interval": [
+    0.2039,
+    0.3983
+   ],
+   "reading": "shared_and_kept.plain_replication_on_the_unseen_part.shared_and_kept_minus_all_other_items.sealed_part.share_that_holds"
+  },
+  {
+   "id": "sealed_tables.08",
+   "test": "sealed_tables",
+   "primary": false,
+   "metric": "refuted_minus_kept",
+   "bound": "estimate",
+   "op": "<",
+   "value": 0.0,
+   "observed": -0.7801,
+   "status": "held",
+   "development_estimate": -0.695,
+   "bound_set_by_judgment": true,
+   "interval": [
+    -1.0,
+    -0.4561
+   ],
+   "reading": "tests.plain_replication_on_the_unseen_part.sealed_levels.share_that_holds.refuted_minus_kept"
+  },
+  {
+   "id": "sealed_tables.09",
+   "test": "sealed_tables",
+   "primary": false,
+   "metric": "refuted_minus_kept",
+   "bound": "estimate",
+   "op": ">=",
+   "value": -0.1,
+   "observed": 0.1687,
+   "status": "held",
+   "development_estimate": -0.2,
+   "bound_set_by_judgment": true,
+   "interval": [
+    -0.0409,
+    0.4883
+   ],
+   "reading": "tests.the_fixed_rule.sealed_levels.share_that_holds.refuted_minus_kept"
+  },
+  {
+   "id": "sealed_tables.10",
+   "test": "sealed_tables",
+   "primary": false,
+   "metric": "refuted_minus_kept",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.07,
+   "observed": 0.0961,
+   "status": "not held",
+   "development_estimate": -0.2097,
+   "interval": [
+    -0.0374,
+    0.3617
+   ],
+   "reading": "tests.the_fixed_rule.sealed_part.mean_ratio_to_the_visible_part.refuted_minus_kept"
+  },
+  {
+   "id": "sealed_tables.11",
+   "test": "sealed_tables",
+   "primary": false,
+   "metric": "refuted",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.56,
+   "observed": 0.1803,
+   "status": "held",
+   "development_estimate": 0.2857,
+   "interval": [
+    0.0833,
+    0.2712
+   ],
+   "reading": "tests.plain_replication_on_the_unseen_part.sealed_part.share_that_holds.refuted"
+  },
+  {
+   "id": "sealed_tables.12",
+   "test": "sealed_tables",
+   "primary": false,
+   "metric": "kept",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.51,
+   "observed": 0.9742,
+   "status": "held",
+   "development_estimate": 0.8421,
+   "interval": [
+    0.9318,
+    1.0
+   ],
+   "reading": "tests.plain_replication_on_the_unseen_part.sealed_part.share_that_holds.kept"
+  },
+  {
+   "id": "sealed_tables.13",
+   "test": "sealed_tables",
+   "primary": false,
+   "metric": "refuted_minus_kept",
+   "bound": "estimate",
+   "op": "<=",
+   "value": -0.26,
+   "observed": -0.713,
+   "status": "held",
+   "development_estimate": -0.5388,
+   "interval": [
+    -0.8496,
+    -0.5819
+   ],
+   "reading": "tests.plain_replication_on_the_unseen_part.sealed_rows_drawn_at_random.share_that_holds.refuted_minus_kept"
+  },
+  {
+   "id": "sealed_tables.14",
+   "test": "sealed_tables",
+   "primary": false,
+   "metric": "difference_of_refuted_minus_kept",
+   "bound": "estimate",
+   "op": "<=",
+   "value": -0.29,
+   "observed": -0.7794,
+   "status": "held",
+   "development_estimate": -0.7814,
+   "interval": [
+    -0.9676,
+    -0.6072
+   ],
+   "reading": "differences_between_tests.plain_replication_on_the_unseen_part_minus_the_designed_test_on_the_visible_part.sealed_part.share_that_holds"
+  },
+  {
+   "id": "sealed_tables.15",
+   "test": "sealed_tables",
+   "primary": false,
+   "metric": "difference_of_refuted_minus_kept",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.24,
+   "observed": -1.1292,
+   "status": "held",
+   "development_estimate": -0.5347,
+   "interval": [
+    -1.3091,
+    -0.9563
+   ],
+   "reading": "differences_between_tests.plain_replication_on_the_unseen_part_minus_the_fixed_rule.sealed_part.share_that_holds"
+  },
+  {
+   "id": "sealed_tables.16",
+   "test": "sealed_tables",
+   "primary": false,
+   "metric": "share_refuted_on_the_twin",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.16,
+   "observed": 0.0903,
+   "status": "held",
+   "development_estimate": 0.02,
+   "interval": [
+    0.0258,
+    0.1742
+   ],
+   "reading": "random_twins.the_fixed_rule.share_refuted_on_the_twin"
+  },
+  {
+   "id": "sealed_tables.17",
+   "test": "sealed_tables",
+   "primary": false,
+   "metric": "chosen_run_minus_the_best_run",
+   "bound": "estimate",
+   "op": ">=",
+   "value": -0.34,
+   "observed": -0.6759,
+   "status": "not held",
+   "development_estimate": -0.0625,
+   "interval": [
+    -1.0333,
+    -0.3611
+   ],
+   "reading": "choosing_a_run.plain_replication_on_the_unseen_part.findings_that_hold_minus_findings_that_fail_per_report.chosen_run_minus_the_best_run"
+  },
+  {
+   "id": "sealed_tables.18",
+   "test": "sealed_tables",
+   "primary": false,
+   "metric": "refuted_minus_kept",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.12,
+   "observed": -0.0718,
+   "status": "held",
+   "development_estimate": -0.1579,
+   "interval": [
+    -0.2578,
+    0.0958
+   ],
+   "reading": "hidden_target.by_test.plain_replication_on_the_unseen_part.share_matched_to_a_card.refuted_minus_kept"
+  },
+  {
+   "id": "sealed_tables.19",
+   "test": "sealed_tables",
+   "primary": false,
+   "metric": "matched_minus_not_matched",
+   "bound": "estimate",
+   "op": ">=",
+   "value": -0.08,
+   "observed": 0.1098,
+   "status": "held",
+   "development_estimate": 0.1905,
+   "interval": [
+    -0.0543,
+    0.2453
+   ],
+   "reading": "hidden_target.by_class.sealed_part.share_that_holds.matched_minus_not_matched"
+  },
+  {
+   "id": "sealed_tables.20",
+   "test": "sealed_tables",
+   "primary": false,
+   "metric": "findings_per_report",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 3.98,
+   "observed": 4.139,
+   "status": "held",
+   "development_estimate": 4.25,
+   "interval": null,
+   "reading": "coverage.findings_per_report"
+  },
+  {
+   "id": "sealed_tables.21",
+   "test": "sealed_tables",
+   "primary": false,
+   "metric": "shared_results_per_table",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 1.98,
+   "observed": 3.444,
+   "status": "held",
+   "development_estimate": 2.25,
+   "interval": null,
+   "reading": "coverage.shared_results_per_table"
+  },
+  {
+   "id": "sealed_tables.22",
+   "test": "sealed_tables",
+   "primary": false,
+   "metric": "share_of_items_with_an_evaluated_effect",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.74,
+   "observed": 0.6472,
+   "status": "not held",
+   "development_estimate": 0.8372,
+   "interval": null,
+   "reading": "coverage.share_of_items_with_an_evaluated_effect"
+  }
+ ],
+ "predictions_by_status": {
+  "registered": 22,
+  "primary": 3,
+  "held": 19,
+  "not_held": 3,
+  "not_evaluable": 0
+ }
+}

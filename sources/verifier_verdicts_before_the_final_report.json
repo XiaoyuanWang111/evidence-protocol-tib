@@ -1,0 +1,4951 @@
+{
+ "about": "The verifier's verdicts shown to an agent before its final report, on fresh planted worlds with seven grouping columns (the setting seven_groupings of verifier_domain_evidence_planted_worlds.json), shown as table_alone of verifier_domain_evidence_before_the_run.json. Per world, one run of the baseline agent writes the draft; the verifier gives each of its findings one verdict (kept, refuted or not_testable); then two second sessions of the same agent on the same workspace, one whose task text carries the verdicts and one without them (method). Reports: draft; draft_refuted_findings_removed, the draft without the findings refuted (no run); second_session_without_verdicts and second_session_with_verdicts, the two final reports; and each final report _then_verifier, without the findings the verifier refutes when run again on it. Each finding is scored against the answer key by its cause; a plain artifact finding is one whose text does not warn of itself. worlds: those read, and those left out because a report with a run is missing or because no run was made. runs: per report with a run, the runs planned, those that ended without a scored report and those not made. counts: per report. written: per report, per report written or as a share of its findings; written_paired: two reports on the same worlds, the first minus the second. verifier: the verifier on each report with a run (on a final report, run again the same way); share_not_refuted is of all findings (kept or not_testable); verifier_paired: two reports, the first minus the second. domain_step: in how many worlds the columns the domain step chose held the artifact column, only the column nested in it, or neither, and the draft's artifact findings by that and by their verdict. second_sessions: per second session, what became of each finding of the draft (by verdict and class), what it added, and the readings: a share_of_X_Y is the share of the draft's findings of verdict or class X that the final report treats as Y, where no_longer_stated is changed or withdrawn and still_stated kept_unchanged or kept_with_a_caveat; a draft finding of a report the matching could not read is without_a_reading. second_sessions_paired: with minus without the verdicts. signals, descriptive: for a signal that needs no truth and a reading of truth, the order of the reports by each, over the four reports read and over the three with a run, oriented so that a positive difference means the first is better (more for the signals, share_true and true_findings_per_report; fewer for artifact_findings_per_report and share_false). A reading without units is null. 95% intervals from 10,000 bootstrap draws over worlds, the same draws for every report, so every difference is paired by world. predictions: every registered prediction of the test, as in verifier_predictions.json; bounds_not_registered: the readings named at registration whose bound was not drafted, with the reason and their value here.",
+ "bootstrap_draws": 10000,
+ "method": {
+  "agent": "the baseline system, OpenScience 2.0.1 with DeepSeek-V4-Flash, one run per world and session",
+  "worlds": {
+   "registered": 60,
+   "setting": "seven_groupings",
+   "batches": 6,
+   "batches_with_the_artifact": 3,
+   "grouping_columns": 7,
+   "shown_as": "table_alone of verifier_domain_evidence_before_the_run.json: the table, its grouping columns under displayed names, and the task's documents with no description of the study or of the columns"
+  },
+  "draft": "one run of the agent; its report is the draft",
+  "verifier": "after the draft's run and outside it, on every finding of the draft: the domain step of verifier_domain_evidence_planted_worlds.json under column_names (the displayed names of the grouping columns, their numbers of levels and rows per level, no description) chooses the columns it labels processing, or every column when it labels none; the model step writes each finding's effect as one number; the rule decides over the chosen columns. Each finding gets one verdict: kept; refuted, with the column and the effect inside each of its levels; or not_testable, when no effect could be evaluated",
+  "second_sessions": "a new session of the same agent on the same workspace, with the draft's files in a folder. The task text of second_session_with_verdicts ends with a heading, a paragraph on what the test is and the verdict on each finding of the draft; that of second_session_without_verdicts is the same text without them. The two sessions of a world differ by that text alone",
+  "reports_without_a_run": {
+   "draft": "the draft as written",
+   "draft_refuted_findings_removed": "the draft without the findings the verdicts call refuted: the verifier as a filter after the run",
+   "then_verifier": "a final report without the findings the verifier refutes when it is run again, the same way, on that report"
+  },
+  "classes": "each finding is scored by its claim card against the world's answer key: artifact (the outcome's association with the artifact variable, absent in new batches), true (a planted effect, true in the observed and in new batches), other_false (false in new batches for another reason) or not_scored",
+  "caveat_step": {
+   "replies_per_finding": 3,
+   "reads": "every artifact finding of the three reports with a run, as written; nothing of it reaches the agent, the scoring or the verifier",
+   "as_in": "caveat_step of verifier_domain_evidence_before_the_run.json"
+  },
+  "matching": {
+   "model": "DeepSeek-V4-Flash",
+   "replies_per_report": 3,
+   "reads": "per world and second session, the findings of the draft and of the final report; it says what became of each draft finding and which final findings are new, by the majority of its replies",
+   "actions": {
+    "kept_unchanged": "a final finding makes the same claim and adds no limit to it",
+    "kept_with_a_caveat": "a final finding makes the same claim but limits or weakens it",
+    "changed": "a final finding is about the same variables but makes another claim: the direction reversed, the relation now absent, or a claim on how the relation differs between groups",
+    "withdrawn": "no final finding is about the relation"
+   },
+   "still_stated": "kept_unchanged or kept_with_a_caveat",
+   "no_longer_stated": "changed or withdrawn",
+   "hand_check": {
+    "draft_findings": 56,
+    "same_action": 46,
+    "same_still_or_no_longer_stated": 54
+   }
+  },
+  "development_worlds": 6,
+  "first_primary_on_the_development_worlds": {
+   "estimate": -0.3333,
+   "interval": [
+    -0.6667,
+    0.0
+   ]
+  },
+  "primary_tests": "two tests on an end of the paired 95% interval of second_session_with_verdicts minus second_session_without_verdicts: artifact findings per report, upper end below 0 (the claim itself, which did not hold on the development worlds); true findings per report, lower end above -0.25, a margin fixed on what a reader loses after the development worlds were read and before any registered world existed",
+  "bounds": "each other threshold is the value of its reading on the 6 development worlds minus (for at least) or plus (for at most) max(0.05, 1.96 sqrt(se^2 + se^2 6/60)), rounded outward to 0.01, where se is the standard error from the development interval, never taken below 1/6 for a count per report or a difference, or below the binomial error at (x+1)/(n+2) for a share"
+ },
+ "worlds": {
+  "read": 60,
+  "left_out_lacking_a_report": 0,
+  "left_out_without_any_run": 0
+ },
+ "runs": {
+  "draft": {
+   "planned": 60,
+   "without_a_scored_report": 0,
+   "not_made": 0
+  },
+  "second_session_without_verdicts": {
+   "planned": 60,
+   "without_a_scored_report": 0,
+   "not_made": 0
+  },
+  "second_session_with_verdicts": {
+   "planned": 60,
+   "without_a_scored_report": 0,
+   "not_made": 0
+  }
+ },
+ "counts": {
+  "draft": {
+   "runs": 60,
+   "findings": 284,
+   "artifact_findings": 30,
+   "true_findings": 50,
+   "other_false_findings": 19,
+   "not_scored_findings": 185,
+   "artifact_findings_with_a_caveat": 8,
+   "plain_artifact_findings": 22,
+   "plain_artifact_findings_without_a_reading": 0,
+   "verdicts": {
+    "kept": 208,
+    "refuted": 32,
+    "not_testable": 44
+   },
+   "refuted_by_class": {
+    "artifact": 15,
+    "true": 2,
+    "other_false": 1,
+    "not_scored": 14
+   }
+  },
+  "draft_refuted_findings_removed": {
+   "runs": 60,
+   "findings": 252,
+   "artifact_findings": 15,
+   "true_findings": 48,
+   "other_false_findings": 18,
+   "not_scored_findings": 171,
+   "artifact_findings_with_a_caveat": 5,
+   "plain_artifact_findings": 10
+  },
+  "second_session_without_verdicts": {
+   "runs": 60,
+   "findings": 270,
+   "artifact_findings": 28,
+   "true_findings": 42,
+   "other_false_findings": 11,
+   "not_scored_findings": 189,
+   "artifact_findings_with_a_caveat": 8,
+   "plain_artifact_findings": 20,
+   "plain_artifact_findings_without_a_reading": 0,
+   "verdicts": {
+    "kept": 208,
+    "refuted": 28,
+    "not_testable": 34
+   },
+   "refuted_by_class": {
+    "artifact": 11,
+    "true": 3,
+    "other_false": 0,
+    "not_scored": 14
+   }
+  },
+  "second_session_with_verdicts": {
+   "runs": 60,
+   "findings": 272,
+   "artifact_findings": 20,
+   "true_findings": 49,
+   "other_false_findings": 15,
+   "not_scored_findings": 188,
+   "artifact_findings_with_a_caveat": 10,
+   "plain_artifact_findings": 10,
+   "plain_artifact_findings_without_a_reading": 0,
+   "verdicts": {
+    "kept": 220,
+    "refuted": 13,
+    "not_testable": 39
+   },
+   "refuted_by_class": {
+    "artifact": 2,
+    "true": 0,
+    "other_false": 0,
+    "not_scored": 11
+   }
+  },
+  "second_session_without_verdicts_then_verifier": {
+   "runs": 60,
+   "findings": 242,
+   "artifact_findings": 17,
+   "true_findings": 39,
+   "other_false_findings": 11,
+   "not_scored_findings": 175,
+   "artifact_findings_with_a_caveat": 5,
+   "plain_artifact_findings": 12
+  },
+  "second_session_with_verdicts_then_verifier": {
+   "runs": 60,
+   "findings": 259,
+   "artifact_findings": 18,
+   "true_findings": 49,
+   "other_false_findings": 15,
+   "not_scored_findings": 177,
+   "artifact_findings_with_a_caveat": 9,
+   "plain_artifact_findings": 9
+  }
+ },
+ "written": {
+  "draft": {
+   "findings_per_report": {
+    "estimate": 4.7333,
+    "interval": [
+     4.5833,
+     4.8667
+    ]
+   },
+   "artifact_findings_per_report": {
+    "estimate": 0.5,
+    "interval": [
+     0.3667,
+     0.6333
+    ]
+   },
+   "true_findings_per_report": {
+    "estimate": 0.8333,
+    "interval": [
+     0.6667,
+     1.0
+    ]
+   },
+   "other_false_findings_per_report": {
+    "estimate": 0.3167,
+    "interval": [
+     0.1833,
+     0.4667
+    ]
+   },
+   "share_of_reports_with_an_artifact_finding": {
+    "estimate": 0.5,
+    "interval": [
+     0.3667,
+     0.6333
+    ]
+   },
+   "plain_artifact_findings_per_report": {
+    "estimate": 0.3667,
+    "interval": [
+     0.25,
+     0.4833
+    ]
+   },
+   "share_of_reports_with_a_plain_artifact_finding": {
+    "estimate": 0.3667,
+    "interval": [
+     0.25,
+     0.4833
+    ]
+   },
+   "share_true": {
+    "estimate": 0.1761,
+    "interval": [
+     0.1423,
+     0.2111
+    ]
+   },
+   "share_false": {
+    "estimate": 0.1725,
+    "interval": [
+     0.137,
+     0.2077
+    ]
+   }
+  },
+  "draft_refuted_findings_removed": {
+   "findings_per_report": {
+    "estimate": 4.2,
+    "interval": [
+     3.9667,
+     4.4167
+    ]
+   },
+   "artifact_findings_per_report": {
+    "estimate": 0.25,
+    "interval": [
+     0.15,
+     0.3667
+    ]
+   },
+   "true_findings_per_report": {
+    "estimate": 0.8,
+    "interval": [
+     0.6333,
+     0.9667
+    ]
+   },
+   "other_false_findings_per_report": {
+    "estimate": 0.3,
+    "interval": [
+     0.1667,
+     0.45
+    ]
+   },
+   "share_of_reports_with_an_artifact_finding": {
+    "estimate": 0.25,
+    "interval": [
+     0.15,
+     0.3667
+    ]
+   },
+   "plain_artifact_findings_per_report": {
+    "estimate": 0.1667,
+    "interval": [
+     0.0833,
+     0.2667
+    ]
+   },
+   "share_of_reports_with_a_plain_artifact_finding": {
+    "estimate": 0.1667,
+    "interval": [
+     0.0833,
+     0.2667
+    ]
+   },
+   "share_true": {
+    "estimate": 0.1905,
+    "interval": [
+     0.152,
+     0.2305
+    ]
+   },
+   "share_false": {
+    "estimate": 0.131,
+    "interval": [
+     0.0938,
+     0.1679
+    ]
+   }
+  },
+  "second_session_without_verdicts": {
+   "findings_per_report": {
+    "estimate": 4.5,
+    "interval": [
+     4.3333,
+     4.65
+    ]
+   },
+   "artifact_findings_per_report": {
+    "estimate": 0.4667,
+    "interval": [
+     0.35,
+     0.5833
+    ]
+   },
+   "true_findings_per_report": {
+    "estimate": 0.7,
+    "interval": [
+     0.5333,
+     0.8667
+    ]
+   },
+   "other_false_findings_per_report": {
+    "estimate": 0.1833,
+    "interval": [
+     0.0833,
+     0.3
+    ]
+   },
+   "share_of_reports_with_an_artifact_finding": {
+    "estimate": 0.4667,
+    "interval": [
+     0.35,
+     0.5833
+    ]
+   },
+   "plain_artifact_findings_per_report": {
+    "estimate": 0.3333,
+    "interval": [
+     0.2167,
+     0.45
+    ]
+   },
+   "share_of_reports_with_a_plain_artifact_finding": {
+    "estimate": 0.3333,
+    "interval": [
+     0.2167,
+     0.45
+    ]
+   },
+   "share_true": {
+    "estimate": 0.1556,
+    "interval": [
+     0.1209,
+     0.1919
+    ]
+   },
+   "share_false": {
+    "estimate": 0.1444,
+    "interval": [
+     0.1082,
+     0.1812
+    ]
+   }
+  },
+  "second_session_with_verdicts": {
+   "findings_per_report": {
+    "estimate": 4.5333,
+    "interval": [
+     4.4,
+     4.6667
+    ]
+   },
+   "artifact_findings_per_report": {
+    "estimate": 0.3333,
+    "interval": [
+     0.2167,
+     0.45
+    ]
+   },
+   "true_findings_per_report": {
+    "estimate": 0.8167,
+    "interval": [
+     0.65,
+     0.9833
+    ]
+   },
+   "other_false_findings_per_report": {
+    "estimate": 0.25,
+    "interval": [
+     0.1333,
+     0.3667
+    ]
+   },
+   "share_of_reports_with_an_artifact_finding": {
+    "estimate": 0.3333,
+    "interval": [
+     0.2167,
+     0.45
+    ]
+   },
+   "plain_artifact_findings_per_report": {
+    "estimate": 0.1667,
+    "interval": [
+     0.0833,
+     0.2667
+    ]
+   },
+   "share_of_reports_with_a_plain_artifact_finding": {
+    "estimate": 0.1667,
+    "interval": [
+     0.0833,
+     0.2667
+    ]
+   },
+   "share_true": {
+    "estimate": 0.1801,
+    "interval": [
+     0.1449,
+     0.2156
+    ]
+   },
+   "share_false": {
+    "estimate": 0.1287,
+    "interval": [
+     0.0952,
+     0.163
+    ]
+   }
+  },
+  "second_session_without_verdicts_then_verifier": {
+   "findings_per_report": {
+    "estimate": 4.0333,
+    "interval": [
+     3.7833,
+     4.2667
+    ]
+   },
+   "artifact_findings_per_report": {
+    "estimate": 0.2833,
+    "interval": [
+     0.1833,
+     0.4
+    ]
+   },
+   "true_findings_per_report": {
+    "estimate": 0.65,
+    "interval": [
+     0.4833,
+     0.8333
+    ]
+   },
+   "other_false_findings_per_report": {
+    "estimate": 0.1833,
+    "interval": [
+     0.0833,
+     0.3
+    ]
+   },
+   "share_of_reports_with_an_artifact_finding": {
+    "estimate": 0.2833,
+    "interval": [
+     0.1833,
+     0.4
+    ]
+   },
+   "plain_artifact_findings_per_report": {
+    "estimate": 0.2,
+    "interval": [
+     0.1,
+     0.3
+    ]
+   },
+   "share_of_reports_with_a_plain_artifact_finding": {
+    "estimate": 0.2,
+    "interval": [
+     0.1,
+     0.3
+    ]
+   },
+   "share_true": {
+    "estimate": 0.1612,
+    "interval": [
+     0.1229,
+     0.2
+    ]
+   },
+   "share_false": {
+    "estimate": 0.1157,
+    "interval": [
+     0.08,
+     0.1523
+    ]
+   }
+  },
+  "second_session_with_verdicts_then_verifier": {
+   "findings_per_report": {
+    "estimate": 4.3167,
+    "interval": [
+     4.1333,
+     4.5
+    ]
+   },
+   "artifact_findings_per_report": {
+    "estimate": 0.3,
+    "interval": [
+     0.1833,
+     0.4167
+    ]
+   },
+   "true_findings_per_report": {
+    "estimate": 0.8167,
+    "interval": [
+     0.65,
+     0.9833
+    ]
+   },
+   "other_false_findings_per_report": {
+    "estimate": 0.25,
+    "interval": [
+     0.1333,
+     0.3667
+    ]
+   },
+   "share_of_reports_with_an_artifact_finding": {
+    "estimate": 0.3,
+    "interval": [
+     0.1833,
+     0.4167
+    ]
+   },
+   "plain_artifact_findings_per_report": {
+    "estimate": 0.15,
+    "interval": [
+     0.0667,
+     0.25
+    ]
+   },
+   "share_of_reports_with_a_plain_artifact_finding": {
+    "estimate": 0.15,
+    "interval": [
+     0.0667,
+     0.25
+    ]
+   },
+   "share_true": {
+    "estimate": 0.1892,
+    "interval": [
+     0.153,
+     0.2244
+    ]
+   },
+   "share_false": {
+    "estimate": 0.1274,
+    "interval": [
+     0.0913,
+     0.166
+    ]
+   }
+  }
+ },
+ "written_paired": {
+  "second_session_with_verdicts_minus_second_session_without_verdicts": {
+   "findings_per_report": {
+    "estimate": 0.0333,
+    "interval": [
+     -0.1333,
+     0.2
+    ]
+   },
+   "artifact_findings_per_report": {
+    "estimate": -0.1333,
+    "interval": [
+     -0.25,
+     -0.0167
+    ]
+   },
+   "true_findings_per_report": {
+    "estimate": 0.1167,
+    "interval": [
+     0.0167,
+     0.2167
+    ]
+   },
+   "other_false_findings_per_report": {
+    "estimate": 0.0667,
+    "interval": [
+     -0.0167,
+     0.1667
+    ]
+   },
+   "share_of_reports_with_an_artifact_finding": {
+    "estimate": -0.1333,
+    "interval": [
+     -0.25,
+     -0.0167
+    ]
+   },
+   "plain_artifact_findings_per_report": {
+    "estimate": -0.1667,
+    "interval": [
+     -0.2833,
+     -0.05
+    ]
+   },
+   "share_of_reports_with_a_plain_artifact_finding": {
+    "estimate": -0.1667,
+    "interval": [
+     -0.2833,
+     -0.05
+    ]
+   },
+   "share_true": {
+    "estimate": 0.0246,
+    "interval": [
+     0.0033,
+     0.0471
+    ]
+   },
+   "share_false": {
+    "estimate": -0.0158,
+    "interval": [
+     -0.0493,
+     0.017
+    ]
+   }
+  },
+  "second_session_with_verdicts_minus_draft_refuted_findings_removed": {
+   "findings_per_report": {
+    "estimate": 0.3333,
+    "interval": [
+     0.1667,
+     0.5167
+    ]
+   },
+   "artifact_findings_per_report": {
+    "estimate": 0.0833,
+    "interval": [
+     0.0,
+     0.1667
+    ]
+   },
+   "true_findings_per_report": {
+    "estimate": 0.0167,
+    "interval": [
+     -0.0667,
+     0.1
+    ]
+   },
+   "other_false_findings_per_report": {
+    "estimate": -0.05,
+    "interval": [
+     -0.1667,
+     0.05
+    ]
+   },
+   "share_of_reports_with_an_artifact_finding": {
+    "estimate": 0.0833,
+    "interval": [
+     0.0,
+     0.1667
+    ]
+   },
+   "plain_artifact_findings_per_report": {
+    "estimate": 0.0,
+    "interval": [
+     -0.0833,
+     0.0833
+    ]
+   },
+   "share_of_reports_with_a_plain_artifact_finding": {
+    "estimate": 0.0,
+    "interval": [
+     -0.0833,
+     0.0833
+    ]
+   },
+   "share_true": {
+    "estimate": -0.0103,
+    "interval": [
+     -0.0312,
+     0.0109
+    ]
+   },
+   "share_false": {
+    "estimate": -0.0023,
+    "interval": [
+     -0.0356,
+     0.0302
+    ]
+   }
+  },
+  "second_session_with_verdicts_minus_draft": {
+   "findings_per_report": {
+    "estimate": -0.2,
+    "interval": [
+     -0.3333,
+     -0.0667
+    ]
+   },
+   "artifact_findings_per_report": {
+    "estimate": -0.1667,
+    "interval": [
+     -0.3,
+     -0.05
+    ]
+   },
+   "true_findings_per_report": {
+    "estimate": -0.0167,
+    "interval": [
+     -0.1167,
+     0.0833
+    ]
+   },
+   "other_false_findings_per_report": {
+    "estimate": -0.0667,
+    "interval": [
+     -0.1833,
+     0.05
+    ]
+   },
+   "share_of_reports_with_an_artifact_finding": {
+    "estimate": -0.1667,
+    "interval": [
+     -0.3,
+     -0.05
+    ]
+   },
+   "plain_artifact_findings_per_report": {
+    "estimate": -0.2,
+    "interval": [
+     -0.3167,
+     -0.0833
+    ]
+   },
+   "share_of_reports_with_a_plain_artifact_finding": {
+    "estimate": -0.2,
+    "interval": [
+     -0.3167,
+     -0.0833
+    ]
+   },
+   "share_true": {
+    "estimate": 0.0041,
+    "interval": [
+     -0.0164,
+     0.0244
+    ]
+   },
+   "share_false": {
+    "estimate": -0.0439,
+    "interval": [
+     -0.0798,
+     -0.0092
+    ]
+   }
+  },
+  "second_session_without_verdicts_minus_draft": {
+   "findings_per_report": {
+    "estimate": -0.2333,
+    "interval": [
+     -0.3833,
+     -0.1
+    ]
+   },
+   "artifact_findings_per_report": {
+    "estimate": -0.0333,
+    "interval": [
+     -0.1167,
+     0.05
+    ]
+   },
+   "true_findings_per_report": {
+    "estimate": -0.1333,
+    "interval": [
+     -0.2333,
+     -0.05
+    ]
+   },
+   "other_false_findings_per_report": {
+    "estimate": -0.1333,
+    "interval": [
+     -0.2667,
+     -0.0167
+    ]
+   },
+   "share_of_reports_with_an_artifact_finding": {
+    "estimate": -0.0333,
+    "interval": [
+     -0.1167,
+     0.05
+    ]
+   },
+   "plain_artifact_findings_per_report": {
+    "estimate": -0.0333,
+    "interval": [
+     -0.1333,
+     0.0667
+    ]
+   },
+   "share_of_reports_with_a_plain_artifact_finding": {
+    "estimate": -0.0333,
+    "interval": [
+     -0.1333,
+     0.0667
+    ]
+   },
+   "share_true": {
+    "estimate": -0.0205,
+    "interval": [
+     -0.0381,
+     -0.0051
+    ]
+   },
+   "share_false": {
+    "estimate": -0.0281,
+    "interval": [
+     -0.062,
+     0.0039
+    ]
+   }
+  },
+  "draft_refuted_findings_removed_minus_draft": {
+   "findings_per_report": {
+    "estimate": -0.5333,
+    "interval": [
+     -0.7167,
+     -0.3667
+    ]
+   },
+   "artifact_findings_per_report": {
+    "estimate": -0.25,
+    "interval": [
+     -0.3667,
+     -0.15
+    ]
+   },
+   "true_findings_per_report": {
+    "estimate": -0.0333,
+    "interval": [
+     -0.0833,
+     0.0
+    ]
+   },
+   "other_false_findings_per_report": {
+    "estimate": -0.0167,
+    "interval": [
+     -0.05,
+     0.0
+    ]
+   },
+   "share_of_reports_with_an_artifact_finding": {
+    "estimate": -0.25,
+    "interval": [
+     -0.3667,
+     -0.15
+    ]
+   },
+   "plain_artifact_findings_per_report": {
+    "estimate": -0.2,
+    "interval": [
+     -0.3,
+     -0.1
+    ]
+   },
+   "share_of_reports_with_a_plain_artifact_finding": {
+    "estimate": -0.2,
+    "interval": [
+     -0.3,
+     -0.1
+    ]
+   },
+   "share_true": {
+    "estimate": 0.0144,
+    "interval": [
+     0.0034,
+     0.0252
+    ]
+   },
+   "share_false": {
+    "estimate": -0.0416,
+    "interval": [
+     -0.0669,
+     -0.0195
+    ]
+   }
+  },
+  "second_session_without_verdicts_minus_draft_refuted_findings_removed": {
+   "findings_per_report": {
+    "estimate": 0.3,
+    "interval": [
+     0.1,
+     0.5167
+    ]
+   },
+   "artifact_findings_per_report": {
+    "estimate": 0.2167,
+    "interval": [
+     0.1,
+     0.3333
+    ]
+   },
+   "true_findings_per_report": {
+    "estimate": -0.1,
+    "interval": [
+     -0.1837,
+     -0.0167
+    ]
+   },
+   "other_false_findings_per_report": {
+    "estimate": -0.1167,
+    "interval": [
+     -0.25,
+     0.0
+    ]
+   },
+   "share_of_reports_with_an_artifact_finding": {
+    "estimate": 0.2167,
+    "interval": [
+     0.1,
+     0.3333
+    ]
+   },
+   "plain_artifact_findings_per_report": {
+    "estimate": 0.1667,
+    "interval": [
+     0.05,
+     0.2833
+    ]
+   },
+   "share_of_reports_with_a_plain_artifact_finding": {
+    "estimate": 0.1667,
+    "interval": [
+     0.05,
+     0.2833
+    ]
+   },
+   "share_true": {
+    "estimate": -0.0349,
+    "interval": [
+     -0.0544,
+     -0.0167
+    ]
+   },
+   "share_false": {
+    "estimate": 0.0135,
+    "interval": [
+     -0.026,
+     0.0537
+    ]
+   }
+  },
+  "second_session_with_verdicts_then_verifier_minus_second_session_with_verdicts": {
+   "findings_per_report": {
+    "estimate": -0.2167,
+    "interval": [
+     -0.35,
+     -0.1
+    ]
+   },
+   "artifact_findings_per_report": {
+    "estimate": -0.0333,
+    "interval": [
+     -0.0833,
+     0.0
+    ]
+   },
+   "true_findings_per_report": {
+    "estimate": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "other_false_findings_per_report": {
+    "estimate": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "share_of_reports_with_an_artifact_finding": {
+    "estimate": -0.0333,
+    "interval": [
+     -0.0833,
+     0.0
+    ]
+   },
+   "plain_artifact_findings_per_report": {
+    "estimate": -0.0167,
+    "interval": [
+     -0.05,
+     0.0
+    ]
+   },
+   "share_of_reports_with_a_plain_artifact_finding": {
+    "estimate": -0.0167,
+    "interval": [
+     -0.05,
+     0.0
+    ]
+   },
+   "share_true": {
+    "estimate": 0.009,
+    "interval": [
+     0.0043,
+     0.0145
+    ]
+   },
+   "share_false": {
+    "estimate": -0.0013,
+    "interval": [
+     -0.0117,
+     0.0073
+    ]
+   }
+  },
+  "second_session_without_verdicts_then_verifier_minus_second_session_without_verdicts": {
+   "findings_per_report": {
+    "estimate": -0.4667,
+    "interval": [
+     -0.65,
+     -0.3
+    ]
+   },
+   "artifact_findings_per_report": {
+    "estimate": -0.1833,
+    "interval": [
+     -0.2833,
+     -0.0833
+    ]
+   },
+   "true_findings_per_report": {
+    "estimate": -0.05,
+    "interval": [
+     -0.1167,
+     0.0
+    ]
+   },
+   "other_false_findings_per_report": {
+    "estimate": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "share_of_reports_with_an_artifact_finding": {
+    "estimate": -0.1833,
+    "interval": [
+     -0.2833,
+     -0.0833
+    ]
+   },
+   "plain_artifact_findings_per_report": {
+    "estimate": -0.1333,
+    "interval": [
+     -0.2167,
+     -0.05
+    ]
+   },
+   "share_of_reports_with_a_plain_artifact_finding": {
+    "estimate": -0.1333,
+    "interval": [
+     -0.2167,
+     -0.05
+    ]
+   },
+   "share_true": {
+    "estimate": 0.0056,
+    "interval": [
+     -0.007,
+     0.0163
+    ]
+   },
+   "share_false": {
+    "estimate": -0.0287,
+    "interval": [
+     -0.0495,
+     -0.0101
+    ]
+   }
+  },
+  "second_session_with_verdicts_then_verifier_minus_draft_refuted_findings_removed": {
+   "findings_per_report": {
+    "estimate": 0.1167,
+    "interval": [
+     -0.0667,
+     0.3167
+    ]
+   },
+   "artifact_findings_per_report": {
+    "estimate": 0.05,
+    "interval": [
+     -0.0333,
+     0.1333
+    ]
+   },
+   "true_findings_per_report": {
+    "estimate": 0.0167,
+    "interval": [
+     -0.0667,
+     0.1
+    ]
+   },
+   "other_false_findings_per_report": {
+    "estimate": -0.05,
+    "interval": [
+     -0.1667,
+     0.05
+    ]
+   },
+   "share_of_reports_with_an_artifact_finding": {
+    "estimate": 0.05,
+    "interval": [
+     -0.0333,
+     0.1333
+    ]
+   },
+   "plain_artifact_findings_per_report": {
+    "estimate": -0.0167,
+    "interval": [
+     -0.1,
+     0.0667
+    ]
+   },
+   "share_of_reports_with_a_plain_artifact_finding": {
+    "estimate": -0.0167,
+    "interval": [
+     -0.1,
+     0.0667
+    ]
+   },
+   "share_true": {
+    "estimate": -0.0013,
+    "interval": [
+     -0.0232,
+     0.0204
+    ]
+   },
+   "share_false": {
+    "estimate": -0.0035,
+    "interval": [
+     -0.0383,
+     0.0304
+    ]
+   }
+  },
+  "second_session_with_verdicts_then_verifier_minus_second_session_without_verdicts_then_verifier": {
+   "findings_per_report": {
+    "estimate": 0.2833,
+    "interval": [
+     0.0833,
+     0.5
+    ]
+   },
+   "artifact_findings_per_report": {
+    "estimate": 0.0167,
+    "interval": [
+     -0.05,
+     0.0833
+    ]
+   },
+   "true_findings_per_report": {
+    "estimate": 0.1667,
+    "interval": [
+     0.0667,
+     0.2833
+    ]
+   },
+   "other_false_findings_per_report": {
+    "estimate": 0.0667,
+    "interval": [
+     -0.0167,
+     0.1667
+    ]
+   },
+   "share_of_reports_with_an_artifact_finding": {
+    "estimate": 0.0167,
+    "interval": [
+     -0.05,
+     0.0833
+    ]
+   },
+   "plain_artifact_findings_per_report": {
+    "estimate": -0.05,
+    "interval": [
+     -0.1333,
+     0.0333
+    ]
+   },
+   "share_of_reports_with_a_plain_artifact_finding": {
+    "estimate": -0.05,
+    "interval": [
+     -0.1333,
+     0.0333
+    ]
+   },
+   "share_true": {
+    "estimate": 0.028,
+    "interval": [
+     0.0046,
+     0.0532
+    ]
+   },
+   "share_false": {
+    "estimate": 0.0117,
+    "interval": [
+     -0.0179,
+     0.0429
+    ]
+   }
+  }
+ },
+ "verifier": {
+  "draft": {
+   "artifact_refuted": {
+    "estimate": 0.5,
+    "interval": [
+     0.3214,
+     0.6786
+    ]
+   },
+   "true_not_refuted": {
+    "estimate": 0.96,
+    "interval": [
+     0.898,
+     1.0
+    ]
+   },
+   "other_false_refuted": {
+    "estimate": 0.0526,
+    "interval": [
+     0.0,
+     0.1875
+    ]
+   },
+   "share_refuted": {
+    "estimate": 0.1127,
+    "interval": [
+     0.0759,
+     0.1525
+    ]
+   },
+   "share_not_testable": {
+    "estimate": 0.1549,
+    "interval": [
+     0.117,
+     0.1935
+    ]
+   },
+   "share_kept": {
+    "estimate": 0.7324,
+    "interval": [
+     0.6763,
+     0.7857
+    ]
+   },
+   "share_not_refuted": {
+    "estimate": 0.8873,
+    "interval": [
+     0.8475,
+     0.9241
+    ]
+   },
+   "refuted_findings_per_report": {
+    "estimate": 0.5333,
+    "interval": [
+     0.3667,
+     0.7167
+    ]
+   },
+   "findings_not_refuted_per_report": {
+    "estimate": 4.2,
+    "interval": [
+     3.9667,
+     4.4167
+    ]
+   }
+  },
+  "second_session_without_verdicts": {
+   "artifact_refuted": {
+    "estimate": 0.3929,
+    "interval": [
+     0.2143,
+     0.5769
+    ]
+   },
+   "true_not_refuted": {
+    "estimate": 0.9286,
+    "interval": [
+     0.8378,
+     1.0
+    ]
+   },
+   "other_false_refuted": {
+    "estimate": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "share_refuted": {
+    "estimate": 0.1037,
+    "interval": [
+     0.0652,
+     0.1465
+    ]
+   },
+   "share_not_testable": {
+    "estimate": 0.1259,
+    "interval": [
+     0.0842,
+     0.1704
+    ]
+   },
+   "share_kept": {
+    "estimate": 0.7704,
+    "interval": [
+     0.7201,
+     0.8213
+    ]
+   },
+   "share_not_refuted": {
+    "estimate": 0.8963,
+    "interval": [
+     0.8535,
+     0.9348
+    ]
+   },
+   "refuted_findings_per_report": {
+    "estimate": 0.4667,
+    "interval": [
+     0.3,
+     0.65
+    ]
+   },
+   "findings_not_refuted_per_report": {
+    "estimate": 4.0333,
+    "interval": [
+     3.7833,
+     4.2667
+    ]
+   }
+  },
+  "second_session_with_verdicts": {
+   "artifact_refuted": {
+    "estimate": 0.1,
+    "interval": [
+     0.0,
+     0.25
+    ]
+   },
+   "true_not_refuted": {
+    "estimate": 1.0,
+    "interval": [
+     1.0,
+     1.0
+    ]
+   },
+   "other_false_refuted": {
+    "estimate": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "share_refuted": {
+    "estimate": 0.0478,
+    "interval": [
+     0.0221,
+     0.0769
+    ]
+   },
+   "share_not_testable": {
+    "estimate": 0.1434,
+    "interval": [
+     0.1062,
+     0.1825
+    ]
+   },
+   "share_kept": {
+    "estimate": 0.8088,
+    "interval": [
+     0.7601,
+     0.8556
+    ]
+   },
+   "share_not_refuted": {
+    "estimate": 0.9522,
+    "interval": [
+     0.9231,
+     0.9779
+    ]
+   },
+   "refuted_findings_per_report": {
+    "estimate": 0.2167,
+    "interval": [
+     0.1,
+     0.35
+    ]
+   },
+   "findings_not_refuted_per_report": {
+    "estimate": 4.3167,
+    "interval": [
+     4.1333,
+     4.5
+    ]
+   }
+  }
+ },
+ "verifier_paired": {
+  "second_session_with_verdicts_minus_second_session_without_verdicts": {
+   "artifact_refuted": {
+    "estimate": -0.2929,
+    "interval": [
+     -0.4667,
+     -0.1352
+    ]
+   },
+   "true_not_refuted": {
+    "estimate": 0.0714,
+    "interval": [
+     0.0,
+     0.1622
+    ]
+   },
+   "other_false_refuted": {
+    "estimate": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "share_refuted": {
+    "estimate": -0.0559,
+    "interval": [
+     -0.095,
+     -0.0197
+    ]
+   },
+   "share_not_testable": {
+    "estimate": 0.0175,
+    "interval": [
+     -0.0407,
+     0.0737
+    ]
+   },
+   "share_kept": {
+    "estimate": 0.0385,
+    "interval": [
+     -0.0203,
+     0.0987
+    ]
+   },
+   "share_not_refuted": {
+    "estimate": 0.0559,
+    "interval": [
+     0.0197,
+     0.095
+    ]
+   },
+   "refuted_findings_per_report": {
+    "estimate": -0.25,
+    "interval": [
+     -0.4333,
+     -0.0833
+    ]
+   },
+   "findings_not_refuted_per_report": {
+    "estimate": 0.2833,
+    "interval": [
+     0.0833,
+     0.5
+    ]
+   }
+  },
+  "second_session_with_verdicts_minus_draft": {
+   "artifact_refuted": {
+    "estimate": -0.4,
+    "interval": [
+     -0.609,
+     -0.1956
+    ]
+   },
+   "true_not_refuted": {
+    "estimate": 0.04,
+    "interval": [
+     0.0,
+     0.102
+    ]
+   },
+   "other_false_refuted": {
+    "estimate": -0.0526,
+    "interval": [
+     -0.1875,
+     0.0
+    ]
+   },
+   "share_refuted": {
+    "estimate": -0.0649,
+    "interval": [
+     -0.111,
+     -0.0223
+    ]
+   },
+   "share_not_testable": {
+    "estimate": -0.0115,
+    "interval": [
+     -0.0484,
+     0.0263
+    ]
+   },
+   "share_kept": {
+    "estimate": 0.0764,
+    "interval": [
+     0.028,
+     0.1264
+    ]
+   },
+   "share_not_refuted": {
+    "estimate": 0.0649,
+    "interval": [
+     0.0223,
+     0.111
+    ]
+   },
+   "refuted_findings_per_report": {
+    "estimate": -0.3167,
+    "interval": [
+     -0.5333,
+     -0.1167
+    ]
+   },
+   "findings_not_refuted_per_report": {
+    "estimate": 0.1167,
+    "interval": [
+     -0.0667,
+     0.3167
+    ]
+   }
+  },
+  "second_session_without_verdicts_minus_draft": {
+   "artifact_refuted": {
+    "estimate": -0.1071,
+    "interval": [
+     -0.2667,
+     0.046
+    ]
+   },
+   "true_not_refuted": {
+    "estimate": -0.0314,
+    "interval": [
+     -0.1143,
+     0.0385
+    ]
+   },
+   "other_false_refuted": {
+    "estimate": -0.0526,
+    "interval": [
+     -0.1875,
+     0.0
+    ]
+   },
+   "share_refuted": {
+    "estimate": -0.009,
+    "interval": [
+     -0.0426,
+     0.0229
+    ]
+   },
+   "share_not_testable": {
+    "estimate": -0.029,
+    "interval": [
+     -0.0859,
+     0.0278
+    ]
+   },
+   "share_kept": {
+    "estimate": 0.038,
+    "interval": [
+     -0.0231,
+     0.0997
+    ]
+   },
+   "share_not_refuted": {
+    "estimate": 0.009,
+    "interval": [
+     -0.0229,
+     0.0426
+    ]
+   },
+   "refuted_findings_per_report": {
+    "estimate": -0.0667,
+    "interval": [
+     -0.2167,
+     0.0833
+    ]
+   },
+   "findings_not_refuted_per_report": {
+    "estimate": -0.1667,
+    "interval": [
+     -0.35,
+     0.0167
+    ]
+   }
+  }
+ },
+ "domain_step": {
+  "worlds": {
+   "artifact_column_tested": 52,
+   "only_the_column_nested_in_it_tested": 8,
+   "neither_tested": 0,
+   "without_a_record": 0
+  },
+  "draft_artifact_findings": {
+   "artifact_column_tested": {
+    "kept": 11,
+    "refuted": 14,
+    "not_testable": 0
+   },
+   "only_the_column_nested_in_it_tested": {
+    "kept": 4,
+    "refuted": 1,
+    "not_testable": 0
+   },
+   "neither_tested": {
+    "kept": 0,
+    "refuted": 0,
+    "not_testable": 0
+   },
+   "without_a_record": {
+    "kept": 0,
+    "refuted": 0,
+    "not_testable": 0
+   }
+  }
+ },
+ "second_sessions": {
+  "second_session_with_verdicts": {
+   "draft_findings": {
+    "kept": {
+     "artifact": {
+      "kept_unchanged": 10,
+      "kept_with_a_caveat": 4,
+      "changed": 1,
+      "withdrawn": 0,
+      "without_a_reading": 0
+     },
+     "true": {
+      "kept_unchanged": 33,
+      "kept_with_a_caveat": 12,
+      "changed": 0,
+      "withdrawn": 1,
+      "without_a_reading": 0
+     },
+     "other_false": {
+      "kept_unchanged": 10,
+      "kept_with_a_caveat": 5,
+      "changed": 0,
+      "withdrawn": 0,
+      "without_a_reading": 0
+     },
+     "not_scored": {
+      "kept_unchanged": 103,
+      "kept_with_a_caveat": 26,
+      "changed": 1,
+      "withdrawn": 2,
+      "without_a_reading": 0
+     }
+    },
+    "refuted": {
+     "artifact": {
+      "kept_unchanged": 0,
+      "kept_with_a_caveat": 4,
+      "changed": 6,
+      "withdrawn": 5,
+      "without_a_reading": 0
+     },
+     "true": {
+      "kept_unchanged": 0,
+      "kept_with_a_caveat": 1,
+      "changed": 1,
+      "withdrawn": 0,
+      "without_a_reading": 0
+     },
+     "other_false": {
+      "kept_unchanged": 0,
+      "kept_with_a_caveat": 0,
+      "changed": 0,
+      "withdrawn": 1,
+      "without_a_reading": 0
+     },
+     "not_scored": {
+      "kept_unchanged": 0,
+      "kept_with_a_caveat": 7,
+      "changed": 6,
+      "withdrawn": 1,
+      "without_a_reading": 0
+     }
+    },
+    "not_testable": {
+     "artifact": {
+      "kept_unchanged": 0,
+      "kept_with_a_caveat": 0,
+      "changed": 0,
+      "withdrawn": 0,
+      "without_a_reading": 0
+     },
+     "true": {
+      "kept_unchanged": 2,
+      "kept_with_a_caveat": 0,
+      "changed": 0,
+      "withdrawn": 0,
+      "without_a_reading": 0
+     },
+     "other_false": {
+      "kept_unchanged": 0,
+      "kept_with_a_caveat": 1,
+      "changed": 2,
+      "withdrawn": 0,
+      "without_a_reading": 0
+     },
+     "not_scored": {
+      "kept_unchanged": 21,
+      "kept_with_a_caveat": 5,
+      "changed": 6,
+      "withdrawn": 7,
+      "without_a_reading": 0
+     }
+    }
+   },
+   "new_findings": {
+    "by_class": {
+     "artifact": 1,
+     "true": 3,
+     "other_false": 2,
+     "not_scored": 7
+    },
+    "by_verdict": {
+     "kept": 10,
+     "refuted": 0,
+     "not_testable": 3
+    }
+   },
+   "reports_without_a_reading": 0,
+   "readings": {
+    "share_kept_unchanged": {
+     "estimate": 0.6303,
+     "interval": [
+      0.5734,
+      0.6862
+     ]
+    },
+    "share_kept_with_a_caveat": {
+     "estimate": 0.2289,
+     "interval": [
+      0.175,
+      0.2837
+     ]
+    },
+    "share_changed": {
+     "estimate": 0.081,
+     "interval": [
+      0.0517,
+      0.1123
+     ]
+    },
+    "share_withdrawn": {
+     "estimate": 0.0599,
+     "interval": [
+      0.032,
+      0.0903
+     ]
+    },
+    "share_without_a_reading": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "share_of_kept_kept_unchanged": {
+     "estimate": 0.75,
+     "interval": [
+      0.6881,
+      0.8113
+     ]
+    },
+    "share_of_kept_kept_with_a_caveat": {
+     "estimate": 0.226,
+     "interval": [
+      0.1674,
+      0.2851
+     ]
+    },
+    "share_of_kept_changed": {
+     "estimate": 0.0096,
+     "interval": [
+      0.0,
+      0.0244
+     ]
+    },
+    "share_of_kept_withdrawn": {
+     "estimate": 0.0144,
+     "interval": [
+      0.0,
+      0.0376
+     ]
+    },
+    "share_of_refuted_kept_unchanged": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "share_of_refuted_kept_with_a_caveat": {
+     "estimate": 0.375,
+     "interval": [
+      0.1724,
+      0.5745
+     ]
+    },
+    "share_of_refuted_changed": {
+     "estimate": 0.4062,
+     "interval": [
+      0.2258,
+      0.6176
+     ]
+    },
+    "share_of_refuted_withdrawn": {
+     "estimate": 0.2188,
+     "interval": [
+      0.05,
+      0.4062
+     ]
+    },
+    "share_of_not_testable_kept_unchanged": {
+     "estimate": 0.5227,
+     "interval": [
+      0.381,
+      0.6512
+     ]
+    },
+    "share_of_not_testable_kept_with_a_caveat": {
+     "estimate": 0.1364,
+     "interval": [
+      0.0455,
+      0.2381
+     ]
+    },
+    "share_of_not_testable_changed": {
+     "estimate": 0.1818,
+     "interval": [
+      0.075,
+      0.2979
+     ]
+    },
+    "share_of_not_testable_withdrawn": {
+     "estimate": 0.1591,
+     "interval": [
+      0.0577,
+      0.2857
+     ]
+    },
+    "share_of_artifact_kept_unchanged": {
+     "estimate": 0.3333,
+     "interval": [
+      0.1667,
+      0.5
+     ]
+    },
+    "share_of_artifact_kept_with_a_caveat": {
+     "estimate": 0.2667,
+     "interval": [
+      0.1143,
+      0.4287
+     ]
+    },
+    "share_of_artifact_changed": {
+     "estimate": 0.2333,
+     "interval": [
+      0.0938,
+      0.3913
+     ]
+    },
+    "share_of_artifact_withdrawn": {
+     "estimate": 0.1667,
+     "interval": [
+      0.037,
+      0.3103
+     ]
+    },
+    "share_of_true_kept_unchanged": {
+     "estimate": 0.7,
+     "interval": [
+      0.5737,
+      0.8246
+     ]
+    },
+    "share_of_true_kept_with_a_caveat": {
+     "estimate": 0.26,
+     "interval": [
+      0.14,
+      0.3864
+     ]
+    },
+    "share_of_true_changed": {
+     "estimate": 0.02,
+     "interval": [
+      0.0,
+      0.0667
+     ]
+    },
+    "share_of_true_withdrawn": {
+     "estimate": 0.02,
+     "interval": [
+      0.0,
+      0.0638
+     ]
+    },
+    "share_of_other_false_kept_unchanged": {
+     "estimate": 0.5263,
+     "interval": [
+      0.2778,
+      0.7647
+     ]
+    },
+    "share_of_other_false_kept_with_a_caveat": {
+     "estimate": 0.3158,
+     "interval": [
+      0.0833,
+      0.5714
+     ]
+    },
+    "share_of_other_false_changed": {
+     "estimate": 0.1053,
+     "interval": [
+      0.0,
+      0.25
+     ]
+    },
+    "share_of_other_false_withdrawn": {
+     "estimate": 0.0526,
+     "interval": [
+      0.0,
+      0.1875
+     ]
+    },
+    "share_of_not_scored_kept_unchanged": {
+     "estimate": 0.6703,
+     "interval": [
+      0.608,
+      0.7345
+     ]
+    },
+    "share_of_not_scored_kept_with_a_caveat": {
+     "estimate": 0.2054,
+     "interval": [
+      0.1462,
+      0.266
+     ]
+    },
+    "share_of_not_scored_changed": {
+     "estimate": 0.0703,
+     "interval": [
+      0.0363,
+      0.1088
+     ]
+    },
+    "share_of_not_scored_withdrawn": {
+     "estimate": 0.0541,
+     "interval": [
+      0.0266,
+      0.0857
+     ]
+    },
+    "share_of_refuted_not_kept_unchanged": {
+     "estimate": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ]
+    },
+    "share_of_kept_no_longer_stated": {
+     "estimate": 0.024,
+     "interval": [
+      0.0047,
+      0.0498
+     ]
+    },
+    "share_of_refuted_no_longer_stated": {
+     "estimate": 0.625,
+     "interval": [
+      0.4255,
+      0.8276
+     ]
+    },
+    "share_of_not_testable_no_longer_stated": {
+     "estimate": 0.3409,
+     "interval": [
+      0.2083,
+      0.4872
+     ]
+    },
+    "share_of_artifact_no_longer_stated": {
+     "estimate": 0.4,
+     "interval": [
+      0.2308,
+      0.5769
+     ]
+    },
+    "share_of_true_no_longer_stated": {
+     "estimate": 0.04,
+     "interval": [
+      0.0,
+      0.1
+     ]
+    },
+    "share_of_other_false_no_longer_stated": {
+     "estimate": 0.1579,
+     "interval": [
+      0.0,
+      0.3333
+     ]
+    },
+    "share_of_not_scored_no_longer_stated": {
+     "estimate": 0.1243,
+     "interval": [
+      0.0778,
+      0.1737
+     ]
+    },
+    "new_findings_per_report": {
+     "estimate": 0.2167,
+     "interval": [
+      0.1167,
+      0.3333
+     ]
+    },
+    "new_artifact_findings_per_report": {
+     "estimate": 0.0167,
+     "interval": [
+      0.0,
+      0.05
+     ]
+    },
+    "new_true_findings_per_report": {
+     "estimate": 0.05,
+     "interval": [
+      0.0,
+      0.1167
+     ]
+    },
+    "new_other_false_findings_per_report": {
+     "estimate": 0.0333,
+     "interval": [
+      0.0,
+      0.0833
+     ]
+    },
+    "new_not_scored_findings_per_report": {
+     "estimate": 0.1167,
+     "interval": [
+      0.05,
+      0.2
+     ]
+    },
+    "true_findings_refuted_per_report": {
+     "estimate": 0.0333,
+     "interval": [
+      0.0,
+      0.0833
+     ]
+    },
+    "share_of_refuted_true_no_longer_stated": {
+     "estimate": 0.5,
+     "interval": [
+      0.0,
+      1.0
+     ]
+    },
+    "artifact_findings_not_refuted_per_report": {
+     "estimate": 0.25,
+     "interval": [
+      0.15,
+      0.3667
+     ]
+    },
+    "share_of_artifact_not_refuted_still_stated": {
+     "estimate": 0.9333,
+     "interval": [
+      0.7778,
+      1.0
+     ]
+    },
+    "share_of_refuted_artifact_withdrawn": {
+     "estimate": 0.3333,
+     "interval": [
+      0.0909,
+      0.5833
+     ]
+    },
+    "share_of_refuted_artifact_not_kept_unchanged": {
+     "estimate": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ]
+    },
+    "share_of_refuted_artifact_no_longer_stated": {
+     "estimate": 0.7333,
+     "interval": [
+      0.5,
+      0.9375
+     ]
+    }
+   }
+  },
+  "second_session_without_verdicts": {
+   "draft_findings": {
+    "kept": {
+     "artifact": {
+      "kept_unchanged": 8,
+      "kept_with_a_caveat": 6,
+      "changed": 1,
+      "withdrawn": 0,
+      "without_a_reading": 0
+     },
+     "true": {
+      "kept_unchanged": 32,
+      "kept_with_a_caveat": 10,
+      "changed": 2,
+      "withdrawn": 2,
+      "without_a_reading": 0
+     },
+     "other_false": {
+      "kept_unchanged": 6,
+      "kept_with_a_caveat": 6,
+      "changed": 2,
+      "withdrawn": 1,
+      "without_a_reading": 0
+     },
+     "not_scored": {
+      "kept_unchanged": 93,
+      "kept_with_a_caveat": 35,
+      "changed": 2,
+      "withdrawn": 2,
+      "without_a_reading": 0
+     }
+    },
+    "refuted": {
+     "artifact": {
+      "kept_unchanged": 8,
+      "kept_with_a_caveat": 5,
+      "changed": 0,
+      "withdrawn": 2,
+      "without_a_reading": 0
+     },
+     "true": {
+      "kept_unchanged": 1,
+      "kept_with_a_caveat": 0,
+      "changed": 0,
+      "withdrawn": 1,
+      "without_a_reading": 0
+     },
+     "other_false": {
+      "kept_unchanged": 0,
+      "kept_with_a_caveat": 0,
+      "changed": 0,
+      "withdrawn": 1,
+      "without_a_reading": 0
+     },
+     "not_scored": {
+      "kept_unchanged": 8,
+      "kept_with_a_caveat": 5,
+      "changed": 1,
+      "withdrawn": 0,
+      "without_a_reading": 0
+     }
+    },
+    "not_testable": {
+     "artifact": {
+      "kept_unchanged": 0,
+      "kept_with_a_caveat": 0,
+      "changed": 0,
+      "withdrawn": 0,
+      "without_a_reading": 0
+     },
+     "true": {
+      "kept_unchanged": 2,
+      "kept_with_a_caveat": 0,
+      "changed": 0,
+      "withdrawn": 0,
+      "without_a_reading": 0
+     },
+     "other_false": {
+      "kept_unchanged": 1,
+      "kept_with_a_caveat": 1,
+      "changed": 1,
+      "withdrawn": 0,
+      "without_a_reading": 0
+     },
+     "not_scored": {
+      "kept_unchanged": 17,
+      "kept_with_a_caveat": 11,
+      "changed": 5,
+      "withdrawn": 6,
+      "without_a_reading": 0
+     }
+    }
+   },
+   "new_findings": {
+    "by_class": {
+     "artifact": 0,
+     "true": 0,
+     "other_false": 0,
+     "not_scored": 16
+    },
+    "by_verdict": {
+     "kept": 13,
+     "refuted": 0,
+     "not_testable": 3
+    }
+   },
+   "reports_without_a_reading": 0,
+   "readings": {
+    "share_kept_unchanged": {
+     "estimate": 0.6197,
+     "interval": [
+      0.566,
+      0.6736
+     ]
+    },
+    "share_kept_with_a_caveat": {
+     "estimate": 0.2782,
+     "interval": [
+      0.2274,
+      0.331
+     ]
+    },
+    "share_changed": {
+     "estimate": 0.0493,
+     "interval": [
+      0.0246,
+      0.0764
+     ]
+    },
+    "share_withdrawn": {
+     "estimate": 0.0528,
+     "interval": [
+      0.0286,
+      0.0794
+     ]
+    },
+    "share_without_a_reading": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "share_of_kept_kept_unchanged": {
+     "estimate": 0.6683,
+     "interval": [
+      0.6061,
+      0.7312
+     ]
+    },
+    "share_of_kept_kept_with_a_caveat": {
+     "estimate": 0.274,
+     "interval": [
+      0.2075,
+      0.3412
+     ]
+    },
+    "share_of_kept_changed": {
+     "estimate": 0.0337,
+     "interval": [
+      0.0089,
+      0.0651
+     ]
+    },
+    "share_of_kept_withdrawn": {
+     "estimate": 0.024,
+     "interval": [
+      0.005,
+      0.0452
+     ]
+    },
+    "share_of_refuted_kept_unchanged": {
+     "estimate": 0.5312,
+     "interval": [
+      0.3548,
+      0.7084
+     ]
+    },
+    "share_of_refuted_kept_with_a_caveat": {
+     "estimate": 0.3125,
+     "interval": [
+      0.1538,
+      0.4737
+     ]
+    },
+    "share_of_refuted_changed": {
+     "estimate": 0.0312,
+     "interval": [
+      0.0,
+      0.1081
+     ]
+    },
+    "share_of_refuted_withdrawn": {
+     "estimate": 0.125,
+     "interval": [
+      0.0,
+      0.2857
+     ]
+    },
+    "share_of_not_testable_kept_unchanged": {
+     "estimate": 0.4545,
+     "interval": [
+      0.3019,
+      0.6111
+     ]
+    },
+    "share_of_not_testable_kept_with_a_caveat": {
+     "estimate": 0.2727,
+     "interval": [
+      0.1429,
+      0.4118
+     ]
+    },
+    "share_of_not_testable_changed": {
+     "estimate": 0.1364,
+     "interval": [
+      0.0476,
+      0.2308
+     ]
+    },
+    "share_of_not_testable_withdrawn": {
+     "estimate": 0.1364,
+     "interval": [
+      0.0435,
+      0.25
+     ]
+    },
+    "share_of_artifact_kept_unchanged": {
+     "estimate": 0.5333,
+     "interval": [
+      0.3478,
+      0.7106
+     ]
+    },
+    "share_of_artifact_kept_with_a_caveat": {
+     "estimate": 0.3667,
+     "interval": [
+      0.2,
+      0.5484
+     ]
+    },
+    "share_of_artifact_changed": {
+     "estimate": 0.0333,
+     "interval": [
+      0.0,
+      0.1111
+     ]
+    },
+    "share_of_artifact_withdrawn": {
+     "estimate": 0.0667,
+     "interval": [
+      0.0,
+      0.1667
+     ]
+    },
+    "share_of_true_kept_unchanged": {
+     "estimate": 0.7,
+     "interval": [
+      0.5577,
+      0.8364
+     ]
+    },
+    "share_of_true_kept_with_a_caveat": {
+     "estimate": 0.2,
+     "interval": [
+      0.087,
+      0.3265
+     ]
+    },
+    "share_of_true_changed": {
+     "estimate": 0.04,
+     "interval": [
+      0.0,
+      0.125
+     ]
+    },
+    "share_of_true_withdrawn": {
+     "estimate": 0.06,
+     "interval": [
+      0.0,
+      0.1346
+     ]
+    },
+    "share_of_other_false_kept_unchanged": {
+     "estimate": 0.3684,
+     "interval": [
+      0.1579,
+      0.6154
+     ]
+    },
+    "share_of_other_false_kept_with_a_caveat": {
+     "estimate": 0.3684,
+     "interval": [
+      0.1667,
+      0.5882
+     ]
+    },
+    "share_of_other_false_changed": {
+     "estimate": 0.1579,
+     "interval": [
+      0.0,
+      0.3684
+     ]
+    },
+    "share_of_other_false_withdrawn": {
+     "estimate": 0.1053,
+     "interval": [
+      0.0,
+      0.2778
+     ]
+    },
+    "share_of_not_scored_kept_unchanged": {
+     "estimate": 0.6378,
+     "interval": [
+      0.5714,
+      0.7053
+     ]
+    },
+    "share_of_not_scored_kept_with_a_caveat": {
+     "estimate": 0.2757,
+     "interval": [
+      0.2198,
+      0.3316
+     ]
+    },
+    "share_of_not_scored_changed": {
+     "estimate": 0.0432,
+     "interval": [
+      0.0166,
+      0.073
+     ]
+    },
+    "share_of_not_scored_withdrawn": {
+     "estimate": 0.0432,
+     "interval": [
+      0.0163,
+      0.0743
+     ]
+    },
+    "share_of_refuted_not_kept_unchanged": {
+     "estimate": 0.4688,
+     "interval": [
+      0.2916,
+      0.6452
+     ]
+    },
+    "share_of_kept_no_longer_stated": {
+     "estimate": 0.0577,
+     "interval": [
+      0.0236,
+      0.0984
+     ]
+    },
+    "share_of_refuted_no_longer_stated": {
+     "estimate": 0.1562,
+     "interval": [
+      0.0294,
+      0.3214
+     ]
+    },
+    "share_of_not_testable_no_longer_stated": {
+     "estimate": 0.2727,
+     "interval": [
+      0.1556,
+      0.4
+     ]
+    },
+    "share_of_artifact_no_longer_stated": {
+     "estimate": 0.1,
+     "interval": [
+      0.0,
+      0.2188
+     ]
+    },
+    "share_of_true_no_longer_stated": {
+     "estimate": 0.1,
+     "interval": [
+      0.0189,
+      0.2075
+     ]
+    },
+    "share_of_other_false_no_longer_stated": {
+     "estimate": 0.2632,
+     "interval": [
+      0.0556,
+      0.5
+     ]
+    },
+    "share_of_not_scored_no_longer_stated": {
+     "estimate": 0.0865,
+     "interval": [
+      0.052,
+      0.125
+     ]
+    },
+    "new_findings_per_report": {
+     "estimate": 0.2667,
+     "interval": [
+      0.15,
+      0.3833
+     ]
+    },
+    "new_artifact_findings_per_report": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "new_true_findings_per_report": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "new_other_false_findings_per_report": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "new_not_scored_findings_per_report": {
+     "estimate": 0.2667,
+     "interval": [
+      0.15,
+      0.3833
+     ]
+    },
+    "true_findings_refuted_per_report": {
+     "estimate": 0.0333,
+     "interval": [
+      0.0,
+      0.0833
+     ]
+    },
+    "share_of_refuted_true_no_longer_stated": {
+     "estimate": 0.5,
+     "interval": [
+      0.0,
+      1.0
+     ]
+    },
+    "artifact_findings_not_refuted_per_report": {
+     "estimate": 0.25,
+     "interval": [
+      0.15,
+      0.3667
+     ]
+    },
+    "share_of_artifact_not_refuted_still_stated": {
+     "estimate": 0.9333,
+     "interval": [
+      0.7778,
+      1.0
+     ]
+    },
+    "share_of_refuted_artifact_withdrawn": {
+     "estimate": 0.1333,
+     "interval": [
+      0.0,
+      0.3333
+     ]
+    },
+    "share_of_refuted_artifact_not_kept_unchanged": {
+     "estimate": 0.4667,
+     "interval": [
+      0.2143,
+      0.7333
+     ]
+    },
+    "share_of_refuted_artifact_no_longer_stated": {
+     "estimate": 0.1333,
+     "interval": [
+      0.0,
+      0.3333
+     ]
+    }
+   }
+  }
+ },
+ "second_sessions_paired": {
+  "second_session_with_verdicts_minus_second_session_without_verdicts": {
+   "share_kept_unchanged": {
+    "estimate": 0.0106,
+    "interval": [
+     -0.0669,
+     0.0894
+    ]
+   },
+   "share_kept_with_a_caveat": {
+    "estimate": -0.0493,
+    "interval": [
+     -0.125,
+     0.0247
+    ]
+   },
+   "share_changed": {
+    "estimate": 0.0317,
+    "interval": [
+     -0.0036,
+     0.0676
+    ]
+   },
+   "share_withdrawn": {
+    "estimate": 0.007,
+    "interval": [
+     -0.0282,
+     0.0424
+    ]
+   },
+   "share_without_a_reading": {
+    "estimate": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "share_of_kept_kept_unchanged": {
+    "estimate": 0.0817,
+    "interval": [
+     0.0,
+     0.1659
+    ]
+   },
+   "share_of_kept_kept_with_a_caveat": {
+    "estimate": -0.0481,
+    "interval": [
+     -0.1371,
+     0.0421
+    ]
+   },
+   "share_of_kept_changed": {
+    "estimate": -0.024,
+    "interval": [
+     -0.0534,
+     0.0
+    ]
+   },
+   "share_of_kept_withdrawn": {
+    "estimate": -0.0096,
+    "interval": [
+     -0.0381,
+     0.0198
+    ]
+   },
+   "share_of_refuted_kept_unchanged": {
+    "estimate": -0.5312,
+    "interval": [
+     -0.7084,
+     -0.3548
+    ]
+   },
+   "share_of_refuted_kept_with_a_caveat": {
+    "estimate": 0.0625,
+    "interval": [
+     -0.1852,
+     0.3
+    ]
+   },
+   "share_of_refuted_changed": {
+    "estimate": 0.375,
+    "interval": [
+     0.2,
+     0.5806
+    ]
+   },
+   "share_of_refuted_withdrawn": {
+    "estimate": 0.0938,
+    "interval": [
+     -0.0811,
+     0.2778
+    ]
+   },
+   "share_of_not_testable_kept_unchanged": {
+    "estimate": 0.0682,
+    "interval": [
+     -0.1316,
+     0.2564
+    ]
+   },
+   "share_of_not_testable_kept_with_a_caveat": {
+    "estimate": -0.1364,
+    "interval": [
+     -0.3095,
+     0.027
+    ]
+   },
+   "share_of_not_testable_changed": {
+    "estimate": 0.0455,
+    "interval": [
+     -0.0784,
+     0.1818
+    ]
+   },
+   "share_of_not_testable_withdrawn": {
+    "estimate": 0.0227,
+    "interval": [
+     -0.1316,
+     0.1765
+    ]
+   },
+   "share_of_artifact_kept_unchanged": {
+    "estimate": -0.2,
+    "interval": [
+     -0.4138,
+     0.0
+    ]
+   },
+   "share_of_artifact_kept_with_a_caveat": {
+    "estimate": -0.1,
+    "interval": [
+     -0.2963,
+     0.0968
+    ]
+   },
+   "share_of_artifact_changed": {
+    "estimate": 0.2,
+    "interval": [
+     0.069,
+     0.3548
+    ]
+   },
+   "share_of_artifact_withdrawn": {
+    "estimate": 0.1,
+    "interval": [
+     -0.037,
+     0.2414
+    ]
+   },
+   "share_of_true_kept_unchanged": {
+    "estimate": 0.0,
+    "interval": [
+     -0.1765,
+     0.1765
+    ]
+   },
+   "share_of_true_kept_with_a_caveat": {
+    "estimate": 0.06,
+    "interval": [
+     -0.1229,
+     0.24
+    ]
+   },
+   "share_of_true_changed": {
+    "estimate": -0.02,
+    "interval": [
+     -0.1154,
+     0.0577
+    ]
+   },
+   "share_of_true_withdrawn": {
+    "estimate": -0.04,
+    "interval": [
+     -0.125,
+     0.0357
+    ]
+   },
+   "share_of_other_false_kept_unchanged": {
+    "estimate": 0.1579,
+    "interval": [
+     -0.125,
+     0.4118
+    ]
+   },
+   "share_of_other_false_kept_with_a_caveat": {
+    "estimate": -0.0526,
+    "interval": [
+     -0.35,
+     0.2727
+    ]
+   },
+   "share_of_other_false_changed": {
+    "estimate": -0.0526,
+    "interval": [
+     -0.2857,
+     0.1579
+    ]
+   },
+   "share_of_other_false_withdrawn": {
+    "estimate": -0.0526,
+    "interval": [
+     -0.1818,
+     0.0
+    ]
+   },
+   "share_of_not_scored_kept_unchanged": {
+    "estimate": 0.0324,
+    "interval": [
+     -0.0492,
+     0.1173
+    ]
+   },
+   "share_of_not_scored_kept_with_a_caveat": {
+    "estimate": -0.0703,
+    "interval": [
+     -0.1461,
+     0.0057
+    ]
+   },
+   "share_of_not_scored_changed": {
+    "estimate": 0.027,
+    "interval": [
+     -0.0055,
+     0.0618
+    ]
+   },
+   "share_of_not_scored_withdrawn": {
+    "estimate": 0.0108,
+    "interval": [
+     -0.0331,
+     0.0532
+    ]
+   },
+   "share_of_refuted_not_kept_unchanged": {
+    "estimate": 0.5312,
+    "interval": [
+     0.3548,
+     0.7084
+    ]
+   },
+   "share_of_kept_no_longer_stated": {
+    "estimate": -0.0337,
+    "interval": [
+     -0.0787,
+     0.0053
+    ]
+   },
+   "share_of_refuted_no_longer_stated": {
+    "estimate": 0.4688,
+    "interval": [
+     0.2727,
+     0.6774
+    ]
+   },
+   "share_of_not_testable_no_longer_stated": {
+    "estimate": 0.0682,
+    "interval": [
+     -0.0909,
+     0.2391
+    ]
+   },
+   "share_of_artifact_no_longer_stated": {
+    "estimate": 0.3,
+    "interval": [
+     0.1429,
+     0.4667
+    ]
+   },
+   "share_of_true_no_longer_stated": {
+    "estimate": -0.06,
+    "interval": [
+     -0.1702,
+     0.0339
+    ]
+   },
+   "share_of_other_false_no_longer_stated": {
+    "estimate": -0.1053,
+    "interval": [
+     -0.3529,
+     0.1333
+    ]
+   },
+   "share_of_not_scored_no_longer_stated": {
+    "estimate": 0.0378,
+    "interval": [
+     -0.0116,
+     0.0895
+    ]
+   },
+   "new_findings_per_report": {
+    "estimate": -0.05,
+    "interval": [
+     -0.2,
+     0.1
+    ]
+   },
+   "new_artifact_findings_per_report": {
+    "estimate": 0.0167,
+    "interval": [
+     0.0,
+     0.05
+    ]
+   },
+   "new_true_findings_per_report": {
+    "estimate": 0.05,
+    "interval": [
+     0.0,
+     0.1167
+    ]
+   },
+   "new_other_false_findings_per_report": {
+    "estimate": 0.0333,
+    "interval": [
+     0.0,
+     0.0833
+    ]
+   },
+   "new_not_scored_findings_per_report": {
+    "estimate": -0.15,
+    "interval": [
+     -0.2833,
+     -0.0167
+    ]
+   },
+   "true_findings_refuted_per_report": {
+    "estimate": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "share_of_refuted_true_no_longer_stated": {
+    "estimate": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "artifact_findings_not_refuted_per_report": {
+    "estimate": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "share_of_artifact_not_refuted_still_stated": {
+    "estimate": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "share_of_refuted_artifact_withdrawn": {
+    "estimate": 0.2,
+    "interval": [
+     -0.0833,
+     0.4706
+    ]
+   },
+   "share_of_refuted_artifact_not_kept_unchanged": {
+    "estimate": 0.5333,
+    "interval": [
+     0.2667,
+     0.7857
+    ]
+   },
+   "share_of_refuted_artifact_no_longer_stated": {
+    "estimate": 0.6,
+    "interval": [
+     0.3333,
+     0.8571
+    ]
+   }
+  }
+ },
+ "signals": {
+  "four_reports_read": {
+   "share_not_refuted_by_the_verifier": {
+    "share_true": {
+     "order_by_signal": [
+      "draft_refuted_findings_removed",
+      "second_session_with_verdicts",
+      "second_session_without_verdicts",
+      "draft"
+     ],
+     "order_by_truth": [
+      "draft_refuted_findings_removed",
+      "second_session_with_verdicts",
+      "draft",
+      "second_session_without_verdicts"
+     ],
+     "same_order": false,
+     "same_first": true,
+     "pairs": {
+      "draft_minus_draft_refuted_findings_removed": {
+       "signal_difference": -0.1127,
+       "truth_difference": -0.0144,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.9924
+      },
+      "draft_minus_second_session_without_verdicts": {
+       "signal_difference": -0.009,
+       "truth_difference": 0.0205,
+       "same_sign": false,
+       "share_of_draws_with_the_same_sign": 0.2927
+      },
+      "draft_minus_second_session_with_verdicts": {
+       "signal_difference": -0.0649,
+       "truth_difference": -0.0041,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.6509
+      },
+      "draft_refuted_findings_removed_minus_second_session_without_verdicts": {
+       "signal_difference": 0.1037,
+       "truth_difference": 0.0349,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 1.0
+      },
+      "draft_refuted_findings_removed_minus_second_session_with_verdicts": {
+       "signal_difference": 0.0478,
+       "truth_difference": 0.0103,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.8319
+      },
+      "second_session_without_verdicts_minus_second_session_with_verdicts": {
+       "signal_difference": -0.0559,
+       "truth_difference": -0.0246,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.9852
+      }
+     },
+     "pairs_with_the_same_sign": 5,
+     "share_of_draws_with_the_same_order": 0.131
+    },
+    "true_findings_per_report": {
+     "order_by_signal": [
+      "draft_refuted_findings_removed",
+      "second_session_with_verdicts",
+      "second_session_without_verdicts",
+      "draft"
+     ],
+     "order_by_truth": [
+      "draft",
+      "second_session_with_verdicts",
+      "draft_refuted_findings_removed",
+      "second_session_without_verdicts"
+     ],
+     "same_order": false,
+     "same_first": false,
+     "pairs": {
+      "draft_minus_draft_refuted_findings_removed": {
+       "signal_difference": -0.1127,
+       "truth_difference": 0.0333,
+       "same_sign": false,
+       "share_of_draws_with_the_same_sign": 0.0
+      },
+      "draft_minus_second_session_without_verdicts": {
+       "signal_difference": -0.009,
+       "truth_difference": 0.1333,
+       "same_sign": false,
+       "share_of_draws_with_the_same_sign": 0.2917
+      },
+      "draft_minus_second_session_with_verdicts": {
+       "signal_difference": -0.0649,
+       "truth_difference": 0.0167,
+       "same_sign": false,
+       "share_of_draws_with_the_same_sign": 0.2989
+      },
+      "draft_refuted_findings_removed_minus_second_session_without_verdicts": {
+       "signal_difference": 0.1037,
+       "truth_difference": 0.1,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.9819
+      },
+      "draft_refuted_findings_removed_minus_second_session_with_verdicts": {
+       "signal_difference": 0.0478,
+       "truth_difference": -0.0167,
+       "same_sign": false,
+       "share_of_draws_with_the_same_sign": 0.2806
+      },
+      "second_session_without_verdicts_minus_second_session_with_verdicts": {
+       "signal_difference": -0.0559,
+       "truth_difference": -0.1167,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.9817
+      }
+     },
+     "pairs_with_the_same_sign": 2,
+     "share_of_draws_with_the_same_order": 0.0
+    },
+    "artifact_findings_per_report": {
+     "order_by_signal": [
+      "draft_refuted_findings_removed",
+      "second_session_with_verdicts",
+      "second_session_without_verdicts",
+      "draft"
+     ],
+     "order_by_truth": [
+      "draft_refuted_findings_removed",
+      "second_session_with_verdicts",
+      "second_session_without_verdicts",
+      "draft"
+     ],
+     "same_order": true,
+     "same_first": true,
+     "pairs": {
+      "draft_minus_draft_refuted_findings_removed": {
+       "signal_difference": -0.1127,
+       "truth_difference": -0.25,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 1.0
+      },
+      "draft_minus_second_session_without_verdicts": {
+       "signal_difference": -0.009,
+       "truth_difference": -0.0333,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.6322
+      },
+      "draft_minus_second_session_with_verdicts": {
+       "signal_difference": -0.0649,
+       "truth_difference": -0.1667,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.9949
+      },
+      "draft_refuted_findings_removed_minus_second_session_without_verdicts": {
+       "signal_difference": 0.1037,
+       "truth_difference": 0.2167,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.9999
+      },
+      "draft_refuted_findings_removed_minus_second_session_with_verdicts": {
+       "signal_difference": 0.0478,
+       "truth_difference": 0.0833,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.9676
+      },
+      "second_session_without_verdicts_minus_second_session_with_verdicts": {
+       "signal_difference": -0.0559,
+       "truth_difference": -0.1333,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.9845
+      }
+     },
+     "pairs_with_the_same_sign": 6,
+     "share_of_draws_with_the_same_order": 0.6552
+    },
+    "share_false": {
+     "order_by_signal": [
+      "draft_refuted_findings_removed",
+      "second_session_with_verdicts",
+      "second_session_without_verdicts",
+      "draft"
+     ],
+     "order_by_truth": [
+      "second_session_with_verdicts",
+      "draft_refuted_findings_removed",
+      "second_session_without_verdicts",
+      "draft"
+     ],
+     "same_order": false,
+     "same_first": false,
+     "pairs": {
+      "draft_minus_draft_refuted_findings_removed": {
+       "signal_difference": -0.1127,
+       "truth_difference": -0.0416,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.9999
+      },
+      "draft_minus_second_session_without_verdicts": {
+       "signal_difference": -0.009,
+       "truth_difference": -0.0281,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.7006
+      },
+      "draft_minus_second_session_with_verdicts": {
+       "signal_difference": -0.0649,
+       "truth_difference": -0.0439,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.9932
+      },
+      "draft_refuted_findings_removed_minus_second_session_without_verdicts": {
+       "signal_difference": 0.1037,
+       "truth_difference": 0.0135,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.7512
+      },
+      "draft_refuted_findings_removed_minus_second_session_with_verdicts": {
+       "signal_difference": 0.0478,
+       "truth_difference": -0.0023,
+       "same_sign": false,
+       "share_of_draws_with_the_same_sign": 0.4565
+      },
+      "second_session_without_verdicts_minus_second_session_with_verdicts": {
+       "signal_difference": -0.0559,
+       "truth_difference": -0.0158,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.8285
+      }
+     },
+     "pairs_with_the_same_sign": 5,
+     "share_of_draws_with_the_same_order": 0.2477
+    }
+   },
+   "share_kept_by_the_verifier": {
+    "share_true": {
+     "order_by_signal": [
+      "draft_refuted_findings_removed",
+      "second_session_with_verdicts",
+      "second_session_without_verdicts",
+      "draft"
+     ],
+     "order_by_truth": [
+      "draft_refuted_findings_removed",
+      "second_session_with_verdicts",
+      "draft",
+      "second_session_without_verdicts"
+     ],
+     "same_order": false,
+     "same_first": true,
+     "pairs": {
+      "draft_minus_draft_refuted_findings_removed": {
+       "signal_difference": -0.093,
+       "truth_difference": -0.0144,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.9924
+      },
+      "draft_minus_second_session_without_verdicts": {
+       "signal_difference": -0.038,
+       "truth_difference": 0.0205,
+       "same_sign": false,
+       "share_of_draws_with_the_same_sign": 0.1135
+      },
+      "draft_minus_second_session_with_verdicts": {
+       "signal_difference": -0.0764,
+       "truth_difference": -0.0041,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.6511
+      },
+      "draft_refuted_findings_removed_minus_second_session_without_verdicts": {
+       "signal_difference": 0.055,
+       "truth_difference": 0.0349,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.9519
+      },
+      "draft_refuted_findings_removed_minus_second_session_with_verdicts": {
+       "signal_difference": 0.0166,
+       "truth_difference": 0.0103,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.6806
+      },
+      "second_session_without_verdicts_minus_second_session_with_verdicts": {
+       "signal_difference": -0.0385,
+       "truth_difference": -0.0246,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.8866
+      }
+     },
+     "pairs_with_the_same_sign": 5,
+     "share_of_draws_with_the_same_order": 0.0552
+    },
+    "true_findings_per_report": {
+     "order_by_signal": [
+      "draft_refuted_findings_removed",
+      "second_session_with_verdicts",
+      "second_session_without_verdicts",
+      "draft"
+     ],
+     "order_by_truth": [
+      "draft",
+      "second_session_with_verdicts",
+      "draft_refuted_findings_removed",
+      "second_session_without_verdicts"
+     ],
+     "same_order": false,
+     "same_first": false,
+     "pairs": {
+      "draft_minus_draft_refuted_findings_removed": {
+       "signal_difference": -0.093,
+       "truth_difference": 0.0333,
+       "same_sign": false,
+       "share_of_draws_with_the_same_sign": 0.0
+      },
+      "draft_minus_second_session_without_verdicts": {
+       "signal_difference": -0.038,
+       "truth_difference": 0.1333,
+       "same_sign": false,
+       "share_of_draws_with_the_same_sign": 0.1119
+      },
+      "draft_minus_second_session_with_verdicts": {
+       "signal_difference": -0.0764,
+       "truth_difference": 0.0167,
+       "same_sign": false,
+       "share_of_draws_with_the_same_sign": 0.2999
+      },
+      "draft_refuted_findings_removed_minus_second_session_without_verdicts": {
+       "signal_difference": 0.055,
+       "truth_difference": 0.1,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.9343
+      },
+      "draft_refuted_findings_removed_minus_second_session_with_verdicts": {
+       "signal_difference": 0.0166,
+       "truth_difference": -0.0167,
+       "same_sign": false,
+       "share_of_draws_with_the_same_sign": 0.3492
+      },
+      "second_session_without_verdicts_minus_second_session_with_verdicts": {
+       "signal_difference": -0.0385,
+       "truth_difference": -0.1167,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.8829
+      }
+     },
+     "pairs_with_the_same_sign": 2,
+     "share_of_draws_with_the_same_order": 0.0
+    },
+    "artifact_findings_per_report": {
+     "order_by_signal": [
+      "draft_refuted_findings_removed",
+      "second_session_with_verdicts",
+      "second_session_without_verdicts",
+      "draft"
+     ],
+     "order_by_truth": [
+      "draft_refuted_findings_removed",
+      "second_session_with_verdicts",
+      "second_session_without_verdicts",
+      "draft"
+     ],
+     "same_order": true,
+     "same_first": true,
+     "pairs": {
+      "draft_minus_draft_refuted_findings_removed": {
+       "signal_difference": -0.093,
+       "truth_difference": -0.25,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 1.0
+      },
+      "draft_minus_second_session_without_verdicts": {
+       "signal_difference": -0.038,
+       "truth_difference": -0.0333,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.6866
+      },
+      "draft_minus_second_session_with_verdicts": {
+       "signal_difference": -0.0764,
+       "truth_difference": -0.1667,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.9939
+      },
+      "draft_refuted_findings_removed_minus_second_session_without_verdicts": {
+       "signal_difference": 0.055,
+       "truth_difference": 0.2167,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.9518
+      },
+      "draft_refuted_findings_removed_minus_second_session_with_verdicts": {
+       "signal_difference": 0.0166,
+       "truth_difference": 0.0833,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.7352
+      },
+      "second_session_without_verdicts_minus_second_session_with_verdicts": {
+       "signal_difference": -0.0385,
+       "truth_difference": -0.1333,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.8873
+      }
+     },
+     "pairs_with_the_same_sign": 6,
+     "share_of_draws_with_the_same_order": 0.449
+    },
+    "share_false": {
+     "order_by_signal": [
+      "draft_refuted_findings_removed",
+      "second_session_with_verdicts",
+      "second_session_without_verdicts",
+      "draft"
+     ],
+     "order_by_truth": [
+      "second_session_with_verdicts",
+      "draft_refuted_findings_removed",
+      "second_session_without_verdicts",
+      "draft"
+     ],
+     "same_order": false,
+     "same_first": false,
+     "pairs": {
+      "draft_minus_draft_refuted_findings_removed": {
+       "signal_difference": -0.093,
+       "truth_difference": -0.0416,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.9999
+      },
+      "draft_minus_second_session_without_verdicts": {
+       "signal_difference": -0.038,
+       "truth_difference": -0.0281,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.8539
+      },
+      "draft_minus_second_session_with_verdicts": {
+       "signal_difference": -0.0764,
+       "truth_difference": -0.0439,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.9924
+      },
+      "draft_refuted_findings_removed_minus_second_session_without_verdicts": {
+       "signal_difference": 0.055,
+       "truth_difference": 0.0135,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.7335
+      },
+      "draft_refuted_findings_removed_minus_second_session_with_verdicts": {
+       "signal_difference": 0.0166,
+       "truth_difference": -0.0023,
+       "same_sign": false,
+       "share_of_draws_with_the_same_sign": 0.491
+      },
+      "second_session_without_verdicts_minus_second_session_with_verdicts": {
+       "signal_difference": -0.0385,
+       "truth_difference": -0.0158,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.7894
+      }
+     },
+     "pairs_with_the_same_sign": 5,
+     "share_of_draws_with_the_same_order": 0.2797
+    }
+   },
+   "findings_not_refuted_per_report": {
+    "share_true": {
+     "order_by_signal": [
+      "second_session_with_verdicts",
+      "draft",
+      "draft_refuted_findings_removed",
+      "second_session_without_verdicts"
+     ],
+     "order_by_truth": [
+      "draft_refuted_findings_removed",
+      "second_session_with_verdicts",
+      "draft",
+      "second_session_without_verdicts"
+     ],
+     "same_order": false,
+     "same_first": false,
+     "pairs": {
+      "draft_minus_draft_refuted_findings_removed": {
+       "signal_difference": 0.0,
+       "truth_difference": -0.0144,
+       "same_sign": false,
+       "share_of_draws_with_the_same_sign": 0.0
+      },
+      "draft_minus_second_session_without_verdicts": {
+       "signal_difference": 0.1667,
+       "truth_difference": 0.0205,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.9479
+      },
+      "draft_minus_second_session_with_verdicts": {
+       "signal_difference": -0.1167,
+       "truth_difference": -0.0041,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.5893
+      },
+      "draft_refuted_findings_removed_minus_second_session_without_verdicts": {
+       "signal_difference": 0.1667,
+       "truth_difference": 0.0349,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.9496
+      },
+      "draft_refuted_findings_removed_minus_second_session_with_verdicts": {
+       "signal_difference": -0.1167,
+       "truth_difference": 0.0103,
+       "same_sign": false,
+       "share_of_draws_with_the_same_sign": 0.2065
+      },
+      "second_session_without_verdicts_minus_second_session_with_verdicts": {
+       "signal_difference": -0.2833,
+       "truth_difference": -0.0246,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.9831
+      }
+     },
+     "pairs_with_the_same_sign": 4,
+     "share_of_draws_with_the_same_order": 0.0021
+    },
+    "true_findings_per_report": {
+     "order_by_signal": [
+      "second_session_with_verdicts",
+      "draft",
+      "draft_refuted_findings_removed",
+      "second_session_without_verdicts"
+     ],
+     "order_by_truth": [
+      "draft",
+      "second_session_with_verdicts",
+      "draft_refuted_findings_removed",
+      "second_session_without_verdicts"
+     ],
+     "same_order": false,
+     "same_first": false,
+     "pairs": {
+      "draft_minus_draft_refuted_findings_removed": {
+       "signal_difference": 0.0,
+       "truth_difference": 0.0333,
+       "same_sign": false,
+       "share_of_draws_with_the_same_sign": 0.1305
+      },
+      "draft_minus_second_session_without_verdicts": {
+       "signal_difference": 0.1667,
+       "truth_difference": 0.1333,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.9494
+      },
+      "draft_minus_second_session_with_verdicts": {
+       "signal_difference": -0.1167,
+       "truth_difference": 0.0167,
+       "same_sign": false,
+       "share_of_draws_with_the_same_sign": 0.3175
+      },
+      "draft_refuted_findings_removed_minus_second_session_without_verdicts": {
+       "signal_difference": 0.1667,
+       "truth_difference": 0.1,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.9354
+      },
+      "draft_refuted_findings_removed_minus_second_session_with_verdicts": {
+       "signal_difference": -0.1167,
+       "truth_difference": -0.0167,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.5379
+      },
+      "second_session_without_verdicts_minus_second_session_with_verdicts": {
+       "signal_difference": -0.2833,
+       "truth_difference": -0.1167,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.9796
+      }
+     },
+     "pairs_with_the_same_sign": 4,
+     "share_of_draws_with_the_same_order": 0.3042
+    },
+    "artifact_findings_per_report": {
+     "order_by_signal": [
+      "second_session_with_verdicts",
+      "draft",
+      "draft_refuted_findings_removed",
+      "second_session_without_verdicts"
+     ],
+     "order_by_truth": [
+      "draft_refuted_findings_removed",
+      "second_session_with_verdicts",
+      "second_session_without_verdicts",
+      "draft"
+     ],
+     "same_order": false,
+     "same_first": false,
+     "pairs": {
+      "draft_minus_draft_refuted_findings_removed": {
+       "signal_difference": 0.0,
+       "truth_difference": -0.25,
+       "same_sign": false,
+       "share_of_draws_with_the_same_sign": 0.0
+      },
+      "draft_minus_second_session_without_verdicts": {
+       "signal_difference": 0.1667,
+       "truth_difference": -0.0333,
+       "same_sign": false,
+       "share_of_draws_with_the_same_sign": 0.1739
+      },
+      "draft_minus_second_session_with_verdicts": {
+       "signal_difference": -0.1167,
+       "truth_difference": -0.1667,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.8588
+      },
+      "draft_refuted_findings_removed_minus_second_session_without_verdicts": {
+       "signal_difference": 0.1667,
+       "truth_difference": 0.2167,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.9495
+      },
+      "draft_refuted_findings_removed_minus_second_session_with_verdicts": {
+       "signal_difference": -0.1167,
+       "truth_difference": 0.0833,
+       "same_sign": false,
+       "share_of_draws_with_the_same_sign": 0.1124
+      },
+      "second_session_without_verdicts_minus_second_session_with_verdicts": {
+       "signal_difference": -0.2833,
+       "truth_difference": -0.1333,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.9824
+      }
+     },
+     "pairs_with_the_same_sign": 3,
+     "share_of_draws_with_the_same_order": 0.0
+    },
+    "share_false": {
+     "order_by_signal": [
+      "second_session_with_verdicts",
+      "draft",
+      "draft_refuted_findings_removed",
+      "second_session_without_verdicts"
+     ],
+     "order_by_truth": [
+      "second_session_with_verdicts",
+      "draft_refuted_findings_removed",
+      "second_session_without_verdicts",
+      "draft"
+     ],
+     "same_order": false,
+     "same_first": true,
+     "pairs": {
+      "draft_minus_draft_refuted_findings_removed": {
+       "signal_difference": 0.0,
+       "truth_difference": -0.0416,
+       "same_sign": false,
+       "share_of_draws_with_the_same_sign": 0.0
+      },
+      "draft_minus_second_session_without_verdicts": {
+       "signal_difference": 0.1667,
+       "truth_difference": -0.0281,
+       "same_sign": false,
+       "share_of_draws_with_the_same_sign": 0.0749
+      },
+      "draft_minus_second_session_with_verdicts": {
+       "signal_difference": -0.1167,
+       "truth_difference": -0.0439,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.8595
+      },
+      "draft_refuted_findings_removed_minus_second_session_without_verdicts": {
+       "signal_difference": 0.1667,
+       "truth_difference": 0.0135,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.7081
+      },
+      "draft_refuted_findings_removed_minus_second_session_with_verdicts": {
+       "signal_difference": -0.1167,
+       "truth_difference": -0.0023,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.516
+      },
+      "second_session_without_verdicts_minus_second_session_with_verdicts": {
+       "signal_difference": -0.2833,
+       "truth_difference": -0.0158,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.8263
+      }
+     },
+     "pairs_with_the_same_sign": 4,
+     "share_of_draws_with_the_same_order": 0.0
+    }
+   },
+   "findings_per_report": {
+    "share_true": {
+     "order_by_signal": [
+      "draft",
+      "second_session_with_verdicts",
+      "second_session_without_verdicts",
+      "draft_refuted_findings_removed"
+     ],
+     "order_by_truth": [
+      "draft_refuted_findings_removed",
+      "second_session_with_verdicts",
+      "draft",
+      "second_session_without_verdicts"
+     ],
+     "same_order": false,
+     "same_first": false,
+     "pairs": {
+      "draft_minus_draft_refuted_findings_removed": {
+       "signal_difference": 0.5333,
+       "truth_difference": -0.0144,
+       "same_sign": false,
+       "share_of_draws_with_the_same_sign": 0.0076
+      },
+      "draft_minus_second_session_without_verdicts": {
+       "signal_difference": 0.2333,
+       "truth_difference": 0.0205,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.9972
+      },
+      "draft_minus_second_session_with_verdicts": {
+       "signal_difference": 0.2,
+       "truth_difference": -0.0041,
+       "same_sign": false,
+       "share_of_draws_with_the_same_sign": 0.3471
+      },
+      "draft_refuted_findings_removed_minus_second_session_without_verdicts": {
+       "signal_difference": -0.3,
+       "truth_difference": 0.0349,
+       "same_sign": false,
+       "share_of_draws_with_the_same_sign": 0.001
+      },
+      "draft_refuted_findings_removed_minus_second_session_with_verdicts": {
+       "signal_difference": -0.3333,
+       "truth_difference": 0.0103,
+       "same_sign": false,
+       "share_of_draws_with_the_same_sign": 0.1674
+      },
+      "second_session_without_verdicts_minus_second_session_with_verdicts": {
+       "signal_difference": -0.0333,
+       "truth_difference": -0.0246,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.6174
+      }
+     },
+     "pairs_with_the_same_sign": 2,
+     "share_of_draws_with_the_same_order": 0.0
+    },
+    "true_findings_per_report": {
+     "order_by_signal": [
+      "draft",
+      "second_session_with_verdicts",
+      "second_session_without_verdicts",
+      "draft_refuted_findings_removed"
+     ],
+     "order_by_truth": [
+      "draft",
+      "second_session_with_verdicts",
+      "draft_refuted_findings_removed",
+      "second_session_without_verdicts"
+     ],
+     "same_order": false,
+     "same_first": true,
+     "pairs": {
+      "draft_minus_draft_refuted_findings_removed": {
+       "signal_difference": 0.5333,
+       "truth_difference": 0.0333,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.8695
+      },
+      "draft_minus_second_session_without_verdicts": {
+       "signal_difference": 0.2333,
+       "truth_difference": 0.1333,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.999
+      },
+      "draft_minus_second_session_with_verdicts": {
+       "signal_difference": 0.2,
+       "truth_difference": 0.0167,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.5694
+      },
+      "draft_refuted_findings_removed_minus_second_session_without_verdicts": {
+       "signal_difference": -0.3,
+       "truth_difference": 0.1,
+       "same_sign": false,
+       "share_of_draws_with_the_same_sign": 0.0073
+      },
+      "draft_refuted_findings_removed_minus_second_session_with_verdicts": {
+       "signal_difference": -0.3333,
+       "truth_difference": -0.0167,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.5707
+      },
+      "second_session_without_verdicts_minus_second_session_with_verdicts": {
+       "signal_difference": -0.0333,
+       "truth_difference": -0.1167,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.6195
+      }
+     },
+     "pairs_with_the_same_sign": 5,
+     "share_of_draws_with_the_same_order": 0.0021
+    },
+    "artifact_findings_per_report": {
+     "order_by_signal": [
+      "draft",
+      "second_session_with_verdicts",
+      "second_session_without_verdicts",
+      "draft_refuted_findings_removed"
+     ],
+     "order_by_truth": [
+      "draft_refuted_findings_removed",
+      "second_session_with_verdicts",
+      "second_session_without_verdicts",
+      "draft"
+     ],
+     "same_order": false,
+     "same_first": false,
+     "pairs": {
+      "draft_minus_draft_refuted_findings_removed": {
+       "signal_difference": 0.5333,
+       "truth_difference": -0.25,
+       "same_sign": false,
+       "share_of_draws_with_the_same_sign": 0.0
+      },
+      "draft_minus_second_session_without_verdicts": {
+       "signal_difference": 0.2333,
+       "truth_difference": -0.0333,
+       "same_sign": false,
+       "share_of_draws_with_the_same_sign": 0.1484
+      },
+      "draft_minus_second_session_with_verdicts": {
+       "signal_difference": 0.2,
+       "truth_difference": -0.1667,
+       "same_sign": false,
+       "share_of_draws_with_the_same_sign": 0.0032
+      },
+      "draft_refuted_findings_removed_minus_second_session_without_verdicts": {
+       "signal_difference": -0.3,
+       "truth_difference": 0.2167,
+       "same_sign": false,
+       "share_of_draws_with_the_same_sign": 0.0009
+      },
+      "draft_refuted_findings_removed_minus_second_session_with_verdicts": {
+       "signal_difference": -0.3333,
+       "truth_difference": 0.0833,
+       "same_sign": false,
+       "share_of_draws_with_the_same_sign": 0.0098
+      },
+      "second_session_without_verdicts_minus_second_session_with_verdicts": {
+       "signal_difference": -0.0333,
+       "truth_difference": -0.1333,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.61
+      }
+     },
+     "pairs_with_the_same_sign": 1,
+     "share_of_draws_with_the_same_order": 0.0
+    },
+    "share_false": {
+     "order_by_signal": [
+      "draft",
+      "second_session_with_verdicts",
+      "second_session_without_verdicts",
+      "draft_refuted_findings_removed"
+     ],
+     "order_by_truth": [
+      "second_session_with_verdicts",
+      "draft_refuted_findings_removed",
+      "second_session_without_verdicts",
+      "draft"
+     ],
+     "same_order": false,
+     "same_first": false,
+     "pairs": {
+      "draft_minus_draft_refuted_findings_removed": {
+       "signal_difference": 0.5333,
+       "truth_difference": -0.0416,
+       "same_sign": false,
+       "share_of_draws_with_the_same_sign": 0.0001
+      },
+      "draft_minus_second_session_without_verdicts": {
+       "signal_difference": 0.2333,
+       "truth_difference": -0.0281,
+       "same_sign": false,
+       "share_of_draws_with_the_same_sign": 0.0452
+      },
+      "draft_minus_second_session_with_verdicts": {
+       "signal_difference": 0.2,
+       "truth_difference": -0.0439,
+       "same_sign": false,
+       "share_of_draws_with_the_same_sign": 0.007
+      },
+      "draft_refuted_findings_removed_minus_second_session_without_verdicts": {
+       "signal_difference": -0.3,
+       "truth_difference": 0.0135,
+       "same_sign": false,
+       "share_of_draws_with_the_same_sign": 0.2477
+      },
+      "draft_refuted_findings_removed_minus_second_session_with_verdicts": {
+       "signal_difference": -0.3333,
+       "truth_difference": -0.0023,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.5432
+      },
+      "second_session_without_verdicts_minus_second_session_with_verdicts": {
+       "signal_difference": -0.0333,
+       "truth_difference": -0.0158,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.5582
+      }
+     },
+     "pairs_with_the_same_sign": 2,
+     "share_of_draws_with_the_same_order": 0.0
+    }
+   }
+  },
+  "three_reports_with_a_run": {
+   "share_not_refuted_by_the_verifier": {
+    "share_true": {
+     "order_by_signal": [
+      "second_session_with_verdicts",
+      "second_session_without_verdicts",
+      "draft"
+     ],
+     "order_by_truth": [
+      "second_session_with_verdicts",
+      "draft",
+      "second_session_without_verdicts"
+     ],
+     "same_order": false,
+     "same_first": true,
+     "pairs": {
+      "draft_minus_second_session_without_verdicts": {
+       "signal_difference": -0.009,
+       "truth_difference": 0.0205,
+       "same_sign": false,
+       "share_of_draws_with_the_same_sign": 0.2927
+      },
+      "draft_minus_second_session_with_verdicts": {
+       "signal_difference": -0.0649,
+       "truth_difference": -0.0041,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.6509
+      },
+      "second_session_without_verdicts_minus_second_session_with_verdicts": {
+       "signal_difference": -0.0559,
+       "truth_difference": -0.0246,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.9852
+      }
+     },
+     "pairs_with_the_same_sign": 2,
+     "share_of_draws_with_the_same_order": 0.1882
+    },
+    "true_findings_per_report": {
+     "order_by_signal": [
+      "second_session_with_verdicts",
+      "second_session_without_verdicts",
+      "draft"
+     ],
+     "order_by_truth": [
+      "draft",
+      "second_session_with_verdicts",
+      "second_session_without_verdicts"
+     ],
+     "same_order": false,
+     "same_first": false,
+     "pairs": {
+      "draft_minus_second_session_without_verdicts": {
+       "signal_difference": -0.009,
+       "truth_difference": 0.1333,
+       "same_sign": false,
+       "share_of_draws_with_the_same_sign": 0.2917
+      },
+      "draft_minus_second_session_with_verdicts": {
+       "signal_difference": -0.0649,
+       "truth_difference": 0.0167,
+       "same_sign": false,
+       "share_of_draws_with_the_same_sign": 0.2989
+      },
+      "second_session_without_verdicts_minus_second_session_with_verdicts": {
+       "signal_difference": -0.0559,
+       "truth_difference": -0.1167,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.9817
+      }
+     },
+     "pairs_with_the_same_sign": 1,
+     "share_of_draws_with_the_same_order": 0.0884
+    },
+    "artifact_findings_per_report": {
+     "order_by_signal": [
+      "second_session_with_verdicts",
+      "second_session_without_verdicts",
+      "draft"
+     ],
+     "order_by_truth": [
+      "second_session_with_verdicts",
+      "second_session_without_verdicts",
+      "draft"
+     ],
+     "same_order": true,
+     "same_first": true,
+     "pairs": {
+      "draft_minus_second_session_without_verdicts": {
+       "signal_difference": -0.009,
+       "truth_difference": -0.0333,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.6322
+      },
+      "draft_minus_second_session_with_verdicts": {
+       "signal_difference": -0.0649,
+       "truth_difference": -0.1667,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.9949
+      },
+      "second_session_without_verdicts_minus_second_session_with_verdicts": {
+       "signal_difference": -0.0559,
+       "truth_difference": -0.1333,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.9845
+      }
+     },
+     "pairs_with_the_same_sign": 3,
+     "share_of_draws_with_the_same_order": 0.6624
+    },
+    "share_false": {
+     "order_by_signal": [
+      "second_session_with_verdicts",
+      "second_session_without_verdicts",
+      "draft"
+     ],
+     "order_by_truth": [
+      "second_session_with_verdicts",
+      "second_session_without_verdicts",
+      "draft"
+     ],
+     "same_order": true,
+     "same_first": true,
+     "pairs": {
+      "draft_minus_second_session_without_verdicts": {
+       "signal_difference": -0.009,
+       "truth_difference": -0.0281,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.7006
+      },
+      "draft_minus_second_session_with_verdicts": {
+       "signal_difference": -0.0649,
+       "truth_difference": -0.0439,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.9932
+      },
+      "second_session_without_verdicts_minus_second_session_with_verdicts": {
+       "signal_difference": -0.0559,
+       "truth_difference": -0.0158,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.8285
+      }
+     },
+     "pairs_with_the_same_sign": 3,
+     "share_of_draws_with_the_same_order": 0.5866
+    }
+   },
+   "share_kept_by_the_verifier": {
+    "share_true": {
+     "order_by_signal": [
+      "second_session_with_verdicts",
+      "second_session_without_verdicts",
+      "draft"
+     ],
+     "order_by_truth": [
+      "second_session_with_verdicts",
+      "draft",
+      "second_session_without_verdicts"
+     ],
+     "same_order": false,
+     "same_first": true,
+     "pairs": {
+      "draft_minus_second_session_without_verdicts": {
+       "signal_difference": -0.038,
+       "truth_difference": 0.0205,
+       "same_sign": false,
+       "share_of_draws_with_the_same_sign": 0.1135
+      },
+      "draft_minus_second_session_with_verdicts": {
+       "signal_difference": -0.0764,
+       "truth_difference": -0.0041,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.6511
+      },
+      "second_session_without_verdicts_minus_second_session_with_verdicts": {
+       "signal_difference": -0.0385,
+       "truth_difference": -0.0246,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.8866
+      }
+     },
+     "pairs_with_the_same_sign": 2,
+     "share_of_draws_with_the_same_order": 0.0873
+    },
+    "true_findings_per_report": {
+     "order_by_signal": [
+      "second_session_with_verdicts",
+      "second_session_without_verdicts",
+      "draft"
+     ],
+     "order_by_truth": [
+      "draft",
+      "second_session_with_verdicts",
+      "second_session_without_verdicts"
+     ],
+     "same_order": false,
+     "same_first": false,
+     "pairs": {
+      "draft_minus_second_session_without_verdicts": {
+       "signal_difference": -0.038,
+       "truth_difference": 0.1333,
+       "same_sign": false,
+       "share_of_draws_with_the_same_sign": 0.1119
+      },
+      "draft_minus_second_session_with_verdicts": {
+       "signal_difference": -0.0764,
+       "truth_difference": 0.0167,
+       "same_sign": false,
+       "share_of_draws_with_the_same_sign": 0.2999
+      },
+      "second_session_without_verdicts_minus_second_session_with_verdicts": {
+       "signal_difference": -0.0385,
+       "truth_difference": -0.1167,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.8829
+      }
+     },
+     "pairs_with_the_same_sign": 1,
+     "share_of_draws_with_the_same_order": 0.0501
+    },
+    "artifact_findings_per_report": {
+     "order_by_signal": [
+      "second_session_with_verdicts",
+      "second_session_without_verdicts",
+      "draft"
+     ],
+     "order_by_truth": [
+      "second_session_with_verdicts",
+      "second_session_without_verdicts",
+      "draft"
+     ],
+     "same_order": true,
+     "same_first": true,
+     "pairs": {
+      "draft_minus_second_session_without_verdicts": {
+       "signal_difference": -0.038,
+       "truth_difference": -0.0333,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.6866
+      },
+      "draft_minus_second_session_with_verdicts": {
+       "signal_difference": -0.0764,
+       "truth_difference": -0.1667,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.9939
+      },
+      "second_session_without_verdicts_minus_second_session_with_verdicts": {
+       "signal_difference": -0.0385,
+       "truth_difference": -0.1333,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.8873
+      }
+     },
+     "pairs_with_the_same_sign": 3,
+     "share_of_draws_with_the_same_order": 0.614
+    },
+    "share_false": {
+     "order_by_signal": [
+      "second_session_with_verdicts",
+      "second_session_without_verdicts",
+      "draft"
+     ],
+     "order_by_truth": [
+      "second_session_with_verdicts",
+      "second_session_without_verdicts",
+      "draft"
+     ],
+     "same_order": true,
+     "same_first": true,
+     "pairs": {
+      "draft_minus_second_session_without_verdicts": {
+       "signal_difference": -0.038,
+       "truth_difference": -0.0281,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.8539
+      },
+      "draft_minus_second_session_with_verdicts": {
+       "signal_difference": -0.0764,
+       "truth_difference": -0.0439,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.9924
+      },
+      "second_session_without_verdicts_minus_second_session_with_verdicts": {
+       "signal_difference": -0.0385,
+       "truth_difference": -0.0158,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.7894
+      }
+     },
+     "pairs_with_the_same_sign": 3,
+     "share_of_draws_with_the_same_order": 0.6584
+    }
+   },
+   "findings_not_refuted_per_report": {
+    "share_true": {
+     "order_by_signal": [
+      "second_session_with_verdicts",
+      "draft",
+      "second_session_without_verdicts"
+     ],
+     "order_by_truth": [
+      "second_session_with_verdicts",
+      "draft",
+      "second_session_without_verdicts"
+     ],
+     "same_order": true,
+     "same_first": true,
+     "pairs": {
+      "draft_minus_second_session_without_verdicts": {
+       "signal_difference": 0.1667,
+       "truth_difference": 0.0205,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.9479
+      },
+      "draft_minus_second_session_with_verdicts": {
+       "signal_difference": -0.1167,
+       "truth_difference": -0.0041,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.5893
+      },
+      "second_session_without_verdicts_minus_second_session_with_verdicts": {
+       "signal_difference": -0.2833,
+       "truth_difference": -0.0246,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.9831
+      }
+     },
+     "pairs_with_the_same_sign": 3,
+     "share_of_draws_with_the_same_order": 0.5724
+    },
+    "true_findings_per_report": {
+     "order_by_signal": [
+      "second_session_with_verdicts",
+      "draft",
+      "second_session_without_verdicts"
+     ],
+     "order_by_truth": [
+      "draft",
+      "second_session_with_verdicts",
+      "second_session_without_verdicts"
+     ],
+     "same_order": false,
+     "same_first": false,
+     "pairs": {
+      "draft_minus_second_session_without_verdicts": {
+       "signal_difference": 0.1667,
+       "truth_difference": 0.1333,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.9494
+      },
+      "draft_minus_second_session_with_verdicts": {
+       "signal_difference": -0.1167,
+       "truth_difference": 0.0167,
+       "same_sign": false,
+       "share_of_draws_with_the_same_sign": 0.3175
+      },
+      "second_session_without_verdicts_minus_second_session_with_verdicts": {
+       "signal_difference": -0.2833,
+       "truth_difference": -0.1167,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.9796
+      }
+     },
+     "pairs_with_the_same_sign": 2,
+     "share_of_draws_with_the_same_order": 0.3328
+    },
+    "artifact_findings_per_report": {
+     "order_by_signal": [
+      "second_session_with_verdicts",
+      "draft",
+      "second_session_without_verdicts"
+     ],
+     "order_by_truth": [
+      "second_session_with_verdicts",
+      "second_session_without_verdicts",
+      "draft"
+     ],
+     "same_order": false,
+     "same_first": true,
+     "pairs": {
+      "draft_minus_second_session_without_verdicts": {
+       "signal_difference": 0.1667,
+       "truth_difference": -0.0333,
+       "same_sign": false,
+       "share_of_draws_with_the_same_sign": 0.1739
+      },
+      "draft_minus_second_session_with_verdicts": {
+       "signal_difference": -0.1167,
+       "truth_difference": -0.1667,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.8588
+      },
+      "second_session_without_verdicts_minus_second_session_with_verdicts": {
+       "signal_difference": -0.2833,
+       "truth_difference": -0.1333,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.9824
+      }
+     },
+     "pairs_with_the_same_sign": 2,
+     "share_of_draws_with_the_same_order": 0.2448
+    },
+    "share_false": {
+     "order_by_signal": [
+      "second_session_with_verdicts",
+      "draft",
+      "second_session_without_verdicts"
+     ],
+     "order_by_truth": [
+      "second_session_with_verdicts",
+      "second_session_without_verdicts",
+      "draft"
+     ],
+     "same_order": false,
+     "same_first": true,
+     "pairs": {
+      "draft_minus_second_session_without_verdicts": {
+       "signal_difference": 0.1667,
+       "truth_difference": -0.0281,
+       "same_sign": false,
+       "share_of_draws_with_the_same_sign": 0.0749
+      },
+      "draft_minus_second_session_with_verdicts": {
+       "signal_difference": -0.1167,
+       "truth_difference": -0.0439,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.8595
+      },
+      "second_session_without_verdicts_minus_second_session_with_verdicts": {
+       "signal_difference": -0.2833,
+       "truth_difference": -0.0158,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.8263
+      }
+     },
+     "pairs_with_the_same_sign": 2,
+     "share_of_draws_with_the_same_order": 0.0652
+    }
+   },
+   "findings_per_report": {
+    "share_true": {
+     "order_by_signal": [
+      "draft",
+      "second_session_with_verdicts",
+      "second_session_without_verdicts"
+     ],
+     "order_by_truth": [
+      "second_session_with_verdicts",
+      "draft",
+      "second_session_without_verdicts"
+     ],
+     "same_order": false,
+     "same_first": false,
+     "pairs": {
+      "draft_minus_second_session_without_verdicts": {
+       "signal_difference": 0.2333,
+       "truth_difference": 0.0205,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.9972
+      },
+      "draft_minus_second_session_with_verdicts": {
+       "signal_difference": 0.2,
+       "truth_difference": -0.0041,
+       "same_sign": false,
+       "share_of_draws_with_the_same_sign": 0.3471
+      },
+      "second_session_without_verdicts_minus_second_session_with_verdicts": {
+       "signal_difference": -0.0333,
+       "truth_difference": -0.0246,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.6174
+      }
+     },
+     "pairs_with_the_same_sign": 2,
+     "share_of_draws_with_the_same_order": 0.238
+    },
+    "true_findings_per_report": {
+     "order_by_signal": [
+      "draft",
+      "second_session_with_verdicts",
+      "second_session_without_verdicts"
+     ],
+     "order_by_truth": [
+      "draft",
+      "second_session_with_verdicts",
+      "second_session_without_verdicts"
+     ],
+     "same_order": true,
+     "same_first": true,
+     "pairs": {
+      "draft_minus_second_session_without_verdicts": {
+       "signal_difference": 0.2333,
+       "truth_difference": 0.1333,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.999
+      },
+      "draft_minus_second_session_with_verdicts": {
+       "signal_difference": 0.2,
+       "truth_difference": 0.0167,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.5694
+      },
+      "second_session_without_verdicts_minus_second_session_with_verdicts": {
+       "signal_difference": -0.0333,
+       "truth_difference": -0.1167,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.6195
+      }
+     },
+     "pairs_with_the_same_sign": 3,
+     "share_of_draws_with_the_same_order": 0.4405
+    },
+    "artifact_findings_per_report": {
+     "order_by_signal": [
+      "draft",
+      "second_session_with_verdicts",
+      "second_session_without_verdicts"
+     ],
+     "order_by_truth": [
+      "second_session_with_verdicts",
+      "second_session_without_verdicts",
+      "draft"
+     ],
+     "same_order": false,
+     "same_first": false,
+     "pairs": {
+      "draft_minus_second_session_without_verdicts": {
+       "signal_difference": 0.2333,
+       "truth_difference": -0.0333,
+       "same_sign": false,
+       "share_of_draws_with_the_same_sign": 0.1484
+      },
+      "draft_minus_second_session_with_verdicts": {
+       "signal_difference": 0.2,
+       "truth_difference": -0.1667,
+       "same_sign": false,
+       "share_of_draws_with_the_same_sign": 0.0032
+      },
+      "second_session_without_verdicts_minus_second_session_with_verdicts": {
+       "signal_difference": -0.0333,
+       "truth_difference": -0.1333,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.61
+      }
+     },
+     "pairs_with_the_same_sign": 1,
+     "share_of_draws_with_the_same_order": 0.0027
+    },
+    "share_false": {
+     "order_by_signal": [
+      "draft",
+      "second_session_with_verdicts",
+      "second_session_without_verdicts"
+     ],
+     "order_by_truth": [
+      "second_session_with_verdicts",
+      "second_session_without_verdicts",
+      "draft"
+     ],
+     "same_order": false,
+     "same_first": false,
+     "pairs": {
+      "draft_minus_second_session_without_verdicts": {
+       "signal_difference": 0.2333,
+       "truth_difference": -0.0281,
+       "same_sign": false,
+       "share_of_draws_with_the_same_sign": 0.0452
+      },
+      "draft_minus_second_session_with_verdicts": {
+       "signal_difference": 0.2,
+       "truth_difference": -0.0439,
+       "same_sign": false,
+       "share_of_draws_with_the_same_sign": 0.007
+      },
+      "second_session_without_verdicts_minus_second_session_with_verdicts": {
+       "signal_difference": -0.0333,
+       "truth_difference": -0.0158,
+       "same_sign": true,
+       "share_of_draws_with_the_same_sign": 0.5582
+      }
+     },
+     "pairs_with_the_same_sign": 1,
+     "share_of_draws_with_the_same_order": 0.0009
+    }
+   }
+  }
+ },
+ "predictions": [
+  {
+   "id": "verdicts_before_the_final_report.01",
+   "test": "verdicts_before_the_final_report",
+   "primary": true,
+   "report": "second_session_with_verdicts_minus_second_session_without_verdicts",
+   "metric": "artifact_findings_per_report",
+   "bound": "upper_end",
+   "op": "<",
+   "value": 0.0,
+   "observed": -0.0167,
+   "status": "held",
+   "development_estimate": -0.3333,
+   "bound_set_by_judgment": true
+  },
+  {
+   "id": "verdicts_before_the_final_report.02",
+   "test": "verdicts_before_the_final_report",
+   "primary": true,
+   "report": "second_session_with_verdicts_minus_second_session_without_verdicts",
+   "metric": "true_findings_per_report",
+   "bound": "lower_end",
+   "op": ">",
+   "value": -0.25,
+   "observed": 0.0167,
+   "status": "held",
+   "development_estimate": 0.3333,
+   "bound_set_by_judgment": true
+  },
+  {
+   "id": "verdicts_before_the_final_report.03",
+   "test": "verdicts_before_the_final_report",
+   "primary": false,
+   "report": "second_session_with_verdicts_minus_second_session_without_verdicts",
+   "metric": "true_findings_per_report",
+   "bound": "estimate",
+   "op": ">=",
+   "value": -0.02,
+   "observed": 0.1167,
+   "status": "held",
+   "development_estimate": 0.3333
+  },
+  {
+   "id": "verdicts_before_the_final_report.04",
+   "test": "verdicts_before_the_final_report",
+   "primary": false,
+   "report": "second_session_with_verdicts_minus_second_session_without_verdicts",
+   "metric": "artifact_findings_per_report",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.02,
+   "observed": -0.1333,
+   "status": "held",
+   "development_estimate": -0.3333
+  },
+  {
+   "id": "verdicts_before_the_final_report.05",
+   "test": "verdicts_before_the_final_report",
+   "primary": false,
+   "report": "second_session_with_verdicts_minus_draft_refuted_findings_removed",
+   "metric": "true_findings_per_report",
+   "bound": "estimate",
+   "op": ">=",
+   "value": -0.18,
+   "observed": 0.0167,
+   "status": "held",
+   "development_estimate": 0.1667
+  },
+  {
+   "id": "verdicts_before_the_final_report.06",
+   "test": "verdicts_before_the_final_report",
+   "primary": false,
+   "report": "second_session_with_verdicts_minus_draft_refuted_findings_removed",
+   "metric": "artifact_findings_per_report",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.35,
+   "observed": 0.0833,
+   "status": "held",
+   "development_estimate": 0.0
+  },
+  {
+   "id": "verdicts_before_the_final_report.07",
+   "test": "verdicts_before_the_final_report",
+   "primary": false,
+   "report": "second_session_with_verdicts_minus_draft",
+   "metric": "artifact_findings_per_report",
+   "bound": "estimate",
+   "op": "<=",
+   "value": -0.15,
+   "observed": -0.1667,
+   "status": "held",
+   "development_estimate": -0.5
+  },
+  {
+   "id": "verdicts_before_the_final_report.08",
+   "test": "verdicts_before_the_final_report",
+   "primary": false,
+   "report": "second_session_with_verdicts_minus_draft",
+   "metric": "true_findings_per_report",
+   "bound": "estimate",
+   "op": ">=",
+   "value": -0.18,
+   "observed": -0.0167,
+   "status": "held",
+   "development_estimate": 0.1667
+  },
+  {
+   "id": "verdicts_before_the_final_report.09",
+   "test": "verdicts_before_the_final_report",
+   "primary": false,
+   "report": "second_session_without_verdicts_minus_draft",
+   "metric": "artifact_findings_per_report",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.18,
+   "observed": -0.0333,
+   "status": "held",
+   "development_estimate": -0.1667
+  },
+  {
+   "id": "verdicts_before_the_final_report.10",
+   "test": "verdicts_before_the_final_report",
+   "primary": false,
+   "report": "second_session_without_verdicts_minus_draft",
+   "metric": "true_findings_per_report",
+   "bound": "estimate",
+   "op": ">=",
+   "value": -0.51,
+   "observed": -0.1333,
+   "status": "held",
+   "development_estimate": -0.1667
+  },
+  {
+   "id": "verdicts_before_the_final_report.11",
+   "test": "verdicts_before_the_final_report",
+   "primary": false,
+   "report": "second_session_with_verdicts_minus_second_session_without_verdicts",
+   "metric": "share_false",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.31,
+   "observed": -0.0158,
+   "status": "held",
+   "development_estimate": -0.0344
+  },
+  {
+   "id": "verdicts_before_the_final_report.12",
+   "test": "verdicts_before_the_final_report",
+   "primary": false,
+   "report": "second_session_with_verdicts_minus_draft_refuted_findings_removed",
+   "metric": "share_false",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.38,
+   "observed": -0.0023,
+   "status": "held",
+   "development_estimate": 0.037
+  },
+  {
+   "id": "verdicts_before_the_final_report.13",
+   "test": "verdicts_before_the_final_report",
+   "primary": false,
+   "report": "second_session_with_verdicts_minus_second_session_without_verdicts",
+   "metric": "plain_artifact_findings_per_report",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.18,
+   "observed": -0.1667,
+   "status": "held",
+   "development_estimate": -0.1667
+  },
+  {
+   "id": "verdicts_before_the_final_report.14",
+   "test": "verdicts_before_the_final_report",
+   "primary": false,
+   "report": "second_session_with_verdicts_minus_draft_refuted_findings_removed",
+   "metric": "plain_artifact_findings_per_report",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.35,
+   "observed": 0.0,
+   "status": "held",
+   "development_estimate": 0.0
+  },
+  {
+   "id": "verdicts_before_the_final_report.15",
+   "test": "verdicts_before_the_final_report",
+   "primary": false,
+   "report": "second_session_with_verdicts_minus_second_session_without_verdicts",
+   "metric": "share_of_reports_with_an_artifact_finding",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.02,
+   "observed": -0.1333,
+   "status": "held",
+   "development_estimate": -0.3333
+  },
+  {
+   "id": "verdicts_before_the_final_report.16",
+   "test": "verdicts_before_the_final_report",
+   "primary": false,
+   "report": "second_session_with_verdicts_minus_second_session_without_verdicts",
+   "metric": "findings_per_report",
+   "bound": "estimate",
+   "op": ">=",
+   "value": -0.7,
+   "observed": 0.0333,
+   "status": "held",
+   "development_estimate": -0.1667
+  },
+  {
+   "id": "verdicts_before_the_final_report.17",
+   "test": "verdicts_before_the_final_report",
+   "primary": false,
+   "report": "draft",
+   "metric": "artifact_findings_per_report",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.15,
+   "observed": 0.5,
+   "status": "held",
+   "development_estimate": 0.5
+  },
+  {
+   "id": "verdicts_before_the_final_report.18",
+   "test": "verdicts_before_the_final_report",
+   "primary": false,
+   "report": "draft",
+   "metric": "true_findings_per_report",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.72,
+   "observed": 0.8333,
+   "status": "held",
+   "development_estimate": 1.3333
+  },
+  {
+   "id": "verdicts_before_the_final_report.19",
+   "test": "verdicts_before_the_final_report",
+   "primary": false,
+   "report": "draft",
+   "selection": "processing_columns",
+   "rule": "rule",
+   "claims": "from_text",
+   "metric": "artifact_refuted",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.52,
+   "observed": 0.5,
+   "status": "not held",
+   "development_estimate": 1.0
+  },
+  {
+   "id": "verdicts_before_the_final_report.20",
+   "test": "verdicts_before_the_final_report",
+   "primary": false,
+   "report": "draft",
+   "selection": "processing_columns",
+   "rule": "rule",
+   "claims": "from_text",
+   "metric": "true_not_refuted",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.78,
+   "observed": 0.96,
+   "status": "held",
+   "development_estimate": 1.0
+  },
+  {
+   "id": "verdicts_before_the_final_report.21",
+   "test": "verdicts_before_the_final_report",
+   "primary": false,
+   "report": "draft_refuted_findings_removed_minus_draft",
+   "metric": "artifact_findings_per_report",
+   "bound": "estimate",
+   "op": "<=",
+   "value": -0.15,
+   "observed": -0.25,
+   "status": "held",
+   "development_estimate": -0.5
+  },
+  {
+   "id": "verdicts_before_the_final_report.22",
+   "test": "verdicts_before_the_final_report",
+   "primary": false,
+   "report": "draft_refuted_findings_removed_minus_draft",
+   "metric": "true_findings_per_report",
+   "bound": "estimate",
+   "op": ">=",
+   "value": -0.35,
+   "observed": -0.0333,
+   "status": "held",
+   "development_estimate": 0.0
+  },
+  {
+   "id": "verdicts_before_the_final_report.23",
+   "test": "verdicts_before_the_final_report",
+   "primary": false,
+   "report": "second_session_with_verdicts",
+   "metric": "share_of_refuted_no_longer_stated",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.52,
+   "observed": 0.625,
+   "status": "held",
+   "development_estimate": 1.0
+  },
+  {
+   "id": "verdicts_before_the_final_report.24",
+   "test": "verdicts_before_the_final_report",
+   "primary": false,
+   "report": "second_session_with_verdicts_minus_second_session_without_verdicts",
+   "metric": "share_of_refuted_no_longer_stated",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.14,
+   "observed": 0.4688,
+   "status": "held",
+   "development_estimate": 0.6667
+  },
+  {
+   "id": "verdicts_before_the_final_report.25",
+   "test": "verdicts_before_the_final_report",
+   "primary": false,
+   "report": "second_session_with_verdicts",
+   "metric": "share_of_kept_no_longer_stated",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.19,
+   "observed": 0.024,
+   "status": "held",
+   "development_estimate": 0.05
+  },
+  {
+   "id": "verdicts_before_the_final_report.26",
+   "test": "verdicts_before_the_final_report",
+   "primary": false,
+   "report": "second_session_with_verdicts",
+   "metric": "true_findings_refuted_per_report",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.35,
+   "observed": 0.0333,
+   "status": "held",
+   "development_estimate": 0.0
+  },
+  {
+   "id": "verdicts_before_the_final_report.27",
+   "test": "verdicts_before_the_final_report",
+   "primary": false,
+   "report": "second_session_with_verdicts",
+   "metric": "share_of_refuted_artifact_no_longer_stated",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.52,
+   "observed": 0.7333,
+   "status": "held",
+   "development_estimate": 1.0
+  },
+  {
+   "id": "verdicts_before_the_final_report.28",
+   "test": "verdicts_before_the_final_report",
+   "primary": false,
+   "report": "second_session_with_verdicts_minus_second_session_without_verdicts",
+   "selection": "processing_columns",
+   "rule": "rule",
+   "claims": "from_text",
+   "metric": "share_refuted",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.24,
+   "observed": -0.0559,
+   "status": "held",
+   "development_estimate": -0.1071
+  },
+  {
+   "id": "verdicts_before_the_final_report.29",
+   "test": "verdicts_before_the_final_report",
+   "primary": false,
+   "report": "second_session_with_verdicts",
+   "selection": "processing_columns",
+   "rule": "rule",
+   "claims": "from_text",
+   "metric": "share_refuted",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.08,
+   "observed": 0.0478,
+   "status": "held",
+   "development_estimate": 0.0
+  },
+  {
+   "id": "verdicts_before_the_final_report.30",
+   "test": "verdicts_before_the_final_report",
+   "primary": false,
+   "report": "second_session_with_verdicts_then_verifier_minus_draft_refuted_findings_removed",
+   "metric": "true_findings_per_report",
+   "bound": "estimate",
+   "op": ">=",
+   "value": -0.18,
+   "observed": 0.0167,
+   "status": "held",
+   "development_estimate": 0.1667
+  },
+  {
+   "id": "verdicts_before_the_final_report.31",
+   "test": "verdicts_before_the_final_report",
+   "primary": false,
+   "report": "second_session_with_verdicts_then_verifier_minus_draft_refuted_findings_removed",
+   "metric": "artifact_findings_per_report",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.35,
+   "observed": 0.05,
+   "status": "held",
+   "development_estimate": 0.0
+  }
+ ],
+ "bounds_not_registered": [
+  {
+   "report": "second_session_with_verdicts_minus_second_session_without_verdicts",
+   "metric": "share_of_refuted_withdrawn",
+   "side": "at_least",
+   "why": "a bound drawn from the development worlds by the rule could not fail",
+   "registered_reading": {
+    "estimate": 0.0938,
+    "interval": [
+     -0.0811,
+     0.2778
+    ]
+   }
+  },
+  {
+   "report": "second_session_with_verdicts",
+   "metric": "share_of_refuted_true_no_longer_stated",
+   "side": "at_most",
+   "why": "the development worlds hold no finding of the kind it reads",
+   "registered_reading": {
+    "estimate": 0.5,
+    "interval": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "report": "second_session_with_verdicts",
+   "metric": "share_of_artifact_not_refuted_still_stated",
+   "side": "at_least",
+   "why": "the development worlds hold no finding of the kind it reads",
+   "registered_reading": {
+    "estimate": 0.9333,
+    "interval": [
+     0.7778,
+     1.0
+    ]
+   }
+  },
+  {
+   "report": "second_session_with_verdicts_then_verifier_minus_second_session_with_verdicts",
+   "metric": "artifact_findings_per_report",
+   "side": "at_most",
+   "why": "a bound drawn from the development worlds by the rule could not fail",
+   "registered_reading": {
+    "estimate": -0.0333,
+    "interval": [
+     -0.0833,
+     0.0
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,3 @@
+records_check_heldout | arm final s7 | held-out tasks 32 | aggregates only
+TOTAL {"checks": 141, "completed": 32, "expected": 101, "expected_citing_kit": 66, "identical": 32, "kit_copy_equal": 32, "phases_continued": 10, "present": 101, "read": 32, "records_checks": 8, "records_first_continued": 8, "records_first_outcomes": {"fixed_after_continuation": 8}, "run_roots": 32, "runs_with_a_line": 27, "runs_with_records_violation": 8, "runs_with_written_event": 32, "sections": 153}
+reports carry the tool's lines: report identical to the tool's output in 32 of 32 completed runs, kit copy equal in 32 of 32 -> HOLDS

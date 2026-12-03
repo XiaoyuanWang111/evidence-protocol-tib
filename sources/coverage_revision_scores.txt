@@ -1,0 +1,37 @@
+coverage_revision_scores | coverage_revision s0 against kit_records_revision s0 | labels sonnet_coverage_revision+sonnet_coverage_revision_pass_2
+task                                           arm       run  hidden quality penalty  passes
+Astronomy_01_radio_burst_drift                 coverage_revision   65.75   2.50  53.25   0.00   2
+Astronomy_01_radio_burst_drift                 kit_records_revision   67.25   2.50  54.75   0.00   2
+Chemistry_01_bond_enthalpy_domain              coverage_revision   82.75   7.50  65.25   0.00   2
+Chemistry_01_bond_enthalpy_domain              kit_records_revision   69.60   2.50  57.10   0.00   2
+EarthScience_01_glacial_fluvial_erosion        coverage_revision   80.30   5.00  65.30   0.00   2
+EarthScience_01_glacial_fluvial_erosion        kit_records_revision   76.85   3.75  63.10   0.00   2
+Energy_01_photocatalytic_tradeoffs             coverage_revision   74.85   7.50  57.35   0.00   2
+Energy_01_photocatalytic_tradeoffs             kit_records_revision   65.70   6.25  49.45   0.00   2
+Information_02_network_path_boundaries         coverage_revision   66.00   2.50  54.50   0.00   2
+Information_02_network_path_boundaries         kit_records_revision   69.65   5.00  54.65   0.00   2
+Life_03_nutrient_response_kinetics             coverage_revision   68.75   0.00  58.75   0.00   2
+Life_03_nutrient_response_kinetics             kit_records_revision   70.20   2.50  57.70   0.00   2
+Math_01_governing_equation_discovery           coverage_revision   62.70   2.50  50.20   0.00   2
+Math_01_governing_equation_discovery           kit_records_revision   65.90   2.50  53.40   0.00   2
+Physics_01_dynamic_nuclear_polarization_echoes coverage_revision   72.75   0.00  62.75   0.00   2
+Physics_01_dynamic_nuclear_polarization_echoes kit_records_revision   66.90   0.00  56.90   0.00   2
+mean coverage_revision   71.73   3.44  58.42   0.00
+mean kit_records_revision   69.01   3.12  55.88   0.00
+-- paired differences coverage_revision - kit_records_revision over the 8 tasks (mean, SE, up / down)
+run       +2.7250  SE 2.2010  up 4 down 4
+hidden    +0.3125  SE 0.8435  up 3 down 2
+quality   +2.5375  SE 1.5236  up 5 down 3
+penalty   +0.0000  SE 0.0000  up 0 down 0
+-- card judgments of both passes: levels and dimensions
+coverage_revision  judgments 32: full 4, half 14, none 14 | object 93.8%, scope 71.9%, direction 56.2%, core 12.5%
+kit_records_revision  judgments 32: full 2, half 16, none 14 | object 84.4%, scope 56.2%, direction 53.1%, core 9.4%
+-- retest: SD over runs of (pass 1 - pass 2)
+coverage_revision  run    runs with both passes 8: mean -0.437, SD 1.820
+coverage_revision  hidden runs with both passes 8: mean +0.000, SD 0.000
+kit_records_revision  run    runs with both passes 8: mean +0.663, SD 3.523
+kit_records_revision  hidden runs with both passes 8: mean +0.000, SD 1.336
+-- registered predictions, score side
+prediction 3 run +2.7250 (need >= -1.0), coverage_revision runs with a higher penalty 0 (need 0) -> holds
+prediction 4 object match coverage_revision 93.8% against kit_records_revision 84.4%: +9.4 points (need >= +10) -> does not hold
+described: hidden +0.3125 (SE 0.8435), quality +2.5375 (SE 1.5236)

@@ -1,0 +1,22 @@
+judge score of a finding: without-novelty
+consensus_curve | 31 tasks | runs protocol:s1, protocol:s2, earlier_version:s1, earlier_version:s2 | descriptive, written after the registered readout
+groups by the number of runs that found them: groups | share holding a matched finding at level 1 | at 0.5 or more
+  found by 1 run(s):  222 | 0.14 | 0.14
+  found by 2 run(s):   69 | 0.36 | 0.36
+  found by 3 run(s):   43 | 0.53 | 0.53
+  found by 4 run(s):   21 | 0.86 | 0.86
+cards matched at 0.5 or more in some run: 57; of them in a group found by several runs: 53
+consensus on every subset of k runs: one run | consensus | pooled oracle | consensus minus one run
+  k = 1: 7.12 | 6.67 | 7.12 | -0.44 [-0.73, -0.20]
+  k = 2: 7.12 | 6.61 | 8.49 | -0.50 [-1.02, -0.02]
+  k = 3: 7.12 | 6.92 | 8.93 | -0.20 [-0.81, +0.38]
+  k = 4: 7.12 | 7.10 | 9.19 | -0.02 [-1.05, +0.89]
+consensus with M findings: M = 1: 2.58, M = 2: 4.35, M = 3: 5.97, M = 4: 6.61, M = 5: 7.10, M = 6: 7.82
+controls, hidden target and difference from one run
+  consensus                                    7.10 [5.81, 8.39] |                                               -0.02 [-1.05, +0.91]
+  consensus_whole_groups                       8.55 [7.42, 9.52] |                                               +1.43 [+0.85, +2.06]
+  random_groups_best_judged                    4.74 [3.87, 5.53] |                                               -2.38 [-3.19, -1.60]
+  consensus_random_member                      6.67 [5.55, 7.72] |                                               -0.45 [-0.98, +0.06]
+  single_run_groups                            2.34 [1.37, 3.31] |                                               -4.78 [-6.03, -3.47]
+  consensus minus random groups                +2.36 [+1.44, +3.24]
+groups with matched and unmatched members: 46; the best-judged member is a matched one in 0.50 of them (a random member: 0.50)

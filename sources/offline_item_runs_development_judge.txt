@@ -1,0 +1,4 @@
+offline_item_runs | 32 tasks | A = protocol:1,protocol:2 (64 runs) | B = baseline:0 (32 runs) | quality is the two best findings in 0.844 of the runs
+  run score as given           A  79.81 | B  63.00 | A - B +16.81 [+14.70, +18.91]
+  run score without the item   A  77.94 | B  60.30 | A - B +17.64 [+15.88, +19.42]
+  hidden target                A   7.07 | B   7.97 | A - B -0.90 [-2.15, +0.27]

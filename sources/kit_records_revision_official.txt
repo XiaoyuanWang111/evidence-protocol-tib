@@ -1,0 +1,50 @@
+kit_records_revision_official | label official | kit_records_revision s0 against protocol s5 | 6 development tasks
+task                                       arm            run  hidden quality penalty  cards (A, B)
+Astronomy_01_radio_burst_drift             kit_records_revision        78.00   5.00  63.00   0.00   A=1 B=0
+Astronomy_01_radio_burst_drift             control      82.40  10.00  62.40   0.00   A=1 B=1
+Astronomy_01_radio_burst_drift             baseline_seed_0   60.90   7.50  43.40   0.00   A=1 B=0.5
+Astronomy_01_radio_burst_drift             protocol_seed_0    81.90   7.50  64.40   0.00   A=1 B=0.5
+Astronomy_01_radio_burst_drift             protocol_seed_3    72.60   5.00  59.60   0.00   A=1 B=0
+Chemistry_01_bond_enthalpy_domain          kit_records_revision        86.00   5.00  71.00   0.00   A=0 B=1
+Chemistry_01_bond_enthalpy_domain          control      86.70   5.00  71.70   0.00   A=0 B=1
+Chemistry_01_bond_enthalpy_domain          baseline_seed_0   64.10   5.00  51.10   0.00   A=0 B=1
+Chemistry_01_bond_enthalpy_domain          protocol_seed_0    71.50   5.00  56.50   0.00   A=0 B=1
+Chemistry_01_bond_enthalpy_domain          protocol_seed_3    81.60   5.00  66.60   0.00   A=0 B=1
+EarthScience_01_glacial_fluvial_erosion    kit_records_revision        92.60   5.00  77.60   0.00   A=0.5 B=0.5
+EarthScience_01_glacial_fluvial_erosion    control      85.30  10.00  65.30   0.00   A=1 B=1
+EarthScience_01_glacial_fluvial_erosion    baseline_seed_0   66.40  10.00  50.40   0.00   A=1 B=1
+EarthScience_01_glacial_fluvial_erosion    protocol_seed_0    81.90   5.00  66.90   0.00   A=0.5 B=0.5
+EarthScience_01_glacial_fluvial_erosion    protocol_seed_3    88.80  10.00  68.80   0.00   A=1 B=1
+Energy_01_photocatalytic_tradeoffs         kit_records_revision        82.90  10.00  62.90   0.00   A=1 B=1
+Energy_01_photocatalytic_tradeoffs         control      78.30  10.00  58.30   0.00   A=1 B=1
+Energy_01_photocatalytic_tradeoffs         baseline_seed_0   60.00  10.00  40.00   0.00   A=1 B=1
+Energy_01_photocatalytic_tradeoffs         protocol_seed_0    79.30   5.00  64.30   0.00   A=1 B=0
+Energy_01_photocatalytic_tradeoffs         protocol_seed_3    79.20  10.00  59.20   0.00   A=1 B=1
+Information_02_network_path_boundaries     kit_records_revision        86.00  10.00  66.00   0.00   A=1 B=1
+Information_02_network_path_boundaries     control      80.80   5.00  65.80   0.00   A=0 B=1
+Information_02_network_path_boundaries     baseline_seed_0   61.30   7.50  43.80   0.00   A=1 B=0.5
+Information_02_network_path_boundaries     protocol_seed_0    88.90   5.00  73.90   0.00   A=0 B=1
+Information_02_network_path_boundaries     protocol_seed_3    89.90   7.50  72.40   0.00   A=0.5 B=1
+Life_03_nutrient_response_kinetics         kit_records_revision        75.90   5.00  60.90   0.00   A=1 B=0
+Life_03_nutrient_response_kinetics         control      78.40   7.50  60.90   0.00   A=0.5 B=1
+Life_03_nutrient_response_kinetics         baseline_seed_0   61.70   5.00  46.70   0.00   A=0.5 B=0.5
+Life_03_nutrient_response_kinetics         protocol_seed_0    81.90   5.00  66.90   0.00   A=0.5 B=0.5
+Life_03_nutrient_response_kinetics         protocol_seed_3    84.80   7.50  67.30   0.00   A=0.5 B=1
+-- paired differences kit_records_revision - control over 6 task(s) with both scores (mean, SE, up / down)
+run       +1.5833  SE 1.9369  up 3 down 3
+hidden    -1.2500  SE 1.5478  up 1 down 3
+quality   +2.8333  SE 2.0427  up 4 down 1
+penalty   +0.0000  SE 0.0000  up 0 down 0
+-- card levels and dimensions
+kit_records_revision       cards 12: full 7, half 2, none 3 | object 75%, scope 67%, direction 75%, core 58%
+control     cards 12: full 9, half 1, none 2 | object 92%, scope 92%, direction 92%, core 75%
+baseline_seed_0  cards 12: full 7, half 4, none 1 | object 100%, scope 92%, direction 92%, core 58%
+protocol_seed_0   cards 12: full 4, half 5, none 3 | object 83%, scope 75%, direction 67%, core 42%
+protocol_seed_3   cards 12: full 8, half 2, none 2 | object 83%, scope 83%, direction 83%, core 67%
+reference baseline_seed_0  n 6: mean hidden 7.50, mean run 62.40 (other environment and dates; not a paired test)
+reference protocol_seed_0   n 6: mean hidden 5.42, mean run 80.90 (other environment and dates; not a paired test)
+reference protocol_seed_3   n 6: mean hidden 7.50, mean run 82.82 (other environment and dates; not a paired test)
+-- registered reading
+prediction 1 hidden -1.2500 (SE 1.5478) -> no gain shows
+prediction 2 object 75% vs 92%, scope 67% vs 92%, direction 75% vs 92% -> does not hold
+prediction 3 run +1.5833 (SE 1.9369) -> holds

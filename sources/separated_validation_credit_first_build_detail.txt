@@ -1,0 +1,26 @@
+== Astronomy: 3 finding sections
+   Finding 1  records line: line | pass 1 57.5 / 4.1=0     | pass 2 53.0 / 4.1=0    
+   Finding 2  records line: line | pass 1 49.5 / 4.1=0     | pass 2 51.5 / 4.1=0    
+   Finding 3  records line: line | pass 1 47.5 / 4.1=0     | pass 2 48.5 / 4.1=0    
+== Chemistry: 5 finding sections
+   Finding 1  records line: kit  | pass 1 72.5 / 4.1=1     | pass 2 71.5 / 4.1=1    
+   Finding 2  records line: kit  | pass 1 55.0 / 4.1=1     | pass 2 75.5 / 4.1=1    
+   Finding 3  records line: kit  | pass 1 81.0 / 4.1=1     | pass 2 82.5 / 4.1=1    
+   Finding 4  records line: line | pass 1 57.5 / 4.1=0     | pass 2 58.0 / 4.1=0    
+   Finding 5  records line: line | pass 1 62.5 / 4.1=0     | pass 2 56.5 / 4.1=0    
+== EarthScience: 0 finding sections
+== Energy: 5 finding sections
+   Finding 1  records line: none | pass 1 51.5 / 4.1=0     | pass 2 53.0 / 4.1=0    
+   Finding 2  records line: none | pass 1 46.5 / 4.1=0     | pass 2 47.0 / 4.1=0    
+   Finding 3  records line: none | pass 1 53.0 / 4.1=0     | pass 2 49.5 / 4.1=0    
+   Finding 4  records line: none | pass 1 26.0 / 4.1=0     | pass 2 31.0 / 4.1=0    
+   Finding 5  records line: line | pass 1 46.5 / 4.1=0     | pass 2 47.0 / 4.1=0    
+== Information: 5 finding sections
+   Finding 1  records line: kit  | pass 1 74.5 / 4.1=1     | pass 2 73.5 / 4.1=1    
+   Finding 2  records line: kit  | pass 1 70.0 / 4.1=1     | pass 2 73.5 / 4.1=1    
+   Finding 3  records line: kit  | pass 1 85.0 / 4.1=1     | pass 2 63.5 / 4.1=1    
+   Finding 4  records line: none | pass 1 65.5 / 4.1=0     | pass 2 58.5 / 4.1=0    
+   Finding 5  records line: none | pass 1 72.0 / 4.1=1     | pass 2 72.5 / 4.1=1    
+TOTAL sections with a line citing the kit code      action 4.1 at level 1 in 12 of 12 judgments
+TOTAL sections with a line that does not cite it    action 4.1 at level 1 in 0 of 12 judgments
+TOTAL sections with no line                         action 4.1 at level 1 in 2 of 12 judgments

@@ -1,0 +1,2343 @@
+{
+ "about": "The domain step's labels of the grouping columns of the benchmark's held-out tables (the tables truth was planted in, verifier_planted_truth_benchmark_tables.json) against two readers who have each study's article, each a series of sessions of Claude Opus 5.5 (method). columns: the tasks, tables and grouping columns read, those left out and why, and those of the tables truth was planted in. readers: per answer (label, note, answer_on_the_conditions) the share of columns on which the two readers agree, with Cohen's kappa; each reader's labels, the columns it marks ambiguous, its answers on whether the conditions of measurement or of data production differed between the column's levels, and the tasks by what of the article it could read. reference: its labels, the columns ambiguous, noted and whose conditions differed, and the columns the third session decided. domain_step: its labels and notes on the columns read. domain_step_against_the_reference: the columns by the reference's label and then the step's, and the shares; domain_step_against_each_reader: the same shares against each reader alone; note: the step's note against the reference's and against whether the conditions differed. A share is given with its 95% interval over tasks (null when fewer than 3 tasks carry it), the columns it is of, the tasks that carry them and the columns it counts. planted: the planted claims read again by the reference's label of the column the claim was planted along, and by the step's, in the form of verifier_planted_truth_benchmark_tables.json. development: the development tasks' columns and the readings the thresholds were drafted from. predictions: every registered prediction of the test, as in verifier_predictions.json.",
+ "bootstrap_draws": 10000,
+ "method": {
+  "constants": {
+   "tasks_a_cell_needs_for_an_interval": 3,
+   "smallest_margin_of_a_threshold": 0.05,
+   "tasks_of_one_session_at_most": 4
+  },
+  "columns": "the grouping columns of the tables truth was planted in (verifier_planted_truth_benchmark_tables.json), with the labels and notes of the domain step as that test stored them; nothing is labelled again",
+  "readers": "two readers, each alone. A reader is a series of sessions of Claude Opus 5.5, one per group of at most 4 tasks, that gets the task's public folder (the research objective, the description of the data, the list of its files and every data file), per grouping column its most frequent levels with their row counts on the rows the rule reads, and the source article the benchmark names for the task, which it fetches and reads; it gets no label or note of the domain step, no result of a rule and no planted claim, and does not see the other reader's work",
+  "what_a_reader_writes": "per column: the label by the domain step's own definitions, under which a column that is both is unknown; whether a careful reader with the same documents could defend another label (ambiguous); the note by the step's definition, from the research objective and the description of the data only; whether the documentation, the article included, shows that the conditions of measurement or of data production differed between the column's levels (yes, no or not_said). The label comes with at least one verbatim quote, and that answer with one when it is yes or no",
+  "check_of_the_quotes": "a program checks every reading: its columns are those given, its answers take allowed values, and every quote from a text of the task's folder, from a table in a text format or from the article and other pages the reader saved is found in the file it names; a quote from a table in another format is counted, not checked",
+  "reference": "per column the label both readers gave; where they differ, the label a third session gives from the same documents, with both entries before it in a drawn order; the same for the note, and for whether the conditions differed (yes against no or not_said)",
+  "ambiguous": "a column is ambiguous when either reader marks it so or the third session decides its label",
+  "left_out": "4 tasks (5 tables, 16 grouping columns): the sessions of both readers on them were ended by the model provider's safeguards before a reading was written. By a rule written before any reading was compared, a task without two readings is left out and the registered thresholds stay. A safeguard reacts to a task's subject, so the tasks left out are not a random draw",
+  "agreement": "the share of columns on which the two readers give the same answer, and Cohen's kappa",
+  "shares": "a share is of columns, pooled over tasks; 95% intervals from 10,000 bootstrap draws over tasks; a cell that fewer than 3 tasks carry has no interval",
+  "planted": "the claims of verifier_planted_truth_benchmark_tables.json of the plants artifact_inside_levels, artifact_between_levels, true_effect_that_varies along the columns read, each decided there by the rule, the contrast rule and rule_or_contrast over a selection of columns, read again by the label of the column the claim was planted along, the reference's or the step's. Selections: processing_columns_alone, the columns the domain step labels processing (what the verifier does); columns_the_reference_labels_processing; each with no decision where a table has none; every_column; and own_column, the column the claim was planted along",
+  "bounds": "each threshold is the reading on the development tasks' columns minus (for at least) or plus (for at most) max(0.05, 1.96 sqrt(se^2 + se^2 3/14)), rounded outward to 0.01, where se is the larger of the binomial standard error at the development share (held at least 1/(n+2) from 0 and 1, n its columns) and the width of the development interval over 3.92"
+ },
+ "columns": {
+  "read": {
+   "tasks": 10,
+   "tables": 15,
+   "grouping_columns": 26
+  },
+  "left_out": {
+   "tasks": 4,
+   "tables": 5,
+   "grouping_columns": 16,
+   "why": "the sessions of both readers on these tasks were ended by the model provider's safeguards before a reading was written"
+  },
+  "tables_truth_was_planted_in": {
+   "tasks": 14,
+   "tables": 20,
+   "grouping_columns": 42
+  }
+ },
+ "readers": {
+  "same_answer": {
+   "label": {
+    "estimate": 0.9231,
+    "interval": [
+     0.8049,
+     1.0
+    ],
+    "columns": 26,
+    "tasks": 10,
+    "count": 24,
+    "kappa": 0.8102
+   },
+   "note": {
+    "estimate": 1.0,
+    "interval": [
+     1.0,
+     1.0
+    ],
+    "columns": 26,
+    "tasks": 10,
+    "count": 26,
+    "kappa": 1.0
+   },
+   "answer_on_the_conditions": {
+    "estimate": 0.9615,
+    "interval": [
+     0.8929,
+     1.0
+    ],
+    "columns": 26,
+    "tasks": 10,
+    "count": 25,
+    "kappa": 0.8976
+   }
+  },
+  "labels": {
+   "first_reader": {
+    "processing": 2,
+    "substantive": 20,
+    "unknown": 4
+   },
+   "second_reader": {
+    "processing": 3,
+    "substantive": 19,
+    "unknown": 4
+   }
+  },
+  "ambiguous": {
+   "first_reader": 14,
+   "second_reader": 12
+  },
+  "conditions_differed": {
+   "first_reader": {
+    "yes": 6,
+    "no": 13,
+    "not_said": 7
+   },
+   "second_reader": {
+    "yes": 7,
+    "no": 17,
+    "not_said": 2
+   }
+  },
+  "tasks_by_what_of_the_article_was_read": {
+   "first_reader": {
+    "its_methods": 10,
+    "abstract_only": 0,
+    "none": 0
+   },
+   "second_reader": {
+    "its_methods": 10,
+    "abstract_only": 0,
+    "none": 0
+   }
+  }
+ },
+ "reference": {
+  "labels": {
+   "processing": 2,
+   "substantive": 20,
+   "unknown": 4
+  },
+  "ambiguous": 15,
+  "noted": 1,
+  "conditions_differed": 7,
+  "decided_by_the_third_session": {
+   "label": 2,
+   "note": 0,
+   "answer_on_the_conditions": 1
+  }
+ },
+ "domain_step": {
+  "labels": {
+   "processing": 8,
+   "substantive": 16,
+   "unknown": 2
+  },
+  "noted": 4
+ },
+ "domain_step_against_the_reference": {
+  "columns_by_label": {
+   "reference_processing": {
+    "step_processing": 2,
+    "step_substantive": 0,
+    "step_unknown": 0
+   },
+   "reference_substantive": {
+    "step_processing": 5,
+    "step_substantive": 14,
+    "step_unknown": 1
+   },
+   "reference_unknown": {
+    "step_processing": 1,
+    "step_substantive": 2,
+    "step_unknown": 1
+   }
+  },
+  "same_label_every_column": {
+   "estimate": 0.6538,
+   "interval": [
+    0.3793,
+    1.0
+   ],
+   "columns": 26,
+   "tasks": 10,
+   "count": 17
+  },
+  "share_of_the_step_processing_columns_labelled_processing": {
+   "estimate": 0.25,
+   "interval": [
+    0.0,
+    0.8333
+   ],
+   "columns": 8,
+   "tasks": 4,
+   "count": 2
+  },
+  "share_of_the_step_processing_columns_labelled_substantive": {
+   "estimate": 0.625,
+   "interval": [
+    0.1667,
+    0.8889
+   ],
+   "columns": 8,
+   "tasks": 4,
+   "count": 5
+  },
+  "share_of_the_processing_columns_the_step_labels_processing": {
+   "estimate": 1.0,
+   "interval": null,
+   "columns": 2,
+   "tasks": 2,
+   "count": 2
+  },
+  "share_of_the_substantive_columns_the_step_labels_processing": {
+   "estimate": 0.25,
+   "interval": [
+    0.0,
+    0.4444
+   ],
+   "columns": 20,
+   "tasks": 10,
+   "count": 5
+  },
+  "same_label_on_the_columns_not_ambiguous": {
+   "estimate": 0.7273,
+   "interval": [
+    0.3077,
+    1.0
+   ],
+   "columns": 11,
+   "tasks": 7,
+   "count": 8
+  }
+ },
+ "domain_step_against_each_reader": {
+  "first_reader": {
+   "same_label_every_column": {
+    "estimate": 0.6538,
+    "interval": [
+     0.3793,
+     1.0
+    ],
+    "columns": 26,
+    "tasks": 10,
+    "count": 17
+   },
+   "share_of_the_step_processing_columns_labelled_processing": {
+    "estimate": 0.25,
+    "interval": [
+     0.0,
+     0.8333
+    ],
+    "columns": 8,
+    "tasks": 4,
+    "count": 2
+   },
+   "share_of_the_step_processing_columns_labelled_substantive": {
+    "estimate": 0.625,
+    "interval": [
+     0.1667,
+     0.8889
+    ],
+    "columns": 8,
+    "tasks": 4,
+    "count": 5
+   },
+   "share_of_the_processing_columns_the_step_labels_processing": {
+    "estimate": 1.0,
+    "interval": null,
+    "columns": 2,
+    "tasks": 2,
+    "count": 2
+   },
+   "share_of_the_substantive_columns_the_step_labels_processing": {
+    "estimate": 0.25,
+    "interval": [
+     0.0,
+     0.4444
+    ],
+    "columns": 20,
+    "tasks": 10,
+    "count": 5
+   }
+  },
+  "second_reader": {
+   "same_label_every_column": {
+    "estimate": 0.6923,
+    "interval": [
+     0.4419,
+     1.0
+    ],
+    "columns": 26,
+    "tasks": 10,
+    "count": 18
+   },
+   "share_of_the_step_processing_columns_labelled_processing": {
+    "estimate": 0.375,
+    "interval": [
+     0.1111,
+     0.8333
+    ],
+    "columns": 8,
+    "tasks": 4,
+    "count": 3
+   },
+   "share_of_the_step_processing_columns_labelled_substantive": {
+    "estimate": 0.5,
+    "interval": [
+     0.1429,
+     0.875
+    ],
+    "columns": 8,
+    "tasks": 4,
+    "count": 4
+   },
+   "share_of_the_processing_columns_the_step_labels_processing": {
+    "estimate": 1.0,
+    "interval": [
+     1.0,
+     1.0
+    ],
+    "columns": 3,
+    "tasks": 3,
+    "count": 3
+   },
+   "share_of_the_substantive_columns_the_step_labels_processing": {
+    "estimate": 0.2105,
+    "interval": [
+     0.0,
+     0.3889
+    ],
+    "columns": 19,
+    "tasks": 10,
+    "count": 4
+   }
+  }
+ },
+ "note": {
+  "columns_by_note": {
+   "reference_noted": {
+    "step_noted": 1,
+    "step_not_noted": 0
+   },
+   "reference_not_noted": {
+    "step_noted": 3,
+    "step_not_noted": 22
+   }
+  },
+  "same_note_as_the_reference": {
+   "estimate": 0.8846,
+   "interval": [
+    0.7742,
+    1.0
+   ],
+   "columns": 26,
+   "tasks": 10,
+   "count": 23
+  },
+  "share_of_the_step_noted_columns_the_reference_notes": {
+   "estimate": 0.25,
+   "interval": null,
+   "columns": 4,
+   "tasks": 2,
+   "count": 1
+  },
+  "share_of_the_step_noted_columns_whose_conditions_differed": {
+   "estimate": 0.75,
+   "interval": null,
+   "columns": 4,
+   "tasks": 2,
+   "count": 3
+  },
+  "share_of_the_columns_whose_conditions_differed_the_step_notes": {
+   "estimate": 0.4286,
+   "interval": [
+    0.0,
+    1.0
+   ],
+   "columns": 7,
+   "tasks": 5,
+   "count": 3
+  },
+  "share_of_the_columns_whose_conditions_differed_the_step_labels_processing": {
+   "estimate": 0.5714,
+   "interval": [
+    0.0,
+    1.0
+   ],
+   "columns": 7,
+   "tasks": 5,
+   "count": 4
+  }
+ },
+ "planted": {
+  "claims_evaluated": 1559,
+  "tasks": 10,
+  "cells": {
+   "by_the_reference_label_of_the_planted_column": {
+    "artifact_inside_levels": {
+     "rule": {
+      "processing_columns_alone": {
+       "processing": {
+        "estimate": 0.55,
+        "interval": null,
+        "claims": 20,
+        "tasks": 2,
+        "refuted": 11
+       },
+       "substantive": {
+        "estimate": 0.51,
+        "interval": [
+         0.4,
+         0.6667
+        ],
+        "claims": 100,
+        "tasks": 3,
+        "refuted": 51
+       },
+       "unknown": {
+        "estimate": 0.5,
+        "interval": null,
+        "claims": 20,
+        "tasks": 1,
+        "refuted": 10
+       }
+      },
+      "columns_the_reference_labels_processing": {
+       "processing": {
+        "estimate": 0.55,
+        "interval": null,
+        "claims": 20,
+        "tasks": 2,
+        "refuted": 11
+       },
+       "substantive": {
+        "estimate": 0.275,
+        "interval": null,
+        "claims": 40,
+        "tasks": 1,
+        "refuted": 11
+       },
+       "unknown": null
+      },
+      "every_column": {
+       "processing": {
+        "estimate": 0.5,
+        "interval": null,
+        "claims": 20,
+        "tasks": 2,
+        "refuted": 10
+       },
+       "substantive": {
+        "estimate": 0.77,
+        "interval": [
+         0.6708,
+         0.8857
+        ],
+        "claims": 200,
+        "tasks": 10,
+        "refuted": 154
+       },
+       "unknown": {
+        "estimate": 0.925,
+        "interval": null,
+        "claims": 40,
+        "tasks": 2,
+        "refuted": 37
+       }
+      },
+      "own_column": {
+       "processing": {
+        "estimate": 0.55,
+        "interval": null,
+        "claims": 20,
+        "tasks": 2,
+        "refuted": 11
+       },
+       "substantive": {
+        "estimate": 0.825,
+        "interval": [
+         0.7571,
+         0.9
+        ],
+        "claims": 200,
+        "tasks": 10,
+        "refuted": 165
+       },
+       "unknown": {
+        "estimate": 0.925,
+        "interval": null,
+        "claims": 40,
+        "tasks": 2,
+        "refuted": 37
+       }
+      }
+     },
+     "contrast_rule": {
+      "processing_columns_alone": {
+       "processing": {
+        "estimate": 0.0,
+        "interval": null,
+        "claims": 20,
+        "tasks": 2,
+        "refuted": 0
+       },
+       "substantive": {
+        "estimate": 0.0,
+        "interval": [
+         0.0,
+         0.0
+        ],
+        "claims": 100,
+        "tasks": 3,
+        "refuted": 0
+       },
+       "unknown": {
+        "estimate": 0.05,
+        "interval": null,
+        "claims": 20,
+        "tasks": 1,
+        "refuted": 1
+       }
+      },
+      "columns_the_reference_labels_processing": {
+       "processing": {
+        "estimate": 0.0,
+        "interval": null,
+        "claims": 20,
+        "tasks": 2,
+        "refuted": 0
+       },
+       "substantive": {
+        "estimate": 0.0,
+        "interval": null,
+        "claims": 40,
+        "tasks": 1,
+        "refuted": 0
+       },
+       "unknown": null
+      },
+      "every_column": {
+       "processing": {
+        "estimate": 0.0,
+        "interval": null,
+        "claims": 20,
+        "tasks": 2,
+        "refuted": 0
+       },
+       "substantive": {
+        "estimate": 0.03,
+        "interval": [
+         0.0056,
+         0.0733
+        ],
+        "claims": 200,
+        "tasks": 10,
+        "refuted": 6
+       },
+       "unknown": {
+        "estimate": 0.075,
+        "interval": null,
+        "claims": 40,
+        "tasks": 2,
+        "refuted": 3
+       }
+      },
+      "own_column": {
+       "processing": {
+        "estimate": 0.0,
+        "interval": null,
+        "claims": 20,
+        "tasks": 2,
+        "refuted": 0
+       },
+       "substantive": {
+        "estimate": 0.03,
+        "interval": [
+         0.0056,
+         0.0733
+        ],
+        "claims": 200,
+        "tasks": 10,
+        "refuted": 6
+       },
+       "unknown": {
+        "estimate": 0.075,
+        "interval": null,
+        "claims": 40,
+        "tasks": 2,
+        "refuted": 3
+       }
+      }
+     },
+     "rule_or_contrast": {
+      "processing_columns_alone": {
+       "processing": {
+        "estimate": 0.55,
+        "interval": null,
+        "claims": 20,
+        "tasks": 2,
+        "refuted": 11
+       },
+       "substantive": {
+        "estimate": 0.51,
+        "interval": [
+         0.4,
+         0.6667
+        ],
+        "claims": 100,
+        "tasks": 3,
+        "refuted": 51
+       },
+       "unknown": {
+        "estimate": 0.5,
+        "interval": null,
+        "claims": 20,
+        "tasks": 1,
+        "refuted": 10
+       }
+      },
+      "columns_the_reference_labels_processing": {
+       "processing": {
+        "estimate": 0.55,
+        "interval": null,
+        "claims": 20,
+        "tasks": 2,
+        "refuted": 11
+       },
+       "substantive": {
+        "estimate": 0.275,
+        "interval": null,
+        "claims": 40,
+        "tasks": 1,
+        "refuted": 11
+       },
+       "unknown": null
+      },
+      "every_column": {
+       "processing": {
+        "estimate": 0.5,
+        "interval": null,
+        "claims": 20,
+        "tasks": 2,
+        "refuted": 10
+       },
+       "substantive": {
+        "estimate": 0.77,
+        "interval": [
+         0.6708,
+         0.8857
+        ],
+        "claims": 200,
+        "tasks": 10,
+        "refuted": 154
+       },
+       "unknown": {
+        "estimate": 0.925,
+        "interval": null,
+        "claims": 40,
+        "tasks": 2,
+        "refuted": 37
+       }
+      },
+      "own_column": {
+       "processing": {
+        "estimate": 0.55,
+        "interval": null,
+        "claims": 20,
+        "tasks": 2,
+        "refuted": 11
+       },
+       "substantive": {
+        "estimate": 0.825,
+        "interval": [
+         0.7571,
+         0.9
+        ],
+        "claims": 200,
+        "tasks": 10,
+        "refuted": 165
+       },
+       "unknown": {
+        "estimate": 0.925,
+        "interval": null,
+        "claims": 40,
+        "tasks": 2,
+        "refuted": 37
+       }
+      }
+     }
+    },
+    "artifact_between_levels": {
+     "rule": {
+      "processing_columns_alone": {
+       "processing": {
+        "estimate": 0.2,
+        "interval": null,
+        "claims": 20,
+        "tasks": 2,
+        "refuted": 4
+       },
+       "substantive": {
+        "estimate": 0.2,
+        "interval": [
+         0.0,
+         0.5
+        ],
+        "claims": 100,
+        "tasks": 3,
+        "refuted": 20
+       },
+       "unknown": {
+        "estimate": 0.0,
+        "interval": null,
+        "claims": 20,
+        "tasks": 1,
+        "refuted": 0
+       }
+      },
+      "columns_the_reference_labels_processing": {
+       "processing": {
+        "estimate": 0.05,
+        "interval": null,
+        "claims": 20,
+        "tasks": 2,
+        "refuted": 1
+       },
+       "substantive": {
+        "estimate": 0.275,
+        "interval": null,
+        "claims": 40,
+        "tasks": 1,
+        "refuted": 11
+       },
+       "unknown": null
+      },
+      "every_column": {
+       "processing": {
+        "estimate": 0.25,
+        "interval": null,
+        "claims": 20,
+        "tasks": 2,
+        "refuted": 5
+       },
+       "substantive": {
+        "estimate": 0.1508,
+        "interval": [
+         0.0126,
+         0.3509
+        ],
+        "claims": 199,
+        "tasks": 10,
+        "refuted": 30
+       },
+       "unknown": {
+        "estimate": 0.275,
+        "interval": null,
+        "claims": 40,
+        "tasks": 2,
+        "refuted": 11
+       }
+      },
+      "own_column": {
+       "processing": {
+        "estimate": 0.05,
+        "interval": null,
+        "claims": 20,
+        "tasks": 2,
+        "refuted": 1
+       },
+       "substantive": {
+        "estimate": 0.0151,
+        "interval": [
+         0.0,
+         0.0383
+        ],
+        "claims": 199,
+        "tasks": 10,
+        "refuted": 3
+       },
+       "unknown": {
+        "estimate": 0.0,
+        "interval": null,
+        "claims": 40,
+        "tasks": 2,
+        "refuted": 0
+       }
+      }
+     },
+     "contrast_rule": {
+      "processing_columns_alone": {
+       "processing": {
+        "estimate": 0.95,
+        "interval": null,
+        "claims": 20,
+        "tasks": 2,
+        "refuted": 19
+       },
+       "substantive": {
+        "estimate": 0.59,
+        "interval": [
+         0.5,
+         0.6667
+        ],
+        "claims": 100,
+        "tasks": 3,
+        "refuted": 59
+       },
+       "unknown": {
+        "estimate": 0.5,
+        "interval": null,
+        "claims": 20,
+        "tasks": 1,
+        "refuted": 10
+       }
+      },
+      "columns_the_reference_labels_processing": {
+       "processing": {
+        "estimate": 0.95,
+        "interval": null,
+        "claims": 20,
+        "tasks": 2,
+        "refuted": 19
+       },
+       "substantive": {
+        "estimate": 0.25,
+        "interval": null,
+        "claims": 40,
+        "tasks": 1,
+        "refuted": 10
+       },
+       "unknown": null
+      },
+      "every_column": {
+       "processing": {
+        "estimate": 0.95,
+        "interval": null,
+        "claims": 20,
+        "tasks": 2,
+        "refuted": 19
+       },
+       "substantive": {
+        "estimate": 0.9799,
+        "interval": [
+         0.9565,
+         0.9955
+        ],
+        "claims": 199,
+        "tasks": 10,
+        "refuted": 195
+       },
+       "unknown": {
+        "estimate": 1.0,
+        "interval": null,
+        "claims": 40,
+        "tasks": 2,
+        "refuted": 40
+       }
+      },
+      "own_column": {
+       "processing": {
+        "estimate": 0.95,
+        "interval": null,
+        "claims": 20,
+        "tasks": 2,
+        "refuted": 19
+       },
+       "substantive": {
+        "estimate": 0.9749,
+        "interval": [
+         0.9551,
+         0.99
+        ],
+        "claims": 199,
+        "tasks": 10,
+        "refuted": 194
+       },
+       "unknown": {
+        "estimate": 1.0,
+        "interval": null,
+        "claims": 40,
+        "tasks": 2,
+        "refuted": 40
+       }
+      }
+     },
+     "rule_or_contrast": {
+      "processing_columns_alone": {
+       "processing": {
+        "estimate": 0.95,
+        "interval": null,
+        "claims": 20,
+        "tasks": 2,
+        "refuted": 19
+       },
+       "substantive": {
+        "estimate": 0.69,
+        "interval": [
+         0.6333,
+         0.75
+        ],
+        "claims": 100,
+        "tasks": 3,
+        "refuted": 69
+       },
+       "unknown": {
+        "estimate": 0.5,
+        "interval": null,
+        "claims": 20,
+        "tasks": 1,
+        "refuted": 10
+       }
+      },
+      "columns_the_reference_labels_processing": {
+       "processing": {
+        "estimate": 0.95,
+        "interval": null,
+        "claims": 20,
+        "tasks": 2,
+        "refuted": 19
+       },
+       "substantive": {
+        "estimate": 0.525,
+        "interval": null,
+        "claims": 40,
+        "tasks": 1,
+        "refuted": 21
+       },
+       "unknown": null
+      },
+      "every_column": {
+       "processing": {
+        "estimate": 1.0,
+        "interval": null,
+        "claims": 20,
+        "tasks": 2,
+        "refuted": 20
+       },
+       "substantive": {
+        "estimate": 0.9799,
+        "interval": [
+         0.9565,
+         0.9955
+        ],
+        "claims": 199,
+        "tasks": 10,
+        "refuted": 195
+       },
+       "unknown": {
+        "estimate": 1.0,
+        "interval": null,
+        "claims": 40,
+        "tasks": 2,
+        "refuted": 40
+       }
+      },
+      "own_column": {
+       "processing": {
+        "estimate": 0.95,
+        "interval": null,
+        "claims": 20,
+        "tasks": 2,
+        "refuted": 19
+       },
+       "substantive": {
+        "estimate": 0.9749,
+        "interval": [
+         0.9551,
+         0.99
+        ],
+        "claims": 199,
+        "tasks": 10,
+        "refuted": 194
+       },
+       "unknown": {
+        "estimate": 1.0,
+        "interval": null,
+        "claims": 40,
+        "tasks": 2,
+        "refuted": 40
+       }
+      }
+     }
+    },
+    "true_effect_that_varies": {
+     "rule": {
+      "processing_columns_alone": {
+       "processing": {
+        "estimate": 0.7,
+        "interval": null,
+        "claims": 20,
+        "tasks": 2,
+        "refuted": 14
+       },
+       "substantive": {
+        "estimate": 0.58,
+        "interval": [
+         0.45,
+         0.6667
+        ],
+        "claims": 100,
+        "tasks": 3,
+        "refuted": 58
+       },
+       "unknown": {
+        "estimate": 0.5,
+        "interval": null,
+        "claims": 20,
+        "tasks": 1,
+        "refuted": 10
+       }
+      },
+      "columns_the_reference_labels_processing": {
+       "processing": {
+        "estimate": 0.7,
+        "interval": null,
+        "claims": 20,
+        "tasks": 2,
+        "refuted": 14
+       },
+       "substantive": {
+        "estimate": 0.3,
+        "interval": null,
+        "claims": 40,
+        "tasks": 1,
+        "refuted": 12
+       },
+       "unknown": null
+      },
+      "every_column": {
+       "processing": {
+        "estimate": 0.7,
+        "interval": null,
+        "claims": 20,
+        "tasks": 2,
+        "refuted": 14
+       },
+       "substantive": {
+        "estimate": 0.81,
+        "interval": [
+         0.724,
+         0.9083
+        ],
+        "claims": 200,
+        "tasks": 10,
+        "refuted": 162
+       },
+       "unknown": {
+        "estimate": 0.8,
+        "interval": null,
+        "claims": 40,
+        "tasks": 2,
+        "refuted": 32
+       }
+      },
+      "own_column": {
+       "processing": {
+        "estimate": 0.7,
+        "interval": null,
+        "claims": 20,
+        "tasks": 2,
+        "refuted": 14
+       },
+       "substantive": {
+        "estimate": 0.84,
+        "interval": [
+         0.775,
+         0.9177
+        ],
+        "claims": 200,
+        "tasks": 10,
+        "refuted": 168
+       },
+       "unknown": {
+        "estimate": 0.8,
+        "interval": null,
+        "claims": 40,
+        "tasks": 2,
+        "refuted": 32
+       }
+      }
+     },
+     "contrast_rule": {
+      "processing_columns_alone": {
+       "processing": {
+        "estimate": 0.0,
+        "interval": null,
+        "claims": 20,
+        "tasks": 2,
+        "refuted": 0
+       },
+       "substantive": {
+        "estimate": 0.0,
+        "interval": [
+         0.0,
+         0.0
+        ],
+        "claims": 100,
+        "tasks": 3,
+        "refuted": 0
+       },
+       "unknown": {
+        "estimate": 0.0,
+        "interval": null,
+        "claims": 20,
+        "tasks": 1,
+        "refuted": 0
+       }
+      },
+      "columns_the_reference_labels_processing": {
+       "processing": {
+        "estimate": 0.0,
+        "interval": null,
+        "claims": 20,
+        "tasks": 2,
+        "refuted": 0
+       },
+       "substantive": {
+        "estimate": 0.0,
+        "interval": null,
+        "claims": 40,
+        "tasks": 1,
+        "refuted": 0
+       },
+       "unknown": null
+      },
+      "every_column": {
+       "processing": {
+        "estimate": 0.0,
+        "interval": null,
+        "claims": 20,
+        "tasks": 2,
+        "refuted": 0
+       },
+       "substantive": {
+        "estimate": 0.0,
+        "interval": [
+         0.0,
+         0.0
+        ],
+        "claims": 200,
+        "tasks": 10,
+        "refuted": 0
+       },
+       "unknown": {
+        "estimate": 0.0,
+        "interval": null,
+        "claims": 40,
+        "tasks": 2,
+        "refuted": 0
+       }
+      },
+      "own_column": {
+       "processing": {
+        "estimate": 0.0,
+        "interval": null,
+        "claims": 20,
+        "tasks": 2,
+        "refuted": 0
+       },
+       "substantive": {
+        "estimate": 0.0,
+        "interval": [
+         0.0,
+         0.0
+        ],
+        "claims": 200,
+        "tasks": 10,
+        "refuted": 0
+       },
+       "unknown": {
+        "estimate": 0.0,
+        "interval": null,
+        "claims": 40,
+        "tasks": 2,
+        "refuted": 0
+       }
+      }
+     },
+     "rule_or_contrast": {
+      "processing_columns_alone": {
+       "processing": {
+        "estimate": 0.7,
+        "interval": null,
+        "claims": 20,
+        "tasks": 2,
+        "refuted": 14
+       },
+       "substantive": {
+        "estimate": 0.58,
+        "interval": [
+         0.45,
+         0.6667
+        ],
+        "claims": 100,
+        "tasks": 3,
+        "refuted": 58
+       },
+       "unknown": {
+        "estimate": 0.5,
+        "interval": null,
+        "claims": 20,
+        "tasks": 1,
+        "refuted": 10
+       }
+      },
+      "columns_the_reference_labels_processing": {
+       "processing": {
+        "estimate": 0.7,
+        "interval": null,
+        "claims": 20,
+        "tasks": 2,
+        "refuted": 14
+       },
+       "substantive": {
+        "estimate": 0.3,
+        "interval": null,
+        "claims": 40,
+        "tasks": 1,
+        "refuted": 12
+       },
+       "unknown": null
+      },
+      "every_column": {
+       "processing": {
+        "estimate": 0.7,
+        "interval": null,
+        "claims": 20,
+        "tasks": 2,
+        "refuted": 14
+       },
+       "substantive": {
+        "estimate": 0.81,
+        "interval": [
+         0.724,
+         0.9083
+        ],
+        "claims": 200,
+        "tasks": 10,
+        "refuted": 162
+       },
+       "unknown": {
+        "estimate": 0.8,
+        "interval": null,
+        "claims": 40,
+        "tasks": 2,
+        "refuted": 32
+       }
+      },
+      "own_column": {
+       "processing": {
+        "estimate": 0.7,
+        "interval": null,
+        "claims": 20,
+        "tasks": 2,
+        "refuted": 14
+       },
+       "substantive": {
+        "estimate": 0.84,
+        "interval": [
+         0.775,
+         0.9177
+        ],
+        "claims": 200,
+        "tasks": 10,
+        "refuted": 168
+       },
+       "unknown": {
+        "estimate": 0.8,
+        "interval": null,
+        "claims": 40,
+        "tasks": 2,
+        "refuted": 32
+       }
+      }
+     }
+    }
+   },
+   "by_the_step_label_of_the_planted_column": {
+    "artifact_inside_levels": {
+     "rule": {
+      "processing_columns_alone": {
+       "processing": {
+        "estimate": 0.775,
+        "interval": [
+         0.42,
+         0.9444
+        ],
+        "claims": 80,
+        "tasks": 4,
+        "refuted": 62
+       },
+       "substantive": {
+        "estimate": 0.2,
+        "interval": null,
+        "claims": 50,
+        "tasks": 2,
+        "refuted": 10
+       },
+       "unknown": {
+        "estimate": 0.0,
+        "interval": null,
+        "claims": 10,
+        "tasks": 1,
+        "refuted": 0
+       }
+      },
+      "columns_the_reference_labels_processing": {
+       "processing": {
+        "estimate": 0.3667,
+        "interval": null,
+        "claims": 30,
+        "tasks": 2,
+        "refuted": 11
+       },
+       "substantive": {
+        "estimate": 0.3667,
+        "interval": null,
+        "claims": 30,
+        "tasks": 1,
+        "refuted": 11
+       },
+       "unknown": null
+      },
+      "every_column": {
+       "processing": {
+        "estimate": 0.75,
+        "interval": [
+         0.38,
+         0.9444
+        ],
+        "claims": 80,
+        "tasks": 4,
+        "refuted": 60
+       },
+       "substantive": {
+        "estimate": 0.7562,
+        "interval": [
+         0.6687,
+         0.86
+        ],
+        "claims": 160,
+        "tasks": 9,
+        "refuted": 121
+       },
+       "unknown": {
+        "estimate": 1.0,
+        "interval": null,
+        "claims": 20,
+        "tasks": 2,
+        "refuted": 20
+       }
+      },
+      "own_column": {
+       "processing": {
+        "estimate": 0.775,
+        "interval": [
+         0.42,
+         0.9444
+        ],
+        "claims": 80,
+        "tasks": 4,
+        "refuted": 62
+       },
+       "substantive": {
+        "estimate": 0.8187,
+        "interval": [
+         0.7529,
+         0.8765
+        ],
+        "claims": 160,
+        "tasks": 9,
+        "refuted": 131
+       },
+       "unknown": {
+        "estimate": 1.0,
+        "interval": null,
+        "claims": 20,
+        "tasks": 2,
+        "refuted": 20
+       }
+      }
+     },
+     "contrast_rule": {
+      "processing_columns_alone": {
+       "processing": {
+        "estimate": 0.0125,
+        "interval": [
+         0.0,
+         0.03
+        ],
+        "claims": 80,
+        "tasks": 4,
+        "refuted": 1
+       },
+       "substantive": {
+        "estimate": 0.0,
+        "interval": null,
+        "claims": 50,
+        "tasks": 2,
+        "refuted": 0
+       },
+       "unknown": {
+        "estimate": 0.0,
+        "interval": null,
+        "claims": 10,
+        "tasks": 1,
+        "refuted": 0
+       }
+      },
+      "columns_the_reference_labels_processing": {
+       "processing": {
+        "estimate": 0.0,
+        "interval": null,
+        "claims": 30,
+        "tasks": 2,
+        "refuted": 0
+       },
+       "substantive": {
+        "estimate": 0.0,
+        "interval": null,
+        "claims": 30,
+        "tasks": 1,
+        "refuted": 0
+       },
+       "unknown": null
+      },
+      "every_column": {
+       "processing": {
+        "estimate": 0.0125,
+        "interval": [
+         0.0,
+         0.03
+        ],
+        "claims": 80,
+        "tasks": 4,
+        "refuted": 1
+       },
+       "substantive": {
+        "estimate": 0.0312,
+        "interval": [
+         0.0,
+         0.0867
+        ],
+        "claims": 160,
+        "tasks": 9,
+        "refuted": 5
+       },
+       "unknown": {
+        "estimate": 0.15,
+        "interval": null,
+        "claims": 20,
+        "tasks": 2,
+        "refuted": 3
+       }
+      },
+      "own_column": {
+       "processing": {
+        "estimate": 0.0125,
+        "interval": [
+         0.0,
+         0.03
+        ],
+        "claims": 80,
+        "tasks": 4,
+        "refuted": 1
+       },
+       "substantive": {
+        "estimate": 0.0312,
+        "interval": [
+         0.0,
+         0.0867
+        ],
+        "claims": 160,
+        "tasks": 9,
+        "refuted": 5
+       },
+       "unknown": {
+        "estimate": 0.15,
+        "interval": null,
+        "claims": 20,
+        "tasks": 2,
+        "refuted": 3
+       }
+      }
+     },
+     "rule_or_contrast": {
+      "processing_columns_alone": {
+       "processing": {
+        "estimate": 0.775,
+        "interval": [
+         0.42,
+         0.9444
+        ],
+        "claims": 80,
+        "tasks": 4,
+        "refuted": 62
+       },
+       "substantive": {
+        "estimate": 0.2,
+        "interval": null,
+        "claims": 50,
+        "tasks": 2,
+        "refuted": 10
+       },
+       "unknown": {
+        "estimate": 0.0,
+        "interval": null,
+        "claims": 10,
+        "tasks": 1,
+        "refuted": 0
+       }
+      },
+      "columns_the_reference_labels_processing": {
+       "processing": {
+        "estimate": 0.3667,
+        "interval": null,
+        "claims": 30,
+        "tasks": 2,
+        "refuted": 11
+       },
+       "substantive": {
+        "estimate": 0.3667,
+        "interval": null,
+        "claims": 30,
+        "tasks": 1,
+        "refuted": 11
+       },
+       "unknown": null
+      },
+      "every_column": {
+       "processing": {
+        "estimate": 0.75,
+        "interval": [
+         0.38,
+         0.9444
+        ],
+        "claims": 80,
+        "tasks": 4,
+        "refuted": 60
+       },
+       "substantive": {
+        "estimate": 0.7562,
+        "interval": [
+         0.6687,
+         0.86
+        ],
+        "claims": 160,
+        "tasks": 9,
+        "refuted": 121
+       },
+       "unknown": {
+        "estimate": 1.0,
+        "interval": null,
+        "claims": 20,
+        "tasks": 2,
+        "refuted": 20
+       }
+      },
+      "own_column": {
+       "processing": {
+        "estimate": 0.775,
+        "interval": [
+         0.42,
+         0.9444
+        ],
+        "claims": 80,
+        "tasks": 4,
+        "refuted": 62
+       },
+       "substantive": {
+        "estimate": 0.8187,
+        "interval": [
+         0.7529,
+         0.8765
+        ],
+        "claims": 160,
+        "tasks": 9,
+        "refuted": 131
+       },
+       "unknown": {
+        "estimate": 1.0,
+        "interval": null,
+        "claims": 20,
+        "tasks": 2,
+        "refuted": 20
+       }
+      }
+     }
+    },
+    "artifact_between_levels": {
+     "rule": {
+      "processing_columns_alone": {
+       "processing": {
+        "estimate": 0.1,
+        "interval": [
+         0.0,
+         0.3222
+        ],
+        "claims": 80,
+        "tasks": 4,
+        "refuted": 8
+       },
+       "substantive": {
+        "estimate": 0.32,
+        "interval": null,
+        "claims": 50,
+        "tasks": 2,
+        "refuted": 16
+       },
+       "unknown": {
+        "estimate": 0.0,
+        "interval": null,
+        "claims": 10,
+        "tasks": 1,
+        "refuted": 0
+       }
+      },
+      "columns_the_reference_labels_processing": {
+       "processing": {
+        "estimate": 0.1667,
+        "interval": null,
+        "claims": 30,
+        "tasks": 2,
+        "refuted": 5
+       },
+       "substantive": {
+        "estimate": 0.2333,
+        "interval": null,
+        "claims": 30,
+        "tasks": 1,
+        "refuted": 7
+       },
+       "unknown": null
+      },
+      "every_column": {
+       "processing": {
+        "estimate": 0.1375,
+        "interval": [
+         0.0,
+         0.4556
+        ],
+        "claims": 80,
+        "tasks": 4,
+        "refuted": 11
+       },
+       "substantive": {
+        "estimate": 0.1698,
+        "interval": [
+         0.0189,
+         0.3575
+        ],
+        "claims": 159,
+        "tasks": 9,
+        "refuted": 27
+       },
+       "unknown": {
+        "estimate": 0.4,
+        "interval": null,
+        "claims": 20,
+        "tasks": 2,
+        "refuted": 8
+       }
+      },
+      "own_column": {
+       "processing": {
+        "estimate": 0.025,
+        "interval": [
+         0.0,
+         0.08
+        ],
+        "claims": 80,
+        "tasks": 4,
+        "refuted": 2
+       },
+       "substantive": {
+        "estimate": 0.0126,
+        "interval": [
+         0.0,
+         0.0404
+        ],
+        "claims": 159,
+        "tasks": 9,
+        "refuted": 2
+       },
+       "unknown": {
+        "estimate": 0.0,
+        "interval": null,
+        "claims": 20,
+        "tasks": 2,
+        "refuted": 0
+       }
+      }
+     },
+     "contrast_rule": {
+      "processing_columns_alone": {
+       "processing": {
+        "estimate": 0.975,
+        "interval": [
+         0.9545,
+         1.0
+        ],
+        "claims": 80,
+        "tasks": 4,
+        "refuted": 78
+       },
+       "substantive": {
+        "estimate": 0.2,
+        "interval": null,
+        "claims": 50,
+        "tasks": 2,
+        "refuted": 10
+       },
+       "unknown": {
+        "estimate": 0.0,
+        "interval": null,
+        "claims": 10,
+        "tasks": 1,
+        "refuted": 0
+       }
+      },
+      "columns_the_reference_labels_processing": {
+       "processing": {
+        "estimate": 0.6333,
+        "interval": null,
+        "claims": 30,
+        "tasks": 2,
+        "refuted": 19
+       },
+       "substantive": {
+        "estimate": 0.3333,
+        "interval": null,
+        "claims": 30,
+        "tasks": 1,
+        "refuted": 10
+       },
+       "unknown": null
+      },
+      "every_column": {
+       "processing": {
+        "estimate": 0.975,
+        "interval": [
+         0.9545,
+         1.0
+        ],
+        "claims": 80,
+        "tasks": 4,
+        "refuted": 78
+       },
+       "substantive": {
+        "estimate": 0.9811,
+        "interval": [
+         0.9533,
+         1.0
+        ],
+        "claims": 159,
+        "tasks": 9,
+        "refuted": 156
+       },
+       "unknown": {
+        "estimate": 1.0,
+        "interval": null,
+        "claims": 20,
+        "tasks": 2,
+        "refuted": 20
+       }
+      },
+      "own_column": {
+       "processing": {
+        "estimate": 0.975,
+        "interval": [
+         0.9545,
+         1.0
+        ],
+        "claims": 80,
+        "tasks": 4,
+        "refuted": 78
+       },
+       "substantive": {
+        "estimate": 0.9748,
+        "interval": [
+         0.9492,
+         0.9933
+        ],
+        "claims": 159,
+        "tasks": 9,
+        "refuted": 155
+       },
+       "unknown": {
+        "estimate": 1.0,
+        "interval": null,
+        "claims": 20,
+        "tasks": 2,
+        "refuted": 20
+       }
+      }
+     },
+     "rule_or_contrast": {
+      "processing_columns_alone": {
+       "processing": {
+        "estimate": 0.975,
+        "interval": [
+         0.9545,
+         1.0
+        ],
+        "claims": 80,
+        "tasks": 4,
+        "refuted": 78
+       },
+       "substantive": {
+        "estimate": 0.4,
+        "interval": null,
+        "claims": 50,
+        "tasks": 2,
+        "refuted": 20
+       },
+       "unknown": {
+        "estimate": 0.0,
+        "interval": null,
+        "claims": 10,
+        "tasks": 1,
+        "refuted": 0
+       }
+      },
+      "columns_the_reference_labels_processing": {
+       "processing": {
+        "estimate": 0.7667,
+        "interval": null,
+        "claims": 30,
+        "tasks": 2,
+        "refuted": 23
+       },
+       "substantive": {
+        "estimate": 0.5667,
+        "interval": null,
+        "claims": 30,
+        "tasks": 1,
+        "refuted": 17
+       },
+       "unknown": null
+      },
+      "every_column": {
+       "processing": {
+        "estimate": 0.9875,
+        "interval": [
+         0.97,
+         1.0
+        ],
+        "claims": 80,
+        "tasks": 4,
+        "refuted": 79
+       },
+       "substantive": {
+        "estimate": 0.9811,
+        "interval": [
+         0.9533,
+         1.0
+        ],
+        "claims": 159,
+        "tasks": 9,
+        "refuted": 156
+       },
+       "unknown": {
+        "estimate": 1.0,
+        "interval": null,
+        "claims": 20,
+        "tasks": 2,
+        "refuted": 20
+       }
+      },
+      "own_column": {
+       "processing": {
+        "estimate": 0.975,
+        "interval": [
+         0.9545,
+         1.0
+        ],
+        "claims": 80,
+        "tasks": 4,
+        "refuted": 78
+       },
+       "substantive": {
+        "estimate": 0.9748,
+        "interval": [
+         0.9492,
+         0.9933
+        ],
+        "claims": 159,
+        "tasks": 9,
+        "refuted": 155
+       },
+       "unknown": {
+        "estimate": 1.0,
+        "interval": null,
+        "claims": 20,
+        "tasks": 2,
+        "refuted": 20
+       }
+      }
+     }
+    },
+    "true_effect_that_varies": {
+     "rule": {
+      "processing_columns_alone": {
+       "processing": {
+        "estimate": 0.8875,
+        "interval": [
+         0.64,
+         0.9909
+        ],
+        "claims": 80,
+        "tasks": 4,
+        "refuted": 71
+       },
+       "substantive": {
+        "estimate": 0.2,
+        "interval": null,
+        "claims": 50,
+        "tasks": 2,
+        "refuted": 10
+       },
+       "unknown": {
+        "estimate": 0.1,
+        "interval": null,
+        "claims": 10,
+        "tasks": 1,
+        "refuted": 1
+       }
+      },
+      "columns_the_reference_labels_processing": {
+       "processing": {
+        "estimate": 0.5333,
+        "interval": null,
+        "claims": 30,
+        "tasks": 2,
+        "refuted": 16
+       },
+       "substantive": {
+        "estimate": 0.3333,
+        "interval": null,
+        "claims": 30,
+        "tasks": 1,
+        "refuted": 10
+       },
+       "unknown": null
+      },
+      "every_column": {
+       "processing": {
+        "estimate": 0.8625,
+        "interval": [
+         0.62,
+         0.9636
+        ],
+        "claims": 80,
+        "tasks": 4,
+        "refuted": 69
+       },
+       "substantive": {
+        "estimate": 0.7562,
+        "interval": [
+         0.6826,
+         0.875
+        ],
+        "claims": 160,
+        "tasks": 9,
+        "refuted": 121
+       },
+       "unknown": {
+        "estimate": 0.9,
+        "interval": null,
+        "claims": 20,
+        "tasks": 2,
+        "refuted": 18
+       }
+      },
+      "own_column": {
+       "processing": {
+        "estimate": 0.9,
+        "interval": [
+         0.66,
+         0.9909
+        ],
+        "claims": 80,
+        "tasks": 4,
+        "refuted": 72
+       },
+       "substantive": {
+        "estimate": 0.775,
+        "interval": [
+         0.715,
+         0.88
+        ],
+        "claims": 160,
+        "tasks": 9,
+        "refuted": 124
+       },
+       "unknown": {
+        "estimate": 0.9,
+        "interval": null,
+        "claims": 20,
+        "tasks": 2,
+        "refuted": 18
+       }
+      }
+     },
+     "contrast_rule": {
+      "processing_columns_alone": {
+       "processing": {
+        "estimate": 0.0,
+        "interval": [
+         0.0,
+         0.0
+        ],
+        "claims": 80,
+        "tasks": 4,
+        "refuted": 0
+       },
+       "substantive": {
+        "estimate": 0.0,
+        "interval": null,
+        "claims": 50,
+        "tasks": 2,
+        "refuted": 0
+       },
+       "unknown": {
+        "estimate": 0.0,
+        "interval": null,
+        "claims": 10,
+        "tasks": 1,
+        "refuted": 0
+       }
+      },
+      "columns_the_reference_labels_processing": {
+       "processing": {
+        "estimate": 0.0,
+        "interval": null,
+        "claims": 30,
+        "tasks": 2,
+        "refuted": 0
+       },
+       "substantive": {
+        "estimate": 0.0,
+        "interval": null,
+        "claims": 30,
+        "tasks": 1,
+        "refuted": 0
+       },
+       "unknown": null
+      },
+      "every_column": {
+       "processing": {
+        "estimate": 0.0,
+        "interval": [
+         0.0,
+         0.0
+        ],
+        "claims": 80,
+        "tasks": 4,
+        "refuted": 0
+       },
+       "substantive": {
+        "estimate": 0.0,
+        "interval": [
+         0.0,
+         0.0
+        ],
+        "claims": 160,
+        "tasks": 9,
+        "refuted": 0
+       },
+       "unknown": {
+        "estimate": 0.0,
+        "interval": null,
+        "claims": 20,
+        "tasks": 2,
+        "refuted": 0
+       }
+      },
+      "own_column": {
+       "processing": {
+        "estimate": 0.0,
+        "interval": [
+         0.0,
+         0.0
+        ],
+        "claims": 80,
+        "tasks": 4,
+        "refuted": 0
+       },
+       "substantive": {
+        "estimate": 0.0,
+        "interval": [
+         0.0,
+         0.0
+        ],
+        "claims": 160,
+        "tasks": 9,
+        "refuted": 0
+       },
+       "unknown": {
+        "estimate": 0.0,
+        "interval": null,
+        "claims": 20,
+        "tasks": 2,
+        "refuted": 0
+       }
+      }
+     },
+     "rule_or_contrast": {
+      "processing_columns_alone": {
+       "processing": {
+        "estimate": 0.8875,
+        "interval": [
+         0.64,
+         0.9909
+        ],
+        "claims": 80,
+        "tasks": 4,
+        "refuted": 71
+       },
+       "substantive": {
+        "estimate": 0.2,
+        "interval": null,
+        "claims": 50,
+        "tasks": 2,
+        "refuted": 10
+       },
+       "unknown": {
+        "estimate": 0.1,
+        "interval": null,
+        "claims": 10,
+        "tasks": 1,
+        "refuted": 1
+       }
+      },
+      "columns_the_reference_labels_processing": {
+       "processing": {
+        "estimate": 0.5333,
+        "interval": null,
+        "claims": 30,
+        "tasks": 2,
+        "refuted": 16
+       },
+       "substantive": {
+        "estimate": 0.3333,
+        "interval": null,
+        "claims": 30,
+        "tasks": 1,
+        "refuted": 10
+       },
+       "unknown": null
+      },
+      "every_column": {
+       "processing": {
+        "estimate": 0.8625,
+        "interval": [
+         0.62,
+         0.9636
+        ],
+        "claims": 80,
+        "tasks": 4,
+        "refuted": 69
+       },
+       "substantive": {
+        "estimate": 0.7562,
+        "interval": [
+         0.6826,
+         0.875
+        ],
+        "claims": 160,
+        "tasks": 9,
+        "refuted": 121
+       },
+       "unknown": {
+        "estimate": 0.9,
+        "interval": null,
+        "claims": 20,
+        "tasks": 2,
+        "refuted": 18
+       }
+      },
+      "own_column": {
+       "processing": {
+        "estimate": 0.9,
+        "interval": [
+         0.66,
+         0.9909
+        ],
+        "claims": 80,
+        "tasks": 4,
+        "refuted": 72
+       },
+       "substantive": {
+        "estimate": 0.775,
+        "interval": [
+         0.715,
+         0.88
+        ],
+        "claims": 160,
+        "tasks": 9,
+        "refuted": 124
+       },
+       "unknown": {
+        "estimate": 0.9,
+        "interval": null,
+        "claims": 20,
+        "tasks": 2,
+        "refuted": 18
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "development": {
+  "tasks": 3,
+  "tables": 9,
+  "grouping_columns": 30,
+  "domain_step_labels": {
+   "processing": 11,
+   "substantive": 14,
+   "unknown": 5
+  },
+  "reference_labels": {
+   "processing": 14,
+   "substantive": 15,
+   "unknown": 1
+  },
+  "ambiguous": 6,
+  "readings": {
+   "share_of_the_step_processing_columns_the_reference_labels_processing": {
+    "estimate": 0.8182,
+    "interval": null,
+    "columns": 11,
+    "tasks": 2,
+    "count": 9
+   },
+   "same_label_as_the_reference_on_the_columns_not_ambiguous": {
+    "estimate": 0.7917,
+    "interval": [
+     0.3333,
+     1.0
+    ],
+    "columns": 24,
+    "tasks": 3,
+    "count": 19
+   },
+   "same_label_as_the_reference_every_column": {
+    "estimate": 0.7,
+    "interval": [
+     0.3333,
+     1.0
+    ],
+    "columns": 30,
+    "tasks": 3,
+    "count": 21
+   },
+   "share_of_the_reference_processing_columns_the_step_labels_processing": {
+    "estimate": 0.6429,
+    "interval": null,
+    "columns": 14,
+    "tasks": 1,
+    "count": 9
+   },
+   "share_of_the_reference_substantive_columns_the_step_labels_processing": {
+    "estimate": 0.1333,
+    "interval": [
+     0.0,
+     0.3333
+    ],
+    "columns": 15,
+    "tasks": 3,
+    "count": 2
+   },
+   "same_label_by_the_two_readers": {
+    "estimate": 1.0,
+    "interval": [
+     1.0,
+     1.0
+    ],
+    "columns": 30,
+    "tasks": 3,
+    "count": 30
+   }
+  }
+ },
+ "predictions": [
+  {
+   "id": "domain_labels_against_readers.01",
+   "test": "domain_labels_against_readers",
+   "primary": true,
+   "metric": "share_of_the_step_processing_columns_the_reference_labels_processing",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.56,
+   "observed": 0.25,
+   "status": "not held",
+   "development_estimate": 0.8182
+  },
+  {
+   "id": "domain_labels_against_readers.02",
+   "test": "domain_labels_against_readers",
+   "primary": true,
+   "metric": "same_label_as_the_reference_on_the_columns_not_ambiguous",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.42,
+   "observed": 0.7273,
+   "status": "held",
+   "development_estimate": 0.7917
+  },
+  {
+   "id": "domain_labels_against_readers.03",
+   "test": "domain_labels_against_readers",
+   "primary": false,
+   "metric": "same_label_as_the_reference_every_column",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.33,
+   "observed": 0.6538,
+   "status": "held",
+   "development_estimate": 0.7
+  },
+  {
+   "id": "domain_labels_against_readers.04",
+   "test": "domain_labels_against_readers",
+   "primary": false,
+   "metric": "share_of_the_reference_processing_columns_the_step_labels_processing",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.36,
+   "observed": 1.0,
+   "status": "held",
+   "development_estimate": 0.6429
+  },
+  {
+   "id": "domain_labels_against_readers.05",
+   "test": "domain_labels_against_readers",
+   "primary": false,
+   "metric": "share_of_the_reference_substantive_columns_the_step_labels_processing",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.33,
+   "observed": 0.25,
+   "status": "held",
+   "development_estimate": 0.1333
+  },
+  {
+   "id": "domain_labels_against_readers.06",
+   "test": "domain_labels_against_readers",
+   "primary": false,
+   "metric": "same_label_by_the_two_readers",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.93,
+   "observed": 0.9231,
+   "status": "not held",
+   "development_estimate": 1.0
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "all tasks": {
+  "hidden": {
+   "down": 9,
+   "hi": 1.171875,
+   "lo": -1.09375,
+   "mean": 0.078125,
+   "se": 0.5884940864771271,
+   "up": 10
+  },
+  "score": {
+   "down": 11,
+   "hi": 6.021953124999996,
+   "lo": -0.11257812500000064,
+   "mean": 2.8687499999999986,
+   "se": 1.596401178836423,
+   "up": 20
+  }
+ },
+ "arms": {
+  "final": {
+   "env_stops": 0,
+   "foreign": 0,
+   "ledgers": 32,
+   "pp_no_kit": 11,
+   "pp_other_kit": 0,
+   "pp_own_kit": 0,
+   "pythonpath": 11,
+   "runs_flagged": 2
+  },
+  "protocol": {
+   "env_stops": 0,
+   "foreign": 0,
+   "ledgers": 32,
+   "pp_no_kit": 21,
+   "pp_other_kit": 0,
+   "pp_own_kit": 0,
+   "pythonpath": 21,
+   "runs_flagged": 1
+  }
+ },
+ "pairs_all": 32,
+ "pairs_left": 29,
+ "tasks_concerned": 3,
+ "without the tasks concerned": {
+  "hidden": {
+   "down": 8,
+   "hi": 1.293103448275862,
+   "lo": -1.206896551724138,
+   "mean": 0.08620689655172414,
+   "se": 0.6384966205327941,
+   "up": 9
+  },
+  "score": {
+   "down": 10,
+   "hi": 6.538275862068959,
+   "lo": 0.07931034482758512,
+   "mean": 3.179310344827585,
+   "se": 1.6870659763711622,
+   "up": 18
+  }
+ }
+}

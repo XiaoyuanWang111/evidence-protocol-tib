@@ -1,0 +1,15 @@
+model_selectors | 31 tasks | runs protocol:s1, protocol:s2, earlier_version:s1, earlier_version:s2 | 5 findings chosen | model deepseek-ai/DeepSeek-V4-Flash
+calls 124 (errors 0) | prompt tokens 1679692 | completion tokens 5144 | $0.1521
+hidden target, mean over tasks [95% bootstrap interval]; difference from one run; share of the oracle's gain
+  single               7.12 [6.03, 8.10]
+  random               5.46 [4.68, 6.13] | -1.66 [-2.00, -1.30]
+  judge                7.90 [6.69, 9.03] | +0.79 [-0.06, +1.67] | share 0.38
+  importance           6.37 [5.24, 7.50] | -0.75 [-1.53, +0.04] | share -0.36
+  consensus            8.63 [7.50, 9.60] | +1.51 [+0.97, +2.12] | share 0.73
+  importance_distinct  7.10 [5.89, 8.23] | -0.02 [-0.73, +0.69] | share -0.01
+  oracle               9.19 [8.23, 10.00] | +2.08 [+1.37, +2.84]
+difference from the judge's five best findings
+  importance           -1.53 [-2.66, -0.40]
+  consensus            +0.73 [+0.00, +1.45]
+  importance_distinct  -0.81 [-1.85, +0.16]
+tasks without a usable answer: {'importance': 0, 'consensus': 0, 'importance_distinct': 0} | importance votes per task 3.00 | groups per candidate 0.57 | groups found by several runs, per task 4.45

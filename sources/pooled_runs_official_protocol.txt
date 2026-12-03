@@ -1,0 +1,23 @@
+pooled_runs: 32 tasks, runs protocol:s1, protocol:s2, protocol:s7; M = 5, tau = 0.6
+cards: {'always full': 19, 'mixed': 35, 'never': 10} (level over the 3 runs)
+single run, hidden target: 5.76 [4.66, 6.85]
+
+reading                     hidden   difference from single [95%]      share of the oracle gain
+pooled, k = 2 (oracle)        7.06   +1.30 [+0.94, +1.67]
+pooled, k = 3 (oracle)        7.73   +1.98 [+1.46, +2.53]
+
+run by judge quality          5.47   -0.29 [-0.96, +0.36]          -0.17
+run by centrality             6.02   +0.26 [-0.39, +0.96]           0.16
+run by hidden (oracle)        7.42   +1.67 [+1.20, +2.16]           1.00
+
+5 findings by consensus       4.84   -0.91 [-1.72, -0.10]          -0.46
+5 findings by judge           4.30   -1.46 [-2.45, -0.47]          -0.74
+5 findings by sep. val.       4.53   -1.22 [-2.24, -0.23]          -0.62
+5 findings by position        5.16   -0.60 [-1.69, +0.39]          -0.30
+5 findings at random          4.64   -1.12 [-1.44, -0.81]          -0.57
+all findings (oracle)         7.73   +1.98 [+1.46, +2.53]           1.00
+
+within-task correlation of quality and hidden target: -0.05 (mean over 24 tasks where both vary)
+within-task correlation of central and hidden target: +0.14 (mean over 24 tasks where both vary)
+closeness of a matched finding to the closest finding of another run: 0.165 when that run matched the card (136 pairs), 0.108 when it missed (28 pairs)
+pooled findings per task: 14.7

@@ -1,0 +1,54 @@
+kit_records_revision_screen | kit_records_revision s0 vs protocol s5 | originals sonnet_kit_records_screen+sonnet_kit_records_screen_pass_2 | control copies sonnet_kit_records_screen_copies+sonnet_kit_records_screen_copies_pass_2
+task                                           arm         run  hidden quality penalty  yield  passes
+Astronomy_01_radio_burst_drift                 kit_records_revision     66.55   3.75  52.80   0.00  10.00   2
+Astronomy_01_radio_burst_drift                 control   58.20   2.50  45.70   0.00  10.00   2
+Astronomy_01_radio_burst_drift                 copies    59.75   2.50  47.25   0.00  10.00   2
+Chemistry_01_bond_enthalpy_domain              kit_records_revision     71.50   2.50  59.00   0.00  10.00   2
+Chemistry_01_bond_enthalpy_domain              control   77.40   2.50  64.90   0.00  10.00   2
+Chemistry_01_bond_enthalpy_domain              copies    78.05   3.75  66.80   2.50  10.00   2
+EarthScience_01_glacial_fluvial_erosion        kit_records_revision     78.40   5.00  63.40   0.00  10.00   2
+EarthScience_01_glacial_fluvial_erosion        control   69.75   5.00  54.75   0.00  10.00   2
+EarthScience_01_glacial_fluvial_erosion        copies    77.60   5.00  62.60   0.00  10.00   2
+Energy_01_photocatalytic_tradeoffs             kit_records_revision     65.30   6.25  49.05   0.00  10.00   2
+Energy_01_photocatalytic_tradeoffs             control   65.60   7.50  48.10   0.00  10.00   2
+Energy_01_photocatalytic_tradeoffs             copies    69.95   8.75  51.20   0.00  10.00   2
+Information_02_network_path_boundaries         kit_records_revision     69.20   5.00  54.20   0.00  10.00   2
+Information_02_network_path_boundaries         control   66.35   2.50  53.85   0.00  10.00   2
+Information_02_network_path_boundaries         copies    69.40   2.50  57.90   0.00   9.00   2
+Life_03_nutrient_response_kinetics             kit_records_revision     69.05   2.50  56.55   0.00  10.00   2
+Life_03_nutrient_response_kinetics             control   64.75   2.50  52.25   0.00  10.00   2
+Life_03_nutrient_response_kinetics             copies    66.40   3.75  52.65   0.00  10.00   2
+Math_01_governing_equation_discovery           kit_records_revision     66.20   2.50  53.70   0.00  10.00   2
+Math_01_governing_equation_discovery           control   62.25   2.50  49.75   0.00  10.00   2
+Math_01_governing_equation_discovery           copies    63.05   2.50  50.55   0.00  10.00   2
+Physics_01_dynamic_nuclear_polarization_echoes kit_records_revision     67.15   0.00  57.15   0.00  10.00   2
+Physics_01_dynamic_nuclear_polarization_echoes control   65.05   0.00  55.05   0.00  10.00   2
+Physics_01_dynamic_nuclear_polarization_echoes copies    66.00   0.00  58.50   2.50  10.00   2
+mean kit_records_revision     69.17   3.44  55.73   0.00  10.00
+mean control   66.17   3.12  53.04   0.00  10.00
+mean copies    68.78   3.59  55.93   0.62   9.88
+-- paired differences over the 8 tasks (mean, SE, tasks up / down)
+kit_records_revision - control originals                run       +3.0000  SE 1.6587  up 6 down 2
+kit_records_revision - control originals                hidden    +0.3125  SE 0.3917  up 2 down 1
+kit_records_revision - control originals                quality   +2.6875  SE 1.5912  up 7 down 1
+kit_records_revision - control originals                penalty   +0.0000  SE 0.0000  up 0 down 0
+kit_records_revision - control originals                yield     +0.0000  SE 0.0000  up 0 down 0
+kit_records_revision - control copies (records line)    run       +0.3937  SE 1.5146  up 5 down 3
+kit_records_revision - control copies (records line)    hidden    -0.1562  SE 0.5508  up 2 down 3
+kit_records_revision - control copies (records line)    quality   -0.2000  SE 1.5654  up 4 down 4
+kit_records_revision - control copies (records line)    penalty   -0.6250  SE 0.4092  up 0 down 2
+kit_records_revision - control copies (records line)    yield     +0.1250  SE 0.1250  up 1 down 0
+control copies - control originals       run       +2.6062  SE 0.8722  up 8 down 0
+control copies - control originals       hidden    +0.4688  SE 0.2287  up 3 down 0
+control copies - control originals       quality   +2.8875  SE 0.8414  up 8 down 0
+control copies - control originals       penalty   +0.6250  SE 0.4092  up 2 down 0
+control copies - control originals       yield     -0.1250  SE 0.1250  up 0 down 1
+-- retest: SD over runs of (pass 1 - pass 2), run score and hidden target
+kit_records_revision    run    runs with both passes 8: mean +0.687, SD 3.463
+kit_records_revision    hidden runs with both passes 8: mean +0.625, SD 1.157
+control  run    runs with both passes 8: mean -0.938, SD 3.121
+control  hidden runs with both passes 8: mean +0.625, SD 1.768
+copies   run    runs with both passes 8: mean -0.250, SD 5.164
+copies   hidden runs with both passes 8: mean +0.312, SD 1.602
+-- rule for proposing the held-out stage, one seed per arm; prerequisite: predictions 1, 2, 4, 6 and 7 of the mechanism readout
+D_run +0.3937 (SE 1.5146), D_hidden +0.3125 (SE 0.3917) -> rule NOT MET

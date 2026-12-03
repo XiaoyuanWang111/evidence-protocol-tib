@@ -1,0 +1,9 @@
+novelty_item | 127 scoring files | 32 tasks | 626 findings | runs protocol:s1, protocol:s2, earlier_version:s1, earlier_version:s2 | runs without a file 1
+  matched   findings  178 | with points on the item  167 (0.94) | mean points 5.63 | mean judge score 74.95
+            search status: reference_card_frozen_search_assessed 167, semantic_contract_failed_after_retry 11
+  unmatched findings  448 | with points on the item    0 (0.00) | mean points 0.00 | mean judge score 68.73
+            search status: search_failed_after_provider_fallback 448
+within a task, a matched finding has the higher value than an unmatched one (0.5 is chance):
+  judge score                    0.726 (2324 pairs)
+  judge score without the item   0.514 (2324 pairs)
+  the item alone                 0.971 (2324 pairs)

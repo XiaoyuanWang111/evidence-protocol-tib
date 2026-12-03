@@ -1,0 +1,146 @@
+{
+ "arms": {
+  "final": {
+   "hidden": {
+    "hi": 6.953125,
+    "lo": 4.453125,
+    "mean": 5.703125
+   },
+   "penalty": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0
+   },
+   "quality": {
+    "hi": 69.11882812500001,
+    "lo": 65.01242187499999,
+    "mean": 67.08125
+   },
+   "runs_with_penalty": 0,
+   "score": {
+    "hi": 85.08445312500001,
+    "lo": 79.903046875,
+    "mean": 82.47187500000001
+   },
+   "yield": {
+    "hi": 9.9375,
+    "lo": 9.4375,
+    "mean": 9.6875
+   }
+  },
+  "protocol": {
+   "hidden": {
+    "hi": 6.875,
+    "lo": 4.375,
+    "mean": 5.625
+   },
+   "penalty": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0
+   },
+   "quality": {
+    "hi": 65.77812499999999,
+    "lo": 62.343671875,
+    "mean": 64.10312499999999
+   },
+   "runs_with_penalty": 0,
+   "score": {
+    "hi": 81.659375,
+    "lo": 77.31562500000001,
+    "mean": 79.60312499999999
+   },
+   "yield": {
+    "hi": 10.0,
+    "lo": 9.6875,
+    "mean": 9.875
+   }
+  }
+ },
+ "control_minus_paper": {
+  "hi": 20.99375,
+  "lo": 16.6875,
+  "mean": 18.91875
+ },
+ "counts": {
+  "final": {
+   "completed": 32,
+   "completed_and_scored": 32
+  },
+  "protocol": {
+   "completed": 32,
+   "completed_and_scored": 32
+  }
+ },
+ "environment": {
+  "flag": false,
+  "hi": 2.3500390624999996,
+  "lo": -1.7421874999999973,
+  "mean": 0.3859374999999994,
+  "old_mean": 79.21718750000001
+ },
+ "final_minus_paper_best": {
+  "hi": 24.934453124999997,
+  "holds": true,
+  "lo": 18.64046875,
+  "mean": 21.787499999999998,
+  "paper_mean": 60.684375
+ },
+ "hidden_target_change": {
+  "holds": true
+ },
+ "n_tasks": 32,
+ "paired": {
+  "hidden": {
+   "down": 9,
+   "hi": 1.171875,
+   "lo": -1.09375,
+   "mean": 0.078125,
+   "se": 0.5884940864771271,
+   "up": 10
+  },
+  "penalty": {
+   "down": 0,
+   "hi": 0.0,
+   "lo": 0.0,
+   "mean": 0.0,
+   "se": 0.0,
+   "up": 0
+  },
+  "quality": {
+   "down": 12,
+   "hi": 5.812734374999994,
+   "lo": 0.37179687499999803,
+   "mean": 2.9781249999999986,
+   "se": 1.426348642902173,
+   "up": 20
+  },
+  "score": {
+   "down": 11,
+   "hi": 6.021953124999996,
+   "lo": -0.11257812500000064,
+   "mean": 2.8687499999999986,
+   "se": 1.596401178836423,
+   "up": 20
+  },
+  "yield": {
+   "down": 5,
+   "hi": 0.125,
+   "lo": -0.5,
+   "mean": -0.1875,
+   "se": 0.1645956678377889,
+   "up": 2
+  }
+ },
+ "read": true,
+ "run_score_gain": {
+  "holds": false,
+  "reading": "the mean reaches +2.5 but the interval includes 0"
+ },
+ "runs_completed": {
+  "dropped": 0,
+  "holds": true,
+  "pairs": 32
+ },
+ "seed": "s7"
+}

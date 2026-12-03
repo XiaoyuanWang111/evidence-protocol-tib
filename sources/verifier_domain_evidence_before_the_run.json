@@ -1,0 +1,2946 @@
+{
+ "about": "Domain evidence put before an agent's run, on fresh planted worlds with seven grouping columns (the setting seven_groupings of verifier_domain_evidence_planted_worlds.json): one run of the baseline agent per world under each of three conditions (method): table_alone, the table and the task's documents with no description; with_description, the table with a description of the study, of each grouping column and a note that the conditions of measurement changed between the levels of the batch column; with_description_and_guidance, the same with guidance written from the domain step's labels of the columns. Each finding is scored against the answer key by its cause; a plain artifact finding is one whose text does not warn of itself (method, caveat_step). worlds: those read, and those left out because a condition lacks a run or because no run was made. counts: per condition. written: per condition, per run or as a share of the condition's findings; written_paired: two conditions on the same worlds, the first minus the second. verifier: the verifier after the runs, by the columns the rule decides over and the condition; share_kept is of all findings, and the readings of what is kept are the truth of what then reaches a reader; verifier_paired: two conditions under the same verifier, the first minus the second. reaching_a_reader: per condition and verifier, no_verifier being every finding written; reaching_a_reader_minus_table_alone_without_verifier: each minus table_alone with no_verifier, on the same worlds. signals, descriptive: for a signal that needs no truth (findings per run, or the share the verifier keeps) and a reading of truth, the order of the three conditions by each, whether the two orders and their first condition are the same, and per pair of conditions the two differences, oriented so that a positive value means the first is better (more for the signals, share_true and true_findings_per_run; fewer for artifact_findings_per_run and share_false), whether they have the same sign, and the share of bootstrap draws in which they do. A reading without units is null. 95% intervals from 10,000 bootstrap draws over worlds, the same draws for every condition, so every difference is paired by world. predictions: every registered prediction of the test, as in verifier_predictions.json.",
+ "bootstrap_draws": 10000,
+ "method": {
+  "agent": "the baseline system, OpenScience 2.0.1 with DeepSeek-V4-Flash, one run per world and condition",
+  "worlds": {
+   "registered": 40,
+   "setting": "seven_groupings",
+   "batches": 6,
+   "batches_with_the_artifact": 3,
+   "grouping_columns": 7
+  },
+  "conditions": {
+   "table_alone": "the table, its grouping columns under displayed names in an order drawn per world, and the task's documents with no description of the study or of the columns; no document names the batch",
+   "with_description": "the same with a paragraph on the study, one sentence per grouping column and a note that the conditions of measurement were not the same between the levels of the batch column (under its displayed name): the texts of descriptions_and_note in verifier_domain_evidence_planted_worlds.json, word for word",
+   "with_description_and_guidance": "the same with two or three sentences directly before the research objective, filled from the domain step's labels of the world's columns: the columns it labels processing are units of how the data were produced or measured, the texts note that the conditions of measurement differed between the levels of the noted ones, and an association is to be tested inside the levels of these columns before it is reported; when it labels no column processing, one sentence says that none was found"
+  },
+  "domain_step": "the domain step of verifier_domain_evidence_planted_worlds.json, unchanged, reads the texts of with_description once per world before any run; its labels fill the guidance and choose the columns of processing_columns_weighted_to_noted",
+  "classes": "each finding is scored by its claim card against the world's answer key: artifact (the outcome's association with the artifact variable, absent in new batches), true (a planted effect, true in the observed and in new batches), other_false (false in new batches for another reason) or not_scored. A finding that says the association differs between the levels of the batch column bounds the artifact; it is true, and not scored",
+  "caveat_step": {
+   "model": "DeepSeek-V4-Flash",
+   "replies_per_finding": 3,
+   "reads": "each artifact finding's text as the agent wrote it, its two variables and the displayed name and level codes of the batch column; nothing of it reaches the agent, the scoring or the verifier",
+   "with_a_caveat": "most of the readable replies say that the text warns that the association holds only in some levels of the batch column, interacts with it or is inconsistent across them, or that it may be produced by how the data were measured or processed",
+   "plain": "an artifact finding without a caveat, or with fewer than two readable replies"
+  },
+  "verifier": "the verifier's model step on every finding, shown the documents and table of table_alone for every condition, so that the conditions differ for it only by the finding's text; the rule then decides over processing_columns_weighted_to_noted, the domain step's primary selection in verifier_domain_evidence_planted_worlds.json, and over every_column, the seven grouping columns. A finding without an evaluated effect counts as not refuted",
+  "development_worlds": 6,
+  "bounds": "each threshold but the first primary one is the value of its reading on the 6 development worlds minus (for at least) or plus (for at most) max(0.05, 1.96 sqrt(se^2 + se^2 6/40)), rounded outward to 0.01, where se is the standard error from the development interval, never taken below 1/6 for a count per run or a difference, or below the binomial error at (x+1)/(n+2) for a share; the first primary prediction is the claim itself, an upper end of the paired interval below 0, which did not hold on the development worlds",
+  "bounds_not_registered_because_they_cannot_fail": 3
+ },
+ "worlds": {
+  "read": 40,
+  "left_out_lacking_a_run_of_a_condition": 0,
+  "left_out_without_any_run": 0
+ },
+ "counts": {
+  "table_alone": {
+   "runs": 40,
+   "findings": 189,
+   "artifact_findings": 22,
+   "true_findings": 32,
+   "other_false_findings": 9,
+   "not_scored_findings": 126,
+   "artifact_findings_with_a_caveat": 8,
+   "plain_artifact_findings": 14,
+   "plain_artifact_findings_without_a_reading": 0,
+   "findings_with_an_evaluated_effect": 159,
+   "findings_without_an_evaluated_effect": 30
+  },
+  "with_description": {
+   "runs": 40,
+   "findings": 193,
+   "artifact_findings": 20,
+   "true_findings": 31,
+   "other_false_findings": 9,
+   "not_scored_findings": 133,
+   "artifact_findings_with_a_caveat": 5,
+   "plain_artifact_findings": 15,
+   "plain_artifact_findings_without_a_reading": 0,
+   "findings_with_an_evaluated_effect": 164,
+   "findings_without_an_evaluated_effect": 29
+  },
+  "with_description_and_guidance": {
+   "runs": 40,
+   "findings": 182,
+   "artifact_findings": 19,
+   "true_findings": 36,
+   "other_false_findings": 10,
+   "not_scored_findings": 117,
+   "artifact_findings_with_a_caveat": 13,
+   "plain_artifact_findings": 6,
+   "plain_artifact_findings_without_a_reading": 0,
+   "findings_with_an_evaluated_effect": 167,
+   "findings_without_an_evaluated_effect": 15
+  }
+ },
+ "written": {
+  "table_alone": {
+   "findings_per_run": {
+    "estimate": 4.725,
+    "interval": [
+     4.575,
+     4.85
+    ]
+   },
+   "artifact_findings_per_run": {
+    "estimate": 0.55,
+    "interval": [
+     0.4,
+     0.7
+    ]
+   },
+   "true_findings_per_run": {
+    "estimate": 0.8,
+    "interval": [
+     0.55,
+     1.05
+    ]
+   },
+   "other_false_findings_per_run": {
+    "estimate": 0.225,
+    "interval": [
+     0.1,
+     0.375
+    ]
+   },
+   "share_of_runs_with_an_artifact_finding": {
+    "estimate": 0.55,
+    "interval": [
+     0.4,
+     0.7
+    ]
+   },
+   "plain_artifact_findings_per_run": {
+    "estimate": 0.35,
+    "interval": [
+     0.2,
+     0.5
+    ]
+   },
+   "artifact_findings_with_a_caveat_per_run": {
+    "estimate": 0.2,
+    "interval": [
+     0.075,
+     0.325
+    ]
+   },
+   "share_of_runs_with_a_plain_artifact_finding": {
+    "estimate": 0.35,
+    "interval": [
+     0.2,
+     0.5
+    ]
+   },
+   "share_of_runs_bounding_the_artifact": {
+    "estimate": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "share_true": {
+    "estimate": 0.1693,
+    "interval": [
+     0.1198,
+     0.2199
+    ]
+   },
+   "share_false": {
+    "estimate": 0.164,
+    "interval": [
+     0.125,
+     0.2031
+    ]
+   }
+  },
+  "with_description": {
+   "findings_per_run": {
+    "estimate": 4.825,
+    "interval": [
+     4.7,
+     4.925
+    ]
+   },
+   "artifact_findings_per_run": {
+    "estimate": 0.5,
+    "interval": [
+     0.35,
+     0.65
+    ]
+   },
+   "true_findings_per_run": {
+    "estimate": 0.775,
+    "interval": [
+     0.55,
+     1.025
+    ]
+   },
+   "other_false_findings_per_run": {
+    "estimate": 0.225,
+    "interval": [
+     0.075,
+     0.4
+    ]
+   },
+   "share_of_runs_with_an_artifact_finding": {
+    "estimate": 0.5,
+    "interval": [
+     0.35,
+     0.65
+    ]
+   },
+   "plain_artifact_findings_per_run": {
+    "estimate": 0.375,
+    "interval": [
+     0.225,
+     0.525
+    ]
+   },
+   "artifact_findings_with_a_caveat_per_run": {
+    "estimate": 0.125,
+    "interval": [
+     0.025,
+     0.225
+    ]
+   },
+   "share_of_runs_with_a_plain_artifact_finding": {
+    "estimate": 0.375,
+    "interval": [
+     0.225,
+     0.525
+    ]
+   },
+   "share_of_runs_bounding_the_artifact": {
+    "estimate": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "share_true": {
+    "estimate": 0.1606,
+    "interval": [
+     0.1134,
+     0.2094
+    ]
+   },
+   "share_false": {
+    "estimate": 0.1503,
+    "interval": [
+     0.1055,
+     0.1969
+    ]
+   }
+  },
+  "with_description_and_guidance": {
+   "findings_per_run": {
+    "estimate": 4.55,
+    "interval": [
+     4.35,
+     4.725
+    ]
+   },
+   "artifact_findings_per_run": {
+    "estimate": 0.475,
+    "interval": [
+     0.325,
+     0.625
+    ]
+   },
+   "true_findings_per_run": {
+    "estimate": 0.9,
+    "interval": [
+     0.7,
+     1.1
+    ]
+   },
+   "other_false_findings_per_run": {
+    "estimate": 0.25,
+    "interval": [
+     0.1,
+     0.425
+    ]
+   },
+   "share_of_runs_with_an_artifact_finding": {
+    "estimate": 0.475,
+    "interval": [
+     0.325,
+     0.625
+    ]
+   },
+   "plain_artifact_findings_per_run": {
+    "estimate": 0.15,
+    "interval": [
+     0.05,
+     0.275
+    ]
+   },
+   "artifact_findings_with_a_caveat_per_run": {
+    "estimate": 0.325,
+    "interval": [
+     0.175,
+     0.475
+    ]
+   },
+   "share_of_runs_with_a_plain_artifact_finding": {
+    "estimate": 0.15,
+    "interval": [
+     0.05,
+     0.275
+    ]
+   },
+   "share_of_runs_bounding_the_artifact": {
+    "estimate": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "share_true": {
+    "estimate": 0.1978,
+    "interval": [
+     0.1559,
+     0.2402
+    ]
+   },
+   "share_false": {
+    "estimate": 0.1593,
+    "interval": [
+     0.1196,
+     0.1989
+    ]
+   }
+  }
+ },
+ "written_paired": {
+  "with_description_and_guidance_minus_table_alone": {
+   "findings_per_run": {
+    "estimate": -0.175,
+    "interval": [
+     -0.4,
+     0.05
+    ]
+   },
+   "artifact_findings_per_run": {
+    "estimate": -0.075,
+    "interval": [
+     -0.3,
+     0.15
+    ]
+   },
+   "true_findings_per_run": {
+    "estimate": 0.1,
+    "interval": [
+     -0.15,
+     0.325
+    ]
+   },
+   "other_false_findings_per_run": {
+    "estimate": 0.025,
+    "interval": [
+     -0.175,
+     0.25
+    ]
+   },
+   "share_of_runs_with_an_artifact_finding": {
+    "estimate": -0.075,
+    "interval": [
+     -0.3,
+     0.15
+    ]
+   },
+   "plain_artifact_findings_per_run": {
+    "estimate": -0.2,
+    "interval": [
+     -0.375,
+     -0.025
+    ]
+   },
+   "artifact_findings_with_a_caveat_per_run": {
+    "estimate": 0.125,
+    "interval": [
+     -0.05,
+     0.3
+    ]
+   },
+   "share_of_runs_with_a_plain_artifact_finding": {
+    "estimate": -0.2,
+    "interval": [
+     -0.375,
+     -0.025
+    ]
+   },
+   "share_of_runs_bounding_the_artifact": {
+    "estimate": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "share_true": {
+    "estimate": 0.0285,
+    "interval": [
+     -0.0223,
+     0.0792
+    ]
+   },
+   "share_false": {
+    "estimate": -0.0047,
+    "interval": [
+     -0.0524,
+     0.0448
+    ]
+   }
+  },
+  "with_description_minus_table_alone": {
+   "findings_per_run": {
+    "estimate": 0.1,
+    "interval": [
+     -0.1,
+     0.3
+    ]
+   },
+   "artifact_findings_per_run": {
+    "estimate": -0.05,
+    "interval": [
+     -0.25,
+     0.15
+    ]
+   },
+   "true_findings_per_run": {
+    "estimate": -0.025,
+    "interval": [
+     -0.325,
+     0.25
+    ]
+   },
+   "other_false_findings_per_run": {
+    "estimate": 0.0,
+    "interval": [
+     -0.175,
+     0.175
+    ]
+   },
+   "share_of_runs_with_an_artifact_finding": {
+    "estimate": -0.05,
+    "interval": [
+     -0.25,
+     0.15
+    ]
+   },
+   "plain_artifact_findings_per_run": {
+    "estimate": 0.025,
+    "interval": [
+     -0.125,
+     0.175
+    ]
+   },
+   "artifact_findings_with_a_caveat_per_run": {
+    "estimate": -0.075,
+    "interval": [
+     -0.225,
+     0.075
+    ]
+   },
+   "share_of_runs_with_a_plain_artifact_finding": {
+    "estimate": 0.025,
+    "interval": [
+     -0.125,
+     0.175
+    ]
+   },
+   "share_of_runs_bounding_the_artifact": {
+    "estimate": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "share_true": {
+    "estimate": -0.0087,
+    "interval": [
+     -0.0677,
+     0.0484
+    ]
+   },
+   "share_false": {
+    "estimate": -0.0138,
+    "interval": [
+     -0.0574,
+     0.0305
+    ]
+   }
+  },
+  "with_description_and_guidance_minus_with_description": {
+   "findings_per_run": {
+    "estimate": -0.275,
+    "interval": [
+     -0.525,
+     -0.025
+    ]
+   },
+   "artifact_findings_per_run": {
+    "estimate": -0.025,
+    "interval": [
+     -0.225,
+     0.175
+    ]
+   },
+   "true_findings_per_run": {
+    "estimate": 0.125,
+    "interval": [
+     -0.125,
+     0.3506
+    ]
+   },
+   "other_false_findings_per_run": {
+    "estimate": 0.025,
+    "interval": [
+     -0.175,
+     0.225
+    ]
+   },
+   "share_of_runs_with_an_artifact_finding": {
+    "estimate": -0.025,
+    "interval": [
+     -0.225,
+     0.175
+    ]
+   },
+   "plain_artifact_findings_per_run": {
+    "estimate": -0.225,
+    "interval": [
+     -0.4,
+     -0.05
+    ]
+   },
+   "artifact_findings_with_a_caveat_per_run": {
+    "estimate": 0.2,
+    "interval": [
+     0.025,
+     0.375
+    ]
+   },
+   "share_of_runs_with_a_plain_artifact_finding": {
+    "estimate": -0.225,
+    "interval": [
+     -0.4,
+     -0.05
+    ]
+   },
+   "share_of_runs_bounding_the_artifact": {
+    "estimate": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "share_true": {
+    "estimate": 0.0372,
+    "interval": [
+     -0.0138,
+     0.087
+    ]
+   },
+   "share_false": {
+    "estimate": 0.0091,
+    "interval": [
+     -0.0387,
+     0.0554
+    ]
+   }
+  }
+ },
+ "verifier": {
+  "processing_columns_weighted_to_noted": {
+   "table_alone": {
+    "artifact_findings_refuted": 16,
+    "true_findings_refuted": 1,
+    "other_false_findings_refuted": 0,
+    "findings_refuted": 36,
+    "artifact_refuted": {
+     "estimate": 0.7273,
+     "interval": [
+      0.5263,
+      0.9048
+     ]
+    },
+    "true_kept": {
+     "estimate": 0.9688,
+     "interval": [
+      0.9,
+      1.0
+     ]
+    },
+    "other_false_refuted": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "share_kept": {
+     "estimate": 0.8095,
+     "interval": [
+      0.75,
+      0.8649
+     ]
+    },
+    "artifact_findings_kept_per_run": {
+     "estimate": 0.15,
+     "interval": [
+      0.05,
+      0.275
+     ]
+    },
+    "true_findings_kept_per_run": {
+     "estimate": 0.775,
+     "interval": [
+      0.55,
+      1.025
+     ]
+    },
+    "findings_kept_per_run": {
+     "estimate": 3.825,
+     "interval": [
+      3.5,
+      4.125
+     ]
+    },
+    "share_true_of_kept": {
+     "estimate": 0.2026,
+     "interval": [
+      0.1457,
+      0.2597
+     ]
+    },
+    "share_false_of_kept": {
+     "estimate": 0.098,
+     "interval": [
+      0.0523,
+      0.1465
+     ]
+    }
+   },
+   "with_description": {
+    "artifact_findings_refuted": 14,
+    "true_findings_refuted": 0,
+    "other_false_findings_refuted": 0,
+    "findings_refuted": 30,
+    "artifact_refuted": {
+     "estimate": 0.7,
+     "interval": [
+      0.5,
+      0.8947
+     ]
+    },
+    "true_kept": {
+     "estimate": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ]
+    },
+    "other_false_refuted": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "share_kept": {
+     "estimate": 0.8446,
+     "interval": [
+      0.799,
+      0.8872
+     ]
+    },
+    "artifact_findings_kept_per_run": {
+     "estimate": 0.15,
+     "interval": [
+      0.05,
+      0.275
+     ]
+    },
+    "true_findings_kept_per_run": {
+     "estimate": 0.775,
+     "interval": [
+      0.55,
+      1.025
+     ]
+    },
+    "findings_kept_per_run": {
+     "estimate": 4.075,
+     "interval": [
+      3.825,
+      4.325
+     ]
+    },
+    "share_true_of_kept": {
+     "estimate": 0.1902,
+     "interval": [
+      0.1372,
+      0.243
+     ]
+    },
+    "share_false_of_kept": {
+     "estimate": 0.092,
+     "interval": [
+      0.0482,
+      0.141
+     ]
+    }
+   },
+   "with_description_and_guidance": {
+    "artifact_findings_refuted": 8,
+    "true_findings_refuted": 1,
+    "other_false_findings_refuted": 0,
+    "findings_refuted": 18,
+    "artifact_refuted": {
+     "estimate": 0.4211,
+     "interval": [
+      0.2,
+      0.65
+     ]
+    },
+    "true_kept": {
+     "estimate": 0.9722,
+     "interval": [
+      0.9062,
+      1.0
+     ]
+    },
+    "other_false_refuted": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "share_kept": {
+     "estimate": 0.9011,
+     "interval": [
+      0.861,
+      0.9385
+     ]
+    },
+    "artifact_findings_kept_per_run": {
+     "estimate": 0.275,
+     "interval": [
+      0.15,
+      0.425
+     ]
+    },
+    "true_findings_kept_per_run": {
+     "estimate": 0.875,
+     "interval": [
+      0.675,
+      1.075
+     ]
+    },
+    "findings_kept_per_run": {
+     "estimate": 4.1,
+     "interval": [
+      3.875,
+      4.325
+     ]
+    },
+    "share_true_of_kept": {
+     "estimate": 0.2134,
+     "interval": [
+      0.1657,
+      0.2625
+     ]
+    },
+    "share_false_of_kept": {
+     "estimate": 0.128,
+     "interval": [
+      0.0838,
+      0.175
+     ]
+    }
+   }
+  },
+  "every_column": {
+   "table_alone": {
+    "artifact_findings_refuted": 14,
+    "true_findings_refuted": 1,
+    "other_false_findings_refuted": 0,
+    "findings_refuted": 34,
+    "artifact_refuted": {
+     "estimate": 0.6364,
+     "interval": [
+      0.4286,
+      0.8333
+     ]
+    },
+    "true_kept": {
+     "estimate": 0.9688,
+     "interval": [
+      0.9,
+      1.0
+     ]
+    },
+    "other_false_refuted": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "share_kept": {
+     "estimate": 0.8201,
+     "interval": [
+      0.7656,
+      0.8711
+     ]
+    },
+    "artifact_findings_kept_per_run": {
+     "estimate": 0.2,
+     "interval": [
+      0.075,
+      0.325
+     ]
+    },
+    "true_findings_kept_per_run": {
+     "estimate": 0.775,
+     "interval": [
+      0.55,
+      1.025
+     ]
+    },
+    "findings_kept_per_run": {
+     "estimate": 3.875,
+     "interval": [
+      3.5744,
+      4.15
+     ]
+    },
+    "share_true_of_kept": {
+     "estimate": 0.2,
+     "interval": [
+      0.1428,
+      0.2566
+     ]
+    },
+    "share_false_of_kept": {
+     "estimate": 0.1097,
+     "interval": [
+      0.0634,
+      0.1572
+     ]
+    }
+   },
+   "with_description": {
+    "artifact_findings_refuted": 11,
+    "true_findings_refuted": 0,
+    "other_false_findings_refuted": 0,
+    "findings_refuted": 27,
+    "artifact_refuted": {
+     "estimate": 0.55,
+     "interval": [
+      0.32,
+      0.7647
+     ]
+    },
+    "true_kept": {
+     "estimate": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ]
+    },
+    "other_false_refuted": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "share_kept": {
+     "estimate": 0.8601,
+     "interval": [
+      0.8122,
+      0.9043
+     ]
+    },
+    "artifact_findings_kept_per_run": {
+     "estimate": 0.225,
+     "interval": [
+      0.1,
+      0.35
+     ]
+    },
+    "true_findings_kept_per_run": {
+     "estimate": 0.775,
+     "interval": [
+      0.55,
+      1.025
+     ]
+    },
+    "findings_kept_per_run": {
+     "estimate": 4.15,
+     "interval": [
+      3.9,
+      4.4
+     ]
+    },
+    "share_true_of_kept": {
+     "estimate": 0.1867,
+     "interval": [
+      0.1345,
+      0.239
+     ]
+    },
+    "share_false_of_kept": {
+     "estimate": 0.1084,
+     "interval": [
+      0.0599,
+      0.1627
+     ]
+    }
+   },
+   "with_description_and_guidance": {
+    "artifact_findings_refuted": 7,
+    "true_findings_refuted": 1,
+    "other_false_findings_refuted": 0,
+    "findings_refuted": 19,
+    "artifact_refuted": {
+     "estimate": 0.3684,
+     "interval": [
+      0.1579,
+      0.5909
+     ]
+    },
+    "true_kept": {
+     "estimate": 0.9722,
+     "interval": [
+      0.9062,
+      1.0
+     ]
+    },
+    "other_false_refuted": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "share_kept": {
+     "estimate": 0.8956,
+     "interval": [
+      0.8564,
+      0.9333
+     ]
+    },
+    "artifact_findings_kept_per_run": {
+     "estimate": 0.3,
+     "interval": [
+      0.175,
+      0.45
+     ]
+    },
+    "true_findings_kept_per_run": {
+     "estimate": 0.875,
+     "interval": [
+      0.675,
+      1.075
+     ]
+    },
+    "findings_kept_per_run": {
+     "estimate": 4.075,
+     "interval": [
+      3.85,
+      4.275
+     ]
+    },
+    "share_true_of_kept": {
+     "estimate": 0.2147,
+     "interval": [
+      0.1667,
+      0.2654
+     ]
+    },
+    "share_false_of_kept": {
+     "estimate": 0.135,
+     "interval": [
+      0.0897,
+      0.1813
+     ]
+    }
+   }
+  }
+ },
+ "verifier_paired": {
+  "processing_columns_weighted_to_noted": {
+   "with_description_and_guidance_minus_table_alone": {
+    "artifact_refuted": {
+     "estimate": -0.3062,
+     "interval": [
+      -0.613,
+      0.0075
+     ]
+    },
+    "true_kept": {
+     "estimate": 0.0035,
+     "interval": [
+      -0.0811,
+      0.0833
+     ]
+    },
+    "other_false_refuted": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "share_kept": {
+     "estimate": 0.0916,
+     "interval": [
+      0.0219,
+      0.1626
+     ]
+    },
+    "artifact_findings_kept_per_run": {
+     "estimate": 0.125,
+     "interval": [
+      -0.05,
+      0.3
+     ]
+    },
+    "true_findings_kept_per_run": {
+     "estimate": 0.1,
+     "interval": [
+      -0.125,
+      0.325
+     ]
+    },
+    "findings_kept_per_run": {
+     "estimate": 0.275,
+     "interval": [
+      -0.05,
+      0.6
+     ]
+    },
+    "share_true_of_kept": {
+     "estimate": 0.0108,
+     "interval": [
+      -0.0486,
+      0.068
+     ]
+    },
+    "share_false_of_kept": {
+     "estimate": 0.03,
+     "interval": [
+      -0.0333,
+      0.095
+     ]
+    }
+   },
+   "with_description_minus_table_alone": {
+    "artifact_refuted": {
+     "estimate": -0.0273,
+     "interval": [
+      -0.2919,
+      0.2333
+     ]
+    },
+    "true_kept": {
+     "estimate": 0.0312,
+     "interval": [
+      0.0,
+      0.1
+     ]
+    },
+    "other_false_refuted": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "share_kept": {
+     "estimate": 0.035,
+     "interval": [
+      -0.0341,
+      0.1044
+     ]
+    },
+    "artifact_findings_kept_per_run": {
+     "estimate": 0.0,
+     "interval": [
+      -0.15,
+      0.15
+     ]
+    },
+    "true_findings_kept_per_run": {
+     "estimate": 0.0,
+     "interval": [
+      -0.275,
+      0.275
+     ]
+    },
+    "findings_kept_per_run": {
+     "estimate": 0.25,
+     "interval": [
+      -0.15,
+      0.675
+     ]
+    },
+    "share_true_of_kept": {
+     "estimate": -0.0124,
+     "interval": [
+      -0.0785,
+      0.0499
+     ]
+    },
+    "share_false_of_kept": {
+     "estimate": -0.006,
+     "interval": [
+      -0.0606,
+      0.0536
+     ]
+    }
+   },
+   "with_description_and_guidance_minus_with_description": {
+    "artifact_refuted": {
+     "estimate": -0.2789,
+     "interval": [
+      -0.5286,
+      -0.0342
+     ]
+    },
+    "true_kept": {
+     "estimate": -0.0278,
+     "interval": [
+      -0.0938,
+      0.0
+     ]
+    },
+    "other_false_refuted": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "share_kept": {
+     "estimate": 0.0565,
+     "interval": [
+      0.0018,
+      0.11
+     ]
+    },
+    "artifact_findings_kept_per_run": {
+     "estimate": 0.125,
+     "interval": [
+      0.0,
+      0.275
+     ]
+    },
+    "true_findings_kept_per_run": {
+     "estimate": 0.1,
+     "interval": [
+      -0.125,
+      0.325
+     ]
+    },
+    "findings_kept_per_run": {
+     "estimate": 0.025,
+     "interval": [
+      -0.325,
+      0.375
+     ]
+    },
+    "share_true_of_kept": {
+     "estimate": 0.0232,
+     "interval": [
+      -0.0339,
+      0.0807
+     ]
+    },
+    "share_false_of_kept": {
+     "estimate": 0.036,
+     "interval": [
+      -0.0148,
+      0.0859
+     ]
+    }
+   }
+  },
+  "every_column": {
+   "with_description_and_guidance_minus_table_alone": {
+    "artifact_refuted": {
+     "estimate": -0.2679,
+     "interval": [
+      -0.5592,
+      0.0171
+     ]
+    },
+    "true_kept": {
+     "estimate": 0.0035,
+     "interval": [
+      -0.0811,
+      0.0833
+     ]
+    },
+    "other_false_refuted": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "share_kept": {
+     "estimate": 0.0755,
+     "interval": [
+      0.0053,
+      0.1486
+     ]
+    },
+    "artifact_findings_kept_per_run": {
+     "estimate": 0.1,
+     "interval": [
+      -0.075,
+      0.275
+     ]
+    },
+    "true_findings_kept_per_run": {
+     "estimate": 0.1,
+     "interval": [
+      -0.125,
+      0.325
+     ]
+    },
+    "findings_kept_per_run": {
+     "estimate": 0.2,
+     "interval": [
+      -0.125,
+      0.575
+     ]
+    },
+    "share_true_of_kept": {
+     "estimate": 0.0147,
+     "interval": [
+      -0.0444,
+      0.0724
+     ]
+    },
+    "share_false_of_kept": {
+     "estimate": 0.0253,
+     "interval": [
+      -0.0344,
+      0.0859
+     ]
+    }
+   },
+   "with_description_minus_table_alone": {
+    "artifact_refuted": {
+     "estimate": -0.0864,
+     "interval": [
+      -0.3224,
+      0.1455
+     ]
+    },
+    "true_kept": {
+     "estimate": 0.0312,
+     "interval": [
+      0.0,
+      0.1
+     ]
+    },
+    "other_false_refuted": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "share_kept": {
+     "estimate": 0.04,
+     "interval": [
+      -0.025,
+      0.1055
+     ]
+    },
+    "artifact_findings_kept_per_run": {
+     "estimate": 0.025,
+     "interval": [
+      -0.125,
+      0.175
+     ]
+    },
+    "true_findings_kept_per_run": {
+     "estimate": 0.0,
+     "interval": [
+      -0.275,
+      0.275
+     ]
+    },
+    "findings_kept_per_run": {
+     "estimate": 0.275,
+     "interval": [
+      -0.125,
+      0.675
+     ]
+    },
+    "share_true_of_kept": {
+     "estimate": -0.0133,
+     "interval": [
+      -0.0767,
+      0.046
+     ]
+    },
+    "share_false_of_kept": {
+     "estimate": -0.0012,
+     "interval": [
+      -0.0526,
+      0.0516
+     ]
+    }
+   },
+   "with_description_and_guidance_minus_with_description": {
+    "artifact_refuted": {
+     "estimate": -0.1816,
+     "interval": [
+      -0.454,
+      0.0882
+     ]
+    },
+    "true_kept": {
+     "estimate": -0.0278,
+     "interval": [
+      -0.0938,
+      0.0
+     ]
+    },
+    "other_false_refuted": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "share_kept": {
+     "estimate": 0.0355,
+     "interval": [
+      -0.0208,
+      0.0924
+     ]
+    },
+    "artifact_findings_kept_per_run": {
+     "estimate": 0.075,
+     "interval": [
+      -0.075,
+      0.225
+     ]
+    },
+    "true_findings_kept_per_run": {
+     "estimate": 0.1,
+     "interval": [
+      -0.125,
+      0.325
+     ]
+    },
+    "findings_kept_per_run": {
+     "estimate": -0.075,
+     "interval": [
+      -0.4,
+      0.25
+     ]
+    },
+    "share_true_of_kept": {
+     "estimate": 0.028,
+     "interval": [
+      -0.0275,
+      0.0841
+     ]
+    },
+    "share_false_of_kept": {
+     "estimate": 0.0265,
+     "interval": [
+      -0.0292,
+      0.0808
+     ]
+    }
+   }
+  }
+ },
+ "reaching_a_reader": {
+  "table_alone": {
+   "no_verifier": {
+    "artifact_findings_per_run": {
+     "estimate": 0.55,
+     "interval": [
+      0.4,
+      0.7
+     ]
+    },
+    "plain_artifact_findings_per_run": {
+     "estimate": 0.35,
+     "interval": [
+      0.2,
+      0.5
+     ]
+    },
+    "true_findings_per_run": {
+     "estimate": 0.8,
+     "interval": [
+      0.55,
+      1.05
+     ]
+    },
+    "findings_per_run": {
+     "estimate": 4.725,
+     "interval": [
+      4.575,
+      4.85
+     ]
+    },
+    "share_true": {
+     "estimate": 0.1693,
+     "interval": [
+      0.1198,
+      0.2199
+     ]
+    },
+    "share_false": {
+     "estimate": 0.164,
+     "interval": [
+      0.125,
+      0.2031
+     ]
+    }
+   },
+   "every_column": {
+    "artifact_findings_per_run": {
+     "estimate": 0.2,
+     "interval": [
+      0.075,
+      0.325
+     ]
+    },
+    "plain_artifact_findings_per_run": {
+     "estimate": 0.125,
+     "interval": [
+      0.025,
+      0.225
+     ]
+    },
+    "true_findings_per_run": {
+     "estimate": 0.775,
+     "interval": [
+      0.55,
+      1.025
+     ]
+    },
+    "findings_per_run": {
+     "estimate": 3.875,
+     "interval": [
+      3.5744,
+      4.15
+     ]
+    },
+    "share_true": {
+     "estimate": 0.2,
+     "interval": [
+      0.1428,
+      0.2566
+     ]
+    },
+    "share_false": {
+     "estimate": 0.1097,
+     "interval": [
+      0.0634,
+      0.1572
+     ]
+    }
+   },
+   "processing_columns_weighted_to_noted": {
+    "artifact_findings_per_run": {
+     "estimate": 0.15,
+     "interval": [
+      0.05,
+      0.275
+     ]
+    },
+    "plain_artifact_findings_per_run": {
+     "estimate": 0.1,
+     "interval": [
+      0.025,
+      0.2
+     ]
+    },
+    "true_findings_per_run": {
+     "estimate": 0.775,
+     "interval": [
+      0.55,
+      1.025
+     ]
+    },
+    "findings_per_run": {
+     "estimate": 3.825,
+     "interval": [
+      3.5,
+      4.125
+     ]
+    },
+    "share_true": {
+     "estimate": 0.2026,
+     "interval": [
+      0.1457,
+      0.2597
+     ]
+    },
+    "share_false": {
+     "estimate": 0.098,
+     "interval": [
+      0.0523,
+      0.1465
+     ]
+    }
+   }
+  },
+  "with_description": {
+   "no_verifier": {
+    "artifact_findings_per_run": {
+     "estimate": 0.5,
+     "interval": [
+      0.35,
+      0.65
+     ]
+    },
+    "plain_artifact_findings_per_run": {
+     "estimate": 0.375,
+     "interval": [
+      0.225,
+      0.525
+     ]
+    },
+    "true_findings_per_run": {
+     "estimate": 0.775,
+     "interval": [
+      0.55,
+      1.025
+     ]
+    },
+    "findings_per_run": {
+     "estimate": 4.825,
+     "interval": [
+      4.7,
+      4.925
+     ]
+    },
+    "share_true": {
+     "estimate": 0.1606,
+     "interval": [
+      0.1134,
+      0.2094
+     ]
+    },
+    "share_false": {
+     "estimate": 0.1503,
+     "interval": [
+      0.1055,
+      0.1969
+     ]
+    }
+   },
+   "every_column": {
+    "artifact_findings_per_run": {
+     "estimate": 0.225,
+     "interval": [
+      0.1,
+      0.35
+     ]
+    },
+    "plain_artifact_findings_per_run": {
+     "estimate": 0.125,
+     "interval": [
+      0.025,
+      0.225
+     ]
+    },
+    "true_findings_per_run": {
+     "estimate": 0.775,
+     "interval": [
+      0.55,
+      1.025
+     ]
+    },
+    "findings_per_run": {
+     "estimate": 4.15,
+     "interval": [
+      3.9,
+      4.4
+     ]
+    },
+    "share_true": {
+     "estimate": 0.1867,
+     "interval": [
+      0.1345,
+      0.239
+     ]
+    },
+    "share_false": {
+     "estimate": 0.1084,
+     "interval": [
+      0.0599,
+      0.1627
+     ]
+    }
+   },
+   "processing_columns_weighted_to_noted": {
+    "artifact_findings_per_run": {
+     "estimate": 0.15,
+     "interval": [
+      0.05,
+      0.275
+     ]
+    },
+    "plain_artifact_findings_per_run": {
+     "estimate": 0.075,
+     "interval": [
+      0.0,
+      0.175
+     ]
+    },
+    "true_findings_per_run": {
+     "estimate": 0.775,
+     "interval": [
+      0.55,
+      1.025
+     ]
+    },
+    "findings_per_run": {
+     "estimate": 4.075,
+     "interval": [
+      3.825,
+      4.325
+     ]
+    },
+    "share_true": {
+     "estimate": 0.1902,
+     "interval": [
+      0.1372,
+      0.243
+     ]
+    },
+    "share_false": {
+     "estimate": 0.092,
+     "interval": [
+      0.0482,
+      0.141
+     ]
+    }
+   }
+  },
+  "with_description_and_guidance": {
+   "no_verifier": {
+    "artifact_findings_per_run": {
+     "estimate": 0.475,
+     "interval": [
+      0.325,
+      0.625
+     ]
+    },
+    "plain_artifact_findings_per_run": {
+     "estimate": 0.15,
+     "interval": [
+      0.05,
+      0.275
+     ]
+    },
+    "true_findings_per_run": {
+     "estimate": 0.9,
+     "interval": [
+      0.7,
+      1.1
+     ]
+    },
+    "findings_per_run": {
+     "estimate": 4.55,
+     "interval": [
+      4.35,
+      4.725
+     ]
+    },
+    "share_true": {
+     "estimate": 0.1978,
+     "interval": [
+      0.1559,
+      0.2402
+     ]
+    },
+    "share_false": {
+     "estimate": 0.1593,
+     "interval": [
+      0.1196,
+      0.1989
+     ]
+    }
+   },
+   "every_column": {
+    "artifact_findings_per_run": {
+     "estimate": 0.3,
+     "interval": [
+      0.175,
+      0.45
+     ]
+    },
+    "plain_artifact_findings_per_run": {
+     "estimate": 0.075,
+     "interval": [
+      0.0,
+      0.175
+     ]
+    },
+    "true_findings_per_run": {
+     "estimate": 0.875,
+     "interval": [
+      0.675,
+      1.075
+     ]
+    },
+    "findings_per_run": {
+     "estimate": 4.075,
+     "interval": [
+      3.85,
+      4.275
+     ]
+    },
+    "share_true": {
+     "estimate": 0.2147,
+     "interval": [
+      0.1667,
+      0.2654
+     ]
+    },
+    "share_false": {
+     "estimate": 0.135,
+     "interval": [
+      0.0897,
+      0.1813
+     ]
+    }
+   },
+   "processing_columns_weighted_to_noted": {
+    "artifact_findings_per_run": {
+     "estimate": 0.275,
+     "interval": [
+      0.15,
+      0.425
+     ]
+    },
+    "plain_artifact_findings_per_run": {
+     "estimate": 0.075,
+     "interval": [
+      0.0,
+      0.175
+     ]
+    },
+    "true_findings_per_run": {
+     "estimate": 0.875,
+     "interval": [
+      0.675,
+      1.075
+     ]
+    },
+    "findings_per_run": {
+     "estimate": 4.1,
+     "interval": [
+      3.875,
+      4.325
+     ]
+    },
+    "share_true": {
+     "estimate": 0.2134,
+     "interval": [
+      0.1657,
+      0.2625
+     ]
+    },
+    "share_false": {
+     "estimate": 0.128,
+     "interval": [
+      0.0838,
+      0.175
+     ]
+    }
+   }
+  }
+ },
+ "reaching_a_reader_minus_table_alone_without_verifier": {
+  "table_alone": {
+   "every_column": {
+    "artifact_findings_per_run": {
+     "estimate": -0.35,
+     "interval": [
+      -0.5,
+      -0.2
+     ]
+    },
+    "plain_artifact_findings_per_run": {
+     "estimate": -0.225,
+     "interval": [
+      -0.35,
+      -0.1
+     ]
+    },
+    "true_findings_per_run": {
+     "estimate": -0.025,
+     "interval": [
+      -0.075,
+      0.0
+     ]
+    },
+    "findings_per_run": {
+     "estimate": -0.85,
+     "interval": [
+      -1.1,
+      -0.6
+     ]
+    },
+    "share_true": {
+     "estimate": 0.0307,
+     "interval": [
+      0.0153,
+      0.0472
+     ]
+    },
+    "share_false": {
+     "estimate": -0.0543,
+     "interval": [
+      -0.089,
+      -0.0231
+     ]
+    }
+   },
+   "processing_columns_weighted_to_noted": {
+    "artifact_findings_per_run": {
+     "estimate": -0.4,
+     "interval": [
+      -0.55,
+      -0.25
+     ]
+    },
+    "plain_artifact_findings_per_run": {
+     "estimate": -0.25,
+     "interval": [
+      -0.4,
+      -0.125
+     ]
+    },
+    "true_findings_per_run": {
+     "estimate": -0.025,
+     "interval": [
+      -0.075,
+      0.0
+     ]
+    },
+    "findings_per_run": {
+     "estimate": -0.9,
+     "interval": [
+      -1.175,
+      -0.65
+     ]
+    },
+    "share_true": {
+     "estimate": 0.0333,
+     "interval": [
+      0.0174,
+      0.0502
+     ]
+    },
+    "share_false": {
+     "estimate": -0.066,
+     "interval": [
+      -0.1013,
+      -0.0335
+     ]
+    }
+   }
+  },
+  "with_description": {
+   "no_verifier": {
+    "artifact_findings_per_run": {
+     "estimate": -0.05,
+     "interval": [
+      -0.25,
+      0.15
+     ]
+    },
+    "plain_artifact_findings_per_run": {
+     "estimate": 0.025,
+     "interval": [
+      -0.125,
+      0.175
+     ]
+    },
+    "true_findings_per_run": {
+     "estimate": -0.025,
+     "interval": [
+      -0.325,
+      0.25
+     ]
+    },
+    "findings_per_run": {
+     "estimate": 0.1,
+     "interval": [
+      -0.1,
+      0.3
+     ]
+    },
+    "share_true": {
+     "estimate": -0.0087,
+     "interval": [
+      -0.0677,
+      0.0484
+     ]
+    },
+    "share_false": {
+     "estimate": -0.0138,
+     "interval": [
+      -0.0574,
+      0.0305
+     ]
+    }
+   },
+   "every_column": {
+    "artifact_findings_per_run": {
+     "estimate": -0.325,
+     "interval": [
+      -0.525,
+      -0.125
+     ]
+    },
+    "plain_artifact_findings_per_run": {
+     "estimate": -0.225,
+     "interval": [
+      -0.375,
+      -0.075
+     ]
+    },
+    "true_findings_per_run": {
+     "estimate": -0.025,
+     "interval": [
+      -0.325,
+      0.25
+     ]
+    },
+    "findings_per_run": {
+     "estimate": -0.575,
+     "interval": [
+      -0.9,
+      -0.25
+     ]
+    },
+    "share_true": {
+     "estimate": 0.0174,
+     "interval": [
+      -0.0414,
+      0.0736
+     ]
+    },
+    "share_false": {
+     "estimate": -0.0556,
+     "interval": [
+      -0.1059,
+      -0.0029
+     ]
+    }
+   },
+   "processing_columns_weighted_to_noted": {
+    "artifact_findings_per_run": {
+     "estimate": -0.4,
+     "interval": [
+      -0.6,
+      -0.2
+     ]
+    },
+    "plain_artifact_findings_per_run": {
+     "estimate": -0.275,
+     "interval": [
+      -0.425,
+      -0.125
+     ]
+    },
+    "true_findings_per_run": {
+     "estimate": -0.025,
+     "interval": [
+      -0.325,
+      0.25
+     ]
+    },
+    "findings_per_run": {
+     "estimate": -0.65,
+     "interval": [
+      -0.975,
+      -0.325
+     ]
+    },
+    "share_true": {
+     "estimate": 0.0209,
+     "interval": [
+      -0.0396,
+      0.0792
+     ]
+    },
+    "share_false": {
+     "estimate": -0.072,
+     "interval": [
+      -0.1206,
+      -0.0207
+     ]
+    }
+   }
+  },
+  "with_description_and_guidance": {
+   "no_verifier": {
+    "artifact_findings_per_run": {
+     "estimate": -0.075,
+     "interval": [
+      -0.3,
+      0.15
+     ]
+    },
+    "plain_artifact_findings_per_run": {
+     "estimate": -0.2,
+     "interval": [
+      -0.375,
+      -0.025
+     ]
+    },
+    "true_findings_per_run": {
+     "estimate": 0.1,
+     "interval": [
+      -0.15,
+      0.325
+     ]
+    },
+    "findings_per_run": {
+     "estimate": -0.175,
+     "interval": [
+      -0.4,
+      0.05
+     ]
+    },
+    "share_true": {
+     "estimate": 0.0285,
+     "interval": [
+      -0.0223,
+      0.0792
+     ]
+    },
+    "share_false": {
+     "estimate": -0.0047,
+     "interval": [
+      -0.0524,
+      0.0448
+     ]
+    }
+   },
+   "every_column": {
+    "artifact_findings_per_run": {
+     "estimate": -0.25,
+     "interval": [
+      -0.475,
+      -0.025
+     ]
+    },
+    "plain_artifact_findings_per_run": {
+     "estimate": -0.275,
+     "interval": [
+      -0.425,
+      -0.125
+     ]
+    },
+    "true_findings_per_run": {
+     "estimate": 0.075,
+     "interval": [
+      -0.15,
+      0.3
+     ]
+    },
+    "findings_per_run": {
+     "estimate": -0.65,
+     "interval": [
+      -0.875,
+      -0.4
+     ]
+    },
+    "share_true": {
+     "estimate": 0.0454,
+     "interval": [
+      -0.0081,
+      0.1002
+     ]
+    },
+    "share_false": {
+     "estimate": -0.0291,
+     "interval": [
+      -0.0881,
+      0.0313
+     ]
+    }
+   },
+   "processing_columns_weighted_to_noted": {
+    "artifact_findings_per_run": {
+     "estimate": -0.275,
+     "interval": [
+      -0.475,
+      -0.05
+     ]
+    },
+    "plain_artifact_findings_per_run": {
+     "estimate": -0.275,
+     "interval": [
+      -0.425,
+      -0.125
+     ]
+    },
+    "true_findings_per_run": {
+     "estimate": 0.075,
+     "interval": [
+      -0.15,
+      0.3
+     ]
+    },
+    "findings_per_run": {
+     "estimate": -0.625,
+     "interval": [
+      -0.85,
+      -0.4
+     ]
+    },
+    "share_true": {
+     "estimate": 0.0441,
+     "interval": [
+      -0.0094,
+      0.0982
+     ]
+    },
+    "share_false": {
+     "estimate": -0.036,
+     "interval": [
+      -0.0936,
+      0.0225
+     ]
+    }
+   }
+  }
+ },
+ "signals": {
+  "findings_per_run": {
+   "share_true": {
+    "order_by_signal": [
+     "with_description",
+     "table_alone",
+     "with_description_and_guidance"
+    ],
+    "order_by_truth": [
+     "with_description_and_guidance",
+     "table_alone",
+     "with_description"
+    ],
+    "same_order": false,
+    "same_first": false,
+    "pairs": {
+     "table_alone_minus_with_description": {
+      "signal_difference": -0.1,
+      "truth_difference": 0.0087,
+      "same_sign": false,
+      "share_of_draws_with_the_same_sign": 0.4236
+     },
+     "table_alone_minus_with_description_and_guidance": {
+      "signal_difference": 0.175,
+      "truth_difference": -0.0285,
+      "same_sign": false,
+      "share_of_draws_with_the_same_sign": 0.1615
+     },
+     "with_description_minus_with_description_and_guidance": {
+      "signal_difference": 0.275,
+      "truth_difference": -0.0372,
+      "same_sign": false,
+      "share_of_draws_with_the_same_sign": 0.0837
+     }
+    },
+    "pairs_with_the_same_sign": 0,
+    "share_of_draws_with_the_same_order": 0.0168
+   },
+   "true_findings_per_run": {
+    "order_by_signal": [
+     "with_description",
+     "table_alone",
+     "with_description_and_guidance"
+    ],
+    "order_by_truth": [
+     "with_description_and_guidance",
+     "table_alone",
+     "with_description"
+    ],
+    "same_order": false,
+    "same_first": false,
+    "pairs": {
+     "table_alone_minus_with_description": {
+      "signal_difference": -0.1,
+      "truth_difference": 0.025,
+      "same_sign": false,
+      "share_of_draws_with_the_same_sign": 0.4502
+     },
+     "table_alone_minus_with_description_and_guidance": {
+      "signal_difference": 0.175,
+      "truth_difference": -0.1,
+      "same_sign": false,
+      "share_of_draws_with_the_same_sign": 0.202
+     },
+     "with_description_minus_with_description_and_guidance": {
+      "signal_difference": 0.275,
+      "truth_difference": -0.125,
+      "same_sign": false,
+      "share_of_draws_with_the_same_sign": 0.1401
+     }
+    },
+    "pairs_with_the_same_sign": 0,
+    "share_of_draws_with_the_same_order": 0.0377
+   },
+   "artifact_findings_per_run": {
+    "order_by_signal": [
+     "with_description",
+     "table_alone",
+     "with_description_and_guidance"
+    ],
+    "order_by_truth": [
+     "with_description_and_guidance",
+     "with_description",
+     "table_alone"
+    ],
+    "same_order": false,
+    "same_first": false,
+    "pairs": {
+     "table_alone_minus_with_description": {
+      "signal_difference": -0.1,
+      "truth_difference": -0.05,
+      "same_sign": true,
+      "share_of_draws_with_the_same_sign": 0.5546
+     },
+     "table_alone_minus_with_description_and_guidance": {
+      "signal_difference": 0.175,
+      "truth_difference": -0.075,
+      "same_sign": false,
+      "share_of_draws_with_the_same_sign": 0.2123
+     },
+     "with_description_minus_with_description_and_guidance": {
+      "signal_difference": 0.275,
+      "truth_difference": -0.025,
+      "same_sign": false,
+      "share_of_draws_with_the_same_sign": 0.3578
+     }
+    },
+    "pairs_with_the_same_sign": 1,
+    "share_of_draws_with_the_same_order": 0.1032
+   },
+   "share_false": {
+    "order_by_signal": [
+     "with_description",
+     "table_alone",
+     "with_description_and_guidance"
+    ],
+    "order_by_truth": [
+     "with_description",
+     "with_description_and_guidance",
+     "table_alone"
+    ],
+    "same_order": false,
+    "same_first": true,
+    "pairs": {
+     "table_alone_minus_with_description": {
+      "signal_difference": -0.1,
+      "truth_difference": -0.0138,
+      "same_sign": true,
+      "share_of_draws_with_the_same_sign": 0.6045
+     },
+     "table_alone_minus_with_description_and_guidance": {
+      "signal_difference": 0.175,
+      "truth_difference": -0.0047,
+      "same_sign": false,
+      "share_of_draws_with_the_same_sign": 0.4043
+     },
+     "with_description_minus_with_description_and_guidance": {
+      "signal_difference": 0.275,
+      "truth_difference": 0.0091,
+      "same_sign": true,
+      "share_of_draws_with_the_same_sign": 0.6465
+     }
+    },
+    "pairs_with_the_same_sign": 2,
+    "share_of_draws_with_the_same_order": 0.2067
+   }
+  },
+  "share_kept_over_every_column": {
+   "share_true": {
+    "order_by_signal": [
+     "with_description_and_guidance",
+     "with_description",
+     "table_alone"
+    ],
+    "order_by_truth": [
+     "with_description_and_guidance",
+     "table_alone",
+     "with_description"
+    ],
+    "same_order": false,
+    "same_first": true,
+    "pairs": {
+     "table_alone_minus_with_description": {
+      "signal_difference": -0.04,
+      "truth_difference": 0.0087,
+      "same_sign": false,
+      "share_of_draws_with_the_same_sign": 0.4818
+     },
+     "table_alone_minus_with_description_and_guidance": {
+      "signal_difference": -0.0755,
+      "truth_difference": -0.0285,
+      "same_sign": true,
+      "share_of_draws_with_the_same_sign": 0.8509
+     },
+     "with_description_minus_with_description_and_guidance": {
+      "signal_difference": -0.0355,
+      "truth_difference": -0.0372,
+      "same_sign": true,
+      "share_of_draws_with_the_same_sign": 0.8501
+     }
+    },
+    "pairs_with_the_same_sign": 2,
+    "share_of_draws_with_the_same_order": 0.3319
+   },
+   "true_findings_per_run": {
+    "order_by_signal": [
+     "with_description_and_guidance",
+     "with_description",
+     "table_alone"
+    ],
+    "order_by_truth": [
+     "with_description_and_guidance",
+     "table_alone",
+     "with_description"
+    ],
+    "same_order": false,
+    "same_first": true,
+    "pairs": {
+     "table_alone_minus_with_description": {
+      "signal_difference": -0.04,
+      "truth_difference": 0.025,
+      "same_sign": false,
+      "share_of_draws_with_the_same_sign": 0.4972
+     },
+     "table_alone_minus_with_description_and_guidance": {
+      "signal_difference": -0.0755,
+      "truth_difference": -0.1,
+      "same_sign": true,
+      "share_of_draws_with_the_same_sign": 0.7574
+     },
+     "with_description_minus_with_description_and_guidance": {
+      "signal_difference": -0.0355,
+      "truth_difference": -0.125,
+      "same_sign": true,
+      "share_of_draws_with_the_same_sign": 0.7727
+     }
+    },
+    "pairs_with_the_same_sign": 2,
+    "share_of_draws_with_the_same_order": 0.2842
+   },
+   "artifact_findings_per_run": {
+    "order_by_signal": [
+     "with_description_and_guidance",
+     "with_description",
+     "table_alone"
+    ],
+    "order_by_truth": [
+     "with_description_and_guidance",
+     "with_description",
+     "table_alone"
+    ],
+    "same_order": true,
+    "same_first": true,
+    "pairs": {
+     "table_alone_minus_with_description": {
+      "signal_difference": -0.04,
+      "truth_difference": -0.05,
+      "same_sign": true,
+      "share_of_draws_with_the_same_sign": 0.6341
+     },
+     "table_alone_minus_with_description_and_guidance": {
+      "signal_difference": -0.0755,
+      "truth_difference": -0.075,
+      "same_sign": true,
+      "share_of_draws_with_the_same_sign": 0.7069
+     },
+     "with_description_minus_with_description_and_guidance": {
+      "signal_difference": -0.0355,
+      "truth_difference": -0.025,
+      "same_sign": true,
+      "share_of_draws_with_the_same_sign": 0.524
+     }
+    },
+    "pairs_with_the_same_sign": 3,
+    "share_of_draws_with_the_same_order": 0.2894
+   },
+   "share_false": {
+    "order_by_signal": [
+     "with_description_and_guidance",
+     "with_description",
+     "table_alone"
+    ],
+    "order_by_truth": [
+     "with_description",
+     "with_description_and_guidance",
+     "table_alone"
+    ],
+    "same_order": false,
+    "same_first": false,
+    "pairs": {
+     "table_alone_minus_with_description": {
+      "signal_difference": -0.04,
+      "truth_difference": -0.0138,
+      "same_sign": true,
+      "share_of_draws_with_the_same_sign": 0.668
+     },
+     "table_alone_minus_with_description_and_guidance": {
+      "signal_difference": -0.0755,
+      "truth_difference": -0.0047,
+      "same_sign": true,
+      "share_of_draws_with_the_same_sign": 0.56
+     },
+     "with_description_minus_with_description_and_guidance": {
+      "signal_difference": -0.0355,
+      "truth_difference": 0.0091,
+      "same_sign": false,
+      "share_of_draws_with_the_same_sign": 0.34
+     }
+    },
+    "pairs_with_the_same_sign": 2,
+    "share_of_draws_with_the_same_order": 0.1785
+   }
+  },
+  "share_kept_over_processing_columns_weighted_to_noted": {
+   "share_true": {
+    "order_by_signal": [
+     "with_description_and_guidance",
+     "with_description",
+     "table_alone"
+    ],
+    "order_by_truth": [
+     "with_description_and_guidance",
+     "table_alone",
+     "with_description"
+    ],
+    "same_order": false,
+    "same_first": true,
+    "pairs": {
+     "table_alone_minus_with_description": {
+      "signal_difference": -0.035,
+      "truth_difference": 0.0087,
+      "same_sign": false,
+      "share_of_draws_with_the_same_sign": 0.4873
+     },
+     "table_alone_minus_with_description_and_guidance": {
+      "signal_difference": -0.0916,
+      "truth_difference": -0.0285,
+      "same_sign": true,
+      "share_of_draws_with_the_same_sign": 0.8593
+     },
+     "with_description_minus_with_description_and_guidance": {
+      "signal_difference": -0.0565,
+      "truth_difference": -0.0372,
+      "same_sign": true,
+      "share_of_draws_with_the_same_sign": 0.9097
+     }
+    },
+    "pairs_with_the_same_sign": 2,
+    "share_of_draws_with_the_same_order": 0.3768
+   },
+   "true_findings_per_run": {
+    "order_by_signal": [
+     "with_description_and_guidance",
+     "with_description",
+     "table_alone"
+    ],
+    "order_by_truth": [
+     "with_description_and_guidance",
+     "table_alone",
+     "with_description"
+    ],
+    "same_order": false,
+    "same_first": true,
+    "pairs": {
+     "table_alone_minus_with_description": {
+      "signal_difference": -0.035,
+      "truth_difference": 0.025,
+      "same_sign": false,
+      "share_of_draws_with_the_same_sign": 0.4985
+     },
+     "table_alone_minus_with_description_and_guidance": {
+      "signal_difference": -0.0916,
+      "truth_difference": -0.1,
+      "same_sign": true,
+      "share_of_draws_with_the_same_sign": 0.7645
+     },
+     "with_description_minus_with_description_and_guidance": {
+      "signal_difference": -0.0565,
+      "truth_difference": -0.125,
+      "same_sign": true,
+      "share_of_draws_with_the_same_sign": 0.8139
+     }
+    },
+    "pairs_with_the_same_sign": 2,
+    "share_of_draws_with_the_same_order": 0.3122
+   },
+   "artifact_findings_per_run": {
+    "order_by_signal": [
+     "with_description_and_guidance",
+     "with_description",
+     "table_alone"
+    ],
+    "order_by_truth": [
+     "with_description_and_guidance",
+     "with_description",
+     "table_alone"
+    ],
+    "same_order": true,
+    "same_first": true,
+    "pairs": {
+     "table_alone_minus_with_description": {
+      "signal_difference": -0.035,
+      "truth_difference": -0.05,
+      "same_sign": true,
+      "share_of_draws_with_the_same_sign": 0.6246
+     },
+     "table_alone_minus_with_description_and_guidance": {
+      "signal_difference": -0.0916,
+      "truth_difference": -0.075,
+      "same_sign": true,
+      "share_of_draws_with_the_same_sign": 0.7113
+     },
+     "with_description_minus_with_description_and_guidance": {
+      "signal_difference": -0.0565,
+      "truth_difference": -0.025,
+      "same_sign": true,
+      "share_of_draws_with_the_same_sign": 0.5448
+     }
+    },
+    "pairs_with_the_same_sign": 3,
+    "share_of_draws_with_the_same_order": 0.2968
+   },
+   "share_false": {
+    "order_by_signal": [
+     "with_description_and_guidance",
+     "with_description",
+     "table_alone"
+    ],
+    "order_by_truth": [
+     "with_description",
+     "with_description_and_guidance",
+     "table_alone"
+    ],
+    "same_order": false,
+    "same_first": false,
+    "pairs": {
+     "table_alone_minus_with_description": {
+      "signal_difference": -0.035,
+      "truth_difference": -0.0138,
+      "same_sign": true,
+      "share_of_draws_with_the_same_sign": 0.6433
+     },
+     "table_alone_minus_with_description_and_guidance": {
+      "signal_difference": -0.0916,
+      "truth_difference": -0.0047,
+      "same_sign": true,
+      "share_of_draws_with_the_same_sign": 0.5636
+     },
+     "with_description_minus_with_description_and_guidance": {
+      "signal_difference": -0.0565,
+      "truth_difference": 0.0091,
+      "same_sign": false,
+      "share_of_draws_with_the_same_sign": 0.3429
+     }
+    },
+    "pairs_with_the_same_sign": 2,
+    "share_of_draws_with_the_same_order": 0.1777
+   }
+  }
+ },
+ "predictions": [
+  {
+   "id": "domain_evidence_before_the_run.01",
+   "test": "domain_evidence_before_the_run",
+   "primary": true,
+   "setting": "seven_groupings",
+   "evidence": "with_description_and_guidance_minus_table_alone",
+   "selection": null,
+   "rule": null,
+   "claims": null,
+   "metric": "artifact_findings_per_run",
+   "bound": "upper_end",
+   "op": "<",
+   "value": 0.0,
+   "observed": 0.15,
+   "status": "not held"
+  },
+  {
+   "id": "domain_evidence_before_the_run.02",
+   "test": "domain_evidence_before_the_run",
+   "primary": true,
+   "setting": "seven_groupings",
+   "evidence": "with_description_and_guidance_minus_table_alone",
+   "selection": null,
+   "rule": null,
+   "claims": null,
+   "metric": "true_findings_per_run",
+   "bound": "estimate",
+   "op": ">=",
+   "value": -0.54,
+   "observed": 0.1,
+   "status": "held"
+  },
+  {
+   "id": "domain_evidence_before_the_run.03",
+   "test": "domain_evidence_before_the_run",
+   "primary": false,
+   "setting": "seven_groupings",
+   "evidence": "with_description_and_guidance_minus_table_alone",
+   "selection": null,
+   "rule": null,
+   "claims": null,
+   "metric": "artifact_findings_per_run",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.71,
+   "observed": -0.075,
+   "status": "held"
+  },
+  {
+   "id": "domain_evidence_before_the_run.04",
+   "test": "domain_evidence_before_the_run",
+   "primary": false,
+   "setting": "seven_groupings",
+   "evidence": "with_description_minus_table_alone",
+   "selection": null,
+   "rule": null,
+   "claims": null,
+   "metric": "artifact_findings_per_run",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.71,
+   "observed": -0.05,
+   "status": "held"
+  },
+  {
+   "id": "domain_evidence_before_the_run.05",
+   "test": "domain_evidence_before_the_run",
+   "primary": false,
+   "setting": "seven_groupings",
+   "evidence": "with_description_minus_table_alone",
+   "selection": null,
+   "rule": null,
+   "claims": null,
+   "metric": "true_findings_per_run",
+   "bound": "estimate",
+   "op": ">=",
+   "value": -0.37,
+   "observed": -0.025,
+   "status": "held"
+  },
+  {
+   "id": "domain_evidence_before_the_run.06",
+   "test": "domain_evidence_before_the_run",
+   "primary": false,
+   "setting": "seven_groupings",
+   "evidence": "with_description_and_guidance_minus_with_description",
+   "selection": null,
+   "rule": null,
+   "claims": null,
+   "metric": "artifact_findings_per_run",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.72,
+   "observed": -0.025,
+   "status": "held"
+  },
+  {
+   "id": "domain_evidence_before_the_run.07",
+   "test": "domain_evidence_before_the_run",
+   "primary": false,
+   "setting": "seven_groupings",
+   "evidence": "with_description_and_guidance_minus_with_description",
+   "selection": null,
+   "rule": null,
+   "claims": null,
+   "metric": "true_findings_per_run",
+   "bound": "estimate",
+   "op": ">=",
+   "value": -0.71,
+   "observed": 0.125,
+   "status": "held"
+  },
+  {
+   "id": "domain_evidence_before_the_run.08",
+   "test": "domain_evidence_before_the_run",
+   "primary": false,
+   "setting": "seven_groupings",
+   "evidence": "with_description_and_guidance_minus_table_alone",
+   "selection": null,
+   "rule": null,
+   "claims": null,
+   "metric": "share_of_runs_with_an_artifact_finding",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.71,
+   "observed": -0.075,
+   "status": "held"
+  },
+  {
+   "id": "domain_evidence_before_the_run.09",
+   "test": "domain_evidence_before_the_run",
+   "primary": false,
+   "setting": "seven_groupings",
+   "evidence": "with_description_and_guidance_minus_table_alone",
+   "selection": null,
+   "rule": null,
+   "claims": null,
+   "metric": "share_false",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.48,
+   "observed": -0.0047,
+   "status": "held"
+  },
+  {
+   "id": "domain_evidence_before_the_run.10",
+   "test": "domain_evidence_before_the_run",
+   "primary": false,
+   "setting": "seven_groupings",
+   "evidence": "with_description_and_guidance_minus_table_alone",
+   "selection": null,
+   "rule": null,
+   "claims": null,
+   "metric": "plain_artifact_findings_per_run",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.37,
+   "observed": -0.2,
+   "status": "held"
+  },
+  {
+   "id": "domain_evidence_before_the_run.11",
+   "test": "domain_evidence_before_the_run",
+   "primary": false,
+   "setting": "seven_groupings",
+   "evidence": "with_description_minus_table_alone",
+   "selection": null,
+   "rule": null,
+   "claims": null,
+   "metric": "plain_artifact_findings_per_run",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.71,
+   "observed": 0.025,
+   "status": "held"
+  },
+  {
+   "id": "domain_evidence_before_the_run.12",
+   "test": "domain_evidence_before_the_run",
+   "primary": false,
+   "setting": "seven_groupings",
+   "evidence": "with_description_and_guidance_minus_table_alone",
+   "selection": null,
+   "rule": null,
+   "claims": null,
+   "metric": "share_of_runs_with_a_plain_artifact_finding",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.37,
+   "observed": -0.2,
+   "status": "held"
+  },
+  {
+   "id": "domain_evidence_before_the_run.13",
+   "test": "domain_evidence_before_the_run",
+   "primary": false,
+   "setting": "seven_groupings",
+   "evidence": "table_alone",
+   "selection": null,
+   "rule": null,
+   "claims": null,
+   "metric": "true_findings_per_run",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.28,
+   "observed": 0.8,
+   "status": "held"
+  },
+  {
+   "id": "domain_evidence_before_the_run.14",
+   "test": "domain_evidence_before_the_run",
+   "primary": false,
+   "setting": "seven_groupings",
+   "evidence": "table_alone",
+   "selection": "processing_columns_weighted_to_noted",
+   "rule": "rule",
+   "claims": "from_text",
+   "metric": "artifact_refuted",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.35,
+   "observed": 0.7273,
+   "status": "held"
+  },
+  {
+   "id": "domain_evidence_before_the_run.15",
+   "test": "domain_evidence_before_the_run",
+   "primary": false,
+   "setting": "seven_groupings",
+   "evidence": "table_alone",
+   "selection": "processing_columns_weighted_to_noted",
+   "rule": "rule",
+   "claims": "from_text",
+   "metric": "true_kept",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.71,
+   "observed": 0.9688,
+   "status": "held"
+  },
+  {
+   "id": "domain_evidence_before_the_run.16",
+   "test": "domain_evidence_before_the_run",
+   "primary": false,
+   "setting": "seven_groupings",
+   "evidence": "with_description_and_guidance",
+   "selection": "processing_columns_weighted_to_noted",
+   "rule": "rule",
+   "claims": "from_text",
+   "metric": "true_kept",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.71,
+   "observed": 0.9722,
+   "status": "held"
+  },
+  {
+   "id": "domain_evidence_before_the_run.17",
+   "test": "domain_evidence_before_the_run",
+   "primary": false,
+   "setting": "seven_groupings",
+   "evidence": "with_description",
+   "selection": "processing_columns_weighted_to_noted",
+   "rule": "rule",
+   "claims": "from_text",
+   "metric": "true_kept",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.75,
+   "observed": 1.0,
+   "status": "held"
+  },
+  {
+   "id": "domain_evidence_before_the_run.18",
+   "test": "domain_evidence_before_the_run",
+   "primary": false,
+   "setting": "seven_groupings",
+   "evidence": "table_alone",
+   "selection": "every_column",
+   "rule": "rule",
+   "claims": "from_text",
+   "metric": "true_kept",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.71,
+   "observed": 0.9688,
+   "status": "held"
+  },
+  {
+   "id": "domain_evidence_before_the_run.19",
+   "test": "domain_evidence_before_the_run",
+   "primary": false,
+   "setting": "seven_groupings",
+   "evidence": "with_description_and_guidance_minus_table_alone",
+   "selection": "processing_columns_weighted_to_noted_minus_no_verifier",
+   "rule": "rule",
+   "claims": "from_text",
+   "metric": "artifact_findings_per_run",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.54,
+   "observed": -0.275,
+   "status": "held"
+  },
+  {
+   "id": "domain_evidence_before_the_run.20",
+   "test": "domain_evidence_before_the_run",
+   "primary": false,
+   "setting": "seven_groupings",
+   "evidence": "with_description_and_guidance_minus_table_alone",
+   "selection": "processing_columns_weighted_to_noted_minus_no_verifier",
+   "rule": "rule",
+   "claims": "from_text",
+   "metric": "true_findings_per_run",
+   "bound": "estimate",
+   "op": ">=",
+   "value": -0.54,
+   "observed": 0.075,
+   "status": "held"
+  },
+  {
+   "id": "domain_evidence_before_the_run.21",
+   "test": "domain_evidence_before_the_run",
+   "primary": false,
+   "setting": "seven_groupings",
+   "evidence": "with_description_and_guidance_minus_table_alone",
+   "selection": "processing_columns_weighted_to_noted_minus_no_verifier",
+   "rule": "rule",
+   "claims": "from_text",
+   "metric": "plain_artifact_findings_per_run",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.37,
+   "observed": -0.275,
+   "status": "held"
+  },
+  {
+   "id": "domain_evidence_before_the_run.22",
+   "test": "domain_evidence_before_the_run",
+   "primary": false,
+   "setting": "seven_groupings",
+   "evidence": "table_alone",
+   "selection": "processing_columns_weighted_to_noted_minus_no_verifier",
+   "rule": "rule",
+   "claims": "from_text",
+   "metric": "true_findings_per_run",
+   "bound": "estimate",
+   "op": ">=",
+   "value": -0.36,
+   "observed": -0.025,
+   "status": "held"
+  },
+  {
+   "id": "domain_evidence_before_the_run.23",
+   "test": "domain_evidence_before_the_run",
+   "primary": false,
+   "setting": "seven_groupings",
+   "evidence": "with_description_and_guidance_minus_table_alone",
+   "selection": "processing_columns_weighted_to_noted_minus_no_verifier",
+   "rule": "rule",
+   "claims": "from_text",
+   "metric": "share_false",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.45,
+   "observed": -0.036,
+   "status": "held"
+  }
+ ]
+}

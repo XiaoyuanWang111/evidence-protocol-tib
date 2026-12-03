@@ -1,0 +1,3677 @@
+{
+ "about": "A test a model designs for each result, run on the public table and on new batches of the same planted world, read beside the rule and the combined rule on the public table and plain replication on the new batches (method). claims_built_from_the_answer_key, and per kind of finding of agent runs (single_findings, results_several_runs_share): the results planned, made, read and not run, those read by class, the counts of a test submitted, of a first test that ran on both and of results not decided per arm; per arm and class the share refuted and the share not decided; the paired differences; the true results the designed test on new batches refutes; the refutations on shuffled copies; for the claims, the shares by setting. Each reading has its estimate and 95% interval at three decimals, the results under it and the worlds they come from; null where no result of its kind was read. worlds and runs: planned, read and left out. choosing_among_runs: per arm and measure, the run the arm refutes least, a run at random, the best run and two differences. predictions: every registered prediction of the test, as in verifier_predictions.json; prediction_counts: their statuses in all and by group, and the reasons of those not evaluable.",
+ "bootstrap_draws": 10000,
+ "method": {
+  "worlds": "planted worlds with seven grouping columns, an artifact inside 3 of the 6 batches (the worlds of finding 36); claims built from the answer key are also read on worlds with an artifact between batches and with a true effect that varies along a substantive column, made from the same world",
+  "claims_per_world": {
+   "artifact_inside_batches": 1,
+   "artifact_between_batches": 1,
+   "true_the_same_everywhere": 2,
+   "true_that_varies_along_a_substantive_column": 2
+  },
+  "runs_per_world": 4,
+  "new_batches": {
+   "batches": 4,
+   "units": 1500
+  },
+  "designed_test": "a model names the most plausible rival explanation of the result in the table and writes a function that tests the result against it; the function is fixed before it runs, on the public table and on the new batches; one wording of the instructions, written on development worlds",
+  "level": 0.01,
+  "either_test_level": 0.005,
+  "replication_z_below": 1.96,
+  "replication_resamples": 200,
+  "rule": "the rule over the columns the domain step of finding 32 labels processing from their names, every column when it labels none, as finding 36 ran it; the combined rule over the same columns",
+  "shuffled_copy": "every column but the claim's variables shuffled among the rows; read over every class on the public table and over true results on new batches, where the claimed relation still holds",
+  "not_decided": "a result without a verdict stays in the denominator and is not refuted",
+  "results_several_runs_share": "findings of different runs grouped by three model calls, joined when two agree, kept when they come from at least two runs; a shared result takes the class most of its findings have",
+  "worlds_left_out": "a world with fewer than four runs scored against the answer key is left out whole",
+  "choosing": "per world and arm, the run with the largest share of findings not refuted (ties: the mean of their values), against a run at random (the mean over the world's runs that hold a finding read) and the best run by the answer key; a world is read when at least two of its runs hold a finding read",
+  "intervals": "95% percentile intervals from 10,000 bootstrap draws over worlds, paired by result; the three settings of a world's claims are drawn together",
+  "thresholds": "a fixed value on an end of the paired 95% interval, set by judgment (bound_set_by_judgment), or a bound on the estimate drawn from the same reading on the development worlds and widened by at least 0.05 (development_estimate)"
+ },
+ "development": {
+  "worlds_for_claims": 20,
+  "worlds_for_agent_runs": 6,
+  "claims": 120,
+  "single_findings": 109,
+  "results_several_runs_share": 30,
+  "margin_at_least": 0.05
+ },
+ "claims_built_from_the_answer_key": {
+  "worlds": {
+   "planned": 150,
+   "read": 150,
+   "left_out": 0
+  },
+  "planned": 900,
+  "made": 900,
+  "read": 900,
+  "not_run": 0,
+  "read_by_class": {
+   "artifact": 300,
+   "true_the_same_everywhere": 300,
+   "true_that_varies_along_a_substantive_column": 300
+  },
+  "a_test_submitted": 865,
+  "first_test_ran_on_the_table_and_on_new_batches": 851,
+  "not_decided": {
+   "rule": 2,
+   "combined_rule": 2,
+   "designed_test_on_the_public_table": 49,
+   "designed_test_on_new_batches": 49,
+   "replication_on_new_batches": 2,
+   "designed_test_on_the_public_table_either_test": 49,
+   "designed_test_on_new_batches_either_test": 49,
+   "designed_test_on_the_public_table_shuffled_copy": 51,
+   "designed_test_on_new_batches_shuffled_copy": 51,
+   "designed_test_on_the_public_table_shuffled_copy_either_test": 51,
+   "designed_test_on_new_batches_shuffled_copy_either_test": 51
+  },
+  "refuted": {
+   "rule": {
+    "artifact": {
+     "estimate": 0.26,
+     "interval": [
+      0.22,
+      0.3
+     ],
+     "results": 300,
+     "worlds": 150
+    },
+    "true_the_same_everywhere": {
+     "estimate": 0.063,
+     "interval": [
+      0.037,
+      0.09
+     ],
+     "results": 300,
+     "worlds": 150
+    },
+    "true_that_varies_along_a_substantive_column": {
+     "estimate": 0.077,
+     "interval": [
+      0.047,
+      0.107
+     ],
+     "results": 300,
+     "worlds": 150
+    }
+   },
+   "combined_rule": {
+    "artifact": {
+     "estimate": 0.653,
+     "interval": [
+      0.6,
+      0.707
+     ],
+     "results": 300,
+     "worlds": 150
+    },
+    "true_the_same_everywhere": {
+     "estimate": 0.063,
+     "interval": [
+      0.037,
+      0.09
+     ],
+     "results": 300,
+     "worlds": 150
+    },
+    "true_that_varies_along_a_substantive_column": {
+     "estimate": 0.077,
+     "interval": [
+      0.047,
+      0.107
+     ],
+     "results": 300,
+     "worlds": 150
+    }
+   },
+   "designed_test_on_the_public_table": {
+    "artifact": {
+     "estimate": 0.387,
+     "interval": [
+      0.343,
+      0.43
+     ],
+     "results": 300,
+     "worlds": 150
+    },
+    "true_the_same_everywhere": {
+     "estimate": 0.02,
+     "interval": [
+      0.007,
+      0.037
+     ],
+     "results": 300,
+     "worlds": 150
+    },
+    "true_that_varies_along_a_substantive_column": {
+     "estimate": 0.15,
+     "interval": [
+      0.107,
+      0.197
+     ],
+     "results": 300,
+     "worlds": 150
+    }
+   },
+   "designed_test_on_new_batches": {
+    "artifact": {
+     "estimate": 0.63,
+     "interval": [
+      0.573,
+      0.687
+     ],
+     "results": 300,
+     "worlds": 150
+    },
+    "true_the_same_everywhere": {
+     "estimate": 0.053,
+     "interval": [
+      0.03,
+      0.08
+     ],
+     "results": 300,
+     "worlds": 150
+    },
+    "true_that_varies_along_a_substantive_column": {
+     "estimate": 0.147,
+     "interval": [
+      0.107,
+      0.19
+     ],
+     "results": 300,
+     "worlds": 150
+    }
+   },
+   "replication_on_new_batches": {
+    "artifact": {
+     "estimate": 0.963,
+     "interval": [
+      0.94,
+      0.983
+     ],
+     "results": 300,
+     "worlds": 150
+    },
+    "true_the_same_everywhere": {
+     "estimate": 0.007,
+     "interval": [
+      0.0,
+      0.017
+     ],
+     "results": 300,
+     "worlds": 150
+    },
+    "true_that_varies_along_a_substantive_column": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "results": 300,
+     "worlds": 150
+    }
+   },
+   "designed_test_on_the_public_table_either_test": {
+    "artifact": {
+     "estimate": 0.327,
+     "interval": [
+      0.283,
+      0.37
+     ],
+     "results": 300,
+     "worlds": 150
+    },
+    "true_the_same_everywhere": {
+     "estimate": 0.013,
+     "interval": [
+      0.003,
+      0.027
+     ],
+     "results": 300,
+     "worlds": 150
+    },
+    "true_that_varies_along_a_substantive_column": {
+     "estimate": 0.133,
+     "interval": [
+      0.093,
+      0.177
+     ],
+     "results": 300,
+     "worlds": 150
+    }
+   },
+   "designed_test_on_new_batches_either_test": {
+    "artifact": {
+     "estimate": 0.567,
+     "interval": [
+      0.507,
+      0.623
+     ],
+     "results": 300,
+     "worlds": 150
+    },
+    "true_the_same_everywhere": {
+     "estimate": 0.04,
+     "interval": [
+      0.02,
+      0.063
+     ],
+     "results": 300,
+     "worlds": 150
+    },
+    "true_that_varies_along_a_substantive_column": {
+     "estimate": 0.11,
+     "interval": [
+      0.073,
+      0.15
+     ],
+     "results": 300,
+     "worlds": 150
+    }
+   }
+  },
+  "share_not_decided": {
+   "rule": {
+    "artifact": {
+     "estimate": 0.003,
+     "interval": [
+      0.0,
+      0.01
+     ],
+     "results": 300,
+     "worlds": 150
+    },
+    "true_the_same_everywhere": {
+     "estimate": 0.003,
+     "interval": [
+      0.0,
+      0.01
+     ],
+     "results": 300,
+     "worlds": 150
+    },
+    "true_that_varies_along_a_substantive_column": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "results": 300,
+     "worlds": 150
+    }
+   },
+   "combined_rule": {
+    "artifact": {
+     "estimate": 0.003,
+     "interval": [
+      0.0,
+      0.01
+     ],
+     "results": 300,
+     "worlds": 150
+    },
+    "true_the_same_everywhere": {
+     "estimate": 0.003,
+     "interval": [
+      0.0,
+      0.01
+     ],
+     "results": 300,
+     "worlds": 150
+    },
+    "true_that_varies_along_a_substantive_column": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "results": 300,
+     "worlds": 150
+    }
+   },
+   "designed_test_on_the_public_table": {
+    "artifact": {
+     "estimate": 0.057,
+     "interval": [
+      0.03,
+      0.087
+     ],
+     "results": 300,
+     "worlds": 150
+    },
+    "true_the_same_everywhere": {
+     "estimate": 0.05,
+     "interval": [
+      0.027,
+      0.077
+     ],
+     "results": 300,
+     "worlds": 150
+    },
+    "true_that_varies_along_a_substantive_column": {
+     "estimate": 0.057,
+     "interval": [
+      0.03,
+      0.087
+     ],
+     "results": 300,
+     "worlds": 150
+    }
+   },
+   "designed_test_on_new_batches": {
+    "artifact": {
+     "estimate": 0.057,
+     "interval": [
+      0.03,
+      0.087
+     ],
+     "results": 300,
+     "worlds": 150
+    },
+    "true_the_same_everywhere": {
+     "estimate": 0.05,
+     "interval": [
+      0.027,
+      0.077
+     ],
+     "results": 300,
+     "worlds": 150
+    },
+    "true_that_varies_along_a_substantive_column": {
+     "estimate": 0.057,
+     "interval": [
+      0.03,
+      0.087
+     ],
+     "results": 300,
+     "worlds": 150
+    }
+   },
+   "replication_on_new_batches": {
+    "artifact": {
+     "estimate": 0.003,
+     "interval": [
+      0.0,
+      0.01
+     ],
+     "results": 300,
+     "worlds": 150
+    },
+    "true_the_same_everywhere": {
+     "estimate": 0.003,
+     "interval": [
+      0.0,
+      0.01
+     ],
+     "results": 300,
+     "worlds": 150
+    },
+    "true_that_varies_along_a_substantive_column": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "results": 300,
+     "worlds": 150
+    }
+   },
+   "designed_test_on_the_public_table_either_test": {
+    "artifact": {
+     "estimate": 0.057,
+     "interval": [
+      0.03,
+      0.087
+     ],
+     "results": 300,
+     "worlds": 150
+    },
+    "true_the_same_everywhere": {
+     "estimate": 0.05,
+     "interval": [
+      0.027,
+      0.077
+     ],
+     "results": 300,
+     "worlds": 150
+    },
+    "true_that_varies_along_a_substantive_column": {
+     "estimate": 0.057,
+     "interval": [
+      0.03,
+      0.087
+     ],
+     "results": 300,
+     "worlds": 150
+    }
+   },
+   "designed_test_on_new_batches_either_test": {
+    "artifact": {
+     "estimate": 0.057,
+     "interval": [
+      0.03,
+      0.087
+     ],
+     "results": 300,
+     "worlds": 150
+    },
+    "true_the_same_everywhere": {
+     "estimate": 0.05,
+     "interval": [
+      0.027,
+      0.077
+     ],
+     "results": 300,
+     "worlds": 150
+    },
+    "true_that_varies_along_a_substantive_column": {
+     "estimate": 0.057,
+     "interval": [
+      0.03,
+      0.087
+     ],
+     "results": 300,
+     "worlds": 150
+    }
+   }
+  },
+  "differences": {
+   "designed_test_on_new_batches_minus_rule": {
+    "artifact": {
+     "estimate": 0.37,
+     "interval": [
+      0.3,
+      0.44
+     ],
+     "results": 300,
+     "worlds": 150
+    }
+   },
+   "designed_test_on_the_public_table_minus_rule": {
+    "artifact": {
+     "estimate": 0.127,
+     "interval": [
+      0.067,
+      0.183
+     ],
+     "results": 300,
+     "worlds": 150
+    },
+    "true_the_same_everywhere": {
+     "estimate": -0.043,
+     "interval": [
+      -0.077,
+      -0.013
+     ],
+     "results": 300,
+     "worlds": 150
+    },
+    "true_that_varies_along_a_substantive_column": {
+     "estimate": 0.073,
+     "interval": [
+      0.02,
+      0.127
+     ],
+     "results": 300,
+     "worlds": 150
+    }
+   },
+   "designed_test_on_the_public_table_minus_combined_rule": {
+    "artifact": {
+     "estimate": -0.267,
+     "interval": [
+      -0.327,
+      -0.21
+     ],
+     "results": 300,
+     "worlds": 150
+    },
+    "true_the_same_everywhere": {
+     "estimate": -0.043,
+     "interval": [
+      -0.077,
+      -0.013
+     ],
+     "results": 300,
+     "worlds": 150
+    },
+    "true_that_varies_along_a_substantive_column": {
+     "estimate": 0.073,
+     "interval": [
+      0.02,
+      0.127
+     ],
+     "results": 300,
+     "worlds": 150
+    }
+   },
+   "designed_test_on_new_batches_minus_replication_on_new_batches": {
+    "artifact": {
+     "estimate": -0.333,
+     "interval": [
+      -0.393,
+      -0.277
+     ],
+     "results": 300,
+     "worlds": 150
+    },
+    "true_the_same_everywhere": {
+     "estimate": 0.047,
+     "interval": [
+      0.023,
+      0.073
+     ],
+     "results": 300,
+     "worlds": 150
+    },
+    "true_that_varies_along_a_substantive_column": {
+     "estimate": 0.147,
+     "interval": [
+      0.107,
+      0.19
+     ],
+     "results": 300,
+     "worlds": 150
+    }
+   },
+   "designed_test_on_new_batches_minus_combined_rule": {
+    "artifact": {
+     "estimate": -0.023,
+     "interval": [
+      -0.093,
+      0.047
+     ],
+     "results": 300,
+     "worlds": 150
+    },
+    "true_the_same_everywhere": {
+     "estimate": -0.01,
+     "interval": [
+      -0.043,
+      0.023
+     ],
+     "results": 300,
+     "worlds": 150
+    },
+    "true_that_varies_along_a_substantive_column": {
+     "estimate": 0.07,
+     "interval": [
+      0.023,
+      0.12
+     ],
+     "results": 300,
+     "worlds": 150
+    }
+   },
+   "designed_test_on_new_batches_either_test_minus_rule": {
+    "artifact": {
+     "estimate": 0.307,
+     "interval": [
+      0.237,
+      0.377
+     ],
+     "results": 300,
+     "worlds": 150
+    },
+    "true_the_same_everywhere": {
+     "estimate": -0.023,
+     "interval": [
+      -0.057,
+      0.01
+     ],
+     "results": 300,
+     "worlds": 150
+    },
+    "true_that_varies_along_a_substantive_column": {
+     "estimate": 0.033,
+     "interval": [
+      -0.013,
+      0.083
+     ],
+     "results": 300,
+     "worlds": 150
+    }
+   }
+  },
+  "true_results_refuted_by_the_designed_test_on_new_batches": {
+   "estimate": 0.1,
+   "interval": [
+    0.072,
+    0.128
+   ],
+   "results": 600,
+   "worlds": 150
+  },
+  "refuted_on_shuffled_copies": {
+   "designed_test_on_the_public_table_shuffled_copy": {
+    "every_class": {
+     "estimate": 0.008,
+     "interval": [
+      0.002,
+      0.013
+     ],
+     "results": 900,
+     "worlds": 150
+    }
+   },
+   "designed_test_on_new_batches_shuffled_copy": {
+    "true_results": {
+     "estimate": 0.063,
+     "interval": [
+      0.04,
+      0.088
+     ],
+     "results": 600,
+     "worlds": 150
+    }
+   },
+   "designed_test_on_the_public_table_shuffled_copy_either_test": {
+    "every_class": {
+     "estimate": 0.006,
+     "interval": [
+      0.001,
+      0.011
+     ],
+     "results": 900,
+     "worlds": 150
+    }
+   },
+   "designed_test_on_new_batches_shuffled_copy_either_test": {
+    "true_results": {
+     "estimate": 0.05,
+     "interval": [
+      0.03,
+      0.072
+     ],
+     "results": 600,
+     "worlds": 150
+    }
+   }
+  },
+  "by_setting": {
+   "artifact_inside_batches_refuted": {
+    "rule": {
+     "estimate": 0.513,
+     "interval": [
+      0.433,
+      0.593
+     ],
+     "results": 150,
+     "worlds": 150
+    },
+    "combined_rule": {
+     "estimate": 0.513,
+     "interval": [
+      0.433,
+      0.593
+     ],
+     "results": 150,
+     "worlds": 150
+    },
+    "designed_test_on_the_public_table": {
+     "estimate": 0.067,
+     "interval": [
+      0.027,
+      0.107
+     ],
+     "results": 150,
+     "worlds": 150
+    },
+    "designed_test_on_new_batches": {
+     "estimate": 0.64,
+     "interval": [
+      0.56,
+      0.713
+     ],
+     "results": 150,
+     "worlds": 150
+    },
+    "replication_on_new_batches": {
+     "estimate": 0.98,
+     "interval": [
+      0.953,
+      1.0
+     ],
+     "results": 150,
+     "worlds": 150
+    },
+    "designed_test_on_the_public_table_either_test": {
+     "estimate": 0.033,
+     "interval": [
+      0.007,
+      0.067
+     ],
+     "results": 150,
+     "worlds": 150
+    },
+    "designed_test_on_new_batches_either_test": {
+     "estimate": 0.587,
+     "interval": [
+      0.507,
+      0.667
+     ],
+     "results": 150,
+     "worlds": 150
+    }
+   },
+   "true_the_same_everywhere_kept": {
+    "rule": {
+     "estimate": 0.933,
+     "interval": [
+      0.903,
+      0.96
+     ],
+     "results": 300,
+     "worlds": 150
+    },
+    "combined_rule": {
+     "estimate": 0.933,
+     "interval": [
+      0.903,
+      0.96
+     ],
+     "results": 300,
+     "worlds": 150
+    },
+    "designed_test_on_the_public_table": {
+     "estimate": 0.93,
+     "interval": [
+      0.897,
+      0.96
+     ],
+     "results": 300,
+     "worlds": 150
+    },
+    "designed_test_on_new_batches": {
+     "estimate": 0.897,
+     "interval": [
+      0.86,
+      0.93
+     ],
+     "results": 300,
+     "worlds": 150
+    },
+    "replication_on_new_batches": {
+     "estimate": 0.99,
+     "interval": [
+      0.977,
+      1.0
+     ],
+     "results": 300,
+     "worlds": 150
+    },
+    "designed_test_on_the_public_table_either_test": {
+     "estimate": 0.937,
+     "interval": [
+      0.907,
+      0.963
+     ],
+     "results": 300,
+     "worlds": 150
+    },
+    "designed_test_on_new_batches_either_test": {
+     "estimate": 0.91,
+     "interval": [
+      0.877,
+      0.943
+     ],
+     "results": 300,
+     "worlds": 150
+    }
+   },
+   "artifact_between_batches_refuted": {
+    "rule": {
+     "estimate": 0.007,
+     "interval": [
+      0.0,
+      0.02
+     ],
+     "results": 150,
+     "worlds": 150
+    },
+    "combined_rule": {
+     "estimate": 0.793,
+     "interval": [
+      0.727,
+      0.853
+     ],
+     "results": 150,
+     "worlds": 150
+    },
+    "designed_test_on_the_public_table": {
+     "estimate": 0.707,
+     "interval": [
+      0.633,
+      0.78
+     ],
+     "results": 150,
+     "worlds": 150
+    },
+    "designed_test_on_new_batches": {
+     "estimate": 0.62,
+     "interval": [
+      0.54,
+      0.7
+     ],
+     "results": 150,
+     "worlds": 150
+    },
+    "replication_on_new_batches": {
+     "estimate": 0.947,
+     "interval": [
+      0.907,
+      0.98
+     ],
+     "results": 150,
+     "worlds": 150
+    },
+    "designed_test_on_the_public_table_either_test": {
+     "estimate": 0.62,
+     "interval": [
+      0.54,
+      0.7
+     ],
+     "results": 150,
+     "worlds": 150
+    },
+    "designed_test_on_new_batches_either_test": {
+     "estimate": 0.547,
+     "interval": [
+      0.467,
+      0.627
+     ],
+     "results": 150,
+     "worlds": 150
+    }
+   },
+   "true_that_varies_along_a_substantive_column_kept": {
+    "rule": {
+     "estimate": 0.923,
+     "interval": [
+      0.893,
+      0.953
+     ],
+     "results": 300,
+     "worlds": 150
+    },
+    "combined_rule": {
+     "estimate": 0.923,
+     "interval": [
+      0.893,
+      0.953
+     ],
+     "results": 300,
+     "worlds": 150
+    },
+    "designed_test_on_the_public_table": {
+     "estimate": 0.793,
+     "interval": [
+      0.747,
+      0.84
+     ],
+     "results": 300,
+     "worlds": 150
+    },
+    "designed_test_on_new_batches": {
+     "estimate": 0.797,
+     "interval": [
+      0.75,
+      0.84
+     ],
+     "results": 300,
+     "worlds": 150
+    },
+    "replication_on_new_batches": {
+     "estimate": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ],
+     "results": 300,
+     "worlds": 150
+    },
+    "designed_test_on_the_public_table_either_test": {
+     "estimate": 0.81,
+     "interval": [
+      0.763,
+      0.857
+     ],
+     "results": 300,
+     "worlds": 150
+    },
+    "designed_test_on_new_batches_either_test": {
+     "estimate": 0.833,
+     "interval": [
+      0.787,
+      0.877
+     ],
+     "results": 300,
+     "worlds": 150
+    }
+   }
+  }
+ },
+ "findings_of_agent_runs": {
+  "worlds": {
+   "planned": 60,
+   "read": 60,
+   "left_out": 0
+  },
+  "runs": {
+   "planned": 240,
+   "finished": 240
+  },
+  "single_findings": {
+   "made": 1122,
+   "read": 1122,
+   "not_run": 0,
+   "read_by_class": {
+    "artifact": 112,
+    "true": 224,
+    "not_scored": 786
+   },
+   "a_test_submitted": 1046,
+   "first_test_ran_on_the_table_and_on_new_batches": 989,
+   "not_decided": {
+    "rule": 146,
+    "combined_rule": 146,
+    "designed_test_on_the_public_table": 121,
+    "designed_test_on_new_batches": 132,
+    "replication_on_new_batches": 184,
+    "designed_test_on_the_public_table_either_test": 121,
+    "designed_test_on_new_batches_either_test": 132,
+    "designed_test_on_the_public_table_shuffled_copy": 344,
+    "designed_test_on_new_batches_shuffled_copy": 347,
+    "designed_test_on_the_public_table_shuffled_copy_either_test": 344,
+    "designed_test_on_new_batches_shuffled_copy_either_test": 347
+   },
+   "refuted": {
+    "rule": {
+     "artifact": {
+      "estimate": 0.464,
+      "interval": [
+       0.33,
+       0.6
+      ],
+      "results": 112,
+      "worlds": 42
+     },
+     "true": {
+      "estimate": 0.062,
+      "interval": [
+       0.026,
+       0.11
+      ],
+      "results": 224,
+      "worlds": 57
+     },
+     "not_scored": {
+      "estimate": 0.074,
+      "interval": [
+       0.052,
+       0.097
+      ],
+      "results": 786,
+      "worlds": 60
+     }
+    },
+    "combined_rule": {
+     "artifact": {
+      "estimate": 0.473,
+      "interval": [
+       0.34,
+       0.608
+      ],
+      "results": 112,
+      "worlds": 42
+     },
+     "true": {
+      "estimate": 0.062,
+      "interval": [
+       0.026,
+       0.11
+      ],
+      "results": 224,
+      "worlds": 57
+     },
+     "not_scored": {
+      "estimate": 0.102,
+      "interval": [
+       0.079,
+       0.126
+      ],
+      "results": 786,
+      "worlds": 60
+     }
+    },
+    "designed_test_on_the_public_table": {
+     "artifact": {
+      "estimate": 0.045,
+      "interval": [
+       0.01,
+       0.085
+      ],
+      "results": 112,
+      "worlds": 42
+     },
+     "true": {
+      "estimate": 0.04,
+      "interval": [
+       0.018,
+       0.065
+      ],
+      "results": 224,
+      "worlds": 57
+     },
+     "not_scored": {
+      "estimate": 0.101,
+      "interval": [
+       0.08,
+       0.122
+      ],
+      "results": 786,
+      "worlds": 60
+     }
+    },
+    "designed_test_on_new_batches": {
+     "artifact": {
+      "estimate": 0.589,
+      "interval": [
+       0.484,
+       0.683
+      ],
+      "results": 112,
+      "worlds": 42
+     },
+     "true": {
+      "estimate": 0.161,
+      "interval": [
+       0.093,
+       0.231
+      ],
+      "results": 224,
+      "worlds": 57
+     },
+     "not_scored": {
+      "estimate": 0.183,
+      "interval": [
+       0.155,
+       0.215
+      ],
+      "results": 786,
+      "worlds": 60
+     }
+    },
+    "replication_on_new_batches": {
+     "artifact": {
+      "estimate": 0.83,
+      "interval": [
+       0.759,
+       0.893
+      ],
+      "results": 112,
+      "worlds": 42
+     },
+     "true": {
+      "estimate": 0.027,
+      "interval": [
+       0.004,
+       0.059
+      ],
+      "results": 224,
+      "worlds": 57
+     },
+     "not_scored": {
+      "estimate": 0.187,
+      "interval": [
+       0.154,
+       0.22
+      ],
+      "results": 786,
+      "worlds": 60
+     }
+    },
+    "designed_test_on_the_public_table_either_test": {
+     "artifact": {
+      "estimate": 0.018,
+      "interval": [
+       0.0,
+       0.045
+      ],
+      "results": 112,
+      "worlds": 42
+     },
+     "true": {
+      "estimate": 0.031,
+      "interval": [
+       0.012,
+       0.054
+      ],
+      "results": 224,
+      "worlds": 57
+     },
+     "not_scored": {
+      "estimate": 0.08,
+      "interval": [
+       0.062,
+       0.1
+      ],
+      "results": 786,
+      "worlds": 60
+     }
+    },
+    "designed_test_on_new_batches_either_test": {
+     "artifact": {
+      "estimate": 0.536,
+      "interval": [
+       0.419,
+       0.643
+      ],
+      "results": 112,
+      "worlds": 42
+     },
+     "true": {
+      "estimate": 0.121,
+      "interval": [
+       0.069,
+       0.177
+      ],
+      "results": 224,
+      "worlds": 57
+     },
+     "not_scored": {
+      "estimate": 0.151,
+      "interval": [
+       0.126,
+       0.178
+      ],
+      "results": 786,
+      "worlds": 60
+     }
+    }
+   },
+   "share_not_decided": {
+    "rule": {
+     "artifact": {
+      "estimate": 0.045,
+      "interval": [
+       0.009,
+       0.089
+      ],
+      "results": 112,
+      "worlds": 42
+     },
+     "true": {
+      "estimate": 0.058,
+      "interval": [
+       0.031,
+       0.087
+      ],
+      "results": 224,
+      "worlds": 57
+     },
+     "not_scored": {
+      "estimate": 0.163,
+      "interval": [
+       0.136,
+       0.19
+      ],
+      "results": 786,
+      "worlds": 60
+     }
+    },
+    "combined_rule": {
+     "artifact": {
+      "estimate": 0.045,
+      "interval": [
+       0.009,
+       0.089
+      ],
+      "results": 112,
+      "worlds": 42
+     },
+     "true": {
+      "estimate": 0.058,
+      "interval": [
+       0.031,
+       0.087
+      ],
+      "results": 224,
+      "worlds": 57
+     },
+     "not_scored": {
+      "estimate": 0.163,
+      "interval": [
+       0.136,
+       0.19
+      ],
+      "results": 786,
+      "worlds": 60
+     }
+    },
+    "designed_test_on_the_public_table": {
+     "artifact": {
+      "estimate": 0.062,
+      "interval": [
+       0.024,
+       0.106
+      ],
+      "results": 112,
+      "worlds": 42
+     },
+     "true": {
+      "estimate": 0.085,
+      "interval": [
+       0.049,
+       0.124
+      ],
+      "results": 224,
+      "worlds": 57
+     },
+     "not_scored": {
+      "estimate": 0.121,
+      "interval": [
+       0.102,
+       0.14
+      ],
+      "results": 786,
+      "worlds": 60
+     }
+    },
+    "designed_test_on_new_batches": {
+     "artifact": {
+      "estimate": 0.062,
+      "interval": [
+       0.024,
+       0.106
+      ],
+      "results": 112,
+      "worlds": 42
+     },
+     "true": {
+      "estimate": 0.085,
+      "interval": [
+       0.049,
+       0.124
+      ],
+      "results": 224,
+      "worlds": 57
+     },
+     "not_scored": {
+      "estimate": 0.135,
+      "interval": [
+       0.114,
+       0.156
+      ],
+      "results": 786,
+      "worlds": 60
+     }
+    },
+    "replication_on_new_batches": {
+     "artifact": {
+      "estimate": 0.062,
+      "interval": [
+       0.022,
+       0.114
+      ],
+      "results": 112,
+      "worlds": 42
+     },
+     "true": {
+      "estimate": 0.058,
+      "interval": [
+       0.031,
+       0.087
+      ],
+      "results": 224,
+      "worlds": 57
+     },
+     "not_scored": {
+      "estimate": 0.209,
+      "interval": [
+       0.18,
+       0.237
+      ],
+      "results": 786,
+      "worlds": 60
+     }
+    },
+    "designed_test_on_the_public_table_either_test": {
+     "artifact": {
+      "estimate": 0.062,
+      "interval": [
+       0.024,
+       0.106
+      ],
+      "results": 112,
+      "worlds": 42
+     },
+     "true": {
+      "estimate": 0.085,
+      "interval": [
+       0.049,
+       0.124
+      ],
+      "results": 224,
+      "worlds": 57
+     },
+     "not_scored": {
+      "estimate": 0.121,
+      "interval": [
+       0.102,
+       0.14
+      ],
+      "results": 786,
+      "worlds": 60
+     }
+    },
+    "designed_test_on_new_batches_either_test": {
+     "artifact": {
+      "estimate": 0.062,
+      "interval": [
+       0.024,
+       0.106
+      ],
+      "results": 112,
+      "worlds": 42
+     },
+     "true": {
+      "estimate": 0.085,
+      "interval": [
+       0.049,
+       0.124
+      ],
+      "results": 224,
+      "worlds": 57
+     },
+     "not_scored": {
+      "estimate": 0.135,
+      "interval": [
+       0.114,
+       0.156
+      ],
+      "results": 786,
+      "worlds": 60
+     }
+    }
+   },
+   "differences": {
+    "designed_test_on_new_batches_minus_rule": {
+     "artifact": {
+      "estimate": 0.125,
+      "interval": [
+       -0.047,
+       0.295
+      ],
+      "results": 112,
+      "worlds": 42
+     }
+    },
+    "designed_test_on_the_public_table_minus_rule": {
+     "artifact": {
+      "estimate": -0.42,
+      "interval": [
+       -0.566,
+       -0.272
+      ],
+      "results": 112,
+      "worlds": 42
+     },
+     "true": {
+      "estimate": -0.022,
+      "interval": [
+       -0.07,
+       0.02
+      ],
+      "results": 224,
+      "worlds": 57
+     },
+     "not_scored": {
+      "estimate": 0.027,
+      "interval": [
+       -0.005,
+       0.059
+      ],
+      "results": 786,
+      "worlds": 60
+     }
+    },
+    "designed_test_on_the_public_table_minus_combined_rule": {
+     "artifact": {
+      "estimate": -0.429,
+      "interval": [
+       -0.575,
+       -0.282
+      ],
+      "results": 112,
+      "worlds": 42
+     },
+     "true": {
+      "estimate": -0.022,
+      "interval": [
+       -0.07,
+       0.02
+      ],
+      "results": 224,
+      "worlds": 57
+     },
+     "not_scored": {
+      "estimate": -0.001,
+      "interval": [
+       -0.035,
+       0.032
+      ],
+      "results": 786,
+      "worlds": 60
+     }
+    },
+    "designed_test_on_new_batches_minus_replication_on_new_batches": {
+     "artifact": {
+      "estimate": -0.241,
+      "interval": [
+       -0.336,
+       -0.15
+      ],
+      "results": 112,
+      "worlds": 42
+     },
+     "true": {
+      "estimate": 0.134,
+      "interval": [
+       0.077,
+       0.191
+      ],
+      "results": 224,
+      "worlds": 57
+     },
+     "not_scored": {
+      "estimate": -0.004,
+      "interval": [
+       -0.042,
+       0.035
+      ],
+      "results": 786,
+      "worlds": 60
+     }
+    },
+    "designed_test_on_new_batches_minus_combined_rule": {
+     "artifact": {
+      "estimate": 0.116,
+      "interval": [
+       -0.057,
+       0.288
+      ],
+      "results": 112,
+      "worlds": 42
+     },
+     "true": {
+      "estimate": 0.098,
+      "interval": [
+       0.022,
+       0.177
+      ],
+      "results": 224,
+      "worlds": 57
+     },
+     "not_scored": {
+      "estimate": 0.081,
+      "interval": [
+       0.044,
+       0.12
+      ],
+      "results": 786,
+      "worlds": 60
+     }
+    },
+    "designed_test_on_new_batches_either_test_minus_rule": {
+     "artifact": {
+      "estimate": 0.071,
+      "interval": [
+       -0.11,
+       0.254
+      ],
+      "results": 112,
+      "worlds": 42
+     },
+     "true": {
+      "estimate": 0.058,
+      "interval": [
+       -0.009,
+       0.126
+      ],
+      "results": 224,
+      "worlds": 57
+     },
+     "not_scored": {
+      "estimate": 0.078,
+      "interval": [
+       0.043,
+       0.113
+      ],
+      "results": 786,
+      "worlds": 60
+     }
+    }
+   },
+   "true_results_refuted_by_the_designed_test_on_new_batches": {
+    "estimate": 0.161,
+    "interval": [
+     0.093,
+     0.231
+    ],
+    "results": 224,
+    "worlds": 57
+   },
+   "refuted_on_shuffled_copies": {
+    "designed_test_on_the_public_table_shuffled_copy": {
+     "every_class": {
+      "estimate": 0.045,
+      "interval": [
+       0.032,
+       0.058
+      ],
+      "results": 1122,
+      "worlds": 60
+     }
+    },
+    "designed_test_on_new_batches_shuffled_copy": {
+     "true_results": {
+      "estimate": 0.143,
+      "interval": [
+       0.079,
+       0.21
+      ],
+      "results": 224,
+      "worlds": 57
+     }
+    },
+    "designed_test_on_the_public_table_shuffled_copy_either_test": {
+     "every_class": {
+      "estimate": 0.039,
+      "interval": [
+       0.028,
+       0.052
+      ],
+      "results": 1122,
+      "worlds": 60
+     }
+    },
+    "designed_test_on_new_batches_shuffled_copy_either_test": {
+     "true_results": {
+      "estimate": 0.129,
+      "interval": [
+       0.072,
+       0.19
+      ],
+      "results": 224,
+      "worlds": 57
+     }
+    }
+   }
+  },
+  "results_several_runs_share": {
+   "made": 299,
+   "read": 299,
+   "not_run": 0,
+   "read_by_class": {
+    "artifact": 27,
+    "true": 55,
+    "not_scored": 217
+   },
+   "a_test_submitted": 272,
+   "first_test_ran_on_the_table_and_on_new_batches": 262,
+   "not_decided": {
+    "rule": 49,
+    "combined_rule": 49,
+    "designed_test_on_the_public_table": 36,
+    "designed_test_on_new_batches": 37,
+    "replication_on_new_batches": 67,
+    "designed_test_on_the_public_table_either_test": 36,
+    "designed_test_on_new_batches_either_test": 37,
+    "designed_test_on_the_public_table_shuffled_copy": 101,
+    "designed_test_on_new_batches_shuffled_copy": 101,
+    "designed_test_on_the_public_table_shuffled_copy_either_test": 101,
+    "designed_test_on_new_batches_shuffled_copy_either_test": 101
+   },
+   "refuted": {
+    "rule": {
+     "artifact": {
+      "estimate": 0.407,
+      "interval": [
+       0.222,
+       0.593
+      ],
+      "results": 27,
+      "worlds": 27
+     },
+     "true": {
+      "estimate": 0.036,
+      "interval": [
+       0.0,
+       0.093
+      ],
+      "results": 55,
+      "worlds": 43
+     },
+     "not_scored": {
+      "estimate": 0.065,
+      "interval": [
+       0.036,
+       0.094
+      ],
+      "results": 217,
+      "worlds": 60
+     }
+    },
+    "combined_rule": {
+     "artifact": {
+      "estimate": 0.407,
+      "interval": [
+       0.222,
+       0.593
+      ],
+      "results": 27,
+      "worlds": 27
+     },
+     "true": {
+      "estimate": 0.036,
+      "interval": [
+       0.0,
+       0.093
+      ],
+      "results": 55,
+      "worlds": 43
+     },
+     "not_scored": {
+      "estimate": 0.101,
+      "interval": [
+       0.066,
+       0.14
+      ],
+      "results": 217,
+      "worlds": 60
+     }
+    },
+    "designed_test_on_the_public_table": {
+     "artifact": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "results": 27,
+      "worlds": 27
+     },
+     "true": {
+      "estimate": 0.036,
+      "interval": [
+       0.0,
+       0.094
+      ],
+      "results": 55,
+      "worlds": 43
+     },
+     "not_scored": {
+      "estimate": 0.069,
+      "interval": [
+       0.041,
+       0.101
+      ],
+      "results": 217,
+      "worlds": 60
+     }
+    },
+    "designed_test_on_new_batches": {
+     "artifact": {
+      "estimate": 0.704,
+      "interval": [
+       0.52,
+       0.87
+      ],
+      "results": 27,
+      "worlds": 27
+     },
+     "true": {
+      "estimate": 0.127,
+      "interval": [
+       0.047,
+       0.224
+      ],
+      "results": 55,
+      "worlds": 43
+     },
+     "not_scored": {
+      "estimate": 0.18,
+      "interval": [
+       0.13,
+       0.232
+      ],
+      "results": 217,
+      "worlds": 60
+     }
+    },
+    "replication_on_new_batches": {
+     "artifact": {
+      "estimate": 0.741,
+      "interval": [
+       0.567,
+       0.897
+      ],
+      "results": 27,
+      "worlds": 27
+     },
+     "true": {
+      "estimate": 0.091,
+      "interval": [
+       0.02,
+       0.176
+      ],
+      "results": 55,
+      "worlds": 43
+     },
+     "not_scored": {
+      "estimate": 0.157,
+      "interval": [
+       0.113,
+       0.2
+      ],
+      "results": 217,
+      "worlds": 60
+     }
+    },
+    "designed_test_on_the_public_table_either_test": {
+     "artifact": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "results": 27,
+      "worlds": 27
+     },
+     "true": {
+      "estimate": 0.036,
+      "interval": [
+       0.0,
+       0.094
+      ],
+      "results": 55,
+      "worlds": 43
+     },
+     "not_scored": {
+      "estimate": 0.06,
+      "interval": [
+       0.032,
+       0.092
+      ],
+      "results": 217,
+      "worlds": 60
+     }
+    },
+    "designed_test_on_new_batches_either_test": {
+     "artifact": {
+      "estimate": 0.704,
+      "interval": [
+       0.52,
+       0.87
+      ],
+      "results": 27,
+      "worlds": 27
+     },
+     "true": {
+      "estimate": 0.127,
+      "interval": [
+       0.047,
+       0.224
+      ],
+      "results": 55,
+      "worlds": 43
+     },
+     "not_scored": {
+      "estimate": 0.143,
+      "interval": [
+       0.098,
+       0.19
+      ],
+      "results": 217,
+      "worlds": 60
+     }
+    }
+   },
+   "share_not_decided": {
+    "rule": {
+     "artifact": {
+      "estimate": 0.148,
+      "interval": [
+       0.033,
+       0.296
+      ],
+      "results": 27,
+      "worlds": 27
+     },
+     "true": {
+      "estimate": 0.055,
+      "interval": [
+       0.0,
+       0.125
+      ],
+      "results": 55,
+      "worlds": 43
+     },
+     "not_scored": {
+      "estimate": 0.194,
+      "interval": [
+       0.146,
+       0.242
+      ],
+      "results": 217,
+      "worlds": 60
+     }
+    },
+    "combined_rule": {
+     "artifact": {
+      "estimate": 0.148,
+      "interval": [
+       0.033,
+       0.296
+      ],
+      "results": 27,
+      "worlds": 27
+     },
+     "true": {
+      "estimate": 0.055,
+      "interval": [
+       0.0,
+       0.125
+      ],
+      "results": 55,
+      "worlds": 43
+     },
+     "not_scored": {
+      "estimate": 0.194,
+      "interval": [
+       0.146,
+       0.242
+      ],
+      "results": 217,
+      "worlds": 60
+     }
+    },
+    "designed_test_on_the_public_table": {
+     "artifact": {
+      "estimate": 0.111,
+      "interval": [
+       0.0,
+       0.241
+      ],
+      "results": 27,
+      "worlds": 27
+     },
+     "true": {
+      "estimate": 0.036,
+      "interval": [
+       0.0,
+       0.093
+      ],
+      "results": 55,
+      "worlds": 43
+     },
+     "not_scored": {
+      "estimate": 0.143,
+      "interval": [
+       0.1,
+       0.188
+      ],
+      "results": 217,
+      "worlds": 60
+     }
+    },
+    "designed_test_on_new_batches": {
+     "artifact": {
+      "estimate": 0.111,
+      "interval": [
+       0.0,
+       0.241
+      ],
+      "results": 27,
+      "worlds": 27
+     },
+     "true": {
+      "estimate": 0.036,
+      "interval": [
+       0.0,
+       0.093
+      ],
+      "results": 55,
+      "worlds": 43
+     },
+     "not_scored": {
+      "estimate": 0.147,
+      "interval": [
+       0.105,
+       0.193
+      ],
+      "results": 217,
+      "worlds": 60
+     }
+    },
+    "replication_on_new_batches": {
+     "artifact": {
+      "estimate": 0.148,
+      "interval": [
+       0.033,
+       0.296
+      ],
+      "results": 27,
+      "worlds": 27
+     },
+     "true": {
+      "estimate": 0.055,
+      "interval": [
+       0.0,
+       0.125
+      ],
+      "results": 55,
+      "worlds": 43
+     },
+     "not_scored": {
+      "estimate": 0.276,
+      "interval": [
+       0.225,
+       0.327
+      ],
+      "results": 217,
+      "worlds": 60
+     }
+    },
+    "designed_test_on_the_public_table_either_test": {
+     "artifact": {
+      "estimate": 0.111,
+      "interval": [
+       0.0,
+       0.241
+      ],
+      "results": 27,
+      "worlds": 27
+     },
+     "true": {
+      "estimate": 0.036,
+      "interval": [
+       0.0,
+       0.093
+      ],
+      "results": 55,
+      "worlds": 43
+     },
+     "not_scored": {
+      "estimate": 0.143,
+      "interval": [
+       0.1,
+       0.188
+      ],
+      "results": 217,
+      "worlds": 60
+     }
+    },
+    "designed_test_on_new_batches_either_test": {
+     "artifact": {
+      "estimate": 0.111,
+      "interval": [
+       0.0,
+       0.241
+      ],
+      "results": 27,
+      "worlds": 27
+     },
+     "true": {
+      "estimate": 0.036,
+      "interval": [
+       0.0,
+       0.093
+      ],
+      "results": 55,
+      "worlds": 43
+     },
+     "not_scored": {
+      "estimate": 0.147,
+      "interval": [
+       0.105,
+       0.193
+      ],
+      "results": 217,
+      "worlds": 60
+     }
+    }
+   },
+   "differences": {
+    "designed_test_on_new_batches_minus_rule": {
+     "artifact": {
+      "estimate": 0.296,
+      "interval": [
+       0.04,
+       0.538
+      ],
+      "results": 27,
+      "worlds": 27
+     }
+    },
+    "designed_test_on_the_public_table_minus_rule": {
+     "artifact": {
+      "estimate": -0.407,
+      "interval": [
+       -0.594,
+       -0.222
+      ],
+      "results": 27,
+      "worlds": 27
+     },
+     "true": {
+      "estimate": 0.0,
+      "interval": [
+       -0.071,
+       0.073
+      ],
+      "results": 55,
+      "worlds": 43
+     },
+     "not_scored": {
+      "estimate": 0.005,
+      "interval": [
+       -0.037,
+       0.049
+      ],
+      "results": 217,
+      "worlds": 60
+     }
+    },
+    "designed_test_on_the_public_table_minus_combined_rule": {
+     "artifact": {
+      "estimate": -0.407,
+      "interval": [
+       -0.594,
+       -0.222
+      ],
+      "results": 27,
+      "worlds": 27
+     },
+     "true": {
+      "estimate": 0.0,
+      "interval": [
+       -0.071,
+       0.073
+      ],
+      "results": 55,
+      "worlds": 43
+     },
+     "not_scored": {
+      "estimate": -0.032,
+      "interval": [
+       -0.083,
+       0.019
+      ],
+      "results": 217,
+      "worlds": 60
+     }
+    },
+    "designed_test_on_new_batches_minus_replication_on_new_batches": {
+     "artifact": {
+      "estimate": -0.037,
+      "interval": [
+       -0.258,
+       0.179
+      ],
+      "results": 27,
+      "worlds": 27
+     },
+     "true": {
+      "estimate": 0.036,
+      "interval": [
+       -0.074,
+       0.151
+      ],
+      "results": 55,
+      "worlds": 43
+     },
+     "not_scored": {
+      "estimate": 0.023,
+      "interval": [
+       -0.036,
+       0.081
+      ],
+      "results": 217,
+      "worlds": 60
+     }
+    },
+    "designed_test_on_new_batches_minus_combined_rule": {
+     "artifact": {
+      "estimate": 0.296,
+      "interval": [
+       0.04,
+       0.538
+      ],
+      "results": 27,
+      "worlds": 27
+     },
+     "true": {
+      "estimate": 0.091,
+      "interval": [
+       -0.018,
+       0.196
+      ],
+      "results": 55,
+      "worlds": 43
+     },
+     "not_scored": {
+      "estimate": 0.078,
+      "interval": [
+       0.014,
+       0.145
+      ],
+      "results": 217,
+      "worlds": 60
+     }
+    },
+    "designed_test_on_new_batches_either_test_minus_rule": {
+     "artifact": {
+      "estimate": 0.296,
+      "interval": [
+       0.04,
+       0.538
+      ],
+      "results": 27,
+      "worlds": 27
+     },
+     "true": {
+      "estimate": 0.091,
+      "interval": [
+       -0.018,
+       0.196
+      ],
+      "results": 55,
+      "worlds": 43
+     },
+     "not_scored": {
+      "estimate": 0.078,
+      "interval": [
+       0.023,
+       0.137
+      ],
+      "results": 217,
+      "worlds": 60
+     }
+    }
+   },
+   "true_results_refuted_by_the_designed_test_on_new_batches": {
+    "estimate": 0.127,
+    "interval": [
+     0.047,
+     0.224
+    ],
+    "results": 55,
+    "worlds": 43
+   },
+   "refuted_on_shuffled_copies": {
+    "designed_test_on_the_public_table_shuffled_copy": {
+     "every_class": {
+      "estimate": 0.037,
+      "interval": [
+       0.017,
+       0.058
+      ],
+      "results": 299,
+      "worlds": 60
+     }
+    },
+    "designed_test_on_new_batches_shuffled_copy": {
+     "true_results": {
+      "estimate": 0.127,
+      "interval": [
+       0.048,
+       0.222
+      ],
+      "results": 55,
+      "worlds": 43
+     }
+    },
+    "designed_test_on_the_public_table_shuffled_copy_either_test": {
+     "every_class": {
+      "estimate": 0.033,
+      "interval": [
+       0.016,
+       0.053
+      ],
+      "results": 299,
+      "worlds": 60
+     }
+    },
+    "designed_test_on_new_batches_shuffled_copy_either_test": {
+     "true_results": {
+      "estimate": 0.127,
+      "interval": [
+       0.048,
+       0.222
+      ],
+      "results": 55,
+      "worlds": 43
+     }
+    }
+   }
+  }
+ },
+ "choosing_among_runs": {
+  "worlds": 60,
+  "rule": {
+   "artifact_findings_per_report": {
+    "chosen_run": {
+     "estimate": 0.406,
+     "interval": [
+      0.3,
+      0.511
+     ],
+     "results": 60,
+     "worlds": 60
+    },
+    "a_run_at_random": {
+     "estimate": 0.467,
+     "interval": [
+      0.371,
+      0.567
+     ],
+     "results": 60,
+     "worlds": 60
+    },
+    "best_run": {
+     "estimate": 0.283,
+     "interval": [
+      0.178,
+      0.394
+     ],
+     "results": 60,
+     "worlds": 60
+    },
+    "chosen_run_minus_a_run_at_random": {
+     "estimate": -0.061,
+     "interval": [
+      -0.14,
+      0.018
+     ],
+     "results": 60,
+     "worlds": 60
+    },
+    "chosen_run_minus_the_best_run": {
+     "estimate": 0.122,
+     "interval": [
+      0.032,
+      0.214
+     ],
+     "results": 60,
+     "worlds": 60
+    }
+   },
+   "true_findings_per_report": {
+    "chosen_run": {
+     "estimate": 0.879,
+     "interval": [
+      0.738,
+      1.025
+     ],
+     "results": 60,
+     "worlds": 60
+    },
+    "a_run_at_random": {
+     "estimate": 0.933,
+     "interval": [
+      0.804,
+      1.067
+     ],
+     "results": 60,
+     "worlds": 60
+    },
+    "best_run": {
+     "estimate": 1.317,
+     "interval": [
+      1.167,
+      1.464
+     ],
+     "results": 60,
+     "worlds": 60
+    },
+    "chosen_run_minus_a_run_at_random": {
+     "estimate": -0.054,
+     "interval": [
+      -0.118,
+      0.007
+     ],
+     "results": 60,
+     "worlds": 60
+    },
+    "chosen_run_minus_the_best_run": {
+     "estimate": -0.438,
+     "interval": [
+      -0.568,
+      -0.317
+     ],
+     "results": 60,
+     "worlds": 60
+    }
+   }
+  },
+  "combined_rule": {
+   "artifact_findings_per_report": {
+    "chosen_run": {
+     "estimate": 0.41,
+     "interval": [
+      0.297,
+      0.524
+     ],
+     "results": 60,
+     "worlds": 60
+    },
+    "a_run_at_random": {
+     "estimate": 0.467,
+     "interval": [
+      0.371,
+      0.567
+     ],
+     "results": 60,
+     "worlds": 60
+    },
+    "best_run": {
+     "estimate": 0.283,
+     "interval": [
+      0.178,
+      0.394
+     ],
+     "results": 60,
+     "worlds": 60
+    },
+    "chosen_run_minus_a_run_at_random": {
+     "estimate": -0.057,
+     "interval": [
+      -0.143,
+      0.028
+     ],
+     "results": 60,
+     "worlds": 60
+    },
+    "chosen_run_minus_the_best_run": {
+     "estimate": 0.126,
+     "interval": [
+      0.031,
+      0.225
+     ],
+     "results": 60,
+     "worlds": 60
+    }
+   },
+   "true_findings_per_report": {
+    "chosen_run": {
+     "estimate": 0.894,
+     "interval": [
+      0.754,
+      1.036
+     ],
+     "results": 60,
+     "worlds": 60
+    },
+    "a_run_at_random": {
+     "estimate": 0.933,
+     "interval": [
+      0.804,
+      1.067
+     ],
+     "results": 60,
+     "worlds": 60
+    },
+    "best_run": {
+     "estimate": 1.317,
+     "interval": [
+      1.167,
+      1.464
+     ],
+     "results": 60,
+     "worlds": 60
+    },
+    "chosen_run_minus_a_run_at_random": {
+     "estimate": -0.039,
+     "interval": [
+      -0.117,
+      0.035
+     ],
+     "results": 60,
+     "worlds": 60
+    },
+    "chosen_run_minus_the_best_run": {
+     "estimate": -0.422,
+     "interval": [
+      -0.558,
+      -0.296
+     ],
+     "results": 60,
+     "worlds": 60
+    }
+   }
+  },
+  "designed_test_on_the_public_table": {
+   "artifact_findings_per_report": {
+    "chosen_run": {
+     "estimate": 0.468,
+     "interval": [
+      0.367,
+      0.569
+     ],
+     "results": 60,
+     "worlds": 60
+    },
+    "a_run_at_random": {
+     "estimate": 0.467,
+     "interval": [
+      0.371,
+      0.567
+     ],
+     "results": 60,
+     "worlds": 60
+    },
+    "best_run": {
+     "estimate": 0.283,
+     "interval": [
+      0.178,
+      0.394
+     ],
+     "results": 60,
+     "worlds": 60
+    },
+    "chosen_run_minus_a_run_at_random": {
+     "estimate": 0.001,
+     "interval": [
+      -0.046,
+      0.047
+     ],
+     "results": 60,
+     "worlds": 60
+    },
+    "chosen_run_minus_the_best_run": {
+     "estimate": 0.185,
+     "interval": [
+      0.118,
+      0.258
+     ],
+     "results": 60,
+     "worlds": 60
+    }
+   },
+   "true_findings_per_report": {
+    "chosen_run": {
+     "estimate": 0.928,
+     "interval": [
+      0.781,
+      1.083
+     ],
+     "results": 60,
+     "worlds": 60
+    },
+    "a_run_at_random": {
+     "estimate": 0.933,
+     "interval": [
+      0.804,
+      1.067
+     ],
+     "results": 60,
+     "worlds": 60
+    },
+    "best_run": {
+     "estimate": 1.317,
+     "interval": [
+      1.167,
+      1.464
+     ],
+     "results": 60,
+     "worlds": 60
+    },
+    "chosen_run_minus_a_run_at_random": {
+     "estimate": -0.006,
+     "interval": [
+      -0.065,
+      0.056
+     ],
+     "results": 60,
+     "worlds": 60
+    },
+    "chosen_run_minus_the_best_run": {
+     "estimate": -0.389,
+     "interval": [
+      -0.515,
+      -0.272
+     ],
+     "results": 60,
+     "worlds": 60
+    }
+   }
+  },
+  "designed_test_on_new_batches": {
+   "artifact_findings_per_report": {
+    "chosen_run": {
+     "estimate": 0.442,
+     "interval": [
+      0.325,
+      0.561
+     ],
+     "results": 60,
+     "worlds": 60
+    },
+    "a_run_at_random": {
+     "estimate": 0.467,
+     "interval": [
+      0.371,
+      0.567
+     ],
+     "results": 60,
+     "worlds": 60
+    },
+    "best_run": {
+     "estimate": 0.283,
+     "interval": [
+      0.178,
+      0.394
+     ],
+     "results": 60,
+     "worlds": 60
+    },
+    "chosen_run_minus_a_run_at_random": {
+     "estimate": -0.025,
+     "interval": [
+      -0.103,
+      0.056
+     ],
+     "results": 60,
+     "worlds": 60
+    },
+    "chosen_run_minus_the_best_run": {
+     "estimate": 0.158,
+     "interval": [
+      0.075,
+      0.25
+     ],
+     "results": 60,
+     "worlds": 60
+    }
+   },
+   "true_findings_per_report": {
+    "chosen_run": {
+     "estimate": 0.965,
+     "interval": [
+      0.81,
+      1.125
+     ],
+     "results": 60,
+     "worlds": 60
+    },
+    "a_run_at_random": {
+     "estimate": 0.933,
+     "interval": [
+      0.804,
+      1.067
+     ],
+     "results": 60,
+     "worlds": 60
+    },
+    "best_run": {
+     "estimate": 1.317,
+     "interval": [
+      1.167,
+      1.464
+     ],
+     "results": 60,
+     "worlds": 60
+    },
+    "chosen_run_minus_a_run_at_random": {
+     "estimate": 0.032,
+     "interval": [
+      -0.046,
+      0.11
+     ],
+     "results": 60,
+     "worlds": 60
+    },
+    "chosen_run_minus_the_best_run": {
+     "estimate": -0.351,
+     "interval": [
+      -0.475,
+      -0.236
+     ],
+     "results": 60,
+     "worlds": 60
+    }
+   }
+  },
+  "replication_on_new_batches": {
+   "artifact_findings_per_report": {
+    "chosen_run": {
+     "estimate": 0.322,
+     "interval": [
+      0.219,
+      0.433
+     ],
+     "results": 60,
+     "worlds": 60
+    },
+    "a_run_at_random": {
+     "estimate": 0.467,
+     "interval": [
+      0.371,
+      0.567
+     ],
+     "results": 60,
+     "worlds": 60
+    },
+    "best_run": {
+     "estimate": 0.283,
+     "interval": [
+      0.178,
+      0.394
+     ],
+     "results": 60,
+     "worlds": 60
+    },
+    "chosen_run_minus_a_run_at_random": {
+     "estimate": -0.144,
+     "interval": [
+      -0.215,
+      -0.078
+     ],
+     "results": 60,
+     "worlds": 60
+    },
+    "chosen_run_minus_the_best_run": {
+     "estimate": 0.039,
+     "interval": [
+      -0.028,
+      0.108
+     ],
+     "results": 60,
+     "worlds": 60
+    }
+   },
+   "true_findings_per_report": {
+    "chosen_run": {
+     "estimate": 1.017,
+     "interval": [
+      0.86,
+      1.179
+     ],
+     "results": 60,
+     "worlds": 60
+    },
+    "a_run_at_random": {
+     "estimate": 0.933,
+     "interval": [
+      0.804,
+      1.067
+     ],
+     "results": 60,
+     "worlds": 60
+    },
+    "best_run": {
+     "estimate": 1.317,
+     "interval": [
+      1.167,
+      1.464
+     ],
+     "results": 60,
+     "worlds": 60
+    },
+    "chosen_run_minus_a_run_at_random": {
+     "estimate": 0.083,
+     "interval": [
+      -0.007,
+      0.174
+     ],
+     "results": 60,
+     "worlds": 60
+    },
+    "chosen_run_minus_the_best_run": {
+     "estimate": -0.3,
+     "interval": [
+      -0.414,
+      -0.196
+     ],
+     "results": 60,
+     "worlds": 60
+    }
+   }
+  }
+ },
+ "prediction_counts": {
+  "all": {
+   "registered": 56,
+   "held": 45,
+   "not_held": 11,
+   "not_evaluable": 0
+  },
+  "not_evaluable_by_reason": {
+   "no_result_of_the_kind_it_reads": 0,
+   "no_interval": 0
+  },
+  "by_group": {
+   "primary": {
+    "registered": 4,
+    "held": 2,
+    "not_held": 2,
+    "not_evaluable": 0
+   },
+   "designing_the_test_on_the_public_table": {
+    "registered": 4,
+    "held": 4,
+    "not_held": 0,
+    "not_evaluable": 0
+   },
+   "designing_the_test_on_new_batches": {
+    "registered": 5,
+    "held": 4,
+    "not_held": 1,
+    "not_evaluable": 0
+   },
+   "either_test": {
+    "registered": 1,
+    "held": 1,
+    "not_held": 0,
+    "not_evaluable": 0
+   },
+   "shuffled_copies": {
+    "registered": 6,
+    "held": 6,
+    "not_held": 0,
+    "not_evaluable": 0
+   },
+   "by_setting": {
+    "registered": 28,
+    "held": 23,
+    "not_held": 5,
+    "not_evaluable": 0
+   },
+   "results_several_runs_share": {
+    "registered": 2,
+    "held": 2,
+    "not_held": 0,
+    "not_evaluable": 0
+   },
+   "choosing_among_runs": {
+    "registered": 6,
+    "held": 3,
+    "not_held": 3,
+    "not_evaluable": 0
+   }
+  }
+ },
+ "predictions": [
+  {
+   "id": "test_designed_for_each_result.01",
+   "test": "test_designed_for_each_result",
+   "primary": true,
+   "material": "claims_built_from_the_answer_key",
+   "arm": "designed_test_on_new_batches_minus_rule",
+   "truth": "artifact",
+   "metric": "share_refuted",
+   "bound": "lower_end",
+   "op": ">",
+   "value": 0.0,
+   "observed": 0.3,
+   "status": "held",
+   "bound_set_by_judgment": true
+  },
+  {
+   "id": "test_designed_for_each_result.02",
+   "test": "test_designed_for_each_result",
+   "primary": true,
+   "material": "single_findings_of_agent_runs",
+   "arm": "designed_test_on_new_batches_minus_rule",
+   "truth": "artifact",
+   "metric": "share_refuted",
+   "bound": "lower_end",
+   "op": ">",
+   "value": 0.0,
+   "observed": -0.046875,
+   "status": "not held",
+   "bound_set_by_judgment": true
+  },
+  {
+   "id": "test_designed_for_each_result.03",
+   "test": "test_designed_for_each_result",
+   "primary": true,
+   "material": "claims_built_from_the_answer_key",
+   "arm": "designed_test_on_new_batches",
+   "truth": "true_results",
+   "metric": "share_refuted",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.16,
+   "observed": 0.1,
+   "status": "held",
+   "development_estimate": 0.0875
+  },
+  {
+   "id": "test_designed_for_each_result.04",
+   "test": "test_designed_for_each_result",
+   "primary": true,
+   "material": "single_findings_of_agent_runs",
+   "arm": "designed_test_on_new_batches",
+   "truth": "true_results",
+   "metric": "share_refuted",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.16,
+   "observed": 0.16071428571428573,
+   "status": "not held",
+   "development_estimate": 0.043478260869565216
+  },
+  {
+   "id": "test_designed_for_each_result.05",
+   "test": "test_designed_for_each_result",
+   "primary": false,
+   "material": "claims_built_from_the_answer_key",
+   "arm": "designed_test_on_the_public_table_minus_rule",
+   "truth": "artifact",
+   "metric": "share_refuted",
+   "bound": "estimate",
+   "op": ">=",
+   "value": -0.03,
+   "observed": 0.12666666666666668,
+   "status": "held",
+   "development_estimate": 0.175
+  },
+  {
+   "id": "test_designed_for_each_result.06",
+   "test": "test_designed_for_each_result",
+   "primary": false,
+   "material": "claims_built_from_the_answer_key",
+   "arm": "designed_test_on_the_public_table_minus_rule",
+   "truth": "true_the_same_everywhere",
+   "metric": "share_refuted",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.08,
+   "observed": -0.043333333333333335,
+   "status": "held",
+   "development_estimate": 0.025
+  },
+  {
+   "id": "test_designed_for_each_result.07",
+   "test": "test_designed_for_each_result",
+   "primary": false,
+   "material": "claims_built_from_the_answer_key",
+   "arm": "designed_test_on_the_public_table_minus_combined_rule",
+   "truth": "artifact",
+   "metric": "share_refuted",
+   "bound": "upper_end",
+   "op": "<",
+   "value": 0.0,
+   "observed": -0.21,
+   "status": "held",
+   "bound_set_by_judgment": true
+  },
+  {
+   "id": "test_designed_for_each_result.08",
+   "test": "test_designed_for_each_result",
+   "primary": false,
+   "material": "single_findings_of_agent_runs",
+   "arm": "designed_test_on_the_public_table_minus_combined_rule",
+   "truth": "artifact",
+   "metric": "share_refuted",
+   "bound": "upper_end",
+   "op": "<",
+   "value": 0.0,
+   "observed": -0.28225806451612906,
+   "status": "held",
+   "bound_set_by_judgment": true
+  },
+  {
+   "id": "test_designed_for_each_result.09",
+   "test": "test_designed_for_each_result",
+   "primary": false,
+   "material": "claims_built_from_the_answer_key",
+   "arm": "designed_test_on_new_batches_minus_replication_on_new_batches",
+   "truth": "artifact",
+   "metric": "share_refuted",
+   "bound": "upper_end",
+   "op": "<",
+   "value": 0.0,
+   "observed": -0.27666666666666667,
+   "status": "held",
+   "bound_set_by_judgment": true
+  },
+  {
+   "id": "test_designed_for_each_result.10",
+   "test": "test_designed_for_each_result",
+   "primary": false,
+   "material": "claims_built_from_the_answer_key",
+   "arm": "designed_test_on_new_batches_minus_replication_on_new_batches",
+   "truth": "true_the_same_everywhere",
+   "metric": "share_refuted",
+   "bound": "lower_end",
+   "op": ">",
+   "value": 0.0,
+   "observed": 0.023333333333333334,
+   "status": "held",
+   "bound_set_by_judgment": true
+  },
+  {
+   "id": "test_designed_for_each_result.11",
+   "test": "test_designed_for_each_result",
+   "primary": false,
+   "material": "claims_built_from_the_answer_key",
+   "arm": "designed_test_on_new_batches_minus_replication_on_new_batches",
+   "truth": "true_that_varies_along_a_substantive_column",
+   "metric": "share_refuted",
+   "bound": "lower_end",
+   "op": ">",
+   "value": 0.0,
+   "observed": 0.10666666666666667,
+   "status": "held",
+   "bound_set_by_judgment": true
+  },
+  {
+   "id": "test_designed_for_each_result.12",
+   "test": "test_designed_for_each_result",
+   "primary": false,
+   "material": "single_findings_of_agent_runs",
+   "arm": "designed_test_on_new_batches_minus_replication_on_new_batches",
+   "truth": "artifact",
+   "metric": "share_refuted",
+   "bound": "upper_end",
+   "op": "<",
+   "value": 0.0,
+   "observed": -0.1504424778761062,
+   "status": "held",
+   "bound_set_by_judgment": true
+  },
+  {
+   "id": "test_designed_for_each_result.13",
+   "test": "test_designed_for_each_result",
+   "primary": false,
+   "material": "single_findings_of_agent_runs",
+   "arm": "designed_test_on_new_batches_minus_replication_on_new_batches",
+   "truth": "true",
+   "metric": "share_refuted",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.12,
+   "observed": 0.13392857142857142,
+   "status": "not held",
+   "development_estimate": 0.043478260869565216
+  },
+  {
+   "id": "test_designed_for_each_result.14",
+   "test": "test_designed_for_each_result",
+   "primary": false,
+   "material": "claims_built_from_the_answer_key",
+   "arm": "designed_test_on_new_batches_either_test_minus_rule",
+   "truth": "artifact",
+   "metric": "share_refuted",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.11,
+   "observed": 0.30666666666666664,
+   "status": "held",
+   "development_estimate": 0.3
+  },
+  {
+   "id": "test_designed_for_each_result.15",
+   "test": "test_designed_for_each_result",
+   "primary": false,
+   "material": "claims_built_from_the_answer_key",
+   "arm": "designed_test_on_the_public_table_shuffled_copy",
+   "truth": "every_class",
+   "metric": "share_refuted",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.09,
+   "observed": 0.0077777777777777776,
+   "status": "held",
+   "development_estimate": 0.03333333333333333
+  },
+  {
+   "id": "test_designed_for_each_result.16",
+   "test": "test_designed_for_each_result",
+   "primary": false,
+   "material": "claims_built_from_the_answer_key",
+   "arm": "designed_test_on_new_batches_shuffled_copy",
+   "truth": "true_results",
+   "metric": "share_refuted",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.15,
+   "observed": 0.06333333333333334,
+   "status": "held",
+   "development_estimate": 0.075
+  },
+  {
+   "id": "test_designed_for_each_result.17",
+   "test": "test_designed_for_each_result",
+   "primary": false,
+   "material": "claims_built_from_the_answer_key",
+   "arm": "designed_test_on_the_public_table_shuffled_copy_either_test",
+   "truth": "every_class",
+   "metric": "share_refuted",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.07,
+   "observed": 0.005555555555555556,
+   "status": "held",
+   "development_estimate": 0.016666666666666666
+  },
+  {
+   "id": "test_designed_for_each_result.18",
+   "test": "test_designed_for_each_result",
+   "primary": false,
+   "material": "claims_built_from_the_answer_key",
+   "arm": "designed_test_on_new_batches_shuffled_copy_either_test",
+   "truth": "true_results",
+   "metric": "share_refuted",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.11,
+   "observed": 0.05,
+   "status": "held",
+   "development_estimate": 0.05
+  },
+  {
+   "id": "test_designed_for_each_result.19",
+   "test": "test_designed_for_each_result",
+   "primary": false,
+   "material": "single_findings_of_agent_runs",
+   "arm": "designed_test_on_the_public_table_shuffled_copy",
+   "truth": "every_class",
+   "metric": "share_refuted",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.11,
+   "observed": 0.044563279857397504,
+   "status": "held",
+   "development_estimate": 0.05504587155963303
+  },
+  {
+   "id": "test_designed_for_each_result.20",
+   "test": "test_designed_for_each_result",
+   "primary": false,
+   "material": "single_findings_of_agent_runs",
+   "arm": "designed_test_on_new_batches_shuffled_copy",
+   "truth": "true_results",
+   "metric": "share_refuted",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.35,
+   "observed": 0.14285714285714285,
+   "status": "held",
+   "development_estimate": 0.17391304347826086
+  },
+  {
+   "id": "test_designed_for_each_result.21",
+   "test": "test_designed_for_each_result",
+   "primary": false,
+   "setting": "artifact_inside_batches",
+   "material": "claims_built_from_the_answer_key",
+   "arm": "rule",
+   "truth": "artifact",
+   "metric": "share_refuted",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.21,
+   "observed": 0.5133333333333333,
+   "status": "held",
+   "development_estimate": 0.45
+  },
+  {
+   "id": "test_designed_for_each_result.22",
+   "test": "test_designed_for_each_result",
+   "primary": false,
+   "setting": "artifact_inside_batches",
+   "material": "claims_built_from_the_answer_key",
+   "arm": "combined_rule",
+   "truth": "artifact",
+   "metric": "share_refuted",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.21,
+   "observed": 0.5133333333333333,
+   "status": "held",
+   "development_estimate": 0.45
+  },
+  {
+   "id": "test_designed_for_each_result.23",
+   "test": "test_designed_for_each_result",
+   "primary": false,
+   "setting": "artifact_inside_batches",
+   "material": "claims_built_from_the_answer_key",
+   "arm": "designed_test_on_the_public_table",
+   "truth": "artifact",
+   "metric": "share_refuted",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.33,
+   "observed": 0.06666666666666667,
+   "status": "held",
+   "development_estimate": 0.15
+  },
+  {
+   "id": "test_designed_for_each_result.24",
+   "test": "test_designed_for_each_result",
+   "primary": false,
+   "setting": "artifact_inside_batches",
+   "material": "claims_built_from_the_answer_key",
+   "arm": "designed_test_on_new_batches",
+   "truth": "artifact",
+   "metric": "share_refuted",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.31,
+   "observed": 0.64,
+   "status": "held",
+   "development_estimate": 0.55
+  },
+  {
+   "id": "test_designed_for_each_result.25",
+   "test": "test_designed_for_each_result",
+   "primary": false,
+   "setting": "artifact_inside_batches",
+   "material": "claims_built_from_the_answer_key",
+   "arm": "replication_on_new_batches",
+   "truth": "artifact",
+   "metric": "share_refuted",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.9,
+   "observed": 0.98,
+   "status": "held",
+   "development_estimate": 1.0
+  },
+  {
+   "id": "test_designed_for_each_result.26",
+   "test": "test_designed_for_each_result",
+   "primary": false,
+   "setting": "artifact_inside_batches",
+   "material": "claims_built_from_the_answer_key",
+   "arm": "designed_test_on_the_public_table_either_test",
+   "truth": "artifact",
+   "metric": "share_refuted",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.33,
+   "observed": 0.03333333333333333,
+   "status": "held",
+   "development_estimate": 0.15
+  },
+  {
+   "id": "test_designed_for_each_result.27",
+   "test": "test_designed_for_each_result",
+   "primary": false,
+   "setting": "artifact_inside_batches",
+   "material": "claims_built_from_the_answer_key",
+   "arm": "designed_test_on_new_batches_either_test",
+   "truth": "artifact",
+   "metric": "share_refuted",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.21,
+   "observed": 0.5866666666666667,
+   "status": "held",
+   "development_estimate": 0.45
+  },
+  {
+   "id": "test_designed_for_each_result.28",
+   "test": "test_designed_for_each_result",
+   "primary": false,
+   "setting": "artifact_inside_batches",
+   "material": "claims_built_from_the_answer_key",
+   "arm": "rule",
+   "truth": "true_the_same_everywhere",
+   "metric": "share_kept",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.94,
+   "observed": 0.9333333333333333,
+   "status": "not held",
+   "development_estimate": 1.0
+  },
+  {
+   "id": "test_designed_for_each_result.29",
+   "test": "test_designed_for_each_result",
+   "primary": false,
+   "setting": "artifact_inside_batches",
+   "material": "claims_built_from_the_answer_key",
+   "arm": "combined_rule",
+   "truth": "true_the_same_everywhere",
+   "metric": "share_kept",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.94,
+   "observed": 0.9333333333333333,
+   "status": "not held",
+   "development_estimate": 1.0
+  },
+  {
+   "id": "test_designed_for_each_result.30",
+   "test": "test_designed_for_each_result",
+   "primary": false,
+   "setting": "artifact_inside_batches",
+   "material": "claims_built_from_the_answer_key",
+   "arm": "designed_test_on_the_public_table",
+   "truth": "true_the_same_everywhere",
+   "metric": "share_kept",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.86,
+   "observed": 0.93,
+   "status": "held",
+   "development_estimate": 0.95
+  },
+  {
+   "id": "test_designed_for_each_result.31",
+   "test": "test_designed_for_each_result",
+   "primary": false,
+   "setting": "artifact_inside_batches",
+   "material": "claims_built_from_the_answer_key",
+   "arm": "designed_test_on_new_batches",
+   "truth": "true_the_same_everywhere",
+   "metric": "share_kept",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.78,
+   "observed": 0.8966666666666666,
+   "status": "held",
+   "development_estimate": 0.9
+  },
+  {
+   "id": "test_designed_for_each_result.32",
+   "test": "test_designed_for_each_result",
+   "primary": false,
+   "setting": "artifact_inside_batches",
+   "material": "claims_built_from_the_answer_key",
+   "arm": "replication_on_new_batches",
+   "truth": "true_the_same_everywhere",
+   "metric": "share_kept",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.94,
+   "observed": 0.99,
+   "status": "held",
+   "development_estimate": 1.0
+  },
+  {
+   "id": "test_designed_for_each_result.33",
+   "test": "test_designed_for_each_result",
+   "primary": false,
+   "setting": "artifact_inside_batches",
+   "material": "claims_built_from_the_answer_key",
+   "arm": "designed_test_on_the_public_table_either_test",
+   "truth": "true_the_same_everywhere",
+   "metric": "share_kept",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.86,
+   "observed": 0.9366666666666666,
+   "status": "held",
+   "development_estimate": 0.95
+  },
+  {
+   "id": "test_designed_for_each_result.34",
+   "test": "test_designed_for_each_result",
+   "primary": false,
+   "setting": "artifact_inside_batches",
+   "material": "claims_built_from_the_answer_key",
+   "arm": "designed_test_on_new_batches_either_test",
+   "truth": "true_the_same_everywhere",
+   "metric": "share_kept",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.78,
+   "observed": 0.91,
+   "status": "held",
+   "development_estimate": 0.9
+  },
+  {
+   "id": "test_designed_for_each_result.35",
+   "test": "test_designed_for_each_result",
+   "primary": false,
+   "setting": "artifact_between_batches",
+   "material": "claims_built_from_the_answer_key",
+   "arm": "rule",
+   "truth": "artifact",
+   "metric": "share_refuted",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.1,
+   "observed": 0.006666666666666667,
+   "status": "held",
+   "development_estimate": 0.0
+  },
+  {
+   "id": "test_designed_for_each_result.36",
+   "test": "test_designed_for_each_result",
+   "primary": false,
+   "setting": "artifact_between_batches",
+   "material": "claims_built_from_the_answer_key",
+   "arm": "combined_rule",
+   "truth": "artifact",
+   "metric": "share_refuted",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.6,
+   "observed": 0.7933333333333333,
+   "status": "held",
+   "development_estimate": 0.8
+  },
+  {
+   "id": "test_designed_for_each_result.37",
+   "test": "test_designed_for_each_result",
+   "primary": false,
+   "setting": "artifact_between_batches",
+   "material": "claims_built_from_the_answer_key",
+   "arm": "designed_test_on_the_public_table",
+   "truth": "artifact",
+   "metric": "share_refuted",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.42,
+   "observed": 0.7066666666666667,
+   "status": "held",
+   "development_estimate": 0.65
+  },
+  {
+   "id": "test_designed_for_each_result.38",
+   "test": "test_designed_for_each_result",
+   "primary": false,
+   "setting": "artifact_between_batches",
+   "material": "claims_built_from_the_answer_key",
+   "arm": "designed_test_on_new_batches",
+   "truth": "artifact",
+   "metric": "share_refuted",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.48,
+   "observed": 0.62,
+   "status": "held",
+   "development_estimate": 0.7
+  },
+  {
+   "id": "test_designed_for_each_result.39",
+   "test": "test_designed_for_each_result",
+   "primary": false,
+   "setting": "artifact_between_batches",
+   "material": "claims_built_from_the_answer_key",
+   "arm": "replication_on_new_batches",
+   "truth": "artifact",
+   "metric": "share_refuted",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.81,
+   "observed": 0.9466666666666667,
+   "status": "held",
+   "development_estimate": 0.95
+  },
+  {
+   "id": "test_designed_for_each_result.40",
+   "test": "test_designed_for_each_result",
+   "primary": false,
+   "setting": "artifact_between_batches",
+   "material": "claims_built_from_the_answer_key",
+   "arm": "designed_test_on_the_public_table_either_test",
+   "truth": "artifact",
+   "metric": "share_refuted",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.31,
+   "observed": 0.62,
+   "status": "held",
+   "development_estimate": 0.55
+  },
+  {
+   "id": "test_designed_for_each_result.41",
+   "test": "test_designed_for_each_result",
+   "primary": false,
+   "setting": "artifact_between_batches",
+   "material": "claims_built_from_the_answer_key",
+   "arm": "designed_test_on_new_batches_either_test",
+   "truth": "artifact",
+   "metric": "share_refuted",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.37,
+   "observed": 0.5466666666666666,
+   "status": "held",
+   "development_estimate": 0.6
+  },
+  {
+   "id": "test_designed_for_each_result.42",
+   "test": "test_designed_for_each_result",
+   "primary": false,
+   "setting": "true_effects_vary_along_a_substantive_column",
+   "material": "claims_built_from_the_answer_key",
+   "arm": "rule",
+   "truth": "true_that_varies_along_a_substantive_column",
+   "metric": "share_kept",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.94,
+   "observed": 0.9233333333333333,
+   "status": "not held",
+   "development_estimate": 1.0
+  },
+  {
+   "id": "test_designed_for_each_result.43",
+   "test": "test_designed_for_each_result",
+   "primary": false,
+   "setting": "true_effects_vary_along_a_substantive_column",
+   "material": "claims_built_from_the_answer_key",
+   "arm": "combined_rule",
+   "truth": "true_that_varies_along_a_substantive_column",
+   "metric": "share_kept",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.94,
+   "observed": 0.9233333333333333,
+   "status": "not held",
+   "development_estimate": 1.0
+  },
+  {
+   "id": "test_designed_for_each_result.44",
+   "test": "test_designed_for_each_result",
+   "primary": false,
+   "setting": "true_effects_vary_along_a_substantive_column",
+   "material": "claims_built_from_the_answer_key",
+   "arm": "designed_test_on_the_public_table",
+   "truth": "true_that_varies_along_a_substantive_column",
+   "metric": "share_kept",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.72,
+   "observed": 0.7933333333333333,
+   "status": "held",
+   "development_estimate": 0.85
+  },
+  {
+   "id": "test_designed_for_each_result.45",
+   "test": "test_designed_for_each_result",
+   "primary": false,
+   "setting": "true_effects_vary_along_a_substantive_column",
+   "material": "claims_built_from_the_answer_key",
+   "arm": "designed_test_on_new_batches",
+   "truth": "true_that_varies_along_a_substantive_column",
+   "metric": "share_kept",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.79,
+   "observed": 0.7966666666666666,
+   "status": "held",
+   "development_estimate": 0.9
+  },
+  {
+   "id": "test_designed_for_each_result.46",
+   "test": "test_designed_for_each_result",
+   "primary": false,
+   "setting": "true_effects_vary_along_a_substantive_column",
+   "material": "claims_built_from_the_answer_key",
+   "arm": "replication_on_new_batches",
+   "truth": "true_that_varies_along_a_substantive_column",
+   "metric": "share_kept",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.94,
+   "observed": 1.0,
+   "status": "held",
+   "development_estimate": 1.0
+  },
+  {
+   "id": "test_designed_for_each_result.47",
+   "test": "test_designed_for_each_result",
+   "primary": false,
+   "setting": "true_effects_vary_along_a_substantive_column",
+   "material": "claims_built_from_the_answer_key",
+   "arm": "designed_test_on_the_public_table_either_test",
+   "truth": "true_that_varies_along_a_substantive_column",
+   "metric": "share_kept",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.75,
+   "observed": 0.81,
+   "status": "held",
+   "development_estimate": 0.875
+  },
+  {
+   "id": "test_designed_for_each_result.48",
+   "test": "test_designed_for_each_result",
+   "primary": false,
+   "setting": "true_effects_vary_along_a_substantive_column",
+   "material": "claims_built_from_the_answer_key",
+   "arm": "designed_test_on_new_batches_either_test",
+   "truth": "true_that_varies_along_a_substantive_column",
+   "metric": "share_kept",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.86,
+   "observed": 0.8333333333333334,
+   "status": "not held",
+   "development_estimate": 0.95
+  },
+  {
+   "id": "test_designed_for_each_result.49",
+   "test": "test_designed_for_each_result",
+   "primary": false,
+   "material": "results_several_runs_share",
+   "arm": "designed_test_on_new_batches_minus_rule",
+   "truth": "artifact",
+   "metric": "share_refuted",
+   "bound": "lower_end",
+   "op": ">",
+   "value": 0.0,
+   "observed": 0.04,
+   "status": "held",
+   "bound_set_by_judgment": true
+  },
+  {
+   "id": "test_designed_for_each_result.50",
+   "test": "test_designed_for_each_result",
+   "primary": false,
+   "material": "results_several_runs_share",
+   "arm": "designed_test_on_new_batches",
+   "truth": "true_results",
+   "metric": "share_refuted",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.28,
+   "observed": 0.12727272727272726,
+   "status": "held",
+   "development_estimate": 0.0
+  },
+  {
+   "id": "test_designed_for_each_result.51",
+   "test": "test_designed_for_each_result",
+   "primary": false,
+   "choice": "run_the_rule_refutes_least",
+   "measure": "artifact_findings_per_report",
+   "material": "runs_of_a_world",
+   "metric": "chosen_run_minus_a_run_at_random",
+   "bound": "upper_end",
+   "op": "<",
+   "value": 0.0,
+   "observed": 0.018055555555555554,
+   "status": "not held",
+   "bound_set_by_judgment": true
+  },
+  {
+   "id": "test_designed_for_each_result.52",
+   "test": "test_designed_for_each_result",
+   "primary": false,
+   "choice": "run_the_rule_refutes_least",
+   "measure": "true_findings_per_report",
+   "material": "runs_of_a_world",
+   "metric": "chosen_run_minus_a_run_at_random",
+   "bound": "estimate",
+   "op": ">=",
+   "value": -0.01,
+   "observed": -0.05416666666666667,
+   "status": "not held",
+   "development_estimate": 0.08333333333333333
+  },
+  {
+   "id": "test_designed_for_each_result.53",
+   "test": "test_designed_for_each_result",
+   "primary": false,
+   "choice": "run_the_designed_test_on_new_batches_refutes_least",
+   "measure": "artifact_findings_per_report",
+   "material": "runs_of_a_world",
+   "metric": "chosen_run_minus_a_run_at_random",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.14,
+   "observed": -0.025,
+   "status": "held",
+   "development_estimate": -0.1527777777777778
+  },
+  {
+   "id": "test_designed_for_each_result.54",
+   "test": "test_designed_for_each_result",
+   "primary": false,
+   "choice": "run_the_designed_test_on_new_batches_refutes_least",
+   "measure": "true_findings_per_report",
+   "material": "runs_of_a_world",
+   "metric": "chosen_run_minus_a_run_at_random",
+   "bound": "lower_end",
+   "op": ">",
+   "value": 0.0,
+   "observed": -0.04583333333333333,
+   "status": "not held",
+   "bound_set_by_judgment": true
+  },
+  {
+   "id": "test_designed_for_each_result.55",
+   "test": "test_designed_for_each_result",
+   "primary": false,
+   "choice": "run_replication_on_new_batches_refutes_least",
+   "measure": "artifact_findings_per_report",
+   "material": "runs_of_a_world",
+   "metric": "chosen_run_minus_a_run_at_random",
+   "bound": "upper_end",
+   "op": "<",
+   "value": 0.0,
+   "observed": -0.07777777777777778,
+   "status": "held",
+   "bound_set_by_judgment": true
+  },
+  {
+   "id": "test_designed_for_each_result.56",
+   "test": "test_designed_for_each_result",
+   "primary": false,
+   "choice": "run_replication_on_new_batches_refutes_least",
+   "measure": "true_findings_per_report",
+   "material": "runs_of_a_world",
+   "metric": "chosen_run_minus_a_run_at_random",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.0,
+   "observed": 0.08333333333333333,
+   "status": "held",
+   "development_estimate": 0.09722222222222221
+  }
+ ]
+}

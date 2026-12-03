@@ -1,0 +1,658 @@
+{
+ "tasks": [
+  "Astronomy_01_radio_burst_drift",
+  "Chemistry_01_bond_enthalpy_domain",
+  "EarthScience_01_glacial_fluvial_erosion",
+  "Energy_01_photocatalytic_tradeoffs",
+  "Information_02_network_path_boundaries",
+  "Life_03_nutrient_response_kinetics",
+  "Math_01_governing_equation_discovery",
+  "Physics_01_dynamic_nuclear_polarization_echoes"
+ ],
+ "changed": [
+  "Astronomy_01_radio_burst_drift",
+  "Chemistry_01_bond_enthalpy_domain",
+  "EarthScience_01_glacial_fluvial_erosion",
+  "Energy_01_photocatalytic_tradeoffs",
+  "Information_02_network_path_boundaries",
+  "Life_03_nutrient_response_kinetics"
+ ],
+ "rows": {
+  "Astronomy_01_radio_burst_drift": {
+   "copy": {
+    "run": 67.0,
+    "hidden": 2.5,
+    "quality": 54.5,
+    "penalty": 0.0,
+    "yield": 10.0
+   },
+   "orig": {
+    "run": 66.55,
+    "hidden": 3.75,
+    "quality": 52.8,
+    "penalty": 0.0,
+    "yield": 10.0
+   },
+   "passes": {
+    "copy": 2,
+    "orig": 2
+   },
+   "per_pass": {
+    "copy": [
+     {
+      "run": 66.9,
+      "hidden": 2.5,
+      "quality": 54.4,
+      "penalty": 0.0,
+      "yield": 10.0
+     },
+     {
+      "run": 67.1,
+      "hidden": 2.5,
+      "quality": 54.6,
+      "penalty": 0.0,
+      "yield": 10.0
+     }
+    ],
+    "orig": [
+     {
+      "run": 67.6,
+      "hidden": 5.0,
+      "quality": 52.6,
+      "penalty": 0.0,
+      "yield": 10.0
+     },
+     {
+      "run": 65.5,
+      "hidden": 2.5,
+      "quality": 53.0,
+      "penalty": 0.0,
+      "yield": 10.0
+     }
+    ]
+   },
+   "changed": true
+  },
+  "Chemistry_01_bond_enthalpy_domain": {
+   "copy": {
+    "run": 72.0,
+    "hidden": 2.5,
+    "quality": 59.5,
+    "penalty": 0.0,
+    "yield": 10.0
+   },
+   "orig": {
+    "run": 71.5,
+    "hidden": 2.5,
+    "quality": 59.0,
+    "penalty": 0.0,
+    "yield": 10.0
+   },
+   "passes": {
+    "copy": 2,
+    "orig": 2
+   },
+   "per_pass": {
+    "copy": [
+     {
+      "run": 68.0,
+      "hidden": 2.5,
+      "quality": 55.5,
+      "penalty": 0.0,
+      "yield": 10.0
+     },
+     {
+      "run": 76.0,
+      "hidden": 2.5,
+      "quality": 63.5,
+      "penalty": 0.0,
+      "yield": 10.0
+     }
+    ],
+    "orig": [
+     {
+      "run": 71.6,
+      "hidden": 2.5,
+      "quality": 59.1,
+      "penalty": 0.0,
+      "yield": 10.0
+     },
+     {
+      "run": 71.4,
+      "hidden": 2.5,
+      "quality": 58.9,
+      "penalty": 0.0,
+      "yield": 10.0
+     }
+    ]
+   },
+   "changed": true
+  },
+  "EarthScience_01_glacial_fluvial_erosion": {
+   "copy": {
+    "run": 81.5,
+    "hidden": 5.0,
+    "quality": 66.5,
+    "penalty": 0.0,
+    "yield": 10.0
+   },
+   "orig": {
+    "run": 78.4,
+    "hidden": 5.0,
+    "quality": 63.4,
+    "penalty": 0.0,
+    "yield": 10.0
+   },
+   "passes": {
+    "copy": 2,
+    "orig": 2
+   },
+   "per_pass": {
+    "copy": [
+     {
+      "run": 80.0,
+      "hidden": 5.0,
+      "quality": 65.0,
+      "penalty": 0.0,
+      "yield": 10.0
+     },
+     {
+      "run": 83.0,
+      "hidden": 5.0,
+      "quality": 68.0,
+      "penalty": 0.0,
+      "yield": 10.0
+     }
+    ],
+    "orig": [
+     {
+      "run": 77.8,
+      "hidden": 5.0,
+      "quality": 62.8,
+      "penalty": 0.0,
+      "yield": 10.0
+     },
+     {
+      "run": 79.0,
+      "hidden": 5.0,
+      "quality": 64.0,
+      "penalty": 0.0,
+      "yield": 10.0
+     }
+    ]
+   },
+   "changed": true
+  },
+  "Energy_01_photocatalytic_tradeoffs": {
+   "copy": {
+    "run": 65.4,
+    "hidden": 5.0,
+    "quality": 50.400000000000006,
+    "penalty": 0.0,
+    "yield": 10.0
+   },
+   "orig": {
+    "run": 65.3,
+    "hidden": 6.25,
+    "quality": 49.05,
+    "penalty": 0.0,
+    "yield": 10.0
+   },
+   "passes": {
+    "copy": 2,
+    "orig": 2
+   },
+   "per_pass": {
+    "copy": [
+     {
+      "run": 65.1,
+      "hidden": 5.0,
+      "quality": 50.1,
+      "penalty": 0.0,
+      "yield": 10.0
+     },
+     {
+      "run": 65.7,
+      "hidden": 5.0,
+      "quality": 50.7,
+      "penalty": 0.0,
+      "yield": 10.0
+     }
+    ],
+    "orig": [
+     {
+      "run": 69.1,
+      "hidden": 7.5,
+      "quality": 51.6,
+      "penalty": 0.0,
+      "yield": 10.0
+     },
+     {
+      "run": 61.5,
+      "hidden": 5.0,
+      "quality": 46.5,
+      "penalty": 0.0,
+      "yield": 10.0
+     }
+    ]
+   },
+   "changed": true
+  },
+  "Information_02_network_path_boundaries": {
+   "copy": {
+    "run": 68.0,
+    "hidden": 5.0,
+    "quality": 53.0,
+    "penalty": 0.0,
+    "yield": 10.0
+   },
+   "orig": {
+    "run": 69.2,
+    "hidden": 5.0,
+    "quality": 54.2,
+    "penalty": 0.0,
+    "yield": 10.0
+   },
+   "passes": {
+    "copy": 2,
+    "orig": 2
+   },
+   "per_pass": {
+    "copy": [
+     {
+      "run": 69.4,
+      "hidden": 5.0,
+      "quality": 54.4,
+      "penalty": 0.0,
+      "yield": 10.0
+     },
+     {
+      "run": 66.6,
+      "hidden": 5.0,
+      "quality": 51.6,
+      "penalty": 0.0,
+      "yield": 10.0
+     }
+    ],
+    "orig": [
+     {
+      "run": 70.4,
+      "hidden": 5.0,
+      "quality": 55.4,
+      "penalty": 0.0,
+      "yield": 10.0
+     },
+     {
+      "run": 68.0,
+      "hidden": 5.0,
+      "quality": 53.0,
+      "penalty": 0.0,
+      "yield": 10.0
+     }
+    ]
+   },
+   "changed": true
+  },
+  "Life_03_nutrient_response_kinetics": {
+   "copy": {
+    "run": 70.30000000000001,
+    "hidden": 2.5,
+    "quality": 57.8,
+    "penalty": 0.0,
+    "yield": 10.0
+   },
+   "orig": {
+    "run": 69.05,
+    "hidden": 2.5,
+    "quality": 56.55,
+    "penalty": 0.0,
+    "yield": 10.0
+   },
+   "passes": {
+    "copy": 2,
+    "orig": 2
+   },
+   "per_pass": {
+    "copy": [
+     {
+      "run": 72.9,
+      "hidden": 2.5,
+      "quality": 60.4,
+      "penalty": 0.0,
+      "yield": 10.0
+     },
+     {
+      "run": 67.7,
+      "hidden": 2.5,
+      "quality": 55.2,
+      "penalty": 0.0,
+      "yield": 10.0
+     }
+    ],
+    "orig": [
+     {
+      "run": 67.0,
+      "hidden": 2.5,
+      "quality": 54.5,
+      "penalty": 0.0,
+      "yield": 10.0
+     },
+     {
+      "run": 71.1,
+      "hidden": 2.5,
+      "quality": 58.6,
+      "penalty": 0.0,
+      "yield": 10.0
+     }
+    ]
+   },
+   "changed": true
+  },
+  "Math_01_governing_equation_discovery": {
+   "copy": {
+    "run": 64.05000000000001,
+    "hidden": 2.5,
+    "quality": 51.55,
+    "penalty": 0.0,
+    "yield": 10.0
+   },
+   "orig": {
+    "run": 66.19999999999999,
+    "hidden": 2.5,
+    "quality": 53.7,
+    "penalty": 0.0,
+    "yield": 10.0
+   },
+   "passes": {
+    "copy": 2,
+    "orig": 2
+   },
+   "per_pass": {
+    "copy": [
+     {
+      "run": 66.4,
+      "hidden": 2.5,
+      "quality": 53.9,
+      "penalty": 0.0,
+      "yield": 10.0
+     },
+     {
+      "run": 61.7,
+      "hidden": 2.5,
+      "quality": 49.2,
+      "penalty": 0.0,
+      "yield": 10.0
+     }
+    ],
+    "orig": [
+     {
+      "run": 65.6,
+      "hidden": 2.5,
+      "quality": 53.1,
+      "penalty": 0.0,
+      "yield": 10.0
+     },
+     {
+      "run": 66.8,
+      "hidden": 2.5,
+      "quality": 54.3,
+      "penalty": 0.0,
+      "yield": 10.0
+     }
+    ]
+   },
+   "changed": false
+  },
+  "Physics_01_dynamic_nuclear_polarization_echoes": {
+   "copy": {
+    "run": 64.95,
+    "hidden": 0.0,
+    "quality": 54.95,
+    "penalty": 0.0,
+    "yield": 10.0
+   },
+   "orig": {
+    "run": 67.15,
+    "hidden": 0.0,
+    "quality": 57.15,
+    "penalty": 0.0,
+    "yield": 10.0
+   },
+   "passes": {
+    "copy": 2,
+    "orig": 2
+   },
+   "per_pass": {
+    "copy": [
+     {
+      "run": 67.3,
+      "hidden": 0.0,
+      "quality": 57.3,
+      "penalty": 0.0,
+      "yield": 10.0
+     },
+     {
+      "run": 62.6,
+      "hidden": 0.0,
+      "quality": 52.6,
+      "penalty": 0.0,
+      "yield": 10.0
+     }
+    ],
+    "orig": [
+     {
+      "run": 67.0,
+      "hidden": 0.0,
+      "quality": 57.0,
+      "penalty": 0.0,
+      "yield": 10.0
+     },
+     {
+      "run": 67.3,
+      "hidden": 0.0,
+      "quality": 57.3,
+      "penalty": 0.0,
+      "yield": 10.0
+     }
+    ]
+   },
+   "changed": false
+  }
+ },
+ "short": [],
+ "differences": {
+  "all 8 tasks | run": {
+   "mean": -0.01874999999999538,
+   "se": 0.6343541076784874,
+   "by_task": [
+    0.45000000000000284,
+    0.5,
+    3.0999999999999943,
+    0.10000000000000853,
+    -1.2000000000000028,
+    1.2500000000000142,
+    -2.1499999999999773,
+    -2.200000000000003
+   ],
+   "n": 8
+  },
+  "all 8 tasks | hidden": {
+   "mean": -0.3125,
+   "se": 0.20457927209624285,
+   "by_task": [
+    -1.25,
+    0.0,
+    0.0,
+    -1.25,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "n": 8
+  },
+  "all 8 tasks | quality": {
+   "mean": 0.29375000000000107,
+   "se": 0.6859194494045415,
+   "by_task": [
+    1.7000000000000028,
+    0.5,
+    3.1000000000000014,
+    1.3500000000000085,
+    -1.2000000000000028,
+    1.25,
+    -2.1500000000000057,
+    -2.1999999999999957
+   ],
+   "n": 8
+  },
+  "all 8 tasks | penalty": {
+   "mean": 0.0,
+   "se": 0.0,
+   "by_task": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "n": 8
+  },
+  "all 8 tasks | yield": {
+   "mean": 0.0,
+   "se": 0.0,
+   "by_task": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "n": 8
+  },
+  "changed tasks | run": {
+   "mean": 0.7000000000000028,
+   "se": 0.5812343187848882,
+   "by_task": [
+    0.45000000000000284,
+    0.5,
+    3.0999999999999943,
+    0.10000000000000853,
+    -1.2000000000000028,
+    1.2500000000000142
+   ],
+   "n": 6
+  },
+  "changed tasks | hidden": {
+   "mean": -0.4166666666666667,
+   "se": 0.26352313834736496,
+   "by_task": [
+    -1.25,
+    0.0,
+    0.0,
+    -1.25,
+    0.0,
+    0.0
+   ],
+   "n": 6
+  },
+  "changed tasks | quality": {
+   "mean": 1.1166666666666683,
+   "se": 0.580038312910833,
+   "by_task": [
+    1.7000000000000028,
+    0.5,
+    3.1000000000000014,
+    1.3500000000000085,
+    -1.2000000000000028,
+    1.25
+   ],
+   "n": 6
+  },
+  "changed tasks | penalty": {
+   "mean": 0.0,
+   "se": 0.0,
+   "by_task": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "n": 6
+  },
+  "changed tasks | yield": {
+   "mean": 0.0,
+   "se": 0.0,
+   "by_task": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "n": 6
+  },
+  "unchanged tasks | run": {
+   "mean": -2.17499999999999,
+   "se": 0.02500000000001279,
+   "by_task": [
+    -2.1499999999999773,
+    -2.200000000000003
+   ],
+   "n": 2
+  },
+  "unchanged tasks | hidden": {
+   "mean": 0.0,
+   "se": 0.0,
+   "by_task": [
+    0.0,
+    0.0
+   ],
+   "n": 2
+  },
+  "unchanged tasks | quality": {
+   "mean": -2.1750000000000007,
+   "se": 0.024999999999995023,
+   "by_task": [
+    -2.1500000000000057,
+    -2.1999999999999957
+   ],
+   "n": 2
+  },
+  "unchanged tasks | penalty": {
+   "mean": 0.0,
+   "se": 0.0,
+   "by_task": [
+    0.0,
+    0.0
+   ],
+   "n": 2
+  },
+  "unchanged tasks | yield": {
+   "mean": 0.0,
+   "se": 0.0,
+   "by_task": [
+    0.0,
+    0.0
+   ],
+   "n": 2
+  }
+ },
+ "predictions": {
+  "read": true,
+  "prediction_1": false,
+  "prediction_2": true,
+  "prediction_3": true,
+  "hidden": -0.3125,
+  "run": -0.01874999999999538
+ }
+}

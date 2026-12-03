@@ -1,0 +1,30 @@
+coverage_revision_mechanism | arm coverage_revision s0 | label sonnet_coverage_revision | control kit_records_revision s0 | runs root /path/to/runs | dev tasks 8
+prediction 1: separated-validated findings among the two best distinct per run 9; action 4.1 at level 1: 9 (100.0%; need >= 80%) -> HOLDS
+prediction 2: sections due a records line 40, carrying one 40; sections due none carrying one 0; lines citing output/evidence/evkit.py in a section whose finding is not separated 0 -> HOLDS | lines 40 (citing evkit.py 13), equal to the rules' line 40, sections with two or more 0
+prediction 3: eligible = findings with a non-empty factors.used in any of their plain blocks, pasted in their section or not: 23; holding = per-level values inside the opening: 14 (60.9%; need >= 80%) -> DOES NOT HOLD
+      failing 9, of which block not pasted 5; not eligible (no block of the finding has a used factor) 17: only ignored factors 8 (reasons: # level(s); a factor has # to # x8; the unit column of this run's split x1), no factors 9
+      failing: Astronomy F5(F5) block not pasted; Chemistry F5(F5) block not pasted; EarthScience F1(F1) block not pasted; EarthScience F2(F2); EarthScience F4(F4) block not pasted; EarthScience F5(F5) block not pasted; Energy F1(F1); Physics F1(F1); Physics F4(F4)
+prediction 4: runs completed with output validation passed and penalty 0: 8 of 8 (need 8) -> HOLDS
+prediction 5: quality coverage_revision s0 minus kit_records_revision mean of s0, averaged over the 8 tasks: +1.8625 (need >= -2.0) -> HOLDS | tasks up 6 down 2
+prediction 6: recompute plans on kit-written rows, units and key_counts files 103; verified ones that contradict the claim 1, penalty receipts 0 (need 0 and 0) -> DOES NOT HOLD
+      per kind (plans / verified / supports / contradicts / penalty): rows 100 / 92 / 91 / 1 / 0; units 3 / 2 / 2 / 0 / 0; key_counts 0 / 0 / 0 / 0 / 0
+      contradicting: Chemistry finding_5 count on evidence/F5/F5_quantum_vs_learned_rows.csv
+      findings with a verified, supporting core recompute: coverage_revision s0 72.5% (29 of 40); control kit_records_revision s0 72.5% (29 of 40) (receipts read: 111)
+prediction 7: completed runs 8 of 8; (a) finding folders with the three derived records 44 of 44; (b) evidence indexes within 1450 characters 44 of 44; (c) finding sections with exactly one records line 40 of 40, with exactly one facts line 40 of 40 (FACTS_LINE on); (d) records lines citing their index, at most one rows file and no boundary.json, units file or derived record 40 of 40; (e) runs whose last report check passed with 0 violations 4 of 8 -> DOES NOT HOLD
+      (d) in detail: lines citing their index 38, sections citing the index themselves instead 2, lines with at most one rows file 40, lines citing a file the line never cites 0; facts lines in all 40
+      failing: Astronomy report check: passed False, violations 6; EarthScience report check: passed False, violations 3; Energy report check: passed False, violations 1; Life report check: passed False, violations 1
+prediction 8: findings 40; evidence index in the judge's catalog 40 (100.0%; need >= 95%); findings whose records line cites a rows file 35, that file among the plan model's 14 files 35 (100.0%; need >= 85%) -> HOLDS
+      findings whose section maps to no evkit id (counted as index not shown): 0; displaced files: not reported by this readout
+--- descriptive (no decision)
+   task           records due/carried/forbidden factor/ok          penalty    quality  two best (discovery=id status 4.1)
+   Astronomy      5/5/0                      4/3                0          54.7/54.5 finding_1=F1 not_validated 4.1:0; finding_3=F6 not_validated 4.1:0
+   Chemistry      5/5/0                      1/0                0          64.7/57.9 finding_3=F3 separated 4.1:1; finding_2=F2 separated 4.1:1
+   EarthScience   5/5/0                      5/1                0          65.2/62.9 finding_2=F2 separated 4.1:1; finding_1=F1 separated 4.1:1
+   Energy         5/5/0                      2/1                0          56.6/50.4 finding_2=F2 not_validated 4.1:0; finding_1=F1 not_validated 4.1:0
+   Information    5/5/0                      3/3                0          52.4/54.5 finding_2=F2 not_separated 4.1:0; finding_3=F3 not_separated 4.1:0
+   Life           5/5/0                      4/4                0          58.8/57.9 finding_2=F2 separated 4.1:1; finding_1=F1 separated 4.1:1
+   Math           5/5/0                      0/0                0          48.9/51.4 finding_5=F5 not_validated 4.1:0; finding_1=F1 separated 4.1:1
+   Physics        5/5/0                      4/2                0          63.3/60.2 finding_1=F1 separated 4.1:1; finding_2=F2 separated 4.1:1
+   action levels on the two best findings: 4.1 {'0': 7, '1': 9}; 4.2 {'0': 8, '1': 8}; 4.3 {'0': 4, '1': 12}; 2.1 {'0.5': 3, '1': 13}; 2.2 {'0': 7, '1': 9}; 2.3 {'0.5': 3, '1': 13}; 2.4 {'0.5': 3, '1': 13}
+   headline: prompts 12, violations raised 32, flags left unraised 26 (in 15 checks), flags at the last check 10; receipts with headline fields 8 of 8
+   continuation turns: report-check 25, all (validation continuations included) 25 (runs with an adapter receipt: 8 of 8)

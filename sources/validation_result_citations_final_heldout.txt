@@ -1,0 +1,2 @@
+validation_result_citations | arm final | set heldout (32 tasks, s7) | totals only
+TOTAL {"citing_kit_code": 66, "citing_kit_code_and_validation_result": 17, "citing_validation_result": 17, "records_lines": 101, "reports_read": 32, "runs_with_a_line_citing_validation_result": 7, "runs_with_a_records_line": 27}

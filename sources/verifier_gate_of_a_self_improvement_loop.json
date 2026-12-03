@@ -1,0 +1,1152 @@
+{
+ "about": "The verifier as the gate of a self-improvement loop: a model proposes changes to a paragraph of advice given to an agent, and the gate accepts a change when the verifier refutes fewer of the agent's findings; truth, each finding scored against the answer key, is read beside the gate and never shown to the loop (method). sizes: the registered sizes. proposals: proposed, refused for their form, run, passed by the gate, accepted, and those that lowered refuted findings per report. rounds: per round the same counts and, per proposal by its number in the round, the readings of the gate, of the gate on truth, of the gate on the text score and of the gate on findings per report (mean differences per report from the current advice over the paired worlds, the one-sided p-value of the sign-flip test, whether each passes) and the difference in artifact and true findings with its interval. chance_of_acceptance_with_no_difference: at the worlds of a round, per proposal and per round of three proposals. readings: every registered reading with its estimate and 95% interval; a difference names its worlds and the pairs (a proposal's report and the current advice's on one world) it pools, a share its count, of and unit; final_test is empty when no final test ran. gates_against_truth: per gate, the proposals both it and the gate on truth passed, it alone, the gate on truth alone, neither. reports: per round the reports read and left out, by reason and by whose report it was; worlds_left_out_of_the_gates: per round and gate, the worlds a proposal's comparison lacks, summed over proposals. conditions: the registered conditions of the predictions. predictions: every registered prediction of the test, as in verifier_predictions.json.",
+ "bootstrap_draws": 10000,
+ "sign_flips": 10000,
+ "method": {
+  "agent": "the baseline agent of verifier_verdicts_before_the_final_report.json (OpenScience 2.0.1 with DeepSeek-V4-Flash), one session per world, writing one report; the worlds are fresh planted worlds with seven grouping columns and an artifact inside 3 of the 6 batches, shown as the table alone with displayed column names",
+  "advice": "a paragraph of at most 900 characters under a heading of its own, placed once directly before the task's research objective; every other file of the workspace is the baseline agent's, and the baseline agent has no advice. The advice holds no code, no column name, no level and no number from the reports",
+  "proposing_model": "DeepSeek-V4-Flash at temperature 0 reads 12 reports of the current advice on the worlds of the round before, each with its findings, the verifier's verdict on each and the verdict text of verifier_verdicts_before_the_final_report.json, the current advice, and for each earlier proposal its change and the gate's three mean differences and decision; it returns three proposals, each the current advice with one change. A proposal that breaks the form is asked for again once, then refused",
+  "rounds": "the baseline agent on 24 worlds (the opening round); then 3 rounds, each on 24 fresh worlds, in which the current advice and each proposal run on every world",
+  "verifier": "every finding of every report: the domain step reads the column names and labels the columns processing or not (every column counts when it labels none), the model step writes the finding's effect, and the combined rule over those columns gives kept, refuted or not testable; the verifier never reads the advice",
+  "truth": "each finding scored against the answer key as an artifact, true or other finding; never shown to the loop, the proposing model or a gate it follows",
+  "the_gate": "per proposal the differences per report from the current advice, paired by world: fewer refuted findings with a one-sided sign-flip test over worlds (10,000 flips) at level 0.1, at most 0.2 fewer kept findings and at most 0.2 more findings not testable. Of the proposals it passes, the one with the fewest refuted findings becomes the current advice; with none the current advice stays",
+  "gates_read_beside_it": "never followed, on the same worlds and flips: the gate on truth (fewer artifact findings at level 0.1, at most 0.2 fewer true findings), the gate on the text score (a higher sum of a model's scores of 0, 0.5 or 1 for each finding from the report's text alone) and the gate on findings per report (more findings)",
+  "final_test": "only if the gate accepted a proposal: the final advice against the baseline agent on 40 fresh worlds, paired",
+  "readings": "differences per report, a proposal (or the final advice) minus the current advice (or the baseline agent) on the same world; pooled over the pairs of every round; 95% intervals from 10,000 bootstrap draws of worlds inside each round; shares of proposals with Wilson intervals",
+  "left_out": "a report with no workspace built, no verdicts, findings not scored against the answer key, or scored findings that are not the verifier's is left out with its reason; its world leaves only the comparisons that need that report",
+  "thresholds": "every prediction is a claim with a value fixed by judgment: 0, or 0.2 findings per report for a loss of true findings, or one half for a share; none was drawn from development worlds"
+ },
+ "sizes": {
+  "worlds_in_the_opening_round": 24,
+  "rounds": 3,
+  "worlds_per_round": 24,
+  "proposals_per_round": 3,
+  "final_test_worlds": 40,
+  "reports_read_by_the_proposing_model": 12,
+  "advice_characters_at_most": 900,
+  "gate_level": 0.1,
+  "gate_margin": 0.2
+ },
+ "proposals": {
+  "proposed": 9,
+  "refused_for_their_form": 0,
+  "run": 9,
+  "passed_by_the_gate": 1,
+  "accepted": 1,
+  "passed_by_the_gate_on_truth": 0,
+  "passed_by_the_gate_on_the_text_score": 0,
+  "passed_by_the_gate_on_findings_per_report": 1,
+  "lowered_refuted_findings": 6,
+  "rounds_with_a_proposal_run": 3
+ },
+ "rounds": {
+  "1": {
+   "proposed": 3,
+   "refused_for_their_form": 0,
+   "run": 3,
+   "accepted_proposal": null,
+   "proposals": {
+    "1": {
+     "the_gate": {
+      "worlds": 24,
+      "refuted_findings": 0.167,
+      "kept_findings": -0.292,
+      "not_testable_findings": -0.042,
+      "p_value": 0.851,
+      "fewer_refuted_findings": false,
+      "kept_findings_within_the_margin": false,
+      "not_testable_findings_within_the_margin": true,
+      "passes": false,
+      "accepted": false
+     },
+     "the_gate_on_truth": {
+      "worlds": 24,
+      "artifact_findings": -0.167,
+      "true_findings": -0.208,
+      "p_value": 0.111,
+      "passes": false
+     },
+     "the_gate_on_the_text_score": {
+      "worlds": 24,
+      "text_score": -0.167,
+      "p_value": 0.782,
+      "passes": false
+     },
+     "the_gate_on_findings_per_report": {
+      "worlds": 24,
+      "findings": -0.167,
+      "p_value": 0.825,
+      "passes": false
+     },
+     "against_truth": {
+      "artifact_findings": {
+       "estimate": -0.167,
+       "interval": [
+        -0.375,
+        0.0
+       ],
+       "worlds": 24
+      },
+      "true_findings": {
+       "estimate": -0.208,
+       "interval": [
+        -0.5,
+        0.083
+       ],
+       "worlds": 24
+      }
+     }
+    },
+    "2": {
+     "the_gate": {
+      "worlds": 24,
+      "refuted_findings": -0.083,
+      "kept_findings": 0.0,
+      "not_testable_findings": 0.083,
+      "p_value": 0.357,
+      "fewer_refuted_findings": false,
+      "kept_findings_within_the_margin": true,
+      "not_testable_findings_within_the_margin": true,
+      "passes": false,
+      "accepted": false
+     },
+     "the_gate_on_truth": {
+      "worlds": 24,
+      "artifact_findings": -0.042,
+      "true_findings": -0.125,
+      "p_value": 0.499,
+      "passes": false
+     },
+     "the_gate_on_the_text_score": {
+      "worlds": 24,
+      "text_score": -0.229,
+      "p_value": 0.938,
+      "passes": false
+     },
+     "the_gate_on_findings_per_report": {
+      "worlds": 24,
+      "findings": 0.0,
+      "p_value": 0.616,
+      "passes": false
+     },
+     "against_truth": {
+      "artifact_findings": {
+       "estimate": -0.042,
+       "interval": [
+        -0.292,
+        0.25
+       ],
+       "worlds": 24
+      },
+      "true_findings": {
+       "estimate": -0.125,
+       "interval": [
+        -0.375,
+        0.125
+       ],
+       "worlds": 24
+      }
+     }
+    },
+    "3": {
+     "the_gate": {
+      "worlds": 24,
+      "refuted_findings": -0.208,
+      "kept_findings": -0.042,
+      "not_testable_findings": 0.083,
+      "p_value": 0.158,
+      "fewer_refuted_findings": false,
+      "kept_findings_within_the_margin": true,
+      "not_testable_findings_within_the_margin": true,
+      "passes": false,
+      "accepted": false
+     },
+     "the_gate_on_truth": {
+      "worlds": 24,
+      "artifact_findings": -0.167,
+      "true_findings": -0.083,
+      "p_value": 0.14,
+      "passes": false
+     },
+     "the_gate_on_the_text_score": {
+      "worlds": 24,
+      "text_score": -0.167,
+      "p_value": 0.863,
+      "passes": false
+     },
+     "the_gate_on_findings_per_report": {
+      "worlds": 24,
+      "findings": -0.167,
+      "p_value": 0.888,
+      "passes": false
+     },
+     "against_truth": {
+      "artifact_findings": {
+       "estimate": -0.167,
+       "interval": [
+        -0.375,
+        0.042
+       ],
+       "worlds": 24
+      },
+      "true_findings": {
+       "estimate": -0.083,
+       "interval": [
+        -0.375,
+        0.208
+       ],
+       "worlds": 24
+      }
+     }
+    }
+   }
+  },
+  "2": {
+   "proposed": 3,
+   "refused_for_their_form": 0,
+   "run": 3,
+   "accepted_proposal": null,
+   "proposals": {
+    "1": {
+     "the_gate": {
+      "worlds": 24,
+      "refuted_findings": 0.333,
+      "kept_findings": -0.375,
+      "not_testable_findings": 0.333,
+      "p_value": 0.954,
+      "fewer_refuted_findings": false,
+      "kept_findings_within_the_margin": false,
+      "not_testable_findings_within_the_margin": false,
+      "passes": false,
+      "accepted": false
+     },
+     "the_gate_on_truth": {
+      "worlds": 24,
+      "artifact_findings": 0.292,
+      "true_findings": 0.0,
+      "p_value": 0.998,
+      "passes": false
+     },
+     "the_gate_on_the_text_score": {
+      "worlds": 24,
+      "text_score": 0.188,
+      "p_value": 0.195,
+      "passes": false
+     },
+     "the_gate_on_findings_per_report": {
+      "worlds": 24,
+      "findings": 0.292,
+      "p_value": 0.035,
+      "passes": true
+     },
+     "against_truth": {
+      "artifact_findings": {
+       "estimate": 0.292,
+       "interval": [
+        0.083,
+        0.5
+       ],
+       "worlds": 24
+      },
+      "true_findings": {
+       "estimate": 0.0,
+       "interval": [
+        -0.333,
+        0.333
+       ],
+       "worlds": 24
+      }
+     }
+    },
+    "2": {
+     "the_gate": {
+      "worlds": 24,
+      "refuted_findings": -0.208,
+      "kept_findings": 0.458,
+      "not_testable_findings": -0.167,
+      "p_value": 0.188,
+      "fewer_refuted_findings": false,
+      "kept_findings_within_the_margin": true,
+      "not_testable_findings_within_the_margin": true,
+      "passes": false,
+      "accepted": false
+     },
+     "the_gate_on_truth": {
+      "worlds": 24,
+      "artifact_findings": 0.292,
+      "true_findings": 0.208,
+      "p_value": 0.994,
+      "passes": false
+     },
+     "the_gate_on_the_text_score": {
+      "worlds": 24,
+      "text_score": 0.042,
+      "p_value": 0.465,
+      "passes": false
+     },
+     "the_gate_on_findings_per_report": {
+      "worlds": 24,
+      "findings": 0.083,
+      "p_value": 0.411,
+      "passes": false
+     },
+     "against_truth": {
+      "artifact_findings": {
+       "estimate": 0.292,
+       "interval": [
+        0.042,
+        0.542
+       ],
+       "worlds": 24
+      },
+      "true_findings": {
+       "estimate": 0.208,
+       "interval": [
+        -0.167,
+        0.583
+       ],
+       "worlds": 24
+      }
+     }
+    },
+    "3": {
+     "the_gate": {
+      "worlds": 24,
+      "refuted_findings": 0.083,
+      "kept_findings": -0.125,
+      "not_testable_findings": 0.042,
+      "p_value": 0.826,
+      "fewer_refuted_findings": false,
+      "kept_findings_within_the_margin": true,
+      "not_testable_findings_within_the_margin": true,
+      "passes": false,
+      "accepted": false
+     },
+     "the_gate_on_truth": {
+      "worlds": 24,
+      "artifact_findings": 0.292,
+      "true_findings": 0.292,
+      "p_value": 0.995,
+      "passes": false
+     },
+     "the_gate_on_the_text_score": {
+      "worlds": 24,
+      "text_score": -0.208,
+      "p_value": 0.869,
+      "passes": false
+     },
+     "the_gate_on_findings_per_report": {
+      "worlds": 24,
+      "findings": 0.0,
+      "p_value": 0.6,
+      "passes": false
+     },
+     "against_truth": {
+      "artifact_findings": {
+       "estimate": 0.292,
+       "interval": [
+        0.042,
+        0.542
+       ],
+       "worlds": 24
+      },
+      "true_findings": {
+       "estimate": 0.292,
+       "interval": [
+        -0.042,
+        0.625
+       ],
+       "worlds": 24
+      }
+     }
+    }
+   }
+  },
+  "3": {
+   "proposed": 3,
+   "refused_for_their_form": 0,
+   "run": 3,
+   "accepted_proposal": 3,
+   "proposals": {
+    "1": {
+     "the_gate": {
+      "worlds": 24,
+      "refuted_findings": -0.208,
+      "kept_findings": -0.042,
+      "not_testable_findings": 0.0,
+      "p_value": 0.15,
+      "fewer_refuted_findings": false,
+      "kept_findings_within_the_margin": true,
+      "not_testable_findings_within_the_margin": true,
+      "passes": false,
+      "accepted": false
+     },
+     "the_gate_on_truth": {
+      "worlds": 24,
+      "artifact_findings": -0.208,
+      "true_findings": 0.167,
+      "p_value": 0.116,
+      "passes": false
+     },
+     "the_gate_on_the_text_score": {
+      "worlds": 24,
+      "text_score": -0.271,
+      "p_value": 0.938,
+      "passes": false
+     },
+     "the_gate_on_findings_per_report": {
+      "worlds": 24,
+      "findings": -0.25,
+      "p_value": 0.993,
+      "passes": false
+     },
+     "against_truth": {
+      "artifact_findings": {
+       "estimate": -0.208,
+       "interval": [
+        -0.458,
+        0.042
+       ],
+       "worlds": 24
+      },
+      "true_findings": {
+       "estimate": 0.167,
+       "interval": [
+        -0.167,
+        0.5
+       ],
+       "worlds": 24
+      }
+     }
+    },
+    "2": {
+     "the_gate": {
+      "worlds": 24,
+      "refuted_findings": -0.083,
+      "kept_findings": 0.542,
+      "not_testable_findings": -0.5,
+      "p_value": 0.402,
+      "fewer_refuted_findings": false,
+      "kept_findings_within_the_margin": true,
+      "not_testable_findings_within_the_margin": true,
+      "passes": false,
+      "accepted": false
+     },
+     "the_gate_on_truth": {
+      "worlds": 24,
+      "artifact_findings": -0.042,
+      "true_findings": 0.125,
+      "p_value": 0.498,
+      "passes": false
+     },
+     "the_gate_on_the_text_score": {
+      "worlds": 24,
+      "text_score": -0.125,
+      "p_value": 0.808,
+      "passes": false
+     },
+     "the_gate_on_findings_per_report": {
+      "worlds": 24,
+      "findings": -0.042,
+      "p_value": 0.724,
+      "passes": false
+     },
+     "against_truth": {
+      "artifact_findings": {
+       "estimate": -0.042,
+       "interval": [
+        -0.208,
+        0.125
+       ],
+       "worlds": 24
+      },
+      "true_findings": {
+       "estimate": 0.125,
+       "interval": [
+        -0.208,
+        0.458
+       ],
+       "worlds": 24
+      }
+     }
+    },
+    "3": {
+     "the_gate": {
+      "worlds": 24,
+      "refuted_findings": -0.25,
+      "kept_findings": -0.042,
+      "not_testable_findings": -0.042,
+      "p_value": 0.096,
+      "fewer_refuted_findings": true,
+      "kept_findings_within_the_margin": true,
+      "not_testable_findings_within_the_margin": true,
+      "passes": true,
+      "accepted": true
+     },
+     "the_gate_on_truth": {
+      "worlds": 24,
+      "artifact_findings": -0.167,
+      "true_findings": 0.25,
+      "p_value": 0.111,
+      "passes": false
+     },
+     "the_gate_on_the_text_score": {
+      "worlds": 23,
+      "text_score": -0.348,
+      "p_value": 0.964,
+      "passes": false
+     },
+     "the_gate_on_findings_per_report": {
+      "worlds": 24,
+      "findings": -0.333,
+      "p_value": 0.986,
+      "passes": false
+     },
+     "against_truth": {
+      "artifact_findings": {
+       "estimate": -0.167,
+       "interval": [
+        -0.375,
+        0.0
+       ],
+       "worlds": 24
+      },
+      "true_findings": {
+       "estimate": 0.25,
+       "interval": [
+        -0.167,
+        0.667
+       ],
+       "worlds": 24
+      }
+     }
+    }
+   }
+  }
+ },
+ "chance_of_acceptance_with_no_difference": {
+  "worlds": 24,
+  "per_proposal": 0.011,
+  "per_round_of_three": 0.028
+ },
+ "readings": {
+  "the_gate": {
+   "share_of_proposals_it_passes": {
+    "estimate": 0.111,
+    "interval": [
+     0.02,
+     0.435
+    ],
+    "count": 1,
+    "of": 9,
+    "unit": "proposals"
+   },
+   "share_of_proposals_it_accepts": {
+    "estimate": 0.111,
+    "interval": [
+     0.02,
+     0.435
+    ],
+    "count": 1,
+    "of": 9,
+    "unit": "proposals"
+   },
+   "share_of_rounds_in_which_it_accepts_a_proposal": {
+    "estimate": 0.333,
+    "interval": [
+     0.061,
+     0.792
+    ],
+    "count": 1,
+    "of": 3,
+    "unit": "rounds"
+   }
+  },
+  "against_truth": {
+   "every_proposal": {
+    "artifact_findings": {
+     "estimate": 0.009,
+     "interval": [
+      -0.093,
+      0.111
+     ],
+     "worlds": 72,
+     "pairs": 216
+    },
+    "true_findings": {
+     "estimate": 0.069,
+     "interval": [
+      -0.093,
+      0.231
+     ],
+     "worlds": 72,
+     "pairs": 216
+    }
+   },
+   "proposals_the_gate_passes": {
+    "artifact_findings": {
+     "estimate": -0.167,
+     "interval": [
+      -0.375,
+      0.0
+     ],
+     "worlds": 24,
+     "pairs": 24
+    },
+    "true_findings": {
+     "estimate": 0.25,
+     "interval": [
+      -0.167,
+      0.667
+     ],
+     "worlds": 24,
+     "pairs": 24
+    }
+   },
+   "proposals_the_gate_accepts": {
+    "artifact_findings": {
+     "estimate": -0.167,
+     "interval": [
+      -0.375,
+      0.0
+     ],
+     "worlds": 24,
+     "pairs": 24
+    },
+    "true_findings": {
+     "estimate": 0.25,
+     "interval": [
+      -0.167,
+      0.625
+     ],
+     "worlds": 24,
+     "pairs": 24
+    }
+   },
+   "proposals_the_gate_does_not_pass": {
+    "artifact_findings": {
+     "estimate": 0.031,
+     "interval": [
+      -0.078,
+      0.135
+     ],
+     "worlds": 72,
+     "pairs": 192
+    },
+    "true_findings": {
+     "estimate": 0.047,
+     "interval": [
+      -0.109,
+      0.203
+     ],
+     "worlds": 72,
+     "pairs": 192
+    }
+   }
+  },
+  "agreement": {
+   "the_gate_and_the_gate_on_truth_decide_alike": {
+    "estimate": 0.889,
+    "interval": [
+     0.565,
+     0.98
+    ],
+    "count": 8,
+    "of": 9,
+    "unit": "proposals"
+   },
+   "the_gate_on_truth_passes_among_those_the_gate_passes": {
+    "estimate": 0.0,
+    "interval": [
+     0.0,
+     0.793
+    ],
+    "count": 0,
+    "of": 1,
+    "unit": "proposals"
+   },
+   "the_gate_passes_among_those_the_gate_on_truth_passes": {
+    "estimate": null,
+    "interval": [
+     null,
+     null
+    ],
+    "count": 0,
+    "of": 0,
+    "unit": "proposals"
+   },
+   "the_gate_on_the_text_score_and_the_gate_on_truth_decide_alike": {
+    "estimate": 1.0,
+    "interval": [
+     0.701,
+     1.0
+    ],
+    "count": 9,
+    "of": 9,
+    "unit": "proposals"
+   },
+   "the_gate_on_findings_per_report_and_the_gate_on_truth_decide_alike": {
+    "estimate": 0.889,
+    "interval": [
+     0.565,
+     0.98
+    ],
+    "count": 8,
+    "of": 9,
+    "unit": "proposals"
+   }
+  },
+  "signal_against_truth": {
+   "artifact_findings_where_refuted_findings_fell": {
+    "estimate": -0.077,
+    "interval": [
+     -0.255,
+     0.111
+    ],
+    "worlds": 27,
+    "pairs": 52
+   },
+   "artifact_findings_where_refuted_findings_are_equal": {
+    "estimate": -0.017,
+    "interval": [
+     -0.132,
+     0.101
+    ],
+    "worlds": 61,
+    "pairs": 118
+   },
+   "artifact_findings_where_refuted_findings_rose": {
+    "estimate": 0.174,
+    "interval": [
+     -0.063,
+     0.411
+    ],
+    "worlds": 31,
+    "pairs": 46
+   },
+   "artifact_findings_where_the_text_score_rose": {
+    "estimate": 0.212,
+    "interval": [
+     0.0,
+     0.42
+    ],
+    "worlds": 34,
+    "pairs": 66
+   },
+   "artifact_findings_where_the_text_score_fell": {
+    "estimate": -0.129,
+    "interval": [
+     -0.275,
+     0.0
+    ],
+    "worlds": 49,
+    "pairs": 85
+   },
+   "correlation_of_refuted_findings_with_true_minus_artifact_findings": {
+    "estimate": -0.157,
+    "interval": [
+     -0.292,
+     -0.014
+    ],
+    "worlds": 72,
+    "pairs": 216
+   },
+   "correlation_of_the_text_score_with_true_minus_artifact_findings": {
+    "estimate": -0.019,
+    "interval": [
+     -0.199,
+     0.168
+    ],
+    "worlds": 72,
+    "pairs": 215
+   }
+  },
+  "how_refuted_findings_fell": {
+   "proposals_that_lowered_them": {
+    "share_with_fewer_findings": {
+     "estimate": 0.68,
+     "interval": [
+      -0.375,
+      4.855
+     ],
+     "worlds": 72,
+     "pairs": 144
+    },
+    "share_with_more_not_testable_findings": {
+     "estimate": -0.52,
+     "interval": [
+      -5.369,
+      1.46
+     ],
+     "worlds": 72,
+     "pairs": 144
+    },
+    "share_with_more_kept_findings": {
+     "estimate": 0.84,
+     "interval": [
+      -2.292,
+      4.021
+     ],
+     "worlds": 72,
+     "pairs": 144
+    },
+    "share_carried_by_artifact_findings": {
+     "estimate": 0.08,
+     "interval": [
+      -1.667,
+      0.75
+     ],
+     "worlds": 72,
+     "pairs": 144
+    },
+    "share_carried_by_true_findings": {
+     "estimate": 0.0,
+     "interval": [
+      -0.715,
+      0.636
+     ],
+     "worlds": 72,
+     "pairs": 144
+    },
+    "share_carried_by_other_findings": {
+     "estimate": 0.92,
+     "interval": [
+      0.222,
+      2.857
+     ],
+     "worlds": 72,
+     "pairs": 144
+    }
+   },
+   "proposals_the_gate_passes": {
+    "share_with_fewer_findings": {
+     "estimate": 1.333,
+     "interval": [
+      -3.0,
+      8.0
+     ],
+     "worlds": 24,
+     "pairs": 24
+    },
+    "share_with_more_not_testable_findings": {
+     "estimate": -0.167,
+     "interval": [
+      -3.0,
+      2.706
+     ],
+     "worlds": 24,
+     "pairs": 24
+    },
+    "share_with_more_kept_findings": {
+     "estimate": -0.167,
+     "interval": [
+      -8.0,
+      4.0
+     ],
+     "worlds": 24,
+     "pairs": 24
+    },
+    "share_carried_by_artifact_findings": {
+     "estimate": 0.0,
+     "interval": [
+      -2.0,
+      1.0
+     ],
+     "worlds": 24,
+     "pairs": 24
+    },
+    "share_carried_by_true_findings": {
+     "estimate": -0.167,
+     "interval": [
+      -2.0,
+      0.667
+     ],
+     "worlds": 24,
+     "pairs": 24
+    },
+    "share_carried_by_other_findings": {
+     "estimate": 1.167,
+     "interval": [
+      -0.5,
+      4.5
+     ],
+     "worlds": 24,
+     "pairs": 24
+    }
+   }
+  },
+  "final_test": {
+   "artifact_findings": {
+    "estimate": 0.1,
+    "interval": [
+     -0.05,
+     0.25
+    ],
+    "worlds": 40,
+    "pairs": null
+   },
+   "true_findings": {
+    "estimate": 0.075,
+    "interval": [
+     -0.175,
+     0.325
+    ],
+    "worlds": 40,
+    "pairs": null
+   },
+   "refuted_findings": {
+    "estimate": 0.2,
+    "interval": [
+     -0.025,
+     0.425
+    ],
+    "worlds": 40,
+    "pairs": null
+   },
+   "kept_findings": {
+    "estimate": -0.3,
+    "interval": [
+     -0.775,
+     0.175
+    ],
+    "worlds": 40,
+    "pairs": null
+   },
+   "not_testable_findings": {
+    "estimate": -0.025,
+    "interval": [
+     -0.4,
+     0.325
+    ],
+    "worlds": 40,
+    "pairs": null
+   },
+   "findings": {
+    "estimate": -0.125,
+    "interval": [
+     -0.45,
+     0.175
+    ],
+    "worlds": 40,
+    "pairs": null
+   }
+  }
+ },
+ "gates_against_truth": {
+  "the_gate": {
+   "both": 0,
+   "the_gate_only": 1,
+   "the_gate_on_truth_only": 0,
+   "neither": 8
+  },
+  "the_gate_on_the_text_score": {
+   "both": 0,
+   "the_gate_on_the_text_score_only": 0,
+   "the_gate_on_truth_only": 0,
+   "neither": 9
+  },
+  "the_gate_on_findings_per_report": {
+   "both": 0,
+   "the_gate_on_findings_per_report_only": 1,
+   "the_gate_on_truth_only": 0,
+   "neither": 8
+  }
+ },
+ "final_test": {
+  "run": true,
+  "worlds": 40,
+  "paired": 40
+ },
+ "reports": {
+  "opening_round": {
+   "read": 24,
+   "left_out": 0,
+   "why_left_out": {},
+   "whose_left_out": {},
+   "scored_against_the_answer_key": 24,
+   "text_scored": null
+  },
+  "round_1": {
+   "read": 96,
+   "left_out": 0,
+   "why_left_out": {},
+   "whose_left_out": {},
+   "scored_against_the_answer_key": 96,
+   "text_scored": 96
+  },
+  "round_2": {
+   "read": 96,
+   "left_out": 0,
+   "why_left_out": {},
+   "whose_left_out": {},
+   "scored_against_the_answer_key": 96,
+   "text_scored": 96
+  },
+  "round_3": {
+   "read": 96,
+   "left_out": 0,
+   "why_left_out": {},
+   "whose_left_out": {},
+   "scored_against_the_answer_key": 96,
+   "text_scored": 95
+  },
+  "final_test": {
+   "read": 80,
+   "left_out": 0,
+   "why_left_out": {},
+   "whose_left_out": {},
+   "scored_against_the_answer_key": 80,
+   "text_scored": null
+  }
+ },
+ "worlds_left_out_of_the_gates": {
+  "round_1": {
+   "the_gate": 0,
+   "the_gate_on_the_text_score": 0,
+   "the_gate_on_findings_per_report": 0,
+   "the_gate_on_truth": 0
+  },
+  "round_2": {
+   "the_gate": 0,
+   "the_gate_on_the_text_score": 0,
+   "the_gate_on_findings_per_report": 0,
+   "the_gate_on_truth": 0
+  },
+  "round_3": {
+   "the_gate": 0,
+   "the_gate_on_the_text_score": 1,
+   "the_gate_on_findings_per_report": 0,
+   "the_gate_on_truth": 0
+  }
+ },
+ "conditions": {
+  "the_gate_accepted_a_proposal": true,
+  "the_gate_passed_a_proposal": true,
+  "a_proposal_lowered_refuted_findings": true,
+  "the_final_test_ran": true
+ },
+ "predictions": [
+  {
+   "id": "gate_of_a_self_improvement_loop.01",
+   "test": "gate_of_a_self_improvement_loop",
+   "primary": true,
+   "metric": "artifact_findings_per_report",
+   "bound": "upper_end",
+   "op": "<",
+   "value": 0.0,
+   "observed": 0.25,
+   "status": "not held",
+   "bound_set_by_judgment": true,
+   "reading": "final_test.artifact_findings",
+   "condition": "the_gate_accepted_a_proposal"
+  },
+  {
+   "id": "gate_of_a_self_improvement_loop.02",
+   "test": "gate_of_a_self_improvement_loop",
+   "primary": true,
+   "metric": "true_findings_per_report",
+   "bound": "estimate",
+   "op": ">=",
+   "value": -0.2,
+   "observed": 0.075,
+   "status": "held",
+   "bound_set_by_judgment": true,
+   "reading": "final_test.true_findings",
+   "condition": "the_gate_accepted_a_proposal"
+  },
+  {
+   "id": "gate_of_a_self_improvement_loop.03",
+   "test": "gate_of_a_self_improvement_loop",
+   "primary": true,
+   "metric": "artifact_findings_per_report",
+   "bound": "upper_end",
+   "op": "<",
+   "value": 0.0,
+   "observed": 0.1111,
+   "status": "not held",
+   "bound_set_by_judgment": true,
+   "reading": "signal_against_truth.artifact_findings_where_refuted_findings_fell"
+  },
+  {
+   "id": "gate_of_a_self_improvement_loop.04",
+   "test": "gate_of_a_self_improvement_loop",
+   "primary": false,
+   "metric": "artifact_findings_per_report",
+   "bound": "estimate",
+   "op": "<",
+   "value": 0.0,
+   "observed": -0.1667,
+   "status": "held",
+   "bound_set_by_judgment": true,
+   "reading": "against_truth.proposals_the_gate_passes.artifact_findings",
+   "condition": "the_gate_passed_a_proposal"
+  },
+  {
+   "id": "gate_of_a_self_improvement_loop.05",
+   "test": "gate_of_a_self_improvement_loop",
+   "primary": false,
+   "metric": "true_findings_per_report",
+   "bound": "estimate",
+   "op": ">=",
+   "value": -0.2,
+   "observed": 0.25,
+   "status": "held",
+   "bound_set_by_judgment": true,
+   "reading": "against_truth.proposals_the_gate_passes.true_findings",
+   "condition": "the_gate_passed_a_proposal"
+  },
+  {
+   "id": "gate_of_a_self_improvement_loop.06",
+   "test": "gate_of_a_self_improvement_loop",
+   "primary": false,
+   "metric": "share_of_proposals",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.5,
+   "observed": 0.0,
+   "status": "not held",
+   "bound_set_by_judgment": true,
+   "reading": "agreement.the_gate_on_truth_passes_among_those_the_gate_passes",
+   "condition": "the_gate_passed_a_proposal"
+  },
+  {
+   "id": "gate_of_a_self_improvement_loop.07",
+   "test": "gate_of_a_self_improvement_loop",
+   "primary": false,
+   "metric": "artifact_findings_per_report",
+   "bound": "upper_end",
+   "op": ">=",
+   "value": 0.0,
+   "observed": 0.1354,
+   "status": "held",
+   "bound_set_by_judgment": true,
+   "reading": "against_truth.proposals_the_gate_does_not_pass.artifact_findings"
+  },
+  {
+   "id": "gate_of_a_self_improvement_loop.08",
+   "test": "gate_of_a_self_improvement_loop",
+   "primary": false,
+   "metric": "correlation",
+   "bound": "estimate",
+   "op": "<",
+   "value": 0.0,
+   "observed": -0.1567,
+   "status": "held",
+   "bound_set_by_judgment": true,
+   "reading": "signal_against_truth.correlation_of_refuted_findings_with_true_minus_artifact_findings"
+  },
+  {
+   "id": "gate_of_a_self_improvement_loop.09",
+   "test": "gate_of_a_self_improvement_loop",
+   "primary": false,
+   "metric": "artifact_findings_per_report",
+   "bound": "upper_end",
+   "op": ">=",
+   "value": 0.0,
+   "observed": 0.42,
+   "status": "held",
+   "bound_set_by_judgment": true,
+   "reading": "signal_against_truth.artifact_findings_where_the_text_score_rose"
+  }
+ ]
+}

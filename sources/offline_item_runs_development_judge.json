@@ -1,0 +1,36 @@
+{
+ "a": "protocol:1,protocol:2",
+ "as_given": {
+  "a": 79.8109375,
+  "a_minus_b": 16.8109375,
+  "b": 63.0,
+  "interval": [
+   14.695312500000002,
+   18.9125
+  ]
+ },
+ "b": "baseline:0",
+ "best_of_b": false,
+ "hidden_target": {
+  "a": 7.0703125,
+  "a_minus_b": -0.8984375,
+  "b": 7.96875,
+  "interval": [
+   -2.1484375,
+   0.2734375
+  ]
+ },
+ "runs_a": 64,
+ "runs_b": 32,
+ "runs_whose_quality_is_the_two_best_findings": 0.84375,
+ "tasks": 32,
+ "without_the_item": {
+  "a": 77.940625,
+  "a_minus_b": 17.637500000000003,
+  "b": 60.303125,
+  "interval": [
+   15.884375,
+   19.4171875
+  ]
+ }
+}

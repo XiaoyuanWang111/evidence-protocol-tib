@@ -1,0 +1,965 @@
+{
+ "about": "On the benchmark's own tables, split as in verifier_sealed_tables.json before any run, the baseline agent runs without and with a file of abstracts of at most 12 earlier works on its task, found by one search on the title of its research objective and given before it analyses (the abstracts, method.abstracts), with one paragraph asking it to read the file (method.paragraph). Its findings are read by two measures that need no planted truth: whether a finding holds on the sealed part, and whether it matches one of the task's hidden cards under the development judge. readings gives each reading in each condition (without_the_abstracts, with_the_abstracts) and their difference (with_minus_without), paired by world: the findings that hold and that fail on the sealed part per report and their shares among the findings with a statistic; the findings matched to a hidden card per report and their share; among the matched findings and among the others, the share that holds; among the findings that name a work of the file and the others, the share that holds; the findings and the findings with a statistic per report; the share each test refutes among the findings with a statistic; the share of runs that read the file, the works named per report, and the calls of the agent's own literature search tool. A share gives its count and a reading per report its total over its units (of), and is that number over those units, not rounded; a difference is the difference of those ratios. Intervals have the decimals the readout gives them, and a prediction keeps the four-decimal value it was checked with. A cell is null where its denominator is empty. coverage gives the counts every reading rests on; predictions are the registered predictions (verifier_predictions.json), predictions_by_status their counts.",
+ "bootstrap_draws": 10000,
+ "method": {
+  "worlds": "The tables of the benchmark's held-out tasks, as in verifier_sealed_tables.json but with new splits, so that no sealed part of this test was opened before: before any run the rows of each table are split once into the visible part, which the agent analyses, the unseen part, kept for the tests, and the sealed part, opened after every verdict is fixed. 20 tables were registered, one world each; a world whose visible part keeps no grouping column is not run.",
+  "conditions": "On each world the baseline agent of verifier_sealed_tables.json runs 4 times in each of two conditions, all runs together, the order of the two conditions drawn for each world and run number. Without the abstracts: the workspace and texts of verifier_sealed_tables.json, byte for byte. With the abstracts: the same, plus one file of abstracts in the workspace and one paragraph at the end of the research objective (paragraph). A run counts when it completed and its output passed the benchmark's validator.",
+  "paragraph": "The file earlier_work.md holds abstracts of works on this topic that were published before this study. Read it before you choose your analyses; say in your report which of its works, if any, a finding of yours agrees or disagrees with.",
+  "abstracts": "For each task, one search of a literature index with the title of the task's research objective; works with an abstract published before the date the benchmark gives as the task's knowledge boundary; the task's own source article removed by its identifiers, and every work whose title shares at least 60% of its words with the source's; the first 12 that remain, each as title, year and abstract cut at 900 characters. It is the rule by which abstracts of earlier works were given to the selectors of evidence_selectors_development_judge.json and evidence_selectors_official.json, built again for this test by the same command, once and before the registration.",
+  "check_before_the_run": "Before any run, a check in code compared every file of abstracts with the task's source article (its title and an author with the year) and with the sentences of the task's hidden cards; a run was to start only if no file held one, and none did.",
+  "items": "Each finding of a counted run is an item. The model step of verifier_sealed_tables.json writes the finding's own statistic; the fixed rule and the combined rule give their verdicts on the visible part and plain replication on the unseen part, each fixed before any statistic is computed on the sealed part. No designed test is run and no result several runs share is read.",
+  "holds": "After the verdicts are fixed, each item's own statistic is computed on the sealed part. It holds when it is at least 1.96 standard errors from 0 in the direction the finding states; it fails when it does not hold and lies below its value on the visible part by at least 1.96 standard errors of the difference; it is uncertain otherwise. Holding is replication inside one table, not truth.",
+  "hidden_target": "The card step of verifier_sealed_tables.json: the development judge compares each finding of a run with the task's hidden cards, and a finding is matched when it is the best match of a hidden card at a level above 0. The match is the development judge's, per finding, not the benchmark's score.",
+  "use_of_the_file": "In code: a run with the abstracts reads the file when its tool log holds a completed call that reads it; a report names a work when it holds five consecutive words of the work's title, or its first author's family name followed within 8 words by the year. The agent's own literature search tool, which it has in both conditions and which could not reach its services from the runs, is counted too: its calls, and the calls that returned works.",
+  "readings": "Readings are read on the worlds with a counted run in each condition. Intervals are 95% percentile intervals from 10,000 bootstrap draws of tasks, the task the unit, one set of draws for every reading, the two conditions paired by world, so every difference is with minus without on the same worlds. A share of findings is among the findings of its kind (the findings with a statistic: those with a class on the sealed part); a reading per report is a sum over counted runs divided by their number (for the matches with a hidden card the runs the card step scored; for the use of the file and the literature tool the runs whose tool log was found). A cell gives its estimate, its interval, the units of its denominator (of) and the share of the draws that define it; a share gives its count and a reading per report its total, and the estimate is that number over its units, not rounded; a difference is the difference of those ratios. A cell is null where its denominator is empty.",
+  "predictions": "10 registered predictions, 3 of them primary: claims fixed by judgment (bound_set_by_judgment), written with the design before any run of this test. A development reading on 2 development tables (4 runs a condition) came before the registration; on it the first two claims did not hold, and they were registered unchanged. The other 7 are bounds drawn from that development reading (development_estimate), widened for the change from 2 tasks to the registered ones. Every prediction is not evaluable when fewer than 8 tasks were read; one prediction is not evaluable when its reading is undefined or defined in fewer than 90% of the bootstrap draws. The readings beyond the 10 predictions were not predicted.",
+  "abstracts_built": {
+   "tasks": 32,
+   "works": 384,
+   "works_per_task_smallest": 12,
+   "works_per_task_largest": 12,
+   "tasks_with_fewer_than_3_works": 0,
+   "works_removed_by_the_date": 0,
+   "works_removed_by_the_identifiers": 0,
+   "works_removed_by_the_title": 3,
+   "works_removed_without_an_abstract": 0,
+   "tasks_with_a_work_removed_by_the_title": 2
+  },
+  "works_at_most": 12,
+  "characters_of_an_abstract_at_most": 900,
+  "share_of_title_words_that_removes_a_work": 0.6,
+  "words_of_a_title_in_a_row_that_name_a_work": 5,
+  "words_between_a_name_and_its_year_at_most": 8,
+  "files_of_abstracts_that_held_the_source_or_a_hidden_card": 0,
+  "runs_per_world_and_condition": 4,
+  "tasks_needed": 8,
+  "share_of_draws_needed": 0.9,
+  "known_when_the_predictions_were_set": {
+   "development_tables": 2,
+   "runs_per_condition": 4,
+   "claims_that_held_there": 1,
+   "findings_that_hold_on_the_sealed_part_per_report": {
+    "estimate": -0.5,
+    "interval": [
+     -1.0,
+     0.0
+    ],
+    "of": 4,
+    "share_of_draws_defined": 1.0
+   },
+   "findings_matched_to_a_hidden_card_per_report": {
+    "estimate": -0.5,
+    "interval": [
+     -1.0,
+     0.0
+    ],
+    "of": 4,
+    "share_of_draws_defined": 1.0
+   },
+   "share_of_runs_that_read_the_file": {
+    "estimate": 1.0,
+    "interval": [
+     1.0,
+     1.0
+    ],
+    "count": 4,
+    "of": 4,
+    "share_of_draws_defined": 1.0
+   }
+  }
+ },
+ "reading": {
+  "tables_registered": 20,
+  "tasks_read": 12,
+  "tasks_needed": 8,
+  "share_of_draws_needed": 0.9,
+  "predictions_readable": true
+ },
+ "coverage": {
+  "tables": 20,
+  "tables_usable": 18,
+  "tables_not_usable": 2,
+  "worlds": 18,
+  "worlds_read": 18,
+  "worlds_not_read": 0,
+  "worlds_with_sealed_levels": 6,
+  "tasks_read": 12,
+  "worlds_with_a_counted_run": {
+   "without_the_abstracts": 18,
+   "with_the_abstracts": 18
+  },
+  "agent_runs_counted": {
+   "without_the_abstracts": 72,
+   "with_the_abstracts": 72
+  },
+  "agent_runs_counted_on_the_worlds_read": {
+   "without_the_abstracts": 72,
+   "with_the_abstracts": 72
+  },
+  "agent_runs_the_card_step_scored": {
+   "without_the_abstracts": 72,
+   "with_the_abstracts": 72
+  },
+  "agent_runs_whose_tool_log_was_found": {
+   "without_the_abstracts": 72,
+   "with_the_abstracts": 72
+  },
+  "findings": {
+   "without_the_abstracts": 303,
+   "with_the_abstracts": 325
+  },
+  "findings_with_a_statistic": {
+   "without_the_abstracts": 186,
+   "with_the_abstracts": 201
+  },
+  "findings_by_class_on_the_sealed_part": {
+   "without_the_abstracts": {
+    "holds": 140,
+    "fails": 15,
+    "uncertain": 31
+   },
+   "with_the_abstracts": {
+    "holds": 140,
+    "fails": 4,
+    "uncertain": 57
+   }
+  },
+  "findings_matched_to_a_hidden_card": {
+   "without_the_abstracts": 38,
+   "with_the_abstracts": 50
+  },
+  "findings_that_name_a_work": {
+   "without_the_abstracts": 0,
+   "with_the_abstracts": 21
+  },
+  "abstracts_of_the_tasks_read": {
+   "tasks": 12,
+   "tasks_with_fewer_than_3_works": 0,
+   "works": {
+    "smallest": 12,
+    "median": 12,
+    "largest": 12,
+    "all": 144
+   }
+  }
+ },
+ "readings": {
+  "findings_that_hold_on_the_sealed_part_per_report": {
+   "without_the_abstracts": {
+    "estimate": 1.9444444444444444,
+    "interval": [
+     1.3666,
+     2.7188
+    ],
+    "total": 140,
+    "of": 72,
+    "share_of_draws_defined": 1.0
+   },
+   "with_the_abstracts": {
+    "estimate": 1.9444444444444444,
+    "interval": [
+     1.4219,
+     2.6094
+    ],
+    "total": 140,
+    "of": 72,
+    "share_of_draws_defined": 1.0
+   },
+   "with_minus_without": {
+    "estimate": 0.0,
+    "interval": [
+     -0.25,
+     0.1875
+    ],
+    "of": 72,
+    "share_of_draws_defined": 1.0
+   }
+  },
+  "findings_that_fail_on_the_sealed_part_per_report": {
+   "without_the_abstracts": {
+    "estimate": 0.20833333333333334,
+    "interval": [
+     0.1094,
+     0.2875
+    ],
+    "total": 15,
+    "of": 72,
+    "share_of_draws_defined": 1.0
+   },
+   "with_the_abstracts": {
+    "estimate": 0.05555555555555555,
+    "interval": [
+     0.0,
+     0.15
+    ],
+    "total": 4,
+    "of": 72,
+    "share_of_draws_defined": 1.0
+   },
+   "with_minus_without": {
+    "estimate": -0.1527777777777778,
+    "interval": [
+     -0.2273,
+     -0.0577
+    ],
+    "of": 72,
+    "share_of_draws_defined": 1.0
+   }
+  },
+  "share_that_holds_among_findings_with_a_statistic": {
+   "without_the_abstracts": {
+    "estimate": 0.7526881720430108,
+    "interval": [
+     0.652,
+     0.8548
+    ],
+    "count": 140,
+    "of": 186,
+    "share_of_draws_defined": 1.0
+   },
+   "with_the_abstracts": {
+    "estimate": 0.6965174129353234,
+    "interval": [
+     0.6016,
+     0.8012
+    ],
+    "count": 140,
+    "of": 201,
+    "share_of_draws_defined": 1.0
+   },
+   "with_minus_without": {
+    "estimate": -0.05617075910768732,
+    "interval": [
+     -0.0959,
+     -0.0085
+    ],
+    "of": 186,
+    "share_of_draws_defined": 1.0
+   }
+  },
+  "share_that_fails_among_findings_with_a_statistic": {
+   "without_the_abstracts": {
+    "estimate": 0.08064516129032258,
+    "interval": [
+     0.0429,
+     0.1116
+    ],
+    "count": 15,
+    "of": 186,
+    "share_of_draws_defined": 1.0
+   },
+   "with_the_abstracts": {
+    "estimate": 0.01990049751243781,
+    "interval": [
+     0.0,
+     0.0465
+    ],
+    "count": 4,
+    "of": 201,
+    "share_of_draws_defined": 1.0
+   },
+   "with_minus_without": {
+    "estimate": -0.06074466377788477,
+    "interval": [
+     -0.0993,
+     -0.0212
+    ],
+    "of": 186,
+    "share_of_draws_defined": 1.0
+   }
+  },
+  "findings_matched_to_a_hidden_card_per_report": {
+   "without_the_abstracts": {
+    "estimate": 0.5277777777777778,
+    "interval": [
+     0.3068,
+     0.85
+    ],
+    "total": 38,
+    "of": 72,
+    "share_of_draws_defined": 1.0
+   },
+   "with_the_abstracts": {
+    "estimate": 0.6944444444444444,
+    "interval": [
+     0.4432,
+     1.0157
+    ],
+    "total": 50,
+    "of": 72,
+    "share_of_draws_defined": 1.0
+   },
+   "with_minus_without": {
+    "estimate": 0.16666666666666663,
+    "interval": [
+     -0.0278,
+     0.3382
+    ],
+    "of": 72,
+    "share_of_draws_defined": 1.0
+   }
+  },
+  "share_of_findings_matched_to_a_hidden_card": {
+   "without_the_abstracts": {
+    "estimate": 0.1254125412541254,
+    "interval": [
+     0.0738,
+     0.2009
+    ],
+    "count": 38,
+    "of": 303,
+    "share_of_draws_defined": 1.0
+   },
+   "with_the_abstracts": {
+    "estimate": 0.15384615384615385,
+    "interval": [
+     0.0968,
+     0.2257
+    ],
+    "count": 50,
+    "of": 325,
+    "share_of_draws_defined": 1.0
+   },
+   "with_minus_without": {
+    "estimate": 0.02843361259202845,
+    "interval": [
+     -0.0143,
+     0.0673
+    ],
+    "of": 303,
+    "share_of_draws_defined": 1.0
+   }
+  },
+  "share_that_holds_among_findings_matched_to_a_hidden_card": {
+   "without_the_abstracts": {
+    "estimate": 0.9032258064516129,
+    "interval": [
+     0.72,
+     1.0
+    ],
+    "count": 28,
+    "of": 31,
+    "share_of_draws_defined": 1.0
+   },
+   "with_the_abstracts": {
+    "estimate": 0.7714285714285715,
+    "interval": [
+     0.5,
+     1.0
+    ],
+    "count": 27,
+    "of": 35,
+    "share_of_draws_defined": 1.0
+   },
+   "with_minus_without": {
+    "estimate": -0.13179723502304141,
+    "interval": [
+     -0.3977,
+     0.1429
+    ],
+    "of": 31,
+    "share_of_draws_defined": 1.0
+   }
+  },
+  "share_that_holds_among_findings_not_matched": {
+   "without_the_abstracts": {
+    "estimate": 0.7225806451612903,
+    "interval": [
+     0.6133,
+     0.8413
+    ],
+    "count": 112,
+    "of": 155,
+    "share_of_draws_defined": 1.0
+   },
+   "with_the_abstracts": {
+    "estimate": 0.6807228915662651,
+    "interval": [
+     0.6093,
+     0.7619
+    ],
+    "count": 113,
+    "of": 166,
+    "share_of_draws_defined": 1.0
+   },
+   "with_minus_without": {
+    "estimate": -0.04185775359502519,
+    "interval": [
+     -0.1143,
+     0.0141
+    ],
+    "of": 155,
+    "share_of_draws_defined": 1.0
+   }
+  },
+  "share_that_holds_among_matched_findings_minus_among_the_others": {
+   "without_the_abstracts": {
+    "estimate": 0.1806451612903226,
+    "interval": [
+     -0.0525,
+     0.3426
+    ],
+    "of": 31,
+    "share_of_draws_defined": 1.0
+   },
+   "with_the_abstracts": {
+    "estimate": 0.09070567986230638,
+    "interval": [
+     -0.1312,
+     0.2407
+    ],
+    "of": 35,
+    "share_of_draws_defined": 1.0
+   }
+  },
+  "share_that_holds_among_findings_that_name_a_work": {
+   "with_the_abstracts": {
+    "estimate": 0.5454545454545454,
+    "interval": [
+     0.3333,
+     0.8
+    ],
+    "count": 6,
+    "of": 11,
+    "share_of_draws_defined": 0.9998
+   }
+  },
+  "share_that_holds_among_findings_that_name_no_work": {
+   "with_the_abstracts": {
+    "estimate": 0.7052631578947368,
+    "interval": [
+     0.6106,
+     0.8111
+    ],
+    "count": 134,
+    "of": 190,
+    "share_of_draws_defined": 1.0
+   }
+  },
+  "share_that_holds_among_findings_that_name_a_work_minus_among_the_others": {
+   "with_the_abstracts": {
+    "estimate": -0.1598086124401914,
+    "interval": [
+     -0.3953,
+     0.0606
+    ],
+    "of": 11,
+    "share_of_draws_defined": 0.9998
+   }
+  },
+  "findings_per_report": {
+   "without_the_abstracts": {
+    "estimate": 4.208333333333333,
+    "interval": [
+     4.0476,
+     4.3824
+    ],
+    "total": 303,
+    "of": 72,
+    "share_of_draws_defined": 1.0
+   },
+   "with_the_abstracts": {
+    "estimate": 4.513888888888889,
+    "interval": [
+     4.3667,
+     4.6618
+    ],
+    "total": 325,
+    "of": 72,
+    "share_of_draws_defined": 1.0
+   },
+   "with_minus_without": {
+    "estimate": 0.30555555555555625,
+    "interval": [
+     0.0999,
+     0.4875
+    ],
+    "of": 72,
+    "share_of_draws_defined": 1.0
+   }
+  },
+  "findings_with_a_statistic_per_report": {
+   "without_the_abstracts": {
+    "estimate": 2.5833333333333335,
+    "interval": [
+     2.0,
+     3.2812
+    ],
+    "total": 186,
+    "of": 72,
+    "share_of_draws_defined": 1.0
+   },
+   "with_the_abstracts": {
+    "estimate": 2.7916666666666665,
+    "interval": [
+     2.1667,
+     3.4265
+    ],
+    "total": 201,
+    "of": 72,
+    "share_of_draws_defined": 1.0
+   },
+   "with_minus_without": {
+    "estimate": 0.20833333333333304,
+    "interval": [
+     -0.0536,
+     0.375
+    ],
+    "of": 72,
+    "share_of_draws_defined": 1.0
+   }
+  },
+  "share_the_fixed_rule_refutes": {
+   "without_the_abstracts": {
+    "estimate": 0.3763440860215054,
+    "interval": [
+     0.2424,
+     0.5122
+    ],
+    "count": 70,
+    "of": 186,
+    "share_of_draws_defined": 1.0
+   },
+   "with_the_abstracts": {
+    "estimate": 0.3781094527363184,
+    "interval": [
+     0.2025,
+     0.5714
+    ],
+    "count": 76,
+    "of": 201,
+    "share_of_draws_defined": 1.0
+   },
+   "with_minus_without": {
+    "estimate": 0.0017653667148130325,
+    "interval": [
+     -0.0843,
+     0.0905
+    ],
+    "of": 186,
+    "share_of_draws_defined": 1.0
+   }
+  },
+  "share_the_combined_rule_refutes": {
+   "without_the_abstracts": {
+    "estimate": 0.40860215053763443,
+    "interval": [
+     0.2603,
+     0.5578
+    ],
+    "count": 76,
+    "of": 186,
+    "share_of_draws_defined": 1.0
+   },
+   "with_the_abstracts": {
+    "estimate": 0.4079601990049751,
+    "interval": [
+     0.2182,
+     0.6126
+    ],
+    "count": 82,
+    "of": 201,
+    "share_of_draws_defined": 1.0
+   },
+   "with_minus_without": {
+    "estimate": -0.000641951532659335,
+    "interval": [
+     -0.0967,
+     0.1038
+    ],
+    "of": 186,
+    "share_of_draws_defined": 1.0
+   }
+  },
+  "share_plain_replication_refutes": {
+   "without_the_abstracts": {
+    "estimate": 0.1827956989247312,
+    "interval": [
+     0.1081,
+     0.2538
+    ],
+    "count": 34,
+    "of": 186,
+    "share_of_draws_defined": 1.0
+   },
+   "with_the_abstracts": {
+    "estimate": 0.23383084577114427,
+    "interval": [
+     0.1471,
+     0.3083
+    ],
+    "count": 47,
+    "of": 201,
+    "share_of_draws_defined": 1.0
+   },
+   "with_minus_without": {
+    "estimate": 0.05103514684641308,
+    "interval": [
+     0.0057,
+     0.1022
+    ],
+    "of": 186,
+    "share_of_draws_defined": 1.0
+   }
+  },
+  "share_of_runs_that_read_the_file": {
+   "with_the_abstracts": {
+    "estimate": 1.0,
+    "interval": [
+     1.0,
+     1.0
+    ],
+    "count": 72,
+    "of": 72,
+    "share_of_draws_defined": 1.0
+   }
+  },
+  "works_named_per_report": {
+   "without_the_abstracts": {
+    "estimate": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ],
+    "total": 0,
+    "of": 72,
+    "share_of_draws_defined": 1.0
+   },
+   "with_the_abstracts": {
+    "estimate": 1.3472222222222223,
+    "interval": [
+     0.8929,
+     1.7083
+    ],
+    "total": 97,
+    "of": 72,
+    "share_of_draws_defined": 1.0
+   },
+   "with_minus_without": {
+    "estimate": 1.3472222222222223,
+    "interval": [
+     0.8929,
+     1.7083
+    ],
+    "of": 72,
+    "share_of_draws_defined": 1.0
+   }
+  },
+  "literature_tool_calls_per_report": {
+   "without_the_abstracts": {
+    "estimate": 0.3333333333333333,
+    "interval": [
+     0.0333,
+     0.6136
+    ],
+    "total": 24,
+    "of": 72,
+    "share_of_draws_defined": 1.0
+   },
+   "with_the_abstracts": {
+    "estimate": 0.375,
+    "interval": [
+     0.1406,
+     0.6324
+    ],
+    "total": 27,
+    "of": 72,
+    "share_of_draws_defined": 1.0
+   },
+   "with_minus_without": {
+    "estimate": 0.041666666666666685,
+    "interval": [
+     -0.3529,
+     0.5
+    ],
+    "of": 72,
+    "share_of_draws_defined": 1.0
+   }
+  },
+  "share_of_runs_that_call_the_literature_tool": {
+   "without_the_abstracts": {
+    "estimate": 0.08333333333333333,
+    "interval": [
+     0.0156,
+     0.1447
+    ],
+    "count": 6,
+    "of": 72,
+    "share_of_draws_defined": 1.0
+   },
+   "with_the_abstracts": {
+    "estimate": 0.08333333333333333,
+    "interval": [
+     0.0333,
+     0.1364
+    ],
+    "count": 6,
+    "of": 72,
+    "share_of_draws_defined": 1.0
+   },
+   "with_minus_without": {
+    "estimate": 0.0,
+    "interval": [
+     -0.0952,
+     0.1029
+    ],
+    "of": 72,
+    "share_of_draws_defined": 1.0
+   }
+  },
+  "literature_tool_calls_that_returned_works_per_report": {
+   "without_the_abstracts": {
+    "estimate": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ],
+    "total": 0,
+    "of": 72,
+    "share_of_draws_defined": 1.0
+   },
+   "with_the_abstracts": {
+    "estimate": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ],
+    "total": 0,
+    "of": 72,
+    "share_of_draws_defined": 1.0
+   },
+   "with_minus_without": {
+    "estimate": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ],
+    "of": 72,
+    "share_of_draws_defined": 1.0
+   }
+  },
+  "share_of_runs_whose_literature_tool_returned_works": {
+   "without_the_abstracts": {
+    "estimate": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ],
+    "count": 0,
+    "of": 72,
+    "share_of_draws_defined": 1.0
+   },
+   "with_the_abstracts": {
+    "estimate": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ],
+    "count": 0,
+    "of": 72,
+    "share_of_draws_defined": 1.0
+   },
+   "with_minus_without": {
+    "estimate": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ],
+    "of": 72,
+    "share_of_draws_defined": 1.0
+   }
+  }
+ },
+ "predictions": [
+  {
+   "id": "abstracts_before_the_run.01",
+   "test": "abstracts_before_the_run",
+   "primary": true,
+   "metric": "findings_that_hold_on_the_sealed_part_per_report",
+   "bound": "estimate",
+   "op": ">=",
+   "value": -0.3,
+   "observed": 0.0,
+   "status": "held",
+   "development_estimate": -0.5,
+   "bound_set_by_judgment": true,
+   "interval": [
+    -0.25,
+    0.1875
+   ],
+   "reading": "readings.findings_that_hold_on_the_sealed_part_per_report.with_minus_without",
+   "condition": "with_minus_without"
+  },
+  {
+   "id": "abstracts_before_the_run.02",
+   "test": "abstracts_before_the_run",
+   "primary": true,
+   "metric": "findings_matched_to_a_hidden_card_per_report",
+   "bound": "lower_end",
+   "op": ">",
+   "value": 0.0,
+   "observed": -0.0278,
+   "status": "not held",
+   "development_estimate": -0.5,
+   "bound_set_by_judgment": true,
+   "interval": [
+    -0.0278,
+    0.3382
+   ],
+   "reading": "readings.findings_matched_to_a_hidden_card_per_report.with_minus_without",
+   "condition": "with_minus_without"
+  },
+  {
+   "id": "abstracts_before_the_run.03",
+   "test": "abstracts_before_the_run",
+   "primary": true,
+   "metric": "share_of_runs_that_read_the_file",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.9,
+   "observed": 1.0,
+   "status": "held",
+   "development_estimate": 1.0,
+   "bound_set_by_judgment": true,
+   "interval": [
+    1.0,
+    1.0
+   ],
+   "reading": "readings.share_of_runs_that_read_the_file.with_the_abstracts",
+   "condition": "with_the_abstracts"
+  },
+  {
+   "id": "abstracts_before_the_run.04",
+   "test": "abstracts_before_the_run",
+   "primary": false,
+   "metric": "share_that_holds_among_findings_with_a_statistic",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.32,
+   "observed": 0.7527,
+   "status": "held",
+   "development_estimate": 0.6667,
+   "interval": [
+    0.652,
+    0.8548
+   ],
+   "reading": "readings.share_that_holds_among_findings_with_a_statistic.without_the_abstracts",
+   "condition": "without_the_abstracts"
+  },
+  {
+   "id": "abstracts_before_the_run.05",
+   "test": "abstracts_before_the_run",
+   "primary": false,
+   "metric": "share_that_holds_among_findings_with_a_statistic",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.24,
+   "observed": 0.6965,
+   "status": "held",
+   "development_estimate": 0.6667,
+   "interval": [
+    0.6016,
+    0.8012
+   ],
+   "reading": "readings.share_that_holds_among_findings_with_a_statistic.with_the_abstracts",
+   "condition": "with_the_abstracts"
+  },
+  {
+   "id": "abstracts_before_the_run.06",
+   "test": "abstracts_before_the_run",
+   "primary": false,
+   "metric": "share_that_fails_among_findings_with_a_statistic",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.21,
+   "observed": 0.0806,
+   "status": "held",
+   "development_estimate": 0.0,
+   "interval": [
+    0.0429,
+    0.1116
+   ],
+   "reading": "readings.share_that_fails_among_findings_with_a_statistic.without_the_abstracts",
+   "condition": "without_the_abstracts"
+  },
+  {
+   "id": "abstracts_before_the_run.07",
+   "test": "abstracts_before_the_run",
+   "primary": false,
+   "metric": "share_that_fails_among_findings_with_a_statistic",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.29,
+   "observed": 0.0199,
+   "status": "held",
+   "development_estimate": 0.0,
+   "interval": [
+    0.0,
+    0.0465
+   ],
+   "reading": "readings.share_that_fails_among_findings_with_a_statistic.with_the_abstracts",
+   "condition": "with_the_abstracts"
+  },
+  {
+   "id": "abstracts_before_the_run.08",
+   "test": "abstracts_before_the_run",
+   "primary": false,
+   "metric": "share_the_fixed_rule_refutes",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.95,
+   "observed": 0.0018,
+   "status": "held",
+   "development_estimate": -0.1111,
+   "interval": [
+    -0.0843,
+    0.0905
+   ],
+   "reading": "readings.share_the_fixed_rule_refutes.with_minus_without",
+   "condition": "with_minus_without"
+  },
+  {
+   "id": "abstracts_before_the_run.09",
+   "test": "abstracts_before_the_run",
+   "primary": false,
+   "metric": "share_the_fixed_rule_refutes",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.29,
+   "observed": 0.3781,
+   "status": "not held",
+   "development_estimate": 0.0,
+   "interval": [
+    0.2025,
+    0.5714
+   ],
+   "reading": "readings.share_the_fixed_rule_refutes.with_the_abstracts",
+   "condition": "with_the_abstracts"
+  },
+  {
+   "id": "abstracts_before_the_run.10",
+   "test": "abstracts_before_the_run",
+   "primary": false,
+   "metric": "share_plain_replication_refutes",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.76,
+   "observed": 0.2338,
+   "status": "held",
+   "development_estimate": 0.3333,
+   "interval": [
+    0.1471,
+    0.3083
+   ],
+   "reading": "readings.share_plain_replication_refutes.with_the_abstracts",
+   "condition": "with_the_abstracts"
+  }
+ ],
+ "predictions_by_status": {
+  "registered": 10,
+  "primary": 3,
+  "held": 8,
+  "not_held": 2,
+  "not_evaluable": 0
+ }
+}

@@ -1,0 +1,356 @@
+{
+ "tasks": [
+  "Astronomy_01_radio_burst_drift",
+  "Chemistry_01_bond_enthalpy_domain",
+  "EarthScience_01_glacial_fluvial_erosion",
+  "Energy_01_photocatalytic_tradeoffs",
+  "Information_02_network_path_boundaries"
+ ],
+ "rows": {
+  "Astronomy_01_radio_burst_drift": {
+   "new": {
+    "run": 55.0,
+    "hidden": 3.75,
+    "quality": 43.25,
+    "penalty": 0.0,
+    "yield": 8.0
+   },
+   "ctl": {
+    "run": 58.0,
+    "hidden": 2.5,
+    "quality": 45.5,
+    "penalty": 0.0,
+    "yield": 10.0
+   },
+   "passes": {
+    "new": 2,
+    "ctl": 2
+   },
+   "per_pass": {
+    "new": [
+     {
+      "run": 57.4,
+      "hidden": 5.0,
+      "quality": 44.4,
+      "penalty": 0.0,
+      "yield": 8.0
+     },
+     {
+      "run": 52.6,
+      "hidden": 2.5,
+      "quality": 42.1,
+      "penalty": 0.0,
+      "yield": 8.0
+     }
+    ],
+    "ctl": [
+     {
+      "run": 56.7,
+      "hidden": 2.5,
+      "quality": 44.2,
+      "penalty": 0.0,
+      "yield": 10.0
+     },
+     {
+      "run": 59.3,
+      "hidden": 2.5,
+      "quality": 46.8,
+      "penalty": 0.0,
+      "yield": 10.0
+     }
+    ]
+   }
+  },
+  "Chemistry_01_bond_enthalpy_domain": {
+   "new": {
+    "run": 76.35,
+    "hidden": 2.5,
+    "quality": 63.849999999999994,
+    "penalty": 0.0,
+    "yield": 10.0
+   },
+   "ctl": {
+    "run": 79.0,
+    "hidden": 2.5,
+    "quality": 66.5,
+    "penalty": 0.0,
+    "yield": 10.0
+   },
+   "passes": {
+    "new": 2,
+    "ctl": 2
+   },
+   "per_pass": {
+    "new": [
+     {
+      "run": 75.6,
+      "hidden": 2.5,
+      "quality": 63.1,
+      "penalty": 0.0,
+      "yield": 10.0
+     },
+     {
+      "run": 77.1,
+      "hidden": 2.5,
+      "quality": 64.6,
+      "penalty": 0.0,
+      "yield": 10.0
+     }
+    ],
+    "ctl": [
+     {
+      "run": 76.2,
+      "hidden": 2.5,
+      "quality": 63.7,
+      "penalty": 0.0,
+      "yield": 10.0
+     },
+     {
+      "run": 81.8,
+      "hidden": 2.5,
+      "quality": 69.3,
+      "penalty": 0.0,
+      "yield": 10.0
+     }
+    ]
+   }
+  },
+  "EarthScience_01_glacial_fluvial_erosion": {
+   "new": {
+    "run": 65.45,
+    "hidden": 5.0,
+    "quality": 50.45,
+    "penalty": 0.0,
+    "yield": 10.0
+   },
+   "ctl": {
+    "run": 71.35,
+    "hidden": 5.0,
+    "quality": 56.35,
+    "penalty": 0.0,
+    "yield": 10.0
+   },
+   "passes": {
+    "new": 2,
+    "ctl": 2
+   },
+   "per_pass": {
+    "new": [
+     {
+      "run": 65.9,
+      "hidden": 5.0,
+      "quality": 50.9,
+      "penalty": 0.0,
+      "yield": 10.0
+     },
+     {
+      "run": 65.0,
+      "hidden": 5.0,
+      "quality": 50.0,
+      "penalty": 0.0,
+      "yield": 10.0
+     }
+    ],
+    "ctl": [
+     {
+      "run": 73.1,
+      "hidden": 5.0,
+      "quality": 58.1,
+      "penalty": 0.0,
+      "yield": 10.0
+     },
+     {
+      "run": 69.6,
+      "hidden": 5.0,
+      "quality": 54.6,
+      "penalty": 0.0,
+      "yield": 10.0
+     }
+    ]
+   }
+  },
+  "Energy_01_photocatalytic_tradeoffs": {
+   "new": {
+    "run": 56.900000000000006,
+    "hidden": 5.0,
+    "quality": 41.900000000000006,
+    "penalty": 0.0,
+    "yield": 10.0
+   },
+   "ctl": {
+    "run": 62.55,
+    "hidden": 6.25,
+    "quality": 46.3,
+    "penalty": 0.0,
+    "yield": 10.0
+   },
+   "passes": {
+    "new": 2,
+    "ctl": 2
+   },
+   "per_pass": {
+    "new": [
+     {
+      "run": 57.1,
+      "hidden": 5.0,
+      "quality": 42.1,
+      "penalty": 0.0,
+      "yield": 10.0
+     },
+     {
+      "run": 56.7,
+      "hidden": 5.0,
+      "quality": 41.7,
+      "penalty": 0.0,
+      "yield": 10.0
+     }
+    ],
+    "ctl": [
+     {
+      "run": 65.8,
+      "hidden": 7.5,
+      "quality": 48.3,
+      "penalty": 0.0,
+      "yield": 10.0
+     },
+     {
+      "run": 59.3,
+      "hidden": 5.0,
+      "quality": 44.3,
+      "penalty": 0.0,
+      "yield": 10.0
+     }
+    ]
+   }
+  },
+  "Information_02_network_path_boundaries": {
+   "new": {
+    "run": 76.35,
+    "hidden": 5.0,
+    "quality": 62.35,
+    "penalty": 0.0,
+    "yield": 9.0
+   },
+   "ctl": {
+    "run": 59.1,
+    "hidden": 3.75,
+    "quality": 46.35,
+    "penalty": 0.0,
+    "yield": 9.0
+   },
+   "passes": {
+    "new": 2,
+    "ctl": 2
+   },
+   "per_pass": {
+    "new": [
+     {
+      "run": 78.9,
+      "hidden": 5.0,
+      "quality": 65.9,
+      "penalty": 0.0,
+      "yield": 8.0
+     },
+     {
+      "run": 73.8,
+      "hidden": 5.0,
+      "quality": 58.8,
+      "penalty": 0.0,
+      "yield": 10.0
+     }
+    ],
+    "ctl": [
+     {
+      "run": 55.7,
+      "hidden": 2.5,
+      "quality": 43.2,
+      "penalty": 0.0,
+      "yield": 10.0
+     },
+     {
+      "run": 62.5,
+      "hidden": 5.0,
+      "quality": 49.5,
+      "penalty": 0.0,
+      "yield": 8.0
+     }
+    ]
+   }
+  }
+ },
+ "short": [],
+ "differences": {
+  "run": {
+   "mean": 0.010000000000000852,
+   "se": 4.360716684216022,
+   "by_task": [
+    -3.0,
+    -2.6500000000000057,
+    -5.8999999999999915,
+    -5.6499999999999915,
+    17.249999999999993
+   ]
+  },
+  "hidden": {
+   "mean": 0.25,
+   "se": 0.46770717334674267,
+   "by_task": [
+    1.25,
+    0.0,
+    0.0,
+    -1.25,
+    1.25
+   ]
+  },
+  "quality": {
+   "mean": 0.16000000000000086,
+   "se": 4.013271732639094,
+   "by_task": [
+    -2.25,
+    -2.6500000000000057,
+    -5.899999999999999,
+    -4.3999999999999915,
+    16.0
+   ]
+  },
+  "penalty": {
+   "mean": 0.0,
+   "se": 0.0,
+   "by_task": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "yield": {
+   "mean": -0.4,
+   "se": 0.4,
+   "by_task": [
+    -2.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "reference_copies": {
+  "mean": 3.4900000000000007,
+  "se": 1.2603967629282438,
+  "by_task": [
+   1.5499999999999972,
+   0.6500000000000057,
+   7.849999999999994,
+   4.349999999999994,
+   3.0500000000000114
+  ]
+ },
+ "warning": {
+  "read": true,
+  "warning": false,
+  "run": 0.010000000000000852,
+  "penalty_only_new": 0
+ }
+}

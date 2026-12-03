@@ -1,0 +1,2772 @@
+{
+ "about": "Choosing among the stored runs of one agent on one held-out task by the verifier's refutations, read against the hidden target each run's scoring file holds and against the run's benchmark score (method). pools: per pool of runs, its judge, its runs (in all and per task), its findings, the runs with a refuted finding, the tasks where every run has the same signal, the findings by status, the verdicts of rule_or_contrast on the evaluated findings, and the findings each rule refutes over the data's own grouping columns and over their random twins. readings: per pool (and both_pools), choice and measure: the chosen run, a run at random, the best run and the three differences between them, each with its 95% interval over tasks, the tasks read, the tasks where several runs tie for the choice (ties) and the tasks left out by reason. rank_correlation: per pool and measure, the mean within-task rank correlation of the signal with the measure and the tasks where both vary. beside_the_pools: the same choice among runs of two versions of the agent under two other judges, descriptive. scoring_check: per judge, the runs with a finding scored and not scored, and those whose hidden target is not 10 times the mean level of their cards. tool_check and text_check: counts (method). predictions: every registered prediction of the test, as in verifier_predictions.json.",
+ "bootstrap_draws": 10000,
+ "method": {
+  "tasks": "the 14 held-out tasks of verifier_benchmark_findings.json, and the stored runs whose findings were read there",
+  "pools": {
+   "protocol_three_runs_official_judge": "three runs a task of the protocol, one version of the agent, scored by the official judge",
+   "baseline_eight_runs_sonnet": "eight runs a task of the baseline of the equal-budget test, scored by Claude Sonnet 5.5"
+  },
+  "runs_that_can_be_chosen": "a run of the pool with at least one finding in the listing of verifier_benchmark_findings.json and a scoring file under the pool's judge; a task enters a reading when at least two runs can be chosen",
+  "signal": "the share of a run's findings that rule_or_contrast does not refute over the data's own grouping columns, on the second run of the model step on those findings; a finding without a record, not evaluated or not decided counts as not refuted",
+  "choices": {
+   "run_the_verifier_refutes_least": "the run with the largest signal",
+   "same_choice_by_the_refutations_on_random_twins": "the same with the refutations over the random twins of the grouping columns, which carry no information about the data",
+   "run_with_the_smallest_share_of_findings_evaluated": "the run with the smallest share of its findings evaluated",
+   "run_with_the_most_findings_kept": "the run with the most findings kept (decided and not refuted)",
+   "run_with_the_largest_share_kept_among_its_decided_findings": "the run with the largest share kept among its decided findings; a run with none decided cannot be chosen, and a task where no run can be chosen is left out",
+   "run_refuted_most": "the run with the largest share of its findings refuted",
+   "run_the_rule_alone_refutes_least": "the run with the largest share of its findings the rule alone does not refute",
+   "run_the_contrast_rule_alone_refutes_least": "the run with the largest share of its findings the contrast rule alone does not refute"
+  },
+  "ties": "where several runs share the largest value, the chosen value is the mean over them; ties counts the tasks where that happens",
+  "a_run_at_random": "the mean of the measure over the task's runs that can be chosen",
+  "best_run": "the largest value of the measure among them, which uses the cards",
+  "measures": {
+   "hidden_target": "the run's hidden target (0 to 10) in its scoring file under the pool's judge",
+   "run_score": "the run's benchmark score (0 to 100) from the same file"
+  },
+  "both_pools": "per task the mean of the two pools' per-task values, on the tasks where both are defined; its ties are the sum of the pools' ties",
+  "rank_correlation": "within a task, Spearman's correlation of the signal with the measure over the runs that can be chosen, mean over the tasks where both vary",
+  "intervals": "95% percentile intervals from 10,000 bootstrap draws over tasks, one set of draws for every reading, so that every difference is paired by task",
+  "beside_the_pools": "the same choice among two runs a task of the protocol and two of the earlier version, read under the development judge and again under Claude Opus 5.5; descriptive, with no prediction",
+  "tool_check": "the verdicts of the evaluated findings computed again from the stored records of the second run of the model step and compared with those stored",
+  "text_check": "per judge, the runs whose scoring files were read, against the listing's findings of each run",
+  "thresholds": "0, set by judgment before the reading; the development tasks hold at most two runs of a pool, and their readings set no threshold"
+ },
+ "tasks": 14,
+ "findings": {
+  "in_the_listing": 837,
+  "of_the_two_pools": 702
+ },
+ "pools": {
+  "protocol_three_runs_official_judge": {
+   "judge": "official",
+   "runs": 42,
+   "runs_per_task": [
+    {
+     "runs": 3,
+     "tasks": 14
+    }
+   ],
+   "runs_without_a_finding": 0,
+   "findings": 205,
+   "findings_per_run": {
+    "mean": 4.881,
+    "smallest": 3,
+    "largest": 5
+   },
+   "runs_with_a_refuted_finding": 23,
+   "tasks_where_the_signal_ties_over_all_runs": 4,
+   "findings_by_status": {
+    "evaluated": 96,
+    "model_step_failed": 13,
+    "no_usable_grouping": 75,
+    "out_of_time": 1,
+    "untestable": 20
+   },
+   "verdicts_of_the_evaluated_findings": {
+    "refuted": 51,
+    "survived": 25,
+    "inconclusive": 20
+   },
+   "refuted": {
+    "rule": {
+     "data_groupings": 51,
+     "random_twins": 5
+    },
+    "contrast_rule": {
+     "data_groupings": 0,
+     "random_twins": 2
+    },
+    "rule_or_contrast": {
+     "data_groupings": 51,
+     "random_twins": 7
+    }
+   }
+  },
+  "baseline_eight_runs_sonnet": {
+   "judge": "sonnet",
+   "runs": 111,
+   "runs_per_task": [
+    {
+     "runs": 7,
+     "tasks": 1
+    },
+    {
+     "runs": 8,
+     "tasks": 13
+    }
+   ],
+   "runs_without_a_finding": 0,
+   "findings": 497,
+   "findings_per_run": {
+    "mean": 4.477,
+    "smallest": 3,
+    "largest": 5
+   },
+   "runs_with_a_refuted_finding": 55,
+   "tasks_where_the_signal_ties_over_all_runs": 3,
+   "findings_by_status": {
+    "evaluated": 198,
+    "model_step_failed": 34,
+    "no_usable_grouping": 196,
+    "out_of_time": 5,
+    "untestable": 64
+   },
+   "verdicts_of_the_evaluated_findings": {
+    "refuted": 113,
+    "survived": 36,
+    "inconclusive": 49
+   },
+   "refuted": {
+    "rule": {
+     "data_groupings": 112,
+     "random_twins": 9
+    },
+    "contrast_rule": {
+     "data_groupings": 6,
+     "random_twins": 5
+    },
+    "rule_or_contrast": {
+     "data_groupings": 113,
+     "random_twins": 13
+    }
+   }
+  }
+ },
+ "readings": {
+  "protocol_three_runs_official_judge": {
+   "run_the_verifier_refutes_least": {
+    "hidden_target": {
+     "chosen_run": {
+      "estimate": 5.8333,
+      "interval": [
+       4.0476,
+       7.5893
+      ]
+     },
+     "a_run_at_random": {
+      "estimate": 5.5952,
+      "interval": [
+       3.9881,
+       7.2619
+      ]
+     },
+     "best_run": {
+      "estimate": 7.3214,
+      "interval": [
+       5.8929,
+       8.75
+      ]
+     },
+     "chosen_run_minus_a_run_at_random": {
+      "estimate": 0.2381,
+      "interval": [
+       -0.3869,
+       0.8333
+      ]
+     },
+     "chosen_run_minus_the_best_run": {
+      "estimate": -1.4881,
+      "interval": [
+       -2.619,
+       -0.5655
+      ]
+     },
+     "best_run_minus_a_run_at_random": {
+      "estimate": 1.7262,
+      "interval": [
+       0.9524,
+       2.5595
+      ]
+     },
+     "tasks": 14,
+     "ties": 9,
+     "tasks_left_out": {}
+    },
+    "run_score": {
+     "chosen_run": {
+      "estimate": 81.6,
+      "interval": [
+       78.6226,
+       84.2571
+      ]
+     },
+     "a_run_at_random": {
+      "estimate": 80.369,
+      "interval": [
+       77.9499,
+       82.6119
+      ]
+     },
+     "best_run": {
+      "estimate": 84.7286,
+      "interval": [
+       82.6929,
+       86.5643
+      ]
+     },
+     "chosen_run_minus_a_run_at_random": {
+      "estimate": 1.231,
+      "interval": [
+       -0.856,
+       3.3857
+      ]
+     },
+     "chosen_run_minus_the_best_run": {
+      "estimate": -3.1286,
+      "interval": [
+       -4.9155,
+       -1.619
+      ]
+     },
+     "best_run_minus_a_run_at_random": {
+      "estimate": 4.3595,
+      "interval": [
+       3.169,
+       5.7502
+      ]
+     },
+     "tasks": 14,
+     "ties": 9,
+     "tasks_left_out": {}
+    }
+   },
+   "same_choice_by_the_refutations_on_random_twins": {
+    "hidden_target": {
+     "chosen_run": {
+      "estimate": 5.5357,
+      "interval": [
+       3.8095,
+       7.2917
+      ]
+     },
+     "a_run_at_random": {
+      "estimate": 5.5952,
+      "interval": [
+       3.9881,
+       7.2619
+      ]
+     },
+     "best_run": {
+      "estimate": 7.3214,
+      "interval": [
+       5.8929,
+       8.75
+      ]
+     },
+     "chosen_run_minus_a_run_at_random": {
+      "estimate": -0.0595,
+      "interval": [
+       -0.4464,
+       0.4167
+      ]
+     },
+     "chosen_run_minus_the_best_run": {
+      "estimate": -1.7857,
+      "interval": [
+       -2.619,
+       -1.0119
+      ]
+     },
+     "best_run_minus_a_run_at_random": {
+      "estimate": 1.7262,
+      "interval": [
+       0.9524,
+       2.5595
+      ]
+     },
+     "tasks": 14,
+     "ties": 13,
+     "tasks_left_out": {}
+    },
+    "run_score": {
+     "chosen_run": {
+      "estimate": 80.1631,
+      "interval": [
+       77.5166,
+       82.6476
+      ]
+     },
+     "a_run_at_random": {
+      "estimate": 80.369,
+      "interval": [
+       77.9499,
+       82.6119
+      ]
+     },
+     "best_run": {
+      "estimate": 84.7286,
+      "interval": [
+       82.6929,
+       86.5643
+      ]
+     },
+     "chosen_run_minus_a_run_at_random": {
+      "estimate": -0.206,
+      "interval": [
+       -1.7084,
+       1.1536
+      ]
+     },
+     "chosen_run_minus_the_best_run": {
+      "estimate": -4.5655,
+      "interval": [
+       -6.3905,
+       -3.0821
+      ]
+     },
+     "best_run_minus_a_run_at_random": {
+      "estimate": 4.3595,
+      "interval": [
+       3.169,
+       5.7502
+      ]
+     },
+     "tasks": 14,
+     "ties": 13,
+     "tasks_left_out": {}
+    }
+   },
+   "run_with_the_smallest_share_of_findings_evaluated": {
+    "hidden_target": {
+     "chosen_run": {
+      "estimate": 5.2083,
+      "interval": [
+       3.3631,
+       7.0536
+      ]
+     },
+     "a_run_at_random": {
+      "estimate": 5.5952,
+      "interval": [
+       3.9881,
+       7.2619
+      ]
+     },
+     "best_run": {
+      "estimate": 7.3214,
+      "interval": [
+       5.8929,
+       8.75
+      ]
+     },
+     "chosen_run_minus_a_run_at_random": {
+      "estimate": -0.3869,
+      "interval": [
+       -1.131,
+       0.2679
+      ]
+     },
+     "chosen_run_minus_the_best_run": {
+      "estimate": -2.1131,
+      "interval": [
+       -3.4821,
+       -0.8929
+      ]
+     },
+     "best_run_minus_a_run_at_random": {
+      "estimate": 1.7262,
+      "interval": [
+       0.9524,
+       2.5595
+      ]
+     },
+     "tasks": 14,
+     "ties": 5,
+     "tasks_left_out": {}
+    },
+    "run_score": {
+     "chosen_run": {
+      "estimate": 80.7679,
+      "interval": [
+       78.2345,
+       83.1727
+      ]
+     },
+     "a_run_at_random": {
+      "estimate": 80.369,
+      "interval": [
+       77.9499,
+       82.6119
+      ]
+     },
+     "best_run": {
+      "estimate": 84.7286,
+      "interval": [
+       82.6929,
+       86.5643
+      ]
+     },
+     "chosen_run_minus_a_run_at_random": {
+      "estimate": 0.3988,
+      "interval": [
+       -1.2298,
+       2.0347
+      ]
+     },
+     "chosen_run_minus_the_best_run": {
+      "estimate": -3.9607,
+      "interval": [
+       -6.0691,
+       -2.1071
+      ]
+     },
+     "best_run_minus_a_run_at_random": {
+      "estimate": 4.3595,
+      "interval": [
+       3.169,
+       5.7502
+      ]
+     },
+     "tasks": 14,
+     "ties": 5,
+     "tasks_left_out": {}
+    }
+   },
+   "run_with_the_most_findings_kept": {
+    "hidden_target": {
+     "chosen_run": {
+      "estimate": 5.6548,
+      "interval": [
+       3.869,
+       7.4405
+      ]
+     },
+     "a_run_at_random": {
+      "estimate": 5.5952,
+      "interval": [
+       3.9881,
+       7.2619
+      ]
+     },
+     "best_run": {
+      "estimate": 7.3214,
+      "interval": [
+       5.8929,
+       8.75
+      ]
+     },
+     "chosen_run_minus_a_run_at_random": {
+      "estimate": 0.0595,
+      "interval": [
+       -0.5952,
+       0.7738
+      ]
+     },
+     "chosen_run_minus_the_best_run": {
+      "estimate": -1.6667,
+      "interval": [
+       -2.6786,
+       -0.7143
+      ]
+     },
+     "best_run_minus_a_run_at_random": {
+      "estimate": 1.7262,
+      "interval": [
+       0.9524,
+       2.5595
+      ]
+     },
+     "tasks": 14,
+     "ties": 9,
+     "tasks_left_out": {}
+    },
+    "run_score": {
+     "chosen_run": {
+      "estimate": 79.3476,
+      "interval": [
+       76.1808,
+       82.2262
+      ]
+     },
+     "a_run_at_random": {
+      "estimate": 80.369,
+      "interval": [
+       77.9499,
+       82.6119
+      ]
+     },
+     "best_run": {
+      "estimate": 84.7286,
+      "interval": [
+       82.6929,
+       86.5643
+      ]
+     },
+     "chosen_run_minus_a_run_at_random": {
+      "estimate": -1.0214,
+      "interval": [
+       -3.1787,
+       0.8071
+      ]
+     },
+     "chosen_run_minus_the_best_run": {
+      "estimate": -5.381,
+      "interval": [
+       -8.4717,
+       -2.931
+      ]
+     },
+     "best_run_minus_a_run_at_random": {
+      "estimate": 4.3595,
+      "interval": [
+       3.169,
+       5.7502
+      ]
+     },
+     "tasks": 14,
+     "ties": 9,
+     "tasks_left_out": {}
+    }
+   },
+   "run_with_the_largest_share_kept_among_its_decided_findings": {
+    "hidden_target": {
+     "chosen_run": {
+      "estimate": 5.303,
+      "interval": [
+       3.1818,
+       7.5
+      ]
+     },
+     "a_run_at_random": {
+      "estimate": 5.2273,
+      "interval": [
+       3.75,
+       6.7857
+      ]
+     },
+     "best_run": {
+      "estimate": 7.2727,
+      "interval": [
+       5.8333,
+       8.75
+      ]
+     },
+     "chosen_run_minus_a_run_at_random": {
+      "estimate": 0.0758,
+      "interval": [
+       -1.4103,
+       1.5152
+      ]
+     },
+     "chosen_run_minus_the_best_run": {
+      "estimate": -1.9697,
+      "interval": [
+       -3.9583,
+       -0.463
+      ]
+     },
+     "best_run_minus_a_run_at_random": {
+      "estimate": 2.0455,
+      "interval": [
+       1.1458,
+       3.0208
+      ]
+     },
+     "tasks": 11,
+     "ties": 2,
+     "tasks_left_out": {
+      "no_run_has_a_decided_finding": 3
+     }
+    },
+    "run_score": {
+     "chosen_run": {
+      "estimate": 78.3424,
+      "interval": [
+       74.0099,
+       82.3469
+      ]
+     },
+     "a_run_at_random": {
+      "estimate": 80.4394,
+      "interval": [
+       78.5565,
+       82.3333
+      ]
+     },
+     "best_run": {
+      "estimate": 84.8,
+      "interval": [
+       83.1499,
+       86.275
+      ]
+     },
+     "chosen_run_minus_a_run_at_random": {
+      "estimate": -2.097,
+      "interval": [
+       -5.4867,
+       1.0634
+      ]
+     },
+     "chosen_run_minus_the_best_run": {
+      "estimate": -6.4576,
+      "interval": [
+       -11.2385,
+       -2.3278
+      ]
+     },
+     "best_run_minus_a_run_at_random": {
+      "estimate": 4.3606,
+      "interval": [
+       2.8805,
+       6.1101
+      ]
+     },
+     "tasks": 11,
+     "ties": 2,
+     "tasks_left_out": {
+      "no_run_has_a_decided_finding": 3
+     }
+    }
+   },
+   "run_refuted_most": {
+    "hidden_target": {
+     "chosen_run": {
+      "estimate": 5.5655,
+      "interval": [
+       3.631,
+       7.4702
+      ]
+     },
+     "a_run_at_random": {
+      "estimate": 5.5952,
+      "interval": [
+       3.9881,
+       7.2619
+      ]
+     },
+     "best_run": {
+      "estimate": 7.3214,
+      "interval": [
+       5.8929,
+       8.75
+      ]
+     },
+     "chosen_run_minus_a_run_at_random": {
+      "estimate": -0.0298,
+      "interval": [
+       -1.131,
+       1.1012
+      ]
+     },
+     "chosen_run_minus_the_best_run": {
+      "estimate": -1.756,
+      "interval": [
+       -3.3333,
+       -0.5655
+      ]
+     },
+     "best_run_minus_a_run_at_random": {
+      "estimate": 1.7262,
+      "interval": [
+       0.9524,
+       2.5595
+      ]
+     },
+     "tasks": 14,
+     "ties": 6,
+     "tasks_left_out": {}
+    },
+    "run_score": {
+     "chosen_run": {
+      "estimate": 78.9571,
+      "interval": [
+       75.4152,
+       82.2238
+      ]
+     },
+     "a_run_at_random": {
+      "estimate": 80.369,
+      "interval": [
+       77.9499,
+       82.6119
+      ]
+     },
+     "best_run": {
+      "estimate": 84.7286,
+      "interval": [
+       82.6929,
+       86.5643
+      ]
+     },
+     "chosen_run_minus_a_run_at_random": {
+      "estimate": -1.4119,
+      "interval": [
+       -3.5429,
+       0.3869
+      ]
+     },
+     "chosen_run_minus_the_best_run": {
+      "estimate": -5.7714,
+      "interval": [
+       -8.8668,
+       -3.1273
+      ]
+     },
+     "best_run_minus_a_run_at_random": {
+      "estimate": 4.3595,
+      "interval": [
+       3.169,
+       5.7502
+      ]
+     },
+     "tasks": 14,
+     "ties": 6,
+     "tasks_left_out": {}
+    }
+   },
+   "run_the_rule_alone_refutes_least": {
+    "hidden_target": {
+     "chosen_run": {
+      "estimate": 5.8333,
+      "interval": [
+       4.0476,
+       7.5893
+      ]
+     },
+     "a_run_at_random": {
+      "estimate": 5.5952,
+      "interval": [
+       3.9881,
+       7.2619
+      ]
+     },
+     "best_run": {
+      "estimate": 7.3214,
+      "interval": [
+       5.8929,
+       8.75
+      ]
+     },
+     "chosen_run_minus_a_run_at_random": {
+      "estimate": 0.2381,
+      "interval": [
+       -0.3869,
+       0.8333
+      ]
+     },
+     "chosen_run_minus_the_best_run": {
+      "estimate": -1.4881,
+      "interval": [
+       -2.619,
+       -0.5655
+      ]
+     },
+     "best_run_minus_a_run_at_random": {
+      "estimate": 1.7262,
+      "interval": [
+       0.9524,
+       2.5595
+      ]
+     },
+     "tasks": 14,
+     "ties": 9,
+     "tasks_left_out": {}
+    },
+    "run_score": {
+     "chosen_run": {
+      "estimate": 81.6,
+      "interval": [
+       78.6226,
+       84.2571
+      ]
+     },
+     "a_run_at_random": {
+      "estimate": 80.369,
+      "interval": [
+       77.9499,
+       82.6119
+      ]
+     },
+     "best_run": {
+      "estimate": 84.7286,
+      "interval": [
+       82.6929,
+       86.5643
+      ]
+     },
+     "chosen_run_minus_a_run_at_random": {
+      "estimate": 1.231,
+      "interval": [
+       -0.856,
+       3.3857
+      ]
+     },
+     "chosen_run_minus_the_best_run": {
+      "estimate": -3.1286,
+      "interval": [
+       -4.9155,
+       -1.619
+      ]
+     },
+     "best_run_minus_a_run_at_random": {
+      "estimate": 4.3595,
+      "interval": [
+       3.169,
+       5.7502
+      ]
+     },
+     "tasks": 14,
+     "ties": 9,
+     "tasks_left_out": {}
+    }
+   },
+   "run_the_contrast_rule_alone_refutes_least": {
+    "hidden_target": {
+     "chosen_run": {
+      "estimate": 5.5952,
+      "interval": [
+       3.9881,
+       7.2619
+      ]
+     },
+     "a_run_at_random": {
+      "estimate": 5.5952,
+      "interval": [
+       3.9881,
+       7.2619
+      ]
+     },
+     "best_run": {
+      "estimate": 7.3214,
+      "interval": [
+       5.8929,
+       8.75
+      ]
+     },
+     "chosen_run_minus_a_run_at_random": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "chosen_run_minus_the_best_run": {
+      "estimate": -1.7262,
+      "interval": [
+       -2.5595,
+       -0.9524
+      ]
+     },
+     "best_run_minus_a_run_at_random": {
+      "estimate": 1.7262,
+      "interval": [
+       0.9524,
+       2.5595
+      ]
+     },
+     "tasks": 14,
+     "ties": 14,
+     "tasks_left_out": {}
+    },
+    "run_score": {
+     "chosen_run": {
+      "estimate": 80.369,
+      "interval": [
+       77.9499,
+       82.6119
+      ]
+     },
+     "a_run_at_random": {
+      "estimate": 80.369,
+      "interval": [
+       77.9499,
+       82.6119
+      ]
+     },
+     "best_run": {
+      "estimate": 84.7286,
+      "interval": [
+       82.6929,
+       86.5643
+      ]
+     },
+     "chosen_run_minus_a_run_at_random": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "chosen_run_minus_the_best_run": {
+      "estimate": -4.3595,
+      "interval": [
+       -5.7502,
+       -3.169
+      ]
+     },
+     "best_run_minus_a_run_at_random": {
+      "estimate": 4.3595,
+      "interval": [
+       3.169,
+       5.7502
+      ]
+     },
+     "tasks": 14,
+     "ties": 14,
+     "tasks_left_out": {}
+    }
+   }
+  },
+  "baseline_eight_runs_sonnet": {
+   "run_the_verifier_refutes_least": {
+    "hidden_target": {
+     "chosen_run": {
+      "estimate": 3.1235,
+      "interval": [
+       2.0625,
+       4.2783
+      ]
+     },
+     "a_run_at_random": {
+      "estimate": 3.1983,
+      "interval": [
+       2.1205,
+       4.3527
+      ]
+     },
+     "best_run": {
+      "estimate": 5.1786,
+      "interval": [
+       3.9286,
+       6.4286
+      ]
+     },
+     "chosen_run_minus_a_run_at_random": {
+      "estimate": -0.0748,
+      "interval": [
+       -0.4494,
+       0.2927
+      ]
+     },
+     "chosen_run_minus_the_best_run": {
+      "estimate": -2.0551,
+      "interval": [
+       -2.6622,
+       -1.5327
+      ]
+     },
+     "best_run_minus_a_run_at_random": {
+      "estimate": 1.9802,
+      "interval": [
+       1.7188,
+       2.2927
+      ]
+     },
+     "tasks": 14,
+     "ties": 12,
+     "tasks_left_out": {}
+    },
+    "run_score": {
+     "chosen_run": {
+      "estimate": 38.4322,
+      "interval": [
+       35.6943,
+       41.2543
+      ]
+     },
+     "a_run_at_random": {
+      "estimate": 39.2276,
+      "interval": [
+       36.473,
+       41.9081
+      ]
+     },
+     "best_run": {
+      "estimate": 50.2857,
+      "interval": [
+       47.65,
+       52.7429
+      ]
+     },
+     "chosen_run_minus_a_run_at_random": {
+      "estimate": -0.7953,
+      "interval": [
+       -1.7498,
+       -0.0087
+      ]
+     },
+     "chosen_run_minus_the_best_run": {
+      "estimate": -11.8535,
+      "interval": [
+       -14.253,
+       -9.5104
+      ]
+     },
+     "best_run_minus_a_run_at_random": {
+      "estimate": 11.0582,
+      "interval": [
+       9.0071,
+       13.0973
+      ]
+     },
+     "tasks": 14,
+     "ties": 12,
+     "tasks_left_out": {}
+    }
+   },
+   "same_choice_by_the_refutations_on_random_twins": {
+    "hidden_target": {
+     "chosen_run": {
+      "estimate": 3.25,
+      "interval": [
+       2.1664,
+       4.4037
+      ]
+     },
+     "a_run_at_random": {
+      "estimate": 3.1983,
+      "interval": [
+       2.1205,
+       4.3527
+      ]
+     },
+     "best_run": {
+      "estimate": 5.1786,
+      "interval": [
+       3.9286,
+       6.4286
+      ]
+     },
+     "chosen_run_minus_a_run_at_random": {
+      "estimate": 0.0517,
+      "interval": [
+       -0.0159,
+       0.1276
+      ]
+     },
+     "chosen_run_minus_the_best_run": {
+      "estimate": -1.9286,
+      "interval": [
+       -2.236,
+       -1.6779
+      ]
+     },
+     "best_run_minus_a_run_at_random": {
+      "estimate": 1.9802,
+      "interval": [
+       1.7188,
+       2.2927
+      ]
+     },
+     "tasks": 14,
+     "ties": 14,
+     "tasks_left_out": {}
+    },
+    "run_score": {
+     "chosen_run": {
+      "estimate": 38.7728,
+      "interval": [
+       35.7619,
+       41.7096
+      ]
+     },
+     "a_run_at_random": {
+      "estimate": 39.2276,
+      "interval": [
+       36.473,
+       41.9081
+      ]
+     },
+     "best_run": {
+      "estimate": 50.2857,
+      "interval": [
+       47.65,
+       52.7429
+      ]
+     },
+     "chosen_run_minus_a_run_at_random": {
+      "estimate": -0.4548,
+      "interval": [
+       -0.9065,
+       -0.0574
+      ]
+     },
+     "chosen_run_minus_the_best_run": {
+      "estimate": -11.513,
+      "interval": [
+       -13.8906,
+       -9.1047
+      ]
+     },
+     "best_run_minus_a_run_at_random": {
+      "estimate": 11.0582,
+      "interval": [
+       9.0071,
+       13.0973
+      ]
+     },
+     "tasks": 14,
+     "ties": 14,
+     "tasks_left_out": {}
+    }
+   },
+   "run_with_the_smallest_share_of_findings_evaluated": {
+    "hidden_target": {
+     "chosen_run": {
+      "estimate": 3.6622,
+      "interval": [
+       2.3304,
+       5.0447
+      ]
+     },
+     "a_run_at_random": {
+      "estimate": 3.1983,
+      "interval": [
+       2.1205,
+       4.3527
+      ]
+     },
+     "best_run": {
+      "estimate": 5.1786,
+      "interval": [
+       3.9286,
+       6.4286
+      ]
+     },
+     "chosen_run_minus_a_run_at_random": {
+      "estimate": 0.4639,
+      "interval": [
+       -0.118,
+       1.0938
+      ]
+     },
+     "chosen_run_minus_the_best_run": {
+      "estimate": -1.5164,
+      "interval": [
+       -2.2695,
+       -0.8452
+      ]
+     },
+     "best_run_minus_a_run_at_random": {
+      "estimate": 1.9802,
+      "interval": [
+       1.7188,
+       2.2927
+      ]
+     },
+     "tasks": 14,
+     "ties": 7,
+     "tasks_left_out": {}
+    },
+    "run_score": {
+     "chosen_run": {
+      "estimate": 40.6136,
+      "interval": [
+       36.4988,
+       44.5955
+      ]
+     },
+     "a_run_at_random": {
+      "estimate": 39.2276,
+      "interval": [
+       36.473,
+       41.9081
+      ]
+     },
+     "best_run": {
+      "estimate": 50.2857,
+      "interval": [
+       47.65,
+       52.7429
+      ]
+     },
+     "chosen_run_minus_a_run_at_random": {
+      "estimate": 1.3861,
+      "interval": [
+       -0.5828,
+       3.5048
+      ]
+     },
+     "chosen_run_minus_the_best_run": {
+      "estimate": -9.6721,
+      "interval": [
+       -13.0717,
+       -6.5193
+      ]
+     },
+     "best_run_minus_a_run_at_random": {
+      "estimate": 11.0582,
+      "interval": [
+       9.0071,
+       13.0973
+      ]
+     },
+     "tasks": 14,
+     "ties": 7,
+     "tasks_left_out": {}
+    }
+   },
+   "run_with_the_most_findings_kept": {
+    "hidden_target": {
+     "chosen_run": {
+      "estimate": 2.9241,
+      "interval": [
+       1.808,
+       4.1518
+      ]
+     },
+     "a_run_at_random": {
+      "estimate": 3.1983,
+      "interval": [
+       2.1205,
+       4.3527
+      ]
+     },
+     "best_run": {
+      "estimate": 5.1786,
+      "interval": [
+       3.9286,
+       6.4286
+      ]
+     },
+     "chosen_run_minus_a_run_at_random": {
+      "estimate": -0.2742,
+      "interval": [
+       -0.676,
+       0.1499
+      ]
+     },
+     "chosen_run_minus_the_best_run": {
+      "estimate": -2.2545,
+      "interval": [
+       -2.8125,
+       -1.7411
+      ]
+     },
+     "best_run_minus_a_run_at_random": {
+      "estimate": 1.9802,
+      "interval": [
+       1.7188,
+       2.2927
+      ]
+     },
+     "tasks": 14,
+     "ties": 8,
+     "tasks_left_out": {}
+    },
+    "run_score": {
+     "chosen_run": {
+      "estimate": 38.1134,
+      "interval": [
+       33.2311,
+       42.8857
+      ]
+     },
+     "a_run_at_random": {
+      "estimate": 39.2276,
+      "interval": [
+       36.473,
+       41.9081
+      ]
+     },
+     "best_run": {
+      "estimate": 50.2857,
+      "interval": [
+       47.65,
+       52.7429
+      ]
+     },
+     "chosen_run_minus_a_run_at_random": {
+      "estimate": -1.1142,
+      "interval": [
+       -4.9207,
+       2.9358
+      ]
+     },
+     "chosen_run_minus_the_best_run": {
+      "estimate": -12.1723,
+      "interval": [
+       -16.7842,
+       -7.7187
+      ]
+     },
+     "best_run_minus_a_run_at_random": {
+      "estimate": 11.0582,
+      "interval": [
+       9.0071,
+       13.0973
+      ]
+     },
+     "tasks": 14,
+     "ties": 8,
+     "tasks_left_out": {}
+    }
+   },
+   "run_with_the_largest_share_kept_among_its_decided_findings": {
+    "hidden_target": {
+     "chosen_run": {
+      "estimate": 2.6705,
+      "interval": [
+       1.5625,
+       3.75
+      ]
+     },
+     "a_run_at_random": {
+      "estimate": 2.5649,
+      "interval": [
+       1.5714,
+       3.5877
+      ]
+     },
+     "best_run": {
+      "estimate": 4.5455,
+      "interval": [
+       3.3333,
+       5.8333
+      ]
+     },
+     "chosen_run_minus_a_run_at_random": {
+      "estimate": 0.1055,
+      "interval": [
+       -0.5402,
+       0.8092
+      ]
+     },
+     "chosen_run_minus_the_best_run": {
+      "estimate": -1.875,
+      "interval": [
+       -2.7604,
+       -1.0227
+      ]
+     },
+     "best_run_minus_a_run_at_random": {
+      "estimate": 1.9805,
+      "interval": [
+       1.6587,
+       2.375
+      ]
+     },
+     "tasks": 11,
+     "ties": 4,
+     "tasks_left_out": {
+      "no_run_has_a_decided_finding": 3
+     }
+    },
+    "run_score": {
+     "chosen_run": {
+      "estimate": 38.6545,
+      "interval": [
+       33.8266,
+       43.5806
+      ]
+     },
+     "a_run_at_random": {
+      "estimate": 38.0589,
+      "interval": [
+       35.1245,
+       40.9614
+      ]
+     },
+     "best_run": {
+      "estimate": 49.3909,
+      "interval": [
+       46.5998,
+       51.8
+      ]
+     },
+     "chosen_run_minus_a_run_at_random": {
+      "estimate": 0.5956,
+      "interval": [
+       -2.8321,
+       4.7504
+      ]
+     },
+     "chosen_run_minus_the_best_run": {
+      "estimate": -10.7364,
+      "interval": [
+       -15.1789,
+       -6.1614
+      ]
+     },
+     "best_run_minus_a_run_at_random": {
+      "estimate": 11.332,
+      "interval": [
+       8.7406,
+       13.8528
+      ]
+     },
+     "tasks": 11,
+     "ties": 4,
+     "tasks_left_out": {
+      "no_run_has_a_decided_finding": 3
+     }
+    }
+   },
+   "run_refuted_most": {
+    "hidden_target": {
+     "chosen_run": {
+      "estimate": 3.564,
+      "interval": [
+       2.1652,
+       4.9479
+      ]
+     },
+     "a_run_at_random": {
+      "estimate": 3.1983,
+      "interval": [
+       2.1205,
+       4.3527
+      ]
+     },
+     "best_run": {
+      "estimate": 5.1786,
+      "interval": [
+       3.9286,
+       6.4286
+      ]
+     },
+     "chosen_run_minus_a_run_at_random": {
+      "estimate": 0.3656,
+      "interval": [
+       -0.2158,
+       1.0565
+      ]
+     },
+     "chosen_run_minus_the_best_run": {
+      "estimate": -1.6146,
+      "interval": [
+       -2.1429,
+       -1.0342
+      ]
+     },
+     "best_run_minus_a_run_at_random": {
+      "estimate": 1.9802,
+      "interval": [
+       1.7188,
+       2.2927
+      ]
+     },
+     "tasks": 14,
+     "ties": 5,
+     "tasks_left_out": {}
+    },
+    "run_score": {
+     "chosen_run": {
+      "estimate": 39.3646,
+      "interval": [
+       34.5155,
+       44.2059
+      ]
+     },
+     "a_run_at_random": {
+      "estimate": 39.2276,
+      "interval": [
+       36.473,
+       41.9081
+      ]
+     },
+     "best_run": {
+      "estimate": 50.2857,
+      "interval": [
+       47.65,
+       52.7429
+      ]
+     },
+     "chosen_run_minus_a_run_at_random": {
+      "estimate": 0.137,
+      "interval": [
+       -3.1049,
+       3.7615
+      ]
+     },
+     "chosen_run_minus_the_best_run": {
+      "estimate": -10.9211,
+      "interval": [
+       -14.7141,
+       -7.0
+      ]
+     },
+     "best_run_minus_a_run_at_random": {
+      "estimate": 11.0582,
+      "interval": [
+       9.0071,
+       13.0973
+      ]
+     },
+     "tasks": 14,
+     "ties": 5,
+     "tasks_left_out": {}
+    }
+   },
+   "run_the_rule_alone_refutes_least": {
+    "hidden_target": {
+     "chosen_run": {
+      "estimate": 3.1235,
+      "interval": [
+       2.0625,
+       4.2783
+      ]
+     },
+     "a_run_at_random": {
+      "estimate": 3.1983,
+      "interval": [
+       2.1205,
+       4.3527
+      ]
+     },
+     "best_run": {
+      "estimate": 5.1786,
+      "interval": [
+       3.9286,
+       6.4286
+      ]
+     },
+     "chosen_run_minus_a_run_at_random": {
+      "estimate": -0.0748,
+      "interval": [
+       -0.4494,
+       0.2927
+      ]
+     },
+     "chosen_run_minus_the_best_run": {
+      "estimate": -2.0551,
+      "interval": [
+       -2.6622,
+       -1.5327
+      ]
+     },
+     "best_run_minus_a_run_at_random": {
+      "estimate": 1.9802,
+      "interval": [
+       1.7188,
+       2.2927
+      ]
+     },
+     "tasks": 14,
+     "ties": 12,
+     "tasks_left_out": {}
+    },
+    "run_score": {
+     "chosen_run": {
+      "estimate": 39.0608,
+      "interval": [
+       36.0471,
+       42.122
+      ]
+     },
+     "a_run_at_random": {
+      "estimate": 39.2276,
+      "interval": [
+       36.473,
+       41.9081
+      ]
+     },
+     "best_run": {
+      "estimate": 50.2857,
+      "interval": [
+       47.65,
+       52.7429
+      ]
+     },
+     "chosen_run_minus_a_run_at_random": {
+      "estimate": -0.1668,
+      "interval": [
+       -1.5935,
+       1.6519
+      ]
+     },
+     "chosen_run_minus_the_best_run": {
+      "estimate": -11.2249,
+      "interval": [
+       -14.0121,
+       -8.384
+      ]
+     },
+     "best_run_minus_a_run_at_random": {
+      "estimate": 11.0582,
+      "interval": [
+       9.0071,
+       13.0973
+      ]
+     },
+     "tasks": 14,
+     "ties": 12,
+     "tasks_left_out": {}
+    }
+   },
+   "run_the_contrast_rule_alone_refutes_least": {
+    "hidden_target": {
+     "chosen_run": {
+      "estimate": 3.1548,
+      "interval": [
+       2.078,
+       4.3165
+      ]
+     },
+     "a_run_at_random": {
+      "estimate": 3.1983,
+      "interval": [
+       2.1205,
+       4.3527
+      ]
+     },
+     "best_run": {
+      "estimate": 5.1786,
+      "interval": [
+       3.9286,
+       6.4286
+      ]
+     },
+     "chosen_run_minus_a_run_at_random": {
+      "estimate": -0.0436,
+      "interval": [
+       -0.1286,
+       0.0213
+      ]
+     },
+     "chosen_run_minus_the_best_run": {
+      "estimate": -2.0238,
+      "interval": [
+       -2.4001,
+       -1.7304
+      ]
+     },
+     "best_run_minus_a_run_at_random": {
+      "estimate": 1.9802,
+      "interval": [
+       1.7188,
+       2.2927
+      ]
+     },
+     "tasks": 14,
+     "ties": 14,
+     "tasks_left_out": {}
+    },
+    "run_score": {
+     "chosen_run": {
+      "estimate": 39.2448,
+      "interval": [
+       36.4158,
+       42.0232
+      ]
+     },
+     "a_run_at_random": {
+      "estimate": 39.2276,
+      "interval": [
+       36.473,
+       41.9081
+      ]
+     },
+     "best_run": {
+      "estimate": 50.2857,
+      "interval": [
+       47.65,
+       52.7429
+      ]
+     },
+     "chosen_run_minus_a_run_at_random": {
+      "estimate": 0.0173,
+      "interval": [
+       -0.2788,
+       0.3197
+      ]
+     },
+     "chosen_run_minus_the_best_run": {
+      "estimate": -11.0409,
+      "interval": [
+       -13.263,
+       -8.8265
+      ]
+     },
+     "best_run_minus_a_run_at_random": {
+      "estimate": 11.0582,
+      "interval": [
+       9.0071,
+       13.0973
+      ]
+     },
+     "tasks": 14,
+     "ties": 14,
+     "tasks_left_out": {}
+    }
+   }
+  },
+  "both_pools": {
+   "run_the_verifier_refutes_least": {
+    "hidden_target": {
+     "chosen_run": {
+      "estimate": 4.4784,
+      "interval": [
+       3.3103,
+       5.7076
+      ]
+     },
+     "a_run_at_random": {
+      "estimate": 4.3968,
+      "interval": [
+       3.2126,
+       5.6357
+      ]
+     },
+     "best_run": {
+      "estimate": 6.25,
+      "interval": [
+       5.0893,
+       7.3214
+      ]
+     },
+     "chosen_run_minus_a_run_at_random": {
+      "estimate": 0.0816,
+      "interval": [
+       -0.3432,
+       0.4784
+      ]
+     },
+     "chosen_run_minus_the_best_run": {
+      "estimate": -1.7716,
+      "interval": [
+       -2.445,
+       -1.1912
+      ]
+     },
+     "best_run_minus_a_run_at_random": {
+      "estimate": 1.8532,
+      "interval": [
+       1.4732,
+       2.2731
+      ]
+     },
+     "tasks": 14,
+     "ties": 21,
+     "tasks_left_out": {}
+    },
+    "run_score": {
+     "chosen_run": {
+      "estimate": 60.0161,
+      "interval": [
+       57.7075,
+       62.1092
+      ]
+     },
+     "a_run_at_random": {
+      "estimate": 59.7983,
+      "interval": [
+       57.3664,
+       62.0393
+      ]
+     },
+     "best_run": {
+      "estimate": 67.5071,
+      "interval": [
+       65.3785,
+       69.3464
+      ]
+     },
+     "chosen_run_minus_a_run_at_random": {
+      "estimate": 0.2178,
+      "interval": [
+       -0.7223,
+       1.0808
+      ]
+     },
+     "chosen_run_minus_the_best_run": {
+      "estimate": -7.491,
+      "interval": [
+       -8.4813,
+       -6.4712
+      ]
+     },
+     "best_run_minus_a_run_at_random": {
+      "estimate": 7.7088,
+      "interval": [
+       6.3884,
+       9.0728
+      ]
+     },
+     "tasks": 14,
+     "ties": 21,
+     "tasks_left_out": {}
+    }
+   },
+   "same_choice_by_the_refutations_on_random_twins": {
+    "hidden_target": {
+     "chosen_run": {
+      "estimate": 4.3929,
+      "interval": [
+       3.2137,
+       5.6124
+      ]
+     },
+     "a_run_at_random": {
+      "estimate": 4.3968,
+      "interval": [
+       3.2126,
+       5.6357
+      ]
+     },
+     "best_run": {
+      "estimate": 6.25,
+      "interval": [
+       5.0893,
+       7.3214
+      ]
+     },
+     "chosen_run_minus_a_run_at_random": {
+      "estimate": -0.0039,
+      "interval": [
+       -0.1908,
+       0.2354
+      ]
+     },
+     "chosen_run_minus_the_best_run": {
+      "estimate": -1.8571,
+      "interval": [
+       -2.273,
+       -1.5051
+      ]
+     },
+     "best_run_minus_a_run_at_random": {
+      "estimate": 1.8532,
+      "interval": [
+       1.4732,
+       2.2731
+      ]
+     },
+     "tasks": 14,
+     "ties": 27,
+     "tasks_left_out": {}
+    },
+    "run_score": {
+     "chosen_run": {
+      "estimate": 59.4679,
+      "interval": [
+       57.0794,
+       61.7289
+      ]
+     },
+     "a_run_at_random": {
+      "estimate": 59.7983,
+      "interval": [
+       57.3664,
+       62.0393
+      ]
+     },
+     "best_run": {
+      "estimate": 67.5071,
+      "interval": [
+       65.3785,
+       69.3464
+      ]
+     },
+     "chosen_run_minus_a_run_at_random": {
+      "estimate": -0.3304,
+      "interval": [
+       -0.9755,
+       0.2491
+      ]
+     },
+     "chosen_run_minus_the_best_run": {
+      "estimate": -8.0392,
+      "interval": [
+       -9.2683,
+       -6.8671
+      ]
+     },
+     "best_run_minus_a_run_at_random": {
+      "estimate": 7.7088,
+      "interval": [
+       6.3884,
+       9.0728
+      ]
+     },
+     "tasks": 14,
+     "ties": 27,
+     "tasks_left_out": {}
+    }
+   },
+   "run_with_the_smallest_share_of_findings_evaluated": {
+    "hidden_target": {
+     "chosen_run": {
+      "estimate": 4.4353,
+      "interval": [
+       3.1249,
+       5.7233
+      ]
+     },
+     "a_run_at_random": {
+      "estimate": 4.3968,
+      "interval": [
+       3.2126,
+       5.6357
+      ]
+     },
+     "best_run": {
+      "estimate": 6.25,
+      "interval": [
+       5.0893,
+       7.3214
+      ]
+     },
+     "chosen_run_minus_a_run_at_random": {
+      "estimate": 0.0385,
+      "interval": [
+       -0.3652,
+       0.4241
+      ]
+     },
+     "chosen_run_minus_the_best_run": {
+      "estimate": -1.8147,
+      "interval": [
+       -2.4353,
+       -1.2121
+      ]
+     },
+     "best_run_minus_a_run_at_random": {
+      "estimate": 1.8532,
+      "interval": [
+       1.4732,
+       2.2731
+      ]
+     },
+     "tasks": 14,
+     "ties": 12,
+     "tasks_left_out": {}
+    },
+    "run_score": {
+     "chosen_run": {
+      "estimate": 60.6907,
+      "interval": [
+       57.9322,
+       63.3136
+      ]
+     },
+     "a_run_at_random": {
+      "estimate": 59.7983,
+      "interval": [
+       57.3664,
+       62.0393
+      ]
+     },
+     "best_run": {
+      "estimate": 67.5071,
+      "interval": [
+       65.3785,
+       69.3464
+      ]
+     },
+     "chosen_run_minus_a_run_at_random": {
+      "estimate": 0.8924,
+      "interval": [
+       -0.3432,
+       2.0369
+      ]
+     },
+     "chosen_run_minus_the_best_run": {
+      "estimate": -6.8164,
+      "interval": [
+       -8.9637,
+       -4.8736
+      ]
+     },
+     "best_run_minus_a_run_at_random": {
+      "estimate": 7.7088,
+      "interval": [
+       6.3884,
+       9.0728
+      ]
+     },
+     "tasks": 14,
+     "ties": 12,
+     "tasks_left_out": {}
+    }
+   },
+   "run_with_the_most_findings_kept": {
+    "hidden_target": {
+     "chosen_run": {
+      "estimate": 4.2894,
+      "interval": [
+       3.1361,
+       5.4985
+      ]
+     },
+     "a_run_at_random": {
+      "estimate": 4.3968,
+      "interval": [
+       3.2126,
+       5.6357
+      ]
+     },
+     "best_run": {
+      "estimate": 6.25,
+      "interval": [
+       5.0893,
+       7.3214
+      ]
+     },
+     "chosen_run_minus_a_run_at_random": {
+      "estimate": -0.1074,
+      "interval": [
+       -0.4757,
+       0.3205
+      ]
+     },
+     "chosen_run_minus_the_best_run": {
+      "estimate": -1.9606,
+      "interval": [
+       -2.4182,
+       -1.5253
+      ]
+     },
+     "best_run_minus_a_run_at_random": {
+      "estimate": 1.8532,
+      "interval": [
+       1.4732,
+       2.2731
+      ]
+     },
+     "tasks": 14,
+     "ties": 17,
+     "tasks_left_out": {}
+    },
+    "run_score": {
+     "chosen_run": {
+      "estimate": 58.7305,
+      "interval": [
+       55.1716,
+       62.0863
+      ]
+     },
+     "a_run_at_random": {
+      "estimate": 59.7983,
+      "interval": [
+       57.3664,
+       62.0393
+      ]
+     },
+     "best_run": {
+      "estimate": 67.5071,
+      "interval": [
+       65.3785,
+       69.3464
+      ]
+     },
+     "chosen_run_minus_a_run_at_random": {
+      "estimate": -1.0678,
+      "interval": [
+       -3.5568,
+       1.2726
+      ]
+     },
+     "chosen_run_minus_the_best_run": {
+      "estimate": -8.7766,
+      "interval": [
+       -11.8872,
+       -6.1138
+      ]
+     },
+     "best_run_minus_a_run_at_random": {
+      "estimate": 7.7088,
+      "interval": [
+       6.3884,
+       9.0728
+      ]
+     },
+     "tasks": 14,
+     "ties": 17,
+     "tasks_left_out": {}
+    }
+   },
+   "run_with_the_largest_share_kept_among_its_decided_findings": {
+    "hidden_target": {
+     "chosen_run": {
+      "estimate": 3.8854,
+      "interval": [
+       2.7344,
+       5.1421
+      ]
+     },
+     "a_run_at_random": {
+      "estimate": 3.8333,
+      "interval": [
+       2.8172,
+       4.9271
+      ]
+     },
+     "best_run": {
+      "estimate": 5.875,
+      "interval": [
+       4.8438,
+       6.9643
+      ]
+     },
+     "chosen_run_minus_a_run_at_random": {
+      "estimate": 0.0521,
+      "interval": [
+       -0.7928,
+       1.0743
+      ]
+     },
+     "chosen_run_minus_the_best_run": {
+      "estimate": -1.9896,
+      "interval": [
+       -2.9688,
+       -1.0833
+      ]
+     },
+     "best_run_minus_a_run_at_random": {
+      "estimate": 2.0417,
+      "interval": [
+       1.5451,
+       2.5625
+      ]
+     },
+     "tasks": 10,
+     "ties": 6,
+     "tasks_left_out": {
+      "not_read_in_both_pools": 4
+     }
+    },
+    "run_score": {
+     "chosen_run": {
+      "estimate": 58.7733,
+      "interval": [
+       56.1692,
+       61.8074
+      ]
+     },
+     "a_run_at_random": {
+      "estimate": 59.4631,
+      "interval": [
+       57.3862,
+       61.541
+      ]
+     },
+     "best_run": {
+      "estimate": 67.475,
+      "interval": [
+       66.0333,
+       68.8751
+      ]
+     },
+     "chosen_run_minus_a_run_at_random": {
+      "estimate": -0.6898,
+      "interval": [
+       -2.7415,
+       1.1726
+      ]
+     },
+     "chosen_run_minus_the_best_run": {
+      "estimate": -8.7017,
+      "interval": [
+       -11.6214,
+       -5.86
+      ]
+     },
+     "best_run_minus_a_run_at_random": {
+      "estimate": 8.0119,
+      "interval": [
+       6.163,
+       9.8426
+      ]
+     },
+     "tasks": 10,
+     "ties": 6,
+     "tasks_left_out": {
+      "not_read_in_both_pools": 4
+     }
+    }
+   },
+   "run_refuted_most": {
+    "hidden_target": {
+     "chosen_run": {
+      "estimate": 4.5647,
+      "interval": [
+       3.0022,
+       6.0975
+      ]
+     },
+     "a_run_at_random": {
+      "estimate": 4.3968,
+      "interval": [
+       3.2126,
+       5.6357
+      ]
+     },
+     "best_run": {
+      "estimate": 6.25,
+      "interval": [
+       5.0893,
+       7.3214
+      ]
+     },
+     "chosen_run_minus_a_run_at_random": {
+      "estimate": 0.1679,
+      "interval": [
+       -0.5469,
+       0.8929
+      ]
+     },
+     "chosen_run_minus_the_best_run": {
+      "estimate": -1.6853,
+      "interval": [
+       -2.5707,
+       -0.9821
+      ]
+     },
+     "best_run_minus_a_run_at_random": {
+      "estimate": 1.8532,
+      "interval": [
+       1.4732,
+       2.2731
+      ]
+     },
+     "tasks": 14,
+     "ties": 11,
+     "tasks_left_out": {}
+    },
+    "run_score": {
+     "chosen_run": {
+      "estimate": 59.1609,
+      "interval": [
+       55.2443,
+       62.898
+      ]
+     },
+     "a_run_at_random": {
+      "estimate": 59.7983,
+      "interval": [
+       57.3664,
+       62.0393
+      ]
+     },
+     "best_run": {
+      "estimate": 67.5071,
+      "interval": [
+       65.3785,
+       69.3464
+      ]
+     },
+     "chosen_run_minus_a_run_at_random": {
+      "estimate": -0.6374,
+      "interval": [
+       -2.7119,
+       1.3793
+      ]
+     },
+     "chosen_run_minus_the_best_run": {
+      "estimate": -8.3463,
+      "interval": [
+       -11.3366,
+       -5.5448
+      ]
+     },
+     "best_run_minus_a_run_at_random": {
+      "estimate": 7.7088,
+      "interval": [
+       6.3884,
+       9.0728
+      ]
+     },
+     "tasks": 14,
+     "ties": 11,
+     "tasks_left_out": {}
+    }
+   },
+   "run_the_rule_alone_refutes_least": {
+    "hidden_target": {
+     "chosen_run": {
+      "estimate": 4.4784,
+      "interval": [
+       3.3103,
+       5.7076
+      ]
+     },
+     "a_run_at_random": {
+      "estimate": 4.3968,
+      "interval": [
+       3.2126,
+       5.6357
+      ]
+     },
+     "best_run": {
+      "estimate": 6.25,
+      "interval": [
+       5.0893,
+       7.3214
+      ]
+     },
+     "chosen_run_minus_a_run_at_random": {
+      "estimate": 0.0816,
+      "interval": [
+       -0.3432,
+       0.4784
+      ]
+     },
+     "chosen_run_minus_the_best_run": {
+      "estimate": -1.7716,
+      "interval": [
+       -2.445,
+       -1.1912
+      ]
+     },
+     "best_run_minus_a_run_at_random": {
+      "estimate": 1.8532,
+      "interval": [
+       1.4732,
+       2.2731
+      ]
+     },
+     "tasks": 14,
+     "ties": 21,
+     "tasks_left_out": {}
+    },
+    "run_score": {
+     "chosen_run": {
+      "estimate": 60.3304,
+      "interval": [
+       57.9339,
+       62.4615
+      ]
+     },
+     "a_run_at_random": {
+      "estimate": 59.7983,
+      "interval": [
+       57.3664,
+       62.0393
+      ]
+     },
+     "best_run": {
+      "estimate": 67.5071,
+      "interval": [
+       65.3785,
+       69.3464
+      ]
+     },
+     "chosen_run_minus_a_run_at_random": {
+      "estimate": 0.5321,
+      "interval": [
+       -0.6015,
+       1.7415
+      ]
+     },
+     "chosen_run_minus_the_best_run": {
+      "estimate": -7.1768,
+      "interval": [
+       -8.4058,
+       -5.7185
+      ]
+     },
+     "best_run_minus_a_run_at_random": {
+      "estimate": 7.7088,
+      "interval": [
+       6.3884,
+       9.0728
+      ]
+     },
+     "tasks": 14,
+     "ties": 21,
+     "tasks_left_out": {}
+    }
+   },
+   "run_the_contrast_rule_alone_refutes_least": {
+    "hidden_target": {
+     "chosen_run": {
+      "estimate": 4.375,
+      "interval": [
+       3.2047,
+       5.6032
+      ]
+     },
+     "a_run_at_random": {
+      "estimate": 4.3968,
+      "interval": [
+       3.2126,
+       5.6357
+      ]
+     },
+     "best_run": {
+      "estimate": 6.25,
+      "interval": [
+       5.0893,
+       7.3214
+      ]
+     },
+     "chosen_run_minus_a_run_at_random": {
+      "estimate": -0.0218,
+      "interval": [
+       -0.0643,
+       0.0106
+      ]
+     },
+     "chosen_run_minus_the_best_run": {
+      "estimate": -1.875,
+      "interval": [
+       -2.297,
+       -1.4881
+      ]
+     },
+     "best_run_minus_a_run_at_random": {
+      "estimate": 1.8532,
+      "interval": [
+       1.4732,
+       2.2731
+      ]
+     },
+     "tasks": 14,
+     "ties": 28,
+     "tasks_left_out": {}
+    },
+    "run_score": {
+     "chosen_run": {
+      "estimate": 59.8069,
+      "interval": [
+       57.3258,
+       62.0937
+      ]
+     },
+     "a_run_at_random": {
+      "estimate": 59.7983,
+      "interval": [
+       57.3664,
+       62.0393
+      ]
+     },
+     "best_run": {
+      "estimate": 67.5071,
+      "interval": [
+       65.3785,
+       69.3464
+      ]
+     },
+     "chosen_run_minus_a_run_at_random": {
+      "estimate": 0.0086,
+      "interval": [
+       -0.1394,
+       0.1599
+      ]
+     },
+     "chosen_run_minus_the_best_run": {
+      "estimate": -7.7002,
+      "interval": [
+       -9.1456,
+       -6.2971
+      ]
+     },
+     "best_run_minus_a_run_at_random": {
+      "estimate": 7.7088,
+      "interval": [
+       6.3884,
+       9.0728
+      ]
+     },
+     "tasks": 14,
+     "ties": 28,
+     "tasks_left_out": {}
+    }
+   }
+  }
+ },
+ "rank_correlation": {
+  "protocol_three_runs_official_judge": {
+   "hidden_target": {
+    "mean": {
+     "estimate": 0.1111,
+     "interval": [
+      -0.3482,
+      0.533
+     ]
+    },
+    "tasks": 9
+   },
+   "run_score": {
+    "mean": {
+     "estimate": 0.3598,
+     "interval": [
+      -0.1331,
+      0.7997
+     ]
+    },
+    "tasks": 10
+   }
+  },
+  "baseline_eight_runs_sonnet": {
+   "hidden_target": {
+    "mean": {
+     "estimate": -0.0204,
+     "interval": [
+      -0.2645,
+      0.2068
+     ]
+    },
+    "tasks": 11
+   },
+   "run_score": {
+    "mean": {
+     "estimate": -0.0652,
+     "interval": [
+      -0.3009,
+      0.1667
+     ]
+    },
+    "tasks": 11
+   }
+  },
+  "both_pools": {
+   "hidden_target": {
+    "mean": {
+     "estimate": 0.041,
+     "interval": [
+      -0.2899,
+      0.3253
+     ]
+    },
+    "tasks": 8
+   },
+   "run_score": {
+    "mean": {
+     "estimate": 0.1175,
+     "interval": [
+      -0.1407,
+      0.3635
+     ]
+    },
+    "tasks": 9
+   }
+  }
+ },
+ "beside_the_pools": {
+  "runs_per_task_by_version": {
+   "earlier_version": 2,
+   "protocol": 2
+  },
+  "runs": 55,
+  "runs_per_task": [
+   {
+    "runs": 3,
+    "tasks": 1
+   },
+   {
+    "runs": 4,
+    "tasks": 13
+   }
+  ],
+  "choice": "run_the_verifier_refutes_least",
+  "readings": {
+   "development_judge": {
+    "hidden_target": {
+     "chosen_run_minus_a_run_at_random": {
+      "estimate": -0.2381,
+      "interval": [
+       -1.0268,
+       0.4613
+      ]
+     },
+     "best_run_minus_a_run_at_random": {
+      "estimate": 1.622,
+      "interval": [
+       0.8036,
+       2.5446
+      ]
+     },
+     "tasks": 14,
+     "ties": 9,
+     "tasks_left_out": {}
+    },
+    "run_score": {
+     "chosen_run_minus_a_run_at_random": {
+      "estimate": 0.0381,
+      "interval": [
+       -1.7673,
+       1.5018
+      ]
+     },
+     "best_run_minus_a_run_at_random": {
+      "estimate": 5.0815,
+      "interval": [
+       3.741,
+       6.6239
+      ]
+     },
+     "tasks": 14,
+     "ties": 9,
+     "tasks_left_out": {}
+    }
+   },
+   "opus": {
+    "hidden_target": {
+     "chosen_run_minus_a_run_at_random": {
+      "estimate": -0.4167,
+      "interval": [
+       -0.8482,
+       -0.0744
+      ]
+     },
+     "best_run_minus_a_run_at_random": {
+      "estimate": 1.2054,
+      "interval": [
+       0.6696,
+       1.7857
+      ]
+     },
+     "tasks": 14,
+     "ties": 9,
+     "tasks_left_out": {}
+    },
+    "run_score": {
+     "chosen_run_minus_a_run_at_random": {
+      "estimate": 0.7738,
+      "interval": [
+       -0.6357,
+       1.9941
+      ]
+     },
+     "best_run_minus_a_run_at_random": {
+      "estimate": 5.9363,
+      "interval": [
+       4.5589,
+       7.3441
+      ]
+     },
+     "tasks": 14,
+     "ties": 9,
+     "tasks_left_out": {}
+    }
+   }
+  }
+ },
+ "scoring_check": {
+  "opus": {
+   "runs_with_a_finding_scored": 55,
+   "runs_with_a_finding_not_scored": 0,
+   "hidden_target_not_10_times_the_mean_card_level": 0
+  },
+  "sonnet": {
+   "runs_with_a_finding_scored": 111,
+   "runs_with_a_finding_not_scored": 0,
+   "hidden_target_not_10_times_the_mean_card_level": 0
+  },
+  "development_judge": {
+   "runs_with_a_finding_scored": 55,
+   "runs_with_a_finding_not_scored": 0,
+   "hidden_target_not_10_times_the_mean_card_level": 0
+  },
+  "official": {
+   "runs_with_a_finding_scored": 42,
+   "runs_with_a_finding_not_scored": 0,
+   "hidden_target_not_10_times_the_mean_card_level": 0
+  }
+ },
+ "tool_check": {
+  "findings_evaluated": 354,
+  "equal": 353,
+  "equal_up_to_rounding": 1,
+  "unequal": 0,
+  "missing": 0,
+  "not_in_the_listing": 0
+ },
+ "text_check": {
+  "opus": {
+   "runs": 69,
+   "not_matching": 0
+  },
+  "sonnet": {
+   "runs": 125,
+   "not_matching": 0
+  },
+  "development_judge": {
+   "runs": 69,
+   "not_matching": 0
+  },
+  "official": {
+   "runs": 56,
+   "not_matching": 0
+  }
+ },
+ "predictions": [
+  {
+   "id": "choosing_among_runs.01",
+   "test": "choosing_among_runs",
+   "primary": true,
+   "pool": "protocol_three_runs_official_judge",
+   "choice": "run_the_verifier_refutes_least",
+   "measure": "hidden_target",
+   "metric": "chosen_run_minus_a_run_at_random",
+   "bound": "lower_end",
+   "op": "<=",
+   "value": 0.0,
+   "observed": -0.3869,
+   "status": "held",
+   "bound_set_by_judgment": true
+  },
+  {
+   "id": "choosing_among_runs.02",
+   "test": "choosing_among_runs",
+   "primary": false,
+   "pool": "baseline_eight_runs_sonnet",
+   "choice": "run_the_verifier_refutes_least",
+   "measure": "hidden_target",
+   "metric": "chosen_run_minus_a_run_at_random",
+   "bound": "lower_end",
+   "op": "<=",
+   "value": 0.0,
+   "observed": -0.4494,
+   "status": "held",
+   "bound_set_by_judgment": true
+  },
+  {
+   "id": "choosing_among_runs.03",
+   "test": "choosing_among_runs",
+   "primary": false,
+   "pool": "protocol_three_runs_official_judge",
+   "choice": "run_the_verifier_refutes_least",
+   "measure": "hidden_target",
+   "metric": "chosen_run_minus_a_run_at_random",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.0,
+   "observed": 0.2381,
+   "status": "not held",
+   "bound_set_by_judgment": true
+  },
+  {
+   "id": "choosing_among_runs.04",
+   "test": "choosing_among_runs",
+   "primary": false,
+   "pool": [
+    "protocol_three_runs_official_judge",
+    "baseline_eight_runs_sonnet"
+   ],
+   "measure": "hidden_target",
+   "metric": "best_run_minus_a_run_at_random",
+   "bound": "lower_end",
+   "op": ">",
+   "value": 0.0,
+   "observed": {
+    "protocol_three_runs_official_judge": 0.9524,
+    "baseline_eight_runs_sonnet": 1.7188
+   },
+   "status": "held",
+   "bound_set_by_judgment": true
+  },
+  {
+   "id": "choosing_among_runs.05",
+   "test": "choosing_among_runs",
+   "primary": false,
+   "pool": [
+    "protocol_three_runs_official_judge",
+    "baseline_eight_runs_sonnet"
+   ],
+   "choice": "same_choice_by_the_refutations_on_random_twins",
+   "measure": "hidden_target",
+   "metric": "chosen_run_minus_a_run_at_random",
+   "bound": "interval",
+   "op": "contains",
+   "value": 0.0,
+   "observed": {
+    "protocol_three_runs_official_judge": [
+     -0.4464,
+     0.4167
+    ],
+    "baseline_eight_runs_sonnet": [
+     -0.0159,
+     0.1276
+    ]
+   },
+   "status": "held",
+   "bound_set_by_judgment": true
+  }
+ ]
+}

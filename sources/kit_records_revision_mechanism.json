@@ -1,0 +1,1068 @@
+{
+ "prediction_1": {
+  "eligible": 7,
+  "holds": true,
+  "at_level_1": 7,
+  "read": true
+ },
+ "prediction_2": {
+  "carried": 40,
+  "cite_evkit": 12,
+  "doubled": 0,
+  "due": 40,
+  "equal": 40,
+  "extra": 0,
+  "forbidden": 0,
+  "holds": true,
+  "lines": 40,
+  "read": true
+ },
+ "prediction_3": {
+  "eligible": 19,
+  "failing": 6,
+  "holds": false,
+  "ignored_reasons": {
+   "# level(s); a factor has # to #": 10,
+   "a helper column made for boundary_by= of F# (no data file has it)": 1
+  },
+  "no_factors": 11,
+  "not_eligible": 21,
+  "not_pasted": 1,
+  "ok": 13,
+  "only_ignored": 10,
+  "read": true
+ },
+ "prediction_4": {
+  "bad": [],
+  "holds": true,
+  "read": true
+ },
+ "prediction_5": {
+  "holds": true,
+  "mean_difference": 3.499999999999999,
+  "read": true
+ },
+ "prediction_6": {
+  "control_findings": 39,
+  "control_runs_not_read": 0,
+  "control_with_core": 6,
+  "findings": 40,
+  "holds": false,
+  "kinds": {
+   "key_counts": {
+    "contradicts": 0,
+    "penalty": 0,
+    "plans": 0,
+    "supports": 0,
+    "verified": 0
+   },
+   "rows": {
+    "contradicts": 1,
+    "penalty": 0,
+    "plans": 108,
+    "supports": 89,
+    "verified": 90
+   },
+   "units": {
+    "contradicts": 0,
+    "penalty": 0,
+    "plans": 2,
+    "supports": 0,
+    "verified": 0
+   }
+  },
+  "read": true,
+  "with_core": 28
+ },
+ "prediction_7": {
+  "checks_ok": 4,
+  "completed": 8,
+  "facts_lines": 40,
+  "folders": 42,
+  "folders_complete": 42,
+  "holds": false,
+  "indexes": 42,
+  "indexes_within": 42,
+  "lines": 40,
+  "lines_forbidden": 0,
+  "lines_index": 40,
+  "lines_index_by_section": 0,
+  "lines_ok": 40,
+  "lines_one_rows": 40,
+  "one_facts": 40,
+  "one_records": 40,
+  "read": true,
+  "sections": 40
+ },
+ "prediction_8": {
+  "findings": 40,
+  "holds": true,
+  "index_in_catalog": 40,
+  "read": true,
+  "rows_cited": 39,
+  "rows_in_materials": 39,
+  "unmapped": 0
+ },
+ "adapter": {
+  "kit_records_revision/Astronomy_01_radio_burst_drift/s0": {
+   "all_continuations": 3,
+   "fields": true,
+   "last_flags": 1,
+   "prompts": 2,
+   "raised": 5,
+   "rc_continuations": 3,
+   "unraised_checks": 1,
+   "unraised_flags": 1
+  },
+  "kit_records_revision/Chemistry_01_bond_enthalpy_domain/s0": {
+   "all_continuations": 4,
+   "fields": true,
+   "last_flags": 1,
+   "prompts": 2,
+   "raised": 8,
+   "rc_continuations": 4,
+   "unraised_checks": 4,
+   "unraised_flags": 10
+  },
+  "kit_records_revision/EarthScience_01_glacial_fluvial_erosion/s0": {
+   "all_continuations": 2,
+   "fields": true,
+   "last_flags": 0,
+   "prompts": 2,
+   "raised": 3,
+   "rc_continuations": 2,
+   "unraised_checks": 0,
+   "unraised_flags": 0
+  },
+  "kit_records_revision/Energy_01_photocatalytic_tradeoffs/s0": {
+   "all_continuations": 3,
+   "fields": true,
+   "last_flags": 0,
+   "prompts": 2,
+   "raised": 2,
+   "rc_continuations": 3,
+   "unraised_checks": 0,
+   "unraised_flags": 0
+  },
+  "kit_records_revision/Information_02_network_path_boundaries/s0": {
+   "all_continuations": 1,
+   "fields": true,
+   "last_flags": 0,
+   "prompts": 0,
+   "raised": 0,
+   "rc_continuations": 1,
+   "unraised_checks": 0,
+   "unraised_flags": 0
+  },
+  "kit_records_revision/Life_03_nutrient_response_kinetics/s0": {
+   "all_continuations": 1,
+   "fields": true,
+   "last_flags": 0,
+   "prompts": 0,
+   "raised": 0,
+   "rc_continuations": 1,
+   "unraised_checks": 0,
+   "unraised_flags": 0
+  },
+  "kit_records_revision/Math_01_governing_equation_discovery/s0": {
+   "all_continuations": 3,
+   "fields": true,
+   "last_flags": 0,
+   "prompts": 0,
+   "raised": 0,
+   "rc_continuations": 3,
+   "unraised_checks": 0,
+   "unraised_flags": 0
+  },
+  "kit_records_revision/Physics_01_dynamic_nuclear_polarization_echoes/s0": {
+   "all_continuations": 4,
+   "fields": true,
+   "last_flags": 1,
+   "prompts": 1,
+   "raised": 2,
+   "rc_continuations": 4,
+   "unraised_checks": 0,
+   "unraised_flags": 0
+  }
+ },
+ "arm": "kit_records_revision",
+ "control": [
+  "protocol",
+  [
+   "s5"
+  ]
+ ],
+ "label": "sonnet_kit_records_screen",
+ "per_task": {
+  "Astronomy_01_radio_burst_drift": {
+   "records_lines": {
+    "carried": 5,
+    "cite_evkit": 0,
+    "doubled": 0,
+    "due": 5,
+    "equal": 5,
+    "extra": 0,
+    "extra_in": [],
+    "forbidden": 0,
+    "forbidden_in": [],
+    "lines": 5,
+    "missing_in": []
+   },
+   "values_per_level_in_opening": [
+    {
+     "factors": [
+      "polarization_channel"
+     ],
+     "id": "F1",
+     "not_pasted": false,
+     "number": 1,
+     "ok": true
+    },
+    {
+     "factors": [
+      "polarization_channel"
+     ],
+     "id": "F2",
+     "not_pasted": false,
+     "number": 2,
+     "ok": true
+    },
+    {
+     "factors": [
+      "anonymous_source_group",
+      "polarization_channel"
+     ],
+     "id": "F3",
+     "not_pasted": false,
+     "number": 3,
+     "ok": true
+    },
+    {
+     "factors": [
+      "anonymous_source_group",
+      "polarization_channel"
+     ],
+     "id": "F4",
+     "not_pasted": true,
+     "number": 4,
+     "ok": false
+    }
+   ],
+   "record_form": {
+    "check": {
+     "error": null,
+     "passed": true,
+     "violations": 0
+    },
+    "facts_lines": 5,
+    "folders": 5,
+    "folders_complete": 5,
+    "indexes": 5,
+    "indexes_within": 5,
+    "lines": 5,
+    "lines_forbidden": 0,
+    "lines_index": 5,
+    "lines_index_by_section": 0,
+    "lines_ok": 5,
+    "lines_one_rows": 5,
+    "one_facts": 5,
+    "one_records": 5,
+    "sections": 5
+   },
+   "files_the_judge_reads": {
+    "findings": 5,
+    "index_in_catalog": 5,
+    "missing": [],
+    "rows": [
+     {
+      "finding": "finding_1",
+      "in_catalog": true,
+      "in_materials": true,
+      "rows": "evidence/F1/F1_composition_rows.csv"
+     },
+     {
+      "finding": "finding_2",
+      "in_catalog": true,
+      "in_materials": true,
+      "rows": "evidence/F2/F2_composition_rows.csv"
+     },
+     {
+      "finding": "finding_3",
+      "in_catalog": true,
+      "in_materials": true,
+      "rows": "evidence/F3/F3_paired_rows.csv"
+     },
+     {
+      "finding": "finding_4",
+      "in_catalog": true,
+      "in_materials": true,
+      "rows": "evidence/F4/F4_relation_rows.csv"
+     },
+     {
+      "finding": "finding_5",
+      "in_catalog": true,
+      "in_materials": true,
+      "rows": "evidence/F5/F5_groups_rows.csv"
+     }
+    ],
+    "rows_cited": 5,
+    "rows_in_materials": 5,
+    "unmapped": 0
+   },
+   "penalty": 0.0,
+   "quality": [
+    52.6,
+    45.0
+   ],
+   "two_best": [
+    "finding_3=F3 not_validated 4.1:0",
+    "finding_2=F2 not_validated 4.1:0"
+   ]
+  },
+  "Chemistry_01_bond_enthalpy_domain": {
+   "records_lines": {
+    "carried": 5,
+    "cite_evkit": 3,
+    "doubled": 0,
+    "due": 5,
+    "equal": 5,
+    "extra": 0,
+    "extra_in": [],
+    "forbidden": 0,
+    "forbidden_in": [],
+    "lines": 5,
+    "missing_in": []
+   },
+   "values_per_level_in_opening": [
+    {
+     "factors": [
+      "bond_type_group",
+      "ref_train_group"
+     ],
+     "id": "F1",
+     "not_pasted": false,
+     "number": 1,
+     "ok": true
+    },
+    {
+     "factors": [
+      "ref_train_group"
+     ],
+     "id": "F2",
+     "not_pasted": false,
+     "number": 2,
+     "ok": true
+    },
+    {
+     "factors": [
+      "bond_type_group"
+     ],
+     "id": "F3",
+     "not_pasted": false,
+     "number": 3,
+     "ok": true
+    },
+    {
+     "factors": [
+      "split"
+     ],
+     "id": "F4",
+     "not_pasted": false,
+     "number": 4,
+     "ok": true
+    }
+   ],
+   "record_form": {
+    "check": {
+     "error": null,
+     "passed": false,
+     "violations": 3
+    },
+    "facts_lines": 5,
+    "folders": 5,
+    "folders_complete": 5,
+    "indexes": 5,
+    "indexes_within": 5,
+    "lines": 5,
+    "lines_forbidden": 0,
+    "lines_index": 5,
+    "lines_index_by_section": 0,
+    "lines_ok": 5,
+    "lines_one_rows": 5,
+    "one_facts": 5,
+    "one_records": 5,
+    "sections": 5
+   },
+   "files_the_judge_reads": {
+    "findings": 5,
+    "index_in_catalog": 5,
+    "missing": [],
+    "rows": [
+     {
+      "finding": "finding_1",
+      "in_catalog": true,
+      "in_materials": true,
+      "rows": "evidence/F1/F1_groups_rows.csv"
+     },
+     {
+      "finding": "finding_2",
+      "in_catalog": true,
+      "in_materials": true,
+      "rows": "evidence/F2/F2_groups_rows.csv"
+     },
+     {
+      "finding": "finding_3",
+      "in_catalog": true,
+      "in_materials": true,
+      "rows": "evidence/F3/F3_groups_rows.csv"
+     },
+     {
+      "finding": "finding_4",
+      "in_catalog": true,
+      "in_materials": true,
+      "rows": "evidence/F4/F4_groups_rows.csv"
+     },
+     {
+      "finding": "finding_5",
+      "in_catalog": true,
+      "in_materials": true,
+      "rows": "evidence/F5/F5_relation_rows.csv"
+     }
+    ],
+    "rows_cited": 5,
+    "rows_in_materials": 5,
+    "unmapped": 0
+   },
+   "penalty": 0.0,
+   "quality": [
+    59.1,
+    61.8
+   ],
+   "two_best": [
+    "finding_1=F1 separated 4.1:1",
+    "finding_3=F3 separated 4.1:1"
+   ]
+  },
+  "EarthScience_01_glacial_fluvial_erosion": {
+   "records_lines": {
+    "carried": 5,
+    "cite_evkit": 3,
+    "doubled": 0,
+    "due": 5,
+    "equal": 5,
+    "extra": 0,
+    "extra_in": [],
+    "forbidden": 0,
+    "forbidden_in": [],
+    "lines": 5,
+    "missing_in": []
+   },
+   "values_per_level_in_opening": [
+    {
+     "factors": [
+      "Methodology",
+      "Type"
+     ],
+     "id": "F1",
+     "not_pasted": false,
+     "number": 1,
+     "ok": false
+    },
+    {
+     "factors": [
+      "Compilation",
+      "Place",
+      "Region",
+      "Type"
+     ],
+     "id": "F2",
+     "not_pasted": false,
+     "number": 2,
+     "ok": false
+    },
+    {
+     "factors": [
+      "Type"
+     ],
+     "id": "F3",
+     "not_pasted": false,
+     "number": 3,
+     "ok": true
+    },
+    {
+     "factors": [
+      "Methodology"
+     ],
+     "id": "F4",
+     "not_pasted": false,
+     "number": 4,
+     "ok": false
+    },
+    {
+     "factors": [
+      "Methodology",
+      "Type"
+     ],
+     "id": "F5",
+     "not_pasted": false,
+     "number": 5,
+     "ok": true
+    }
+   ],
+   "record_form": {
+    "check": {
+     "error": null,
+     "passed": true,
+     "violations": 0
+    },
+    "facts_lines": 5,
+    "folders": 5,
+    "folders_complete": 5,
+    "indexes": 5,
+    "indexes_within": 5,
+    "lines": 5,
+    "lines_forbidden": 0,
+    "lines_index": 5,
+    "lines_index_by_section": 0,
+    "lines_ok": 5,
+    "lines_one_rows": 5,
+    "one_facts": 5,
+    "one_records": 5,
+    "sections": 5
+   },
+   "files_the_judge_reads": {
+    "findings": 5,
+    "index_in_catalog": 5,
+    "missing": [],
+    "rows": [
+     {
+      "finding": "finding_1",
+      "in_catalog": true,
+      "in_materials": true,
+      "rows": "evidence/F1/F1_groups_rows.csv"
+     },
+     {
+      "finding": "finding_2",
+      "in_catalog": true,
+      "in_materials": true,
+      "rows": "evidence/F2/F2_relation_rows.csv"
+     },
+     {
+      "finding": "finding_3",
+      "in_catalog": true,
+      "in_materials": true,
+      "rows": "evidence/F3/F3_relation_rows.csv"
+     },
+     {
+      "finding": "finding_4",
+      "in_catalog": true,
+      "in_materials": true,
+      "rows": "evidence/F4/F4_groups_rows.csv"
+     },
+     {
+      "finding": "finding_5",
+      "in_catalog": true,
+      "in_materials": true,
+      "rows": "evidence/F5/F5_relation_rows.csv"
+     }
+    ],
+    "rows_cited": 5,
+    "rows_in_materials": 5,
+    "unmapped": 0
+   },
+   "penalty": 0.0,
+   "quality": [
+    62.8,
+    55.6
+   ],
+   "two_best": [
+    "finding_2=F2 separated 4.1:1",
+    "finding_1=F1 separated 4.1:1"
+   ]
+  },
+  "Energy_01_photocatalytic_tradeoffs": {
+   "records_lines": {
+    "carried": 5,
+    "cite_evkit": 0,
+    "doubled": 0,
+    "due": 5,
+    "equal": 5,
+    "extra": 0,
+    "extra_in": [],
+    "forbidden": 0,
+    "forbidden_in": [],
+    "lines": 5,
+    "missing_in": []
+   },
+   "values_per_level_in_opening": [
+    {
+     "factors": [
+      "formulation_id"
+     ],
+     "id": "F3",
+     "not_pasted": false,
+     "number": 3,
+     "ok": false
+    }
+   ],
+   "record_form": {
+    "check": {
+     "error": null,
+     "passed": false,
+     "violations": 1
+    },
+    "facts_lines": 5,
+    "folders": 5,
+    "folders_complete": 5,
+    "indexes": 5,
+    "indexes_within": 5,
+    "lines": 5,
+    "lines_forbidden": 0,
+    "lines_index": 5,
+    "lines_index_by_section": 0,
+    "lines_ok": 5,
+    "lines_one_rows": 5,
+    "one_facts": 5,
+    "one_records": 5,
+    "sections": 5
+   },
+   "files_the_judge_reads": {
+    "findings": 5,
+    "index_in_catalog": 5,
+    "missing": [],
+    "rows": [
+     {
+      "finding": "finding_2",
+      "in_catalog": true,
+      "in_materials": true,
+      "rows": "evidence/F2/F2_relation_rows.csv"
+     },
+     {
+      "finding": "finding_3",
+      "in_catalog": true,
+      "in_materials": true,
+      "rows": "evidence/F3/F3_relation_rows.csv"
+     },
+     {
+      "finding": "finding_4",
+      "in_catalog": true,
+      "in_materials": true,
+      "rows": "evidence/F4/F4_relation_rows.csv"
+     },
+     {
+      "finding": "finding_5",
+      "in_catalog": true,
+      "in_materials": true,
+      "rows": "evidence/F5/F5_relation_rows.csv"
+     }
+    ],
+    "rows_cited": 4,
+    "rows_in_materials": 4,
+    "unmapped": 0
+   },
+   "penalty": 0.0,
+   "quality": [
+    51.6,
+    47.5
+   ],
+   "two_best": [
+    "finding_4=F4 not_validated 4.1:0",
+    "finding_2=F2 not_validated 4.1:0"
+   ]
+  },
+  "Information_02_network_path_boundaries": {
+   "records_lines": {
+    "carried": 5,
+    "cite_evkit": 0,
+    "doubled": 0,
+    "due": 5,
+    "equal": 5,
+    "extra": 0,
+    "extra_in": [],
+    "forbidden": 0,
+    "forbidden_in": [],
+    "lines": 5,
+    "missing_in": []
+   },
+   "values_per_level_in_opening": [
+    {
+     "factors": [
+      "construction"
+     ],
+     "id": "F3",
+     "not_pasted": false,
+     "number": 3,
+     "ok": true
+    }
+   ],
+   "record_form": {
+    "check": {
+     "error": null,
+     "passed": true,
+     "violations": 0
+    },
+    "facts_lines": 5,
+    "folders": 5,
+    "folders_complete": 5,
+    "indexes": 5,
+    "indexes_within": 5,
+    "lines": 5,
+    "lines_forbidden": 0,
+    "lines_index": 5,
+    "lines_index_by_section": 0,
+    "lines_ok": 5,
+    "lines_one_rows": 5,
+    "one_facts": 5,
+    "one_records": 5,
+    "sections": 5
+   },
+   "files_the_judge_reads": {
+    "findings": 5,
+    "index_in_catalog": 5,
+    "missing": [],
+    "rows": [
+     {
+      "finding": "finding_1",
+      "in_catalog": true,
+      "in_materials": true,
+      "rows": "evidence/F1/F1_relation_rows.csv"
+     },
+     {
+      "finding": "finding_2",
+      "in_catalog": true,
+      "in_materials": true,
+      "rows": "evidence/F2/F2_relation_rows.csv"
+     },
+     {
+      "finding": "finding_3",
+      "in_catalog": true,
+      "in_materials": true,
+      "rows": "evidence/F3/F3_relation_rows.csv"
+     },
+     {
+      "finding": "finding_4",
+      "in_catalog": true,
+      "in_materials": true,
+      "rows": "evidence/F4/F4_relation_rows.csv"
+     },
+     {
+      "finding": "finding_5",
+      "in_catalog": true,
+      "in_materials": true,
+      "rows": "evidence/F5/F5_relation_rows.csv"
+     }
+    ],
+    "rows_cited": 5,
+    "rows_in_materials": 5,
+    "unmapped": 0
+   },
+   "penalty": 0.0,
+   "quality": [
+    55.4,
+    53.7
+   ],
+   "two_best": [
+    "finding_1=F1 not_separated 4.1:0",
+    "finding_3=F3 not_separated 4.1:0"
+   ]
+  },
+  "Life_03_nutrient_response_kinetics": {
+   "records_lines": {
+    "carried": 5,
+    "cite_evkit": 0,
+    "doubled": 0,
+    "due": 5,
+    "equal": 5,
+    "extra": 0,
+    "extra_in": [],
+    "forbidden": 0,
+    "forbidden_in": [],
+    "lines": 5,
+    "missing_in": []
+   },
+   "values_per_level_in_opening": [
+    {
+     "factors": [
+      "input_condition_role"
+     ],
+     "id": "F2",
+     "not_pasted": false,
+     "number": 2,
+     "ok": true
+    },
+    {
+     "factors": [
+      "replicate_id",
+      "system_state_id"
+     ],
+     "id": "F3",
+     "not_pasted": false,
+     "number": 3,
+     "ok": false
+    },
+    {
+     "factors": [
+      "replicate_id"
+     ],
+     "id": "F4",
+     "not_pasted": false,
+     "number": 4,
+     "ok": true
+    },
+    {
+     "factors": [
+      "system_state_id"
+     ],
+     "id": "F5",
+     "not_pasted": false,
+     "number": 5,
+     "ok": true
+    }
+   ],
+   "record_form": {
+    "check": {
+     "error": null,
+     "passed": true,
+     "violations": 0
+    },
+    "facts_lines": 5,
+    "folders": 5,
+    "folders_complete": 5,
+    "indexes": 5,
+    "indexes_within": 5,
+    "lines": 5,
+    "lines_forbidden": 0,
+    "lines_index": 5,
+    "lines_index_by_section": 0,
+    "lines_ok": 5,
+    "lines_one_rows": 5,
+    "one_facts": 5,
+    "one_records": 5,
+    "sections": 5
+   },
+   "files_the_judge_reads": {
+    "findings": 5,
+    "index_in_catalog": 5,
+    "missing": [],
+    "rows": [
+     {
+      "finding": "finding_1",
+      "in_catalog": true,
+      "in_materials": true,
+      "rows": "evidence/F1/F1_series_rows.csv"
+     },
+     {
+      "finding": "finding_2",
+      "in_catalog": true,
+      "in_materials": true,
+      "rows": "evidence/F2/F2_groups_rows.csv"
+     },
+     {
+      "finding": "finding_3",
+      "in_catalog": true,
+      "in_materials": true,
+      "rows": "evidence/F3/F3_groups_rows.csv"
+     },
+     {
+      "finding": "finding_4",
+      "in_catalog": true,
+      "in_materials": true,
+      "rows": "evidence/F4/F4_groups_rows.csv"
+     },
+     {
+      "finding": "finding_5",
+      "in_catalog": true,
+      "in_materials": true,
+      "rows": "evidence/F5/F5_relation_rows.csv"
+     }
+    ],
+    "rows_cited": 5,
+    "rows_in_materials": 5,
+    "unmapped": 0
+   },
+   "penalty": 0.0,
+   "quality": [
+    54.5,
+    52.1
+   ],
+   "two_best": [
+    "finding_5=F5 not_validated 4.1:0",
+    "finding_4=F4 not_validated 4.1:0"
+   ]
+  },
+  "Math_01_governing_equation_discovery": {
+   "records_lines": {
+    "carried": 5,
+    "cite_evkit": 3,
+    "doubled": 0,
+    "due": 5,
+    "equal": 5,
+    "extra": 0,
+    "extra_in": [],
+    "forbidden": 0,
+    "forbidden_in": [],
+    "lines": 5,
+    "missing_in": []
+   },
+   "values_per_level_in_opening": [],
+   "record_form": {
+    "check": {
+     "error": null,
+     "passed": false,
+     "violations": 1
+    },
+    "facts_lines": 5,
+    "folders": 7,
+    "folders_complete": 7,
+    "indexes": 7,
+    "indexes_within": 7,
+    "lines": 5,
+    "lines_forbidden": 0,
+    "lines_index": 5,
+    "lines_index_by_section": 0,
+    "lines_ok": 5,
+    "lines_one_rows": 5,
+    "one_facts": 5,
+    "one_records": 5,
+    "sections": 5
+   },
+   "files_the_judge_reads": {
+    "findings": 5,
+    "index_in_catalog": 5,
+    "missing": [],
+    "rows": [
+     {
+      "finding": "finding_1",
+      "in_catalog": true,
+      "in_materials": true,
+      "rows": "evidence/F1/F1_relation_rows.csv"
+     },
+     {
+      "finding": "finding_2",
+      "in_catalog": true,
+      "in_materials": true,
+      "rows": "evidence/F2/F2_groups_rows.csv"
+     },
+     {
+      "finding": "finding_3",
+      "in_catalog": true,
+      "in_materials": true,
+      "rows": "evidence/F3/F3_groups_rows.csv"
+     },
+     {
+      "finding": "finding_4",
+      "in_catalog": true,
+      "in_materials": true,
+      "rows": "evidence/F4/F4_groups_rows.csv"
+     },
+     {
+      "finding": "finding_5",
+      "in_catalog": true,
+      "in_materials": true,
+      "rows": "evidence/F5/F5_relation_rows.csv"
+     }
+    ],
+    "rows_cited": 5,
+    "rows_in_materials": 5,
+    "unmapped": 0
+   },
+   "penalty": 0.0,
+   "quality": [
+    53.1,
+    47.7
+   ],
+   "two_best": [
+    "finding_1=F1 separated 4.1:1",
+    "finding_2=F2 separated 4.1:1"
+   ]
+  },
+  "Physics_01_dynamic_nuclear_polarization_echoes": {
+   "records_lines": {
+    "carried": 5,
+    "cite_evkit": 3,
+    "doubled": 0,
+    "due": 5,
+    "equal": 5,
+    "extra": 0,
+    "extra_in": [],
+    "forbidden": 0,
+    "forbidden_in": [],
+    "lines": 5,
+    "missing_in": []
+   },
+   "values_per_level_in_opening": [],
+   "record_form": {
+    "check": {
+     "error": null,
+     "passed": false,
+     "violations": 1
+    },
+    "facts_lines": 5,
+    "folders": 5,
+    "folders_complete": 5,
+    "indexes": 5,
+    "indexes_within": 5,
+    "lines": 5,
+    "lines_forbidden": 0,
+    "lines_index": 5,
+    "lines_index_by_section": 0,
+    "lines_ok": 5,
+    "lines_one_rows": 5,
+    "one_facts": 5,
+    "one_records": 5,
+    "sections": 5
+   },
+   "files_the_judge_reads": {
+    "findings": 5,
+    "index_in_catalog": 5,
+    "missing": [],
+    "rows": [
+     {
+      "finding": "finding_1",
+      "in_catalog": true,
+      "in_materials": true,
+      "rows": "evidence/F1/F1_series_rows.csv"
+     },
+     {
+      "finding": "finding_2",
+      "in_catalog": true,
+      "in_materials": true,
+      "rows": "evidence/F2/F2_series_rows.csv"
+     },
+     {
+      "finding": "finding_3",
+      "in_catalog": true,
+      "in_materials": true,
+      "rows": "evidence/F3/F3_series_rows.csv"
+     },
+     {
+      "finding": "finding_4",
+      "in_catalog": true,
+      "in_materials": true,
+      "rows": "evidence/F4/F4_groups_rows.csv"
+     },
+     {
+      "finding": "finding_5",
+      "in_catalog": true,
+      "in_materials": true,
+      "rows": "evidence/F5/F5_relation_rows.csv"
+     }
+    ],
+    "rows_cited": 5,
+    "rows_in_materials": 5,
+    "unmapped": 0
+   },
+   "penalty": 0.0,
+   "quality": [
+    57.0,
+    54.7
+   ],
+   "two_best": [
+    "finding_3=F3 separated 4.1:1",
+    "finding_5=F5 not_validated 4.1:0"
+   ]
+  }
+ },
+ "runs_root": "/path/to/runs",
+ "seed": "s0"
+}

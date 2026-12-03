@@ -1,0 +1,18 @@
+{
+ "arm": "final",
+ "clean": false,
+ "foreign_kit_names": {},
+ "own_kit": "evkit_records",
+ "seed": "s7",
+ "totals": {
+  "s7": {
+   "env_stops": 0,
+   "foreign_kit_calls": 0,
+   "ledgers": 32,
+   "pythonpath_calls": 11,
+   "run_roots": 32,
+   "runs_flagged": 2,
+   "tool_calls": 5329
+  }
+ }
+}

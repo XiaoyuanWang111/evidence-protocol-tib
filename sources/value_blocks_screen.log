@@ -1,0 +1,21 @@
+SCREEN, NOT THE GATE: the screen readout reading the label sonnet_value_blocks_screen; below, "official" means this label's scores
+value_blocks_screen | new value_blocks_revision s0,s1,s2 | control protocol s0,s3,s4 | dev tasks 8
+official scores present (of 8): {'value_blocks_revision s0': 8, 'value_blocks_revision s1': 8, 'value_blocks_revision s2': 8, 'protocol s0': 8, 'protocol s3': 8, 'protocol s4': 8}
+value_blocks_revision(s0,s1,s2 mean) - protocol(s0,s3,s4 mean): hidden -0.2083 (>= +1.0), run score -1.8250 (>= -2.0), penalty +0.0000 (<= +0.5) -> does not pass
+DECISION: the gate does not pass -> no held-out stage; card-level analysis first
+--- descriptive (no decision)
+   hidden   new   3.1250  control   3.3333  diff  -0.2083  SE over tasks 0.7512  tasks up 2 down 2
+   score    new  62.6333  control  64.4583  diff  -1.8250  SE over tasks 2.3713  tasks up 2 down 6
+   penalty  new   0.0000  control   0.0000  diff  +0.0000  SE over tasks 0.0000  tasks up 0 down 0
+   quality  new  49.7583  control  51.3750  diff  -1.6167  SE over tasks 2.1696  tasks up 3 down 5
+   yield    new   9.7500  control   9.7500  diff  -0.0000  SE over tasks 0.2520  tasks up 3 down 2
+   prediction 5 (quality difference >= -2.0): holds
+   per arm-seed means (hidden / quality / yield / penalty / run score):
+      value_blocks_revision    s0   3.4375 /  48.388 /  9.500 /  0.000 /  61.325
+      value_blocks_revision    s1   3.1250 /  50.587 / 10.000 /  0.000 /  63.712
+      value_blocks_revision    s2   2.8125 /  50.300 /  9.750 /  0.000 /  62.863
+      protocol   s0   2.5000 /  52.087 /  9.500 /  0.000 /  64.088
+      protocol   s3   4.0625 /  51.775 / 10.000 /  0.000 /  65.838
+      protocol   s4   3.4375 /  50.263 /  9.750 /  0.000 /  63.450
+   same-batch version: value_blocks_revision - protocol(s4): hidden -0.3125 (>= +1.0), run score -0.8167 (>= -2.0), penalty +0.0000 (<= +0.5) -> does not pass
+   drift of the control: protocol s4 - protocol (s0,s3 mean): hidden +0.1562, run score -1.5125, quality -1.6688

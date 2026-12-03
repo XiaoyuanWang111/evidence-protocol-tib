@@ -1,0 +1,6 @@
+confirmation_scores_without_flagged_tasks | seed s7 | confirmation_scores.py | aggregates only
+final   ledgers 32 | runs flagged 2 | calls with PYTHONPATH= 11 (value names the arm's own kit 0, another kit 0, no kit 11) | calls naming another kit 0 | environment stops 0
+protocol ledgers 32 | runs flagged 1 | calls with PYTHONPATH= 21 (value names the arm's own kit 0, another kit 0, no kit 21) | calls naming another kit 0 | environment stops 0
+tasks with a flagged run in either arm: 3; pairs: all 32, left 29
+all tasks                    score +2.8687 [-0.1126, +6.0220] (SE 1.5964; 20 up, 11 down) | hidden +0.0781 [-1.0938, +1.1719]
+without the tasks concerned  score +3.1793 [+0.0793, +6.5383] (SE 1.6871; 18 up, 10 down) | hidden +0.0862 [-1.2069, +1.2931]

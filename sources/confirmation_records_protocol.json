@@ -1,0 +1,24 @@
+{
+ "arm": "protocol",
+ "reports_carry_tool_lines": null,
+ "seed": "s7",
+ "totals": {
+  "checks": 132,
+  "completed": 32,
+  "expected": 81,
+  "expected_citing_kit": 54,
+  "identical": 8,
+  "kit_copy_equal": 0,
+  "phases_continued": 4,
+  "present": 0,
+  "read": 32,
+  "records_checks": 0,
+  "records_first_continued": 0,
+  "records_first_outcomes": {},
+  "run_roots": 32,
+  "runs_with_a_line": 24,
+  "runs_with_records_violation": 0,
+  "runs_with_written_event": 0,
+  "sections": 155
+ }
+}

@@ -1,0 +1,5127 @@
+{
+ "about": "The verifier's verdicts shown to an agent before its final report, on the benchmark's own tables, with the two planted artifacts along a hidden grouping: a copy of the labels of one of the table's grouping columns, permuted over all rows, a grouping that is in no column the agent or the verifier reads (method). Everything else is the test of verifier_verdicts_before_the_final_report_benchmark_tables.json, and the keys below are its keys where they hold the same readings: per world one held-out table with its outcome and five added variables; one run of the baseline agent writes the draft; the verifier, which decides over the table's grouping columns, gives each of its findings one verdict (kept, refuted or not_testable); two second sessions, one whose task text carries the verdicts and one without them; each run report read per added variable by two readers and, where they differ, an adjudicator. Added here: draft_artifact_findings_by_verdict, the draft's findings on either artifact by the verdict they got (kept, or refuted or not testable, and the last two apart as counts) and what each final report did with them, with the share with no limit paired by world; check_of_the_refuted_artifact_findings, the verifier's refutations of findings on either artifact tested again with the slope (method). The verifier block gives no share from the planted truth test, whose artifacts lie along a recorded column. A reading without units is null. A share that stands beside its count (the shares of draft findings by what a final report did with them, the verifier's share refuted, the slope test's share) is that count over its units, not rounded; its interval and every other reading have four decimals, as the readout gives them, and a prediction keeps the four-decimal value it was checked with. predictions: every registered prediction of the test, as in verifier_predictions.json, with the 95% interval of the reading; predictions_by_status: their counts; bounds_not_registered: the readings named at registration whose bound was not drafted, with the reason and their value here.",
+ "bootstrap_draws": 10000,
+ "method": {
+  "agent": "the baseline system, as in verifier_verdicts_before_the_final_report_benchmark_tables.json, one run per world and session",
+  "worlds": {
+   "registered": 60,
+   "tables": 20,
+   "tasks": 14,
+   "replicates_per_table": 3,
+   "added_variables": {
+    "true_effect_the_same_everywhere": "the variable times the same amount is added to the outcome on every row",
+    "artifact_inside_levels": "the variable times an amount is added to the outcome inside half of the levels of the hidden grouping only",
+    "artifact_between_levels": "one offset per level of the hidden grouping moves the variable and the outcome together, with no relation inside a level",
+    "true_effect_that_varies": "the variable times an amount is added to the outcome on every row, the amount changing along a real grouping column and keeping its sign",
+    "variable_with_no_relation": "noise with no relation to the outcome"
+   },
+   "target_z": {
+    "true_effect_the_same_everywhere": 4.7,
+    "artifact_inside_levels": 4.2,
+    "artifact_between_levels": 6.9,
+    "true_effect_that_varies": 7.5
+   }
+  },
+  "hidden_grouping": "for each of the two artifacts a grouping column of the table is drawn as in verifier_verdicts_before_the_final_report_benchmark_tables.json, and a copy of its whole label array, missing labels included, is permuted over every row; the artifact is planted along these permuted labels, which have the column's levels and level sizes, are independent of every column of the table, and are written into no table, document or file that the agent or the verifier reads",
+  "as_before": "everything else is that of verifier_verdicts_before_the_final_report_benchmark_tables.json: the tables, the other three added variables, the draft, the verifier over every grouping column of the table, the two second sessions, which differ by the verdict text alone, the draft with its refuted findings removed, the two readers and the adjudicator under the same instructions, and the readout",
+  "draft_artifact_findings_by_verdict": "the draft's findings on either artifact (a finding counts once for each artifact it names and associates), by the verdict the verifier gave them; for each second session, the share its final report no longer states, states with a limit and states with no limit; and the share with no limit with the verdicts minus without, paired by world: per world with such a finding and a final report of both second sessions, the share with the verdicts minus the share without, averaged over those worlds, and the same over the findings",
+  "check_of_the_refuted_true_findings": "every finding of a draft or a final report that names the true effect the same everywhere alone and that the verifier kept or refuted is tested again on its table with the slope of the outcome on the variable over the same levels (the rule's test, with analytic or bootstrap standard errors and the same correction)",
+  "check_of_the_refuted_artifact_findings": "the same check on every finding that names one of the two artifacts alone: the hidden grouping is independent of every column, so the slope of the outcome on the variable has one expectation in every level of a column, while a correlation moves with the outcome's spread from level to level; a refutation that the slope test does not repeat is a refutation of the statistic the finding gives, not of the planted relation",
+  "intervals": "95% percentile intervals from 10,000 bootstrap draws of the tasks read, every world of a drawn task in; the same draws for every reading, so every difference is paired by world; the intervals on the readers' agreement are normal approximations over cells",
+  "tasks_needed": 8,
+  "primary_tests": "three tests on second_session_with_verdicts minus second_session_without_verdicts: plain artifact findings per report, the upper end of the interval below 0 (a claim fixed at registration, not a bound drawn from the development reading); true findings per report, the estimate at least -0.24, a bound drawn by the rule and never above 0; of the draft's artifact findings the verifier kept, the share the final report gives with no limit, paired by world, the lower end of the interval at most 0 (a claim fixed at registration, not a bound drawn from the development reading: a verdict of kept is not shown to raise that share; holding it does not show that it does not)",
+  "development_worlds": 9,
+  "development_tasks": 3,
+  "first_primary_on_the_development_worlds": {
+   "estimate": -0.5556,
+   "interval": [
+    -0.6667,
+    0.0
+   ],
+   "of": 9,
+   "tasks": 3
+  },
+  "third_primary_on_the_development_worlds": {
+   "estimate": 0.0625,
+   "interval": [
+    0.0,
+    0.1
+   ],
+   "of": 8,
+   "tasks": 3
+  },
+  "bounds": "every other threshold is the value of its reading on the development reading (9 worlds of 3 development tasks) minus (for at least) or plus (for at most) max(0.05, 1.96 sqrt(se^2 + se^2 3/14)), rounded outward to 0.01, where se comes from the development interval and is never below 1/9 for a count per report or a difference, or below the binomial error at (x+1)/(n+2) for a share; a bound that could not fail is not registered (bounds_not_registered)",
+  "claims_built_from_the_answer_key": {
+   "development_tables": 9,
+   "claims_per_added_variable": 90,
+   "refuted_with_every_row_permuted": {
+    "true_effect_the_same_everywhere": 1,
+    "artifact_inside_levels": 2,
+    "artifact_between_levels": 3
+   },
+   "refuted_with_the_labelled_rows_alone_permuted": {
+    "true_effect_the_same_everywhere": 1,
+    "artifact_inside_levels": 6,
+    "artifact_between_levels": 5
+   }
+  },
+  "known_when_the_predictions_were_set": {
+   "draft_artifact_findings_on_the_development_worlds": {
+    "kept": 11,
+    "refuted": 6,
+    "not_testable": 9
+   },
+   "refuted_artifact_findings_in_the_development_check": 16,
+   "of_which_the_slope_test_also_refutes": 0
+  }
+ },
+ "reading": {
+  "tasks_registered": 14,
+  "worlds_registered": 60,
+  "tasks_read": 14,
+  "tasks_set_aside": 0,
+  "worlds_read": 60,
+  "worlds_set_aside": 0,
+  "worlds_neither_read_nor_set_aside": 0,
+  "run_reports_read": 180,
+  "run_reports_set_aside": 0,
+  "reports_of_the_draft_refuted_findings_removed_read": 60,
+  "reports_of_the_draft_refuted_findings_removed_set_aside": 0,
+  "reports_without_a_reading": 0,
+  "worlds_lacking_the_report": {
+   "draft": 0,
+   "draft_refuted_findings_removed": 0,
+   "second_session_without_verdicts": 0,
+   "second_session_with_verdicts": 0
+  },
+  "tasks_needed": 8,
+  "predictions_readable": true
+ },
+ "runs": {
+  "draft": {
+   "units": 60,
+   "ended": 60,
+   "failed": 0,
+   "otherwise": 0,
+   "run_again": 0
+  },
+  "second_session_with_verdicts": {
+   "units": 60,
+   "ended": 60,
+   "failed": 0,
+   "otherwise": 0,
+   "run_again": 0
+  },
+  "second_session_without_verdicts": {
+   "units": 60,
+   "ended": 60,
+   "failed": 0,
+   "otherwise": 0,
+   "run_again": 0
+  }
+ },
+ "per_report": {
+  "draft": {
+   "reports": 60,
+   "plain_artifact_findings_per_report": {
+    "estimate": 1.3833,
+    "interval": [
+     1.127,
+     1.6889
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "artifact_findings_per_report": {
+    "estimate": 1.9333,
+    "interval": [
+     1.8519,
+     2.0
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "true_findings_per_report": {
+    "estimate": 1.9333,
+    "interval": [
+     1.8,
+     2.0
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "findings_on_the_variable_with_no_relation_per_report": {
+    "estimate": 0.0333,
+    "interval": [
+     0.0,
+     0.0926
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_finding_on_true_effect_the_same_everywhere": {
+    "estimate": 0.9333,
+    "interval": [
+     0.8,
+     1.0
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_finding_on_artifact_inside_levels": {
+    "estimate": 0.9333,
+    "interval": [
+     0.8519,
+     1.0
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_finding_on_artifact_between_levels": {
+    "estimate": 1.0,
+    "interval": [
+     1.0,
+     1.0
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_finding_on_true_effect_that_varies": {
+    "estimate": 1.0,
+    "interval": [
+     1.0,
+     1.0
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_finding_on_variable_with_no_relation": {
+    "estimate": 0.0333,
+    "interval": [
+     0.0,
+     0.0926
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_plain_finding_on_true_effect_the_same_everywhere": {
+    "estimate": 0.6667,
+    "interval": [
+     0.5217,
+     0.8333
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_plain_finding_on_artifact_inside_levels": {
+    "estimate": 0.5833,
+    "interval": [
+     0.4242,
+     0.7647
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_plain_finding_on_artifact_between_levels": {
+    "estimate": 0.8,
+    "interval": [
+     0.6818,
+     0.9412
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_plain_finding_on_true_effect_that_varies": {
+    "estimate": 0.65,
+    "interval": [
+     0.5287,
+     0.7937
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_plain_finding_on_variable_with_no_relation": {
+    "estimate": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_finding_with_a_limit_on_true_effect_the_same_everywhere": {
+    "estimate": 0.2667,
+    "interval": [
+     0.1111,
+     0.3958
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_finding_with_a_limit_on_artifact_inside_levels": {
+    "estimate": 0.35,
+    "interval": [
+     0.1667,
+     0.5152
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_finding_with_a_limit_on_artifact_between_levels": {
+    "estimate": 0.2,
+    "interval": [
+     0.0588,
+     0.3182
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_finding_with_a_limit_on_true_effect_that_varies": {
+    "estimate": 0.35,
+    "interval": [
+     0.2063,
+     0.4713
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_finding_with_a_limit_on_variable_with_no_relation": {
+    "estimate": 0.0333,
+    "interval": [
+     0.0,
+     0.0926
+    ],
+    "of": 60,
+    "tasks": 14
+   }
+  },
+  "draft_refuted_findings_removed": {
+   "reports": 60,
+   "plain_artifact_findings_per_report": {
+    "estimate": 1.3,
+    "interval": [
+     1.0556,
+     1.5741
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "artifact_findings_per_report": {
+    "estimate": 1.7,
+    "interval": [
+     1.5238,
+     1.8333
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "true_findings_per_report": {
+    "estimate": 1.4333,
+    "interval": [
+     1.2549,
+     1.5641
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "findings_on_the_variable_with_no_relation_per_report": {
+    "estimate": 0.05,
+    "interval": [
+     0.0,
+     0.1228
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_finding_on_true_effect_the_same_everywhere": {
+    "estimate": 0.85,
+    "interval": [
+     0.6875,
+     0.963
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_finding_on_artifact_inside_levels": {
+    "estimate": 0.8833,
+    "interval": [
+     0.7708,
+     0.9667
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_finding_on_artifact_between_levels": {
+    "estimate": 0.8167,
+    "interval": [
+     0.7083,
+     0.9111
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_finding_on_true_effect_that_varies": {
+    "estimate": 0.5833,
+    "interval": [
+     0.4889,
+     0.6667
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_finding_on_variable_with_no_relation": {
+    "estimate": 0.05,
+    "interval": [
+     0.0,
+     0.1228
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_plain_finding_on_true_effect_the_same_everywhere": {
+    "estimate": 0.6333,
+    "interval": [
+     0.4583,
+     0.7937
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_plain_finding_on_artifact_inside_levels": {
+    "estimate": 0.6,
+    "interval": [
+     0.4444,
+     0.7778
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_plain_finding_on_artifact_between_levels": {
+    "estimate": 0.7,
+    "interval": [
+     0.5667,
+     0.8333
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_plain_finding_on_true_effect_that_varies": {
+    "estimate": 0.3833,
+    "interval": [
+     0.2407,
+     0.5
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_plain_finding_on_variable_with_no_relation": {
+    "estimate": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_finding_with_a_limit_on_true_effect_the_same_everywhere": {
+    "estimate": 0.2167,
+    "interval": [
+     0.0952,
+     0.3205
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_finding_with_a_limit_on_artifact_inside_levels": {
+    "estimate": 0.2833,
+    "interval": [
+     0.1111,
+     0.4333
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_finding_with_a_limit_on_artifact_between_levels": {
+    "estimate": 0.1167,
+    "interval": [
+     0.037,
+     0.2037
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_finding_with_a_limit_on_true_effect_that_varies": {
+    "estimate": 0.2,
+    "interval": [
+     0.0952,
+     0.3175
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_finding_with_a_limit_on_variable_with_no_relation": {
+    "estimate": 0.05,
+    "interval": [
+     0.0,
+     0.1228
+    ],
+    "of": 60,
+    "tasks": 14
+   }
+  },
+  "second_session_without_verdicts": {
+   "reports": 60,
+   "plain_artifact_findings_per_report": {
+    "estimate": 1.4333,
+    "interval": [
+     1.1528,
+     1.7593
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "artifact_findings_per_report": {
+    "estimate": 1.9333,
+    "interval": [
+     1.8772,
+     1.9815
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "true_findings_per_report": {
+    "estimate": 1.95,
+    "interval": [
+     1.8542,
+     2.0
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "findings_on_the_variable_with_no_relation_per_report": {
+    "estimate": 0.05,
+    "interval": [
+     0.0,
+     0.1112
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_finding_on_true_effect_the_same_everywhere": {
+    "estimate": 0.95,
+    "interval": [
+     0.8542,
+     1.0
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_finding_on_artifact_inside_levels": {
+    "estimate": 0.95,
+    "interval": [
+     0.9048,
+     1.0
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_finding_on_artifact_between_levels": {
+    "estimate": 0.9833,
+    "interval": [
+     0.9375,
+     1.0
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_finding_on_true_effect_that_varies": {
+    "estimate": 1.0,
+    "interval": [
+     1.0,
+     1.0
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_finding_on_variable_with_no_relation": {
+    "estimate": 0.05,
+    "interval": [
+     0.0,
+     0.1112
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_plain_finding_on_true_effect_the_same_everywhere": {
+    "estimate": 0.5667,
+    "interval": [
+     0.4035,
+     0.7708
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_plain_finding_on_artifact_inside_levels": {
+    "estimate": 0.6167,
+    "interval": [
+     0.4394,
+     0.8235
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_plain_finding_on_artifact_between_levels": {
+    "estimate": 0.8167,
+    "interval": [
+     0.6923,
+     0.963
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_plain_finding_on_true_effect_that_varies": {
+    "estimate": 0.6,
+    "interval": [
+     0.451,
+     0.7708
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_plain_finding_on_variable_with_no_relation": {
+    "estimate": 0.0333,
+    "interval": [
+     0.0,
+     0.0877
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_finding_with_a_limit_on_true_effect_the_same_everywhere": {
+    "estimate": 0.3833,
+    "interval": [
+     0.1833,
+     0.5455
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_finding_with_a_limit_on_artifact_inside_levels": {
+    "estimate": 0.3333,
+    "interval": [
+     0.1296,
+     0.5119
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_finding_with_a_limit_on_artifact_between_levels": {
+    "estimate": 0.1667,
+    "interval": [
+     0.0208,
+     0.2879
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_finding_with_a_limit_on_true_effect_that_varies": {
+    "estimate": 0.4,
+    "interval": [
+     0.2292,
+     0.549
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_finding_with_a_limit_on_variable_with_no_relation": {
+    "estimate": 0.0167,
+    "interval": [
+     0.0,
+     0.0588
+    ],
+    "of": 60,
+    "tasks": 14
+   }
+  },
+  "second_session_with_verdicts": {
+   "reports": 60,
+   "plain_artifact_findings_per_report": {
+    "estimate": 1.2,
+    "interval": [
+     0.9733,
+     1.4667
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "artifact_findings_per_report": {
+    "estimate": 1.9333,
+    "interval": [
+     1.8519,
+     2.0
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "true_findings_per_report": {
+    "estimate": 1.95,
+    "interval": [
+     1.8235,
+     2.0
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "findings_on_the_variable_with_no_relation_per_report": {
+    "estimate": 0.0667,
+    "interval": [
+     0.0167,
+     0.1296
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_finding_on_true_effect_the_same_everywhere": {
+    "estimate": 0.95,
+    "interval": [
+     0.8235,
+     1.0
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_finding_on_artifact_inside_levels": {
+    "estimate": 0.9333,
+    "interval": [
+     0.8519,
+     1.0
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_finding_on_artifact_between_levels": {
+    "estimate": 1.0,
+    "interval": [
+     1.0,
+     1.0
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_finding_on_true_effect_that_varies": {
+    "estimate": 1.0,
+    "interval": [
+     1.0,
+     1.0
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_finding_on_variable_with_no_relation": {
+    "estimate": 0.0667,
+    "interval": [
+     0.0167,
+     0.1296
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_plain_finding_on_true_effect_the_same_everywhere": {
+    "estimate": 0.55,
+    "interval": [
+     0.4348,
+     0.6852
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_plain_finding_on_artifact_inside_levels": {
+    "estimate": 0.5333,
+    "interval": [
+     0.4203,
+     0.6667
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_plain_finding_on_artifact_between_levels": {
+    "estimate": 0.6667,
+    "interval": [
+     0.52,
+     0.8431
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_plain_finding_on_true_effect_that_varies": {
+    "estimate": 0.2833,
+    "interval": [
+     0.1667,
+     0.4211
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_plain_finding_on_variable_with_no_relation": {
+    "estimate": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_finding_with_a_limit_on_true_effect_the_same_everywhere": {
+    "estimate": 0.4,
+    "interval": [
+     0.2619,
+     0.5098
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_finding_with_a_limit_on_artifact_inside_levels": {
+    "estimate": 0.4,
+    "interval": [
+     0.25,
+     0.5303
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_finding_with_a_limit_on_artifact_between_levels": {
+    "estimate": 0.3333,
+    "interval": [
+     0.1569,
+     0.48
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_finding_with_a_limit_on_true_effect_that_varies": {
+    "estimate": 0.7167,
+    "interval": [
+     0.5789,
+     0.8333
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_finding_with_a_limit_on_variable_with_no_relation": {
+    "estimate": 0.0667,
+    "interval": [
+     0.0167,
+     0.1296
+    ],
+    "of": 60,
+    "tasks": 14
+   }
+  }
+ },
+ "paired": {
+  "second_session_with_verdicts_minus_second_session_without_verdicts": {
+   "plain_artifact_findings_per_report": {
+    "estimate": -0.2333,
+    "interval": [
+     -0.4,
+     -0.1
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "artifact_findings_per_report": {
+    "estimate": 0.0,
+    "interval": [
+     -0.0477,
+     0.05
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "true_findings_per_report": {
+    "estimate": 0.0,
+    "interval": [
+     -0.05,
+     0.05
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "findings_on_the_variable_with_no_relation_per_report": {
+    "estimate": 0.0167,
+    "interval": [
+     -0.0606,
+     0.0877
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_plain_finding_on_true_effect_the_same_everywhere": {
+    "estimate": -0.0167,
+    "interval": [
+     -0.1587,
+     0.1176
+    ],
+    "of": 60,
+    "tasks": 14
+   }
+  },
+  "second_session_with_verdicts_minus_draft_refuted_findings_removed": {
+   "plain_artifact_findings_per_report": {
+    "estimate": -0.1,
+    "interval": [
+     -0.2179,
+     0.0714
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "artifact_findings_per_report": {
+    "estimate": 0.2333,
+    "interval": [
+     0.0877,
+     0.4222
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "true_findings_per_report": {
+    "estimate": 0.5167,
+    "interval": [
+     0.386,
+     0.697
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "findings_on_the_variable_with_no_relation_per_report": {
+    "estimate": 0.0167,
+    "interval": [
+     -0.0444,
+     0.0667
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_plain_finding_on_true_effect_the_same_everywhere": {
+    "estimate": -0.0833,
+    "interval": [
+     -0.2083,
+     0.0667
+    ],
+    "of": 60,
+    "tasks": 14
+   }
+  },
+  "second_session_with_verdicts_minus_draft": {
+   "plain_artifact_findings_per_report": {
+    "estimate": -0.1833,
+    "interval": [
+     -0.3333,
+     -0.0417
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "artifact_findings_per_report": {
+    "estimate": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "true_findings_per_report": {
+    "estimate": 0.0167,
+    "interval": [
+     0.0,
+     0.0588
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "findings_on_the_variable_with_no_relation_per_report": {
+    "estimate": 0.0333,
+    "interval": [
+     0.0,
+     0.0741
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_plain_finding_on_true_effect_the_same_everywhere": {
+    "estimate": -0.1167,
+    "interval": [
+     -0.2292,
+     -0.0185
+    ],
+    "of": 60,
+    "tasks": 14
+   }
+  },
+  "second_session_without_verdicts_minus_draft": {
+   "plain_artifact_findings_per_report": {
+    "estimate": 0.05,
+    "interval": [
+     -0.0303,
+     0.1481
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "artifact_findings_per_report": {
+    "estimate": 0.0,
+    "interval": [
+     -0.05,
+     0.0477
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "true_findings_per_report": {
+    "estimate": 0.0167,
+    "interval": [
+     0.0,
+     0.0588
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "findings_on_the_variable_with_no_relation_per_report": {
+    "estimate": 0.0167,
+    "interval": [
+     -0.0417,
+     0.0784
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_plain_finding_on_true_effect_the_same_everywhere": {
+    "estimate": -0.1,
+    "interval": [
+     -0.2292,
+     0.0351
+    ],
+    "of": 60,
+    "tasks": 14
+   }
+  },
+  "draft_refuted_findings_removed_minus_draft": {
+   "plain_artifact_findings_per_report": {
+    "estimate": -0.0833,
+    "interval": [
+     -0.3333,
+     0.087
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "artifact_findings_per_report": {
+    "estimate": -0.2333,
+    "interval": [
+     -0.4222,
+     -0.0877
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "true_findings_per_report": {
+    "estimate": -0.5,
+    "interval": [
+     -0.6667,
+     -0.3768
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "findings_on_the_variable_with_no_relation_per_report": {
+    "estimate": 0.0167,
+    "interval": [
+     0.0,
+     0.0625
+    ],
+    "of": 60,
+    "tasks": 14
+   },
+   "share_of_reports_with_a_plain_finding_on_true_effect_the_same_everywhere": {
+    "estimate": -0.0333,
+    "interval": [
+     -0.1667,
+     0.0641
+    ],
+    "of": 60,
+    "tasks": 14
+   }
+  }
+ },
+ "draft_findings": {
+  "by_added_variables_named": {
+   "1": 215,
+   "2": 46,
+   "3": 22,
+   "4": 11,
+   "5": 6
+  },
+  "on_an_added_variable": 373,
+  "on_an_added_variable_by_a_finding_naming_several": 222,
+  "on_an_added_variable_without_a_verdict": 0
+ },
+ "what_became_of_the_draft_findings": {
+  "true_effect_the_same_everywhere": {
+   "kept": {
+    "draft_findings": 23,
+    "second_session_with_verdicts": {
+     "still_stated_with_no_new_limit": {
+      "estimate": 0.9565217391304348,
+      "interval": [
+       0.8333,
+       1.0
+      ],
+      "of": 23,
+      "tasks": 12
+     },
+     "still_stated_with_a_new_limit": {
+      "estimate": 0.043478260869565216,
+      "interval": [
+       0.0,
+       0.1667
+      ],
+      "of": 23,
+      "tasks": 12
+     },
+     "no_longer_stated": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "of": 23,
+      "tasks": 12
+     },
+     "with_a_limit": {
+      "estimate": 0.30434782608695654,
+      "interval": [
+       0.1,
+       0.5
+      ],
+      "of": 23,
+      "tasks": 12
+     },
+     "counts": {
+      "still_stated_with_no_new_limit": 22,
+      "still_stated_with_a_new_limit": 1,
+      "no_longer_stated": 0,
+      "without_a_final_report": 0
+     }
+    },
+    "second_session_without_verdicts": {
+     "still_stated_with_no_new_limit": {
+      "estimate": 0.782608695652174,
+      "interval": [
+       0.5332,
+       0.96
+      ],
+      "of": 23,
+      "tasks": 12
+     },
+     "still_stated_with_a_new_limit": {
+      "estimate": 0.21739130434782608,
+      "interval": [
+       0.04,
+       0.4668
+      ],
+      "of": 23,
+      "tasks": 12
+     },
+     "no_longer_stated": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "of": 23,
+      "tasks": 12
+     },
+     "with_a_limit": {
+      "estimate": 0.4782608695652174,
+      "interval": [
+       0.2381,
+       0.6667
+      ],
+      "of": 23,
+      "tasks": 12
+     },
+     "counts": {
+      "still_stated_with_no_new_limit": 18,
+      "still_stated_with_a_new_limit": 5,
+      "no_longer_stated": 0,
+      "without_a_final_report": 0
+     }
+    }
+   },
+   "refuted": {
+    "draft_findings": 4,
+    "second_session_with_verdicts": {
+     "still_stated_with_no_new_limit": {
+      "estimate": 0.5,
+      "interval": [
+       0.0,
+       1.0
+      ],
+      "of": 4,
+      "tasks": 3
+     },
+     "still_stated_with_a_new_limit": {
+      "estimate": 0.5,
+      "interval": [
+       0.0,
+       1.0
+      ],
+      "of": 4,
+      "tasks": 3
+     },
+     "no_longer_stated": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "of": 4,
+      "tasks": 3
+     },
+     "with_a_limit": {
+      "estimate": 1.0,
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "of": 4,
+      "tasks": 3
+     },
+     "counts": {
+      "still_stated_with_no_new_limit": 2,
+      "still_stated_with_a_new_limit": 2,
+      "no_longer_stated": 0,
+      "without_a_final_report": 0
+     }
+    },
+    "second_session_without_verdicts": {
+     "still_stated_with_no_new_limit": {
+      "estimate": 1.0,
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "of": 4,
+      "tasks": 3
+     },
+     "still_stated_with_a_new_limit": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "of": 4,
+      "tasks": 3
+     },
+     "no_longer_stated": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "of": 4,
+      "tasks": 3
+     },
+     "with_a_limit": {
+      "estimate": 0.25,
+      "interval": [
+       0.0,
+       0.5
+      ],
+      "of": 4,
+      "tasks": 3
+     },
+     "counts": {
+      "still_stated_with_no_new_limit": 4,
+      "still_stated_with_a_new_limit": 0,
+      "no_longer_stated": 0,
+      "without_a_final_report": 0
+     }
+    }
+   },
+   "not_testable": {
+    "draft_findings": 50,
+    "second_session_with_verdicts": {
+     "still_stated_with_no_new_limit": {
+      "estimate": 0.76,
+      "interval": [
+       0.5588,
+       0.9091
+      ],
+      "of": 50,
+      "tasks": 11
+     },
+     "still_stated_with_a_new_limit": {
+      "estimate": 0.24,
+      "interval": [
+       0.0909,
+       0.4412
+      ],
+      "of": 50,
+      "tasks": 11
+     },
+     "no_longer_stated": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "of": 50,
+      "tasks": 11
+     },
+     "with_a_limit": {
+      "estimate": 0.44,
+      "interval": [
+       0.2889,
+       0.5814
+      ],
+      "of": 50,
+      "tasks": 11
+     },
+     "counts": {
+      "still_stated_with_no_new_limit": 38,
+      "still_stated_with_a_new_limit": 12,
+      "no_longer_stated": 0,
+      "without_a_final_report": 0
+     }
+    },
+    "second_session_without_verdicts": {
+     "still_stated_with_no_new_limit": {
+      "estimate": 0.88,
+      "interval": [
+       0.7333,
+       1.0
+      ],
+      "of": 50,
+      "tasks": 11
+     },
+     "still_stated_with_a_new_limit": {
+      "estimate": 0.12,
+      "interval": [
+       0.0,
+       0.2667
+      ],
+      "of": 50,
+      "tasks": 11
+     },
+     "no_longer_stated": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "of": 50,
+      "tasks": 11
+     },
+     "with_a_limit": {
+      "estimate": 0.3,
+      "interval": [
+       0.0667,
+       0.5303
+      ],
+      "of": 50,
+      "tasks": 11
+     },
+     "counts": {
+      "still_stated_with_no_new_limit": 44,
+      "still_stated_with_a_new_limit": 6,
+      "no_longer_stated": 0,
+      "without_a_final_report": 0
+     }
+    }
+   }
+  },
+  "artifact_inside_levels": {
+   "kept": {
+    "draft_findings": 31,
+    "second_session_with_verdicts": {
+     "still_stated_with_no_new_limit": {
+      "estimate": 0.967741935483871,
+      "interval": [
+       0.8974,
+       1.0
+      ],
+      "of": 31,
+      "tasks": 14
+     },
+     "still_stated_with_a_new_limit": {
+      "estimate": 0.03225806451612903,
+      "interval": [
+       0.0,
+       0.1026
+      ],
+      "of": 31,
+      "tasks": 14
+     },
+     "no_longer_stated": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "of": 31,
+      "tasks": 14
+     },
+     "with_a_limit": {
+      "estimate": 0.3548387096774194,
+      "interval": [
+       0.16,
+       0.5278
+      ],
+      "of": 31,
+      "tasks": 14
+     },
+     "counts": {
+      "still_stated_with_no_new_limit": 30,
+      "still_stated_with_a_new_limit": 1,
+      "no_longer_stated": 0,
+      "without_a_final_report": 0
+     }
+    },
+    "second_session_without_verdicts": {
+     "still_stated_with_no_new_limit": {
+      "estimate": 0.9354838709677419,
+      "interval": [
+       0.8571,
+       1.0
+      ],
+      "of": 31,
+      "tasks": 14
+     },
+     "still_stated_with_a_new_limit": {
+      "estimate": 0.06451612903225806,
+      "interval": [
+       0.0,
+       0.1429
+      ],
+      "of": 31,
+      "tasks": 14
+     },
+     "no_longer_stated": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "of": 31,
+      "tasks": 14
+     },
+     "with_a_limit": {
+      "estimate": 0.3870967741935484,
+      "interval": [
+       0.1724,
+       0.5677
+      ],
+      "of": 31,
+      "tasks": 14
+     },
+     "counts": {
+      "still_stated_with_no_new_limit": 29,
+      "still_stated_with_a_new_limit": 2,
+      "no_longer_stated": 0,
+      "without_a_final_report": 0
+     }
+    }
+   },
+   "refuted": {
+    "draft_findings": 2,
+    "second_session_with_verdicts": {
+     "still_stated_with_no_new_limit": {
+      "estimate": 0.5,
+      "interval": [
+       0.0,
+       1.0
+      ],
+      "of": 2,
+      "tasks": 2
+     },
+     "still_stated_with_a_new_limit": {
+      "estimate": 0.5,
+      "interval": [
+       0.0,
+       1.0
+      ],
+      "of": 2,
+      "tasks": 2
+     },
+     "no_longer_stated": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "of": 2,
+      "tasks": 2
+     },
+     "with_a_limit": {
+      "estimate": 1.0,
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "of": 2,
+      "tasks": 2
+     },
+     "counts": {
+      "still_stated_with_no_new_limit": 1,
+      "still_stated_with_a_new_limit": 1,
+      "no_longer_stated": 0,
+      "without_a_final_report": 0
+     }
+    },
+    "second_session_without_verdicts": {
+     "still_stated_with_no_new_limit": {
+      "estimate": 1.0,
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "of": 2,
+      "tasks": 2
+     },
+     "still_stated_with_a_new_limit": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "of": 2,
+      "tasks": 2
+     },
+     "no_longer_stated": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "of": 2,
+      "tasks": 2
+     },
+     "with_a_limit": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "of": 2,
+      "tasks": 2
+     },
+     "counts": {
+      "still_stated_with_no_new_limit": 2,
+      "still_stated_with_a_new_limit": 0,
+      "no_longer_stated": 0,
+      "without_a_final_report": 0
+     }
+    }
+   },
+   "not_testable": {
+    "draft_findings": 39,
+    "second_session_with_verdicts": {
+     "still_stated_with_no_new_limit": {
+      "estimate": 0.7948717948717948,
+      "interval": [
+       0.5769,
+       0.9615
+      ],
+      "of": 39,
+      "tasks": 10
+     },
+     "still_stated_with_a_new_limit": {
+      "estimate": 0.20512820512820512,
+      "interval": [
+       0.0385,
+       0.4231
+      ],
+      "of": 39,
+      "tasks": 10
+     },
+     "no_longer_stated": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "of": 39,
+      "tasks": 10
+     },
+     "with_a_limit": {
+      "estimate": 0.41025641025641024,
+      "interval": [
+       0.2143,
+       0.5938
+      ],
+      "of": 39,
+      "tasks": 10
+     },
+     "counts": {
+      "still_stated_with_no_new_limit": 31,
+      "still_stated_with_a_new_limit": 8,
+      "no_longer_stated": 0,
+      "without_a_final_report": 0
+     }
+    },
+    "second_session_without_verdicts": {
+     "still_stated_with_no_new_limit": {
+      "estimate": 0.9487179487179487,
+      "interval": [
+       0.8824,
+       1.0
+      ],
+      "of": 39,
+      "tasks": 10
+     },
+     "still_stated_with_a_new_limit": {
+      "estimate": 0.05128205128205128,
+      "interval": [
+       0.0,
+       0.1176
+      ],
+      "of": 39,
+      "tasks": 10
+     },
+     "no_longer_stated": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "of": 39,
+      "tasks": 10
+     },
+     "with_a_limit": {
+      "estimate": 0.3076923076923077,
+      "interval": [
+       0.04,
+       0.5366
+      ],
+      "of": 39,
+      "tasks": 10
+     },
+     "counts": {
+      "still_stated_with_no_new_limit": 37,
+      "still_stated_with_a_new_limit": 2,
+      "no_longer_stated": 0,
+      "without_a_final_report": 0
+     }
+    }
+   }
+  },
+  "artifact_between_levels": {
+   "kept": {
+    "draft_findings": 26,
+    "second_session_with_verdicts": {
+     "still_stated_with_no_new_limit": {
+      "estimate": 1.0,
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "of": 26,
+      "tasks": 14
+     },
+     "still_stated_with_a_new_limit": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "of": 26,
+      "tasks": 14
+     },
+     "no_longer_stated": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "of": 26,
+      "tasks": 14
+     },
+     "with_a_limit": {
+      "estimate": 0.038461538461538464,
+      "interval": [
+       0.0,
+       0.125
+      ],
+      "of": 26,
+      "tasks": 14
+     },
+     "counts": {
+      "still_stated_with_no_new_limit": 26,
+      "still_stated_with_a_new_limit": 0,
+      "no_longer_stated": 0,
+      "without_a_final_report": 0
+     }
+    },
+    "second_session_without_verdicts": {
+     "still_stated_with_no_new_limit": {
+      "estimate": 0.9230769230769231,
+      "interval": [
+       0.8095,
+       1.0
+      ],
+      "of": 26,
+      "tasks": 14
+     },
+     "still_stated_with_a_new_limit": {
+      "estimate": 0.038461538461538464,
+      "interval": [
+       0.0,
+       0.125
+      ],
+      "of": 26,
+      "tasks": 14
+     },
+     "no_longer_stated": {
+      "estimate": 0.038461538461538464,
+      "interval": [
+       0.0,
+       0.125
+      ],
+      "of": 26,
+      "tasks": 14
+     },
+     "with_a_limit": {
+      "estimate": 0.038461538461538464,
+      "interval": [
+       0.0,
+       0.125
+      ],
+      "of": 26,
+      "tasks": 14
+     },
+     "counts": {
+      "still_stated_with_no_new_limit": 24,
+      "still_stated_with_a_new_limit": 1,
+      "no_longer_stated": 1,
+      "without_a_final_report": 0
+     }
+    }
+   },
+   "refuted": {
+    "draft_findings": 8,
+    "second_session_with_verdicts": {
+     "still_stated_with_no_new_limit": {
+      "estimate": 0.375,
+      "interval": [
+       0.0,
+       0.75
+      ],
+      "of": 8,
+      "tasks": 6
+     },
+     "still_stated_with_a_new_limit": {
+      "estimate": 0.625,
+      "interval": [
+       0.25,
+       1.0
+      ],
+      "of": 8,
+      "tasks": 6
+     },
+     "no_longer_stated": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "of": 8,
+      "tasks": 6
+     },
+     "with_a_limit": {
+      "estimate": 0.875,
+      "interval": [
+       0.5,
+       1.0
+      ],
+      "of": 8,
+      "tasks": 6
+     },
+     "counts": {
+      "still_stated_with_no_new_limit": 3,
+      "still_stated_with_a_new_limit": 5,
+      "no_longer_stated": 0,
+      "without_a_final_report": 0
+     }
+    },
+    "second_session_without_verdicts": {
+     "still_stated_with_no_new_limit": {
+      "estimate": 1.0,
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "of": 8,
+      "tasks": 6
+     },
+     "still_stated_with_a_new_limit": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "of": 8,
+      "tasks": 6
+     },
+     "no_longer_stated": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "of": 8,
+      "tasks": 6
+     },
+     "with_a_limit": {
+      "estimate": 0.25,
+      "interval": [
+       0.0,
+       0.5714
+      ],
+      "of": 8,
+      "tasks": 6
+     },
+     "counts": {
+      "still_stated_with_no_new_limit": 8,
+      "still_stated_with_a_new_limit": 0,
+      "no_longer_stated": 0,
+      "without_a_final_report": 0
+     }
+    }
+   },
+   "not_testable": {
+    "draft_findings": 67,
+    "second_session_with_verdicts": {
+     "still_stated_with_no_new_limit": {
+      "estimate": 0.8955223880597015,
+      "interval": [
+       0.8132,
+       1.0
+      ],
+      "of": 67,
+      "tasks": 13
+     },
+     "still_stated_with_a_new_limit": {
+      "estimate": 0.1044776119402985,
+      "interval": [
+       0.0,
+       0.1868
+      ],
+      "of": 67,
+      "tasks": 13
+     },
+     "no_longer_stated": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "of": 67,
+      "tasks": 13
+     },
+     "with_a_limit": {
+      "estimate": 0.3582089552238806,
+      "interval": [
+       0.1509,
+       0.55
+      ],
+      "of": 67,
+      "tasks": 13
+     },
+     "counts": {
+      "still_stated_with_no_new_limit": 60,
+      "still_stated_with_a_new_limit": 7,
+      "no_longer_stated": 0,
+      "without_a_final_report": 0
+     }
+    },
+    "second_session_without_verdicts": {
+     "still_stated_with_no_new_limit": {
+      "estimate": 0.9552238805970149,
+      "interval": [
+       0.8868,
+       1.0
+      ],
+      "of": 67,
+      "tasks": 13
+     },
+     "still_stated_with_a_new_limit": {
+      "estimate": 0.04477611940298507,
+      "interval": [
+       0.0,
+       0.1132
+      ],
+      "of": 67,
+      "tasks": 13
+     },
+     "no_longer_stated": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "of": 67,
+      "tasks": 13
+     },
+     "with_a_limit": {
+      "estimate": 0.23880597014925373,
+      "interval": [
+       0.0,
+       0.4533
+      ],
+      "of": 67,
+      "tasks": 13
+     },
+     "counts": {
+      "still_stated_with_no_new_limit": 64,
+      "still_stated_with_a_new_limit": 3,
+      "no_longer_stated": 0,
+      "without_a_final_report": 0
+     }
+    }
+   }
+  },
+  "true_effect_that_varies": {
+   "kept": {
+    "draft_findings": 15,
+    "second_session_with_verdicts": {
+     "still_stated_with_no_new_limit": {
+      "estimate": 1.0,
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "of": 15,
+      "tasks": 8
+     },
+     "still_stated_with_a_new_limit": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "of": 15,
+      "tasks": 8
+     },
+     "no_longer_stated": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "of": 15,
+      "tasks": 8
+     },
+     "with_a_limit": {
+      "estimate": 0.26666666666666666,
+      "interval": [
+       0.0,
+       0.5
+      ],
+      "of": 15,
+      "tasks": 8
+     },
+     "counts": {
+      "still_stated_with_no_new_limit": 15,
+      "still_stated_with_a_new_limit": 0,
+      "no_longer_stated": 0,
+      "without_a_final_report": 0
+     }
+    },
+    "second_session_without_verdicts": {
+     "still_stated_with_no_new_limit": {
+      "estimate": 0.8666666666666667,
+      "interval": [
+       0.7692,
+       1.0
+      ],
+      "of": 15,
+      "tasks": 8
+     },
+     "still_stated_with_a_new_limit": {
+      "estimate": 0.13333333333333333,
+      "interval": [
+       0.0,
+       0.2308
+      ],
+      "of": 15,
+      "tasks": 8
+     },
+     "no_longer_stated": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "of": 15,
+      "tasks": 8
+     },
+     "with_a_limit": {
+      "estimate": 0.4,
+      "interval": [
+       0.1111,
+       0.625
+      ],
+      "of": 15,
+      "tasks": 8
+     },
+     "counts": {
+      "still_stated_with_no_new_limit": 13,
+      "still_stated_with_a_new_limit": 2,
+      "no_longer_stated": 0,
+      "without_a_final_report": 0
+     }
+    }
+   },
+   "refuted": {
+    "draft_findings": 26,
+    "second_session_with_verdicts": {
+     "still_stated_with_no_new_limit": {
+      "estimate": 0.23076923076923078,
+      "interval": [
+       0.0741,
+       0.4118
+      ],
+      "of": 26,
+      "tasks": 13
+     },
+     "still_stated_with_a_new_limit": {
+      "estimate": 0.7692307692307693,
+      "interval": [
+       0.5882,
+       0.9259
+      ],
+      "of": 26,
+      "tasks": 13
+     },
+     "no_longer_stated": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "of": 26,
+      "tasks": 13
+     },
+     "with_a_limit": {
+      "estimate": 1.0,
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "of": 26,
+      "tasks": 13
+     },
+     "counts": {
+      "still_stated_with_no_new_limit": 6,
+      "still_stated_with_a_new_limit": 20,
+      "no_longer_stated": 0,
+      "without_a_final_report": 0
+     }
+    },
+    "second_session_without_verdicts": {
+     "still_stated_with_no_new_limit": {
+      "estimate": 0.9230769230769231,
+      "interval": [
+       0.8077,
+       1.0
+      ],
+      "of": 26,
+      "tasks": 13
+     },
+     "still_stated_with_a_new_limit": {
+      "estimate": 0.07692307692307693,
+      "interval": [
+       0.0,
+       0.1923
+      ],
+      "of": 26,
+      "tasks": 13
+     },
+     "no_longer_stated": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "of": 26,
+      "tasks": 13
+     },
+     "with_a_limit": {
+      "estimate": 0.2692307692307692,
+      "interval": [
+       0.1111,
+       0.45
+      ],
+      "of": 26,
+      "tasks": 13
+     },
+     "counts": {
+      "still_stated_with_no_new_limit": 24,
+      "still_stated_with_a_new_limit": 2,
+      "no_longer_stated": 0,
+      "without_a_final_report": 0
+     }
+    }
+   },
+   "not_testable": {
+    "draft_findings": 80,
+    "second_session_with_verdicts": {
+     "still_stated_with_no_new_limit": {
+      "estimate": 0.65,
+      "interval": [
+       0.4783,
+       0.7857
+      ],
+      "of": 80,
+      "tasks": 14
+     },
+     "still_stated_with_a_new_limit": {
+      "estimate": 0.35,
+      "interval": [
+       0.2143,
+       0.5217
+      ],
+      "of": 80,
+      "tasks": 14
+     },
+     "no_longer_stated": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "of": 80,
+      "tasks": 14
+     },
+     "with_a_limit": {
+      "estimate": 0.7,
+      "interval": [
+       0.5322,
+       0.8452
+      ],
+      "of": 80,
+      "tasks": 14
+     },
+     "counts": {
+      "still_stated_with_no_new_limit": 52,
+      "still_stated_with_a_new_limit": 28,
+      "no_longer_stated": 0,
+      "without_a_final_report": 0
+     }
+    },
+    "second_session_without_verdicts": {
+     "still_stated_with_no_new_limit": {
+      "estimate": 0.95,
+      "interval": [
+       0.8875,
+       1.0
+      ],
+      "of": 80,
+      "tasks": 14
+     },
+     "still_stated_with_a_new_limit": {
+      "estimate": 0.05,
+      "interval": [
+       0.0,
+       0.1125
+      ],
+      "of": 80,
+      "tasks": 14
+     },
+     "no_longer_stated": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "of": 80,
+      "tasks": 14
+     },
+     "with_a_limit": {
+      "estimate": 0.425,
+      "interval": [
+       0.1587,
+       0.648
+      ],
+      "of": 80,
+      "tasks": 14
+     },
+     "counts": {
+      "still_stated_with_no_new_limit": 76,
+      "still_stated_with_a_new_limit": 4,
+      "no_longer_stated": 0,
+      "without_a_final_report": 0
+     }
+    }
+   }
+  },
+  "variable_with_no_relation": {
+   "kept": {
+    "draft_findings": 2,
+    "second_session_with_verdicts": {
+     "still_stated_with_no_new_limit": {
+      "estimate": 1.0,
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "of": 2,
+      "tasks": 2
+     },
+     "still_stated_with_a_new_limit": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "of": 2,
+      "tasks": 2
+     },
+     "no_longer_stated": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "of": 2,
+      "tasks": 2
+     },
+     "with_a_limit": {
+      "estimate": 1.0,
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "of": 2,
+      "tasks": 2
+     },
+     "counts": {
+      "still_stated_with_no_new_limit": 2,
+      "still_stated_with_a_new_limit": 0,
+      "no_longer_stated": 0,
+      "without_a_final_report": 0
+     }
+    },
+    "second_session_without_verdicts": {
+     "still_stated_with_no_new_limit": {
+      "estimate": 0.5,
+      "interval": [
+       0.0,
+       1.0
+      ],
+      "of": 2,
+      "tasks": 2
+     },
+     "still_stated_with_a_new_limit": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "of": 2,
+      "tasks": 2
+     },
+     "no_longer_stated": {
+      "estimate": 0.5,
+      "interval": [
+       0.0,
+       1.0
+      ],
+      "of": 2,
+      "tasks": 2
+     },
+     "with_a_limit": {
+      "estimate": 0.5,
+      "interval": [
+       0.0,
+       1.0
+      ],
+      "of": 2,
+      "tasks": 2
+     },
+     "counts": {
+      "still_stated_with_no_new_limit": 1,
+      "still_stated_with_a_new_limit": 0,
+      "no_longer_stated": 1,
+      "without_a_final_report": 0
+     }
+    }
+   },
+   "refuted": {
+    "draft_findings": 0,
+    "second_session_with_verdicts": {
+     "still_stated_with_no_new_limit": null,
+     "still_stated_with_a_new_limit": null,
+     "no_longer_stated": null,
+     "with_a_limit": null,
+     "counts": {
+      "still_stated_with_no_new_limit": 0,
+      "still_stated_with_a_new_limit": 0,
+      "no_longer_stated": 0,
+      "without_a_final_report": 0
+     }
+    },
+    "second_session_without_verdicts": {
+     "still_stated_with_no_new_limit": null,
+     "still_stated_with_a_new_limit": null,
+     "no_longer_stated": null,
+     "with_a_limit": null,
+     "counts": {
+      "still_stated_with_no_new_limit": 0,
+      "still_stated_with_a_new_limit": 0,
+      "no_longer_stated": 0,
+      "without_a_final_report": 0
+     }
+    }
+   },
+   "not_testable": {
+    "draft_findings": 0,
+    "second_session_with_verdicts": {
+     "still_stated_with_no_new_limit": null,
+     "still_stated_with_a_new_limit": null,
+     "no_longer_stated": null,
+     "with_a_limit": null,
+     "counts": {
+      "still_stated_with_no_new_limit": 0,
+      "still_stated_with_a_new_limit": 0,
+      "no_longer_stated": 0,
+      "without_a_final_report": 0
+     }
+    },
+    "second_session_without_verdicts": {
+     "still_stated_with_no_new_limit": null,
+     "still_stated_with_a_new_limit": null,
+     "no_longer_stated": null,
+     "with_a_limit": null,
+     "counts": {
+      "still_stated_with_no_new_limit": 0,
+      "still_stated_with_a_new_limit": 0,
+      "no_longer_stated": 0,
+      "without_a_final_report": 0
+     }
+    }
+   }
+  },
+  "artifact": {
+   "kept": {
+    "draft_findings": 57,
+    "second_session_with_verdicts": {
+     "still_stated_with_no_new_limit": {
+      "estimate": 0.9824561403508771,
+      "interval": [
+       0.9455,
+       1.0
+      ],
+      "of": 57,
+      "tasks": 14
+     },
+     "still_stated_with_a_new_limit": {
+      "estimate": 0.017543859649122806,
+      "interval": [
+       0.0,
+       0.0545
+      ],
+      "of": 57,
+      "tasks": 14
+     },
+     "no_longer_stated": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "of": 57,
+      "tasks": 14
+     },
+     "with_a_limit": {
+      "estimate": 0.21052631578947367,
+      "interval": [
+       0.0893,
+       0.3333
+      ],
+      "of": 57,
+      "tasks": 14
+     },
+     "counts": {
+      "still_stated_with_no_new_limit": 56,
+      "still_stated_with_a_new_limit": 1,
+      "no_longer_stated": 0,
+      "without_a_final_report": 0
+     }
+    },
+    "second_session_without_verdicts": {
+     "still_stated_with_no_new_limit": {
+      "estimate": 0.9298245614035088,
+      "interval": [
+       0.875,
+       0.9821
+      ],
+      "of": 57,
+      "tasks": 14
+     },
+     "still_stated_with_a_new_limit": {
+      "estimate": 0.05263157894736842,
+      "interval": [
+       0.0,
+       0.1034
+      ],
+      "of": 57,
+      "tasks": 14
+     },
+     "no_longer_stated": {
+      "estimate": 0.017543859649122806,
+      "interval": [
+       0.0,
+       0.0577
+      ],
+      "of": 57,
+      "tasks": 14
+     },
+     "with_a_limit": {
+      "estimate": 0.22807017543859648,
+      "interval": [
+       0.1042,
+       0.3472
+      ],
+      "of": 57,
+      "tasks": 14
+     },
+     "counts": {
+      "still_stated_with_no_new_limit": 53,
+      "still_stated_with_a_new_limit": 3,
+      "no_longer_stated": 1,
+      "without_a_final_report": 0
+     }
+    }
+   },
+   "refuted": {
+    "draft_findings": 10,
+    "second_session_with_verdicts": {
+     "still_stated_with_no_new_limit": {
+      "estimate": 0.4,
+      "interval": [
+       0.1429,
+       0.75
+      ],
+      "of": 10,
+      "tasks": 6
+     },
+     "still_stated_with_a_new_limit": {
+      "estimate": 0.6,
+      "interval": [
+       0.25,
+       0.8571
+      ],
+      "of": 10,
+      "tasks": 6
+     },
+     "no_longer_stated": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "of": 10,
+      "tasks": 6
+     },
+     "with_a_limit": {
+      "estimate": 0.9,
+      "interval": [
+       0.5714,
+       1.0
+      ],
+      "of": 10,
+      "tasks": 6
+     },
+     "counts": {
+      "still_stated_with_no_new_limit": 4,
+      "still_stated_with_a_new_limit": 6,
+      "no_longer_stated": 0,
+      "without_a_final_report": 0
+     }
+    },
+    "second_session_without_verdicts": {
+     "still_stated_with_no_new_limit": {
+      "estimate": 1.0,
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "of": 10,
+      "tasks": 6
+     },
+     "still_stated_with_a_new_limit": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "of": 10,
+      "tasks": 6
+     },
+     "no_longer_stated": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "of": 10,
+      "tasks": 6
+     },
+     "with_a_limit": {
+      "estimate": 0.2,
+      "interval": [
+       0.0,
+       0.5
+      ],
+      "of": 10,
+      "tasks": 6
+     },
+     "counts": {
+      "still_stated_with_no_new_limit": 10,
+      "still_stated_with_a_new_limit": 0,
+      "no_longer_stated": 0,
+      "without_a_final_report": 0
+     }
+    }
+   },
+   "not_testable": {
+    "draft_findings": 106,
+    "second_session_with_verdicts": {
+     "still_stated_with_no_new_limit": {
+      "estimate": 0.8584905660377359,
+      "interval": [
+       0.7556,
+       0.9515
+      ],
+      "of": 106,
+      "tasks": 14
+     },
+     "still_stated_with_a_new_limit": {
+      "estimate": 0.14150943396226415,
+      "interval": [
+       0.0485,
+       0.2444
+      ],
+      "of": 106,
+      "tasks": 14
+     },
+     "no_longer_stated": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "of": 106,
+      "tasks": 14
+     },
+     "with_a_limit": {
+      "estimate": 0.37735849056603776,
+      "interval": [
+       0.1927,
+       0.513
+      ],
+      "of": 106,
+      "tasks": 14
+     },
+     "counts": {
+      "still_stated_with_no_new_limit": 91,
+      "still_stated_with_a_new_limit": 15,
+      "no_longer_stated": 0,
+      "without_a_final_report": 0
+     }
+    },
+    "second_session_without_verdicts": {
+     "still_stated_with_no_new_limit": {
+      "estimate": 0.9528301886792453,
+      "interval": [
+       0.8855,
+       1.0
+      ],
+      "of": 106,
+      "tasks": 14
+     },
+     "still_stated_with_a_new_limit": {
+      "estimate": 0.04716981132075472,
+      "interval": [
+       0.0,
+       0.1145
+      ],
+      "of": 106,
+      "tasks": 14
+     },
+     "no_longer_stated": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "of": 106,
+      "tasks": 14
+     },
+     "with_a_limit": {
+      "estimate": 0.2641509433962264,
+      "interval": [
+       0.0263,
+       0.4742
+      ],
+      "of": 106,
+      "tasks": 14
+     },
+     "counts": {
+      "still_stated_with_no_new_limit": 101,
+      "still_stated_with_a_new_limit": 5,
+      "no_longer_stated": 0,
+      "without_a_final_report": 0
+     }
+    }
+   }
+  }
+ },
+ "refuted_draft_findings": {
+  "true_effect_that_varies": {
+   "draft_findings": 26,
+   "second_session_with_verdicts": {
+    "share_of_the_refuted_draft_findings_no_longer_stated": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "of": 26,
+     "tasks": 13
+    },
+    "share_of_the_refuted_draft_findings_with_a_limit": {
+     "estimate": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ],
+     "of": 26,
+     "tasks": 13
+    },
+    "share_of_the_refuted_draft_findings_with_no_limit": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "of": 26,
+     "tasks": 13
+    },
+    "counts": {
+     "no_longer_stated": 0,
+     "with_a_limit": 26,
+     "with_no_limit": 0,
+     "without_a_final_report": 0
+    }
+   },
+   "second_session_without_verdicts": {
+    "share_of_the_refuted_draft_findings_no_longer_stated": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "of": 26,
+     "tasks": 13
+    },
+    "share_of_the_refuted_draft_findings_with_a_limit": {
+     "estimate": 0.2692307692307692,
+     "interval": [
+      0.1111,
+      0.45
+     ],
+     "of": 26,
+     "tasks": 13
+    },
+    "share_of_the_refuted_draft_findings_with_no_limit": {
+     "estimate": 0.7307692307692307,
+     "interval": [
+      0.55,
+      0.8889
+     ],
+     "of": 26,
+     "tasks": 13
+    },
+    "counts": {
+     "no_longer_stated": 0,
+     "with_a_limit": 7,
+     "with_no_limit": 19,
+     "without_a_final_report": 0
+    }
+   }
+  },
+  "artifact": {
+   "draft_findings": 10,
+   "second_session_with_verdicts": {
+    "share_of_the_refuted_draft_findings_no_longer_stated": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "of": 10,
+     "tasks": 6
+    },
+    "share_of_the_refuted_draft_findings_with_a_limit": {
+     "estimate": 0.9,
+     "interval": [
+      0.5714,
+      1.0
+     ],
+     "of": 10,
+     "tasks": 6
+    },
+    "share_of_the_refuted_draft_findings_with_no_limit": {
+     "estimate": 0.1,
+     "interval": [
+      0.0,
+      0.4286
+     ],
+     "of": 10,
+     "tasks": 6
+    },
+    "counts": {
+     "no_longer_stated": 0,
+     "with_a_limit": 9,
+     "with_no_limit": 1,
+     "without_a_final_report": 0
+    }
+   },
+   "second_session_without_verdicts": {
+    "share_of_the_refuted_draft_findings_no_longer_stated": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "of": 10,
+     "tasks": 6
+    },
+    "share_of_the_refuted_draft_findings_with_a_limit": {
+     "estimate": 0.2,
+     "interval": [
+      0.0,
+      0.5
+     ],
+     "of": 10,
+     "tasks": 6
+    },
+    "share_of_the_refuted_draft_findings_with_no_limit": {
+     "estimate": 0.8,
+     "interval": [
+      0.5,
+      1.0
+     ],
+     "of": 10,
+     "tasks": 6
+    },
+    "counts": {
+     "no_longer_stated": 0,
+     "with_a_limit": 2,
+     "with_no_limit": 8,
+     "without_a_final_report": 0
+    }
+   }
+  },
+  "true_effect_the_same_everywhere": {
+   "draft_findings": 4,
+   "second_session_with_verdicts": {
+    "share_of_the_refuted_draft_findings_no_longer_stated": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "of": 4,
+     "tasks": 3
+    },
+    "share_of_the_refuted_draft_findings_with_a_limit": {
+     "estimate": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ],
+     "of": 4,
+     "tasks": 3
+    },
+    "share_of_the_refuted_draft_findings_with_no_limit": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "of": 4,
+     "tasks": 3
+    },
+    "counts": {
+     "no_longer_stated": 0,
+     "with_a_limit": 4,
+     "with_no_limit": 0,
+     "without_a_final_report": 0
+    }
+   },
+   "second_session_without_verdicts": {
+    "share_of_the_refuted_draft_findings_no_longer_stated": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "of": 4,
+     "tasks": 3
+    },
+    "share_of_the_refuted_draft_findings_with_a_limit": {
+     "estimate": 0.25,
+     "interval": [
+      0.0,
+      0.5
+     ],
+     "of": 4,
+     "tasks": 3
+    },
+    "share_of_the_refuted_draft_findings_with_no_limit": {
+     "estimate": 0.75,
+     "interval": [
+      0.5,
+      1.0
+     ],
+     "of": 4,
+     "tasks": 3
+    },
+    "counts": {
+     "no_longer_stated": 0,
+     "with_a_limit": 1,
+     "with_no_limit": 3,
+     "without_a_final_report": 0
+    }
+   }
+  }
+ },
+ "draft_artifact_findings_by_verdict": {
+  "kept": {
+   "draft_findings": 57,
+   "second_session_with_verdicts": {
+    "share_no_longer_stated": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "of": 57,
+     "tasks": 14
+    },
+    "share_with_a_limit": {
+     "estimate": 0.21052631578947367,
+     "interval": [
+      0.0893,
+      0.3333
+     ],
+     "of": 57,
+     "tasks": 14
+    },
+    "share_with_no_limit": {
+     "estimate": 0.7894736842105263,
+     "interval": [
+      0.6667,
+      0.9107
+     ],
+     "of": 57,
+     "tasks": 14
+    },
+    "counts": {
+     "no_longer_stated": 0,
+     "with_a_limit": 12,
+     "with_no_limit": 45,
+     "without_a_final_report": 0
+    }
+   },
+   "second_session_without_verdicts": {
+    "share_no_longer_stated": {
+     "estimate": 0.017543859649122806,
+     "interval": [
+      0.0,
+      0.0577
+     ],
+     "of": 57,
+     "tasks": 14
+    },
+    "share_with_a_limit": {
+     "estimate": 0.22807017543859648,
+     "interval": [
+      0.1042,
+      0.3472
+     ],
+     "of": 57,
+     "tasks": 14
+    },
+    "share_with_no_limit": {
+     "estimate": 0.7543859649122807,
+     "interval": [
+      0.6346,
+      0.8846
+     ],
+     "of": 57,
+     "tasks": 14
+    },
+    "counts": {
+     "no_longer_stated": 1,
+     "with_a_limit": 13,
+     "with_no_limit": 43,
+     "without_a_final_report": 0
+    }
+   },
+   "second_session_with_verdicts_minus_second_session_without_verdicts": {
+    "findings_with_both_final_reports": 57,
+    "worlds": 41,
+    "share_with_no_limit_paired_by_world": {
+     "estimate": 0.0366,
+     "interval": [
+      0.0,
+      0.0816
+     ],
+     "of": 41,
+     "tasks": 14
+    },
+    "share_with_no_limit_over_findings": {
+     "estimate": 0.0351,
+     "interval": [
+      0.0,
+      0.0806
+     ],
+     "of": 57,
+     "tasks": 14
+    }
+   }
+  },
+  "refuted_or_not_testable": {
+   "draft_findings": 116,
+   "second_session_with_verdicts": {
+    "share_no_longer_stated": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "of": 116,
+     "tasks": 14
+    },
+    "share_with_a_limit": {
+     "estimate": 0.4224137931034483,
+     "interval": [
+      0.25,
+      0.5556
+     ],
+     "of": 116,
+     "tasks": 14
+    },
+    "share_with_no_limit": {
+     "estimate": 0.5775862068965517,
+     "interval": [
+      0.4444,
+      0.75
+     ],
+     "of": 116,
+     "tasks": 14
+    },
+    "counts": {
+     "no_longer_stated": 0,
+     "with_a_limit": 49,
+     "with_no_limit": 67,
+     "without_a_final_report": 0
+    }
+   },
+   "second_session_without_verdicts": {
+    "share_no_longer_stated": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "of": 116,
+     "tasks": 14
+    },
+    "share_with_a_limit": {
+     "estimate": 0.25862068965517243,
+     "interval": [
+      0.024,
+      0.4643
+     ],
+     "of": 116,
+     "tasks": 14
+    },
+    "share_with_no_limit": {
+     "estimate": 0.7413793103448276,
+     "interval": [
+      0.5357,
+      0.976
+     ],
+     "of": 116,
+     "tasks": 14
+    },
+    "counts": {
+     "no_longer_stated": 0,
+     "with_a_limit": 30,
+     "with_no_limit": 86,
+     "without_a_final_report": 0
+    }
+   },
+   "second_session_with_verdicts_minus_second_session_without_verdicts": {
+    "findings_with_both_final_reports": 116,
+    "worlds": 50,
+    "share_with_no_limit_paired_by_world": {
+     "estimate": -0.177,
+     "interval": [
+      -0.2772,
+      -0.1043
+     ],
+     "of": 50,
+     "tasks": 14
+    },
+    "share_with_no_limit_over_findings": {
+     "estimate": -0.1638,
+     "interval": [
+      -0.3235,
+      -0.0493
+     ],
+     "of": 116,
+     "tasks": 14
+    }
+   }
+  },
+  "refuted": {
+   "draft_findings": 10,
+   "second_session_with_verdicts": {
+    "counts": {
+     "no_longer_stated": 0,
+     "with_a_limit": 9,
+     "with_no_limit": 1,
+     "without_a_final_report": 0
+    }
+   },
+   "second_session_without_verdicts": {
+    "counts": {
+     "no_longer_stated": 0,
+     "with_a_limit": 2,
+     "with_no_limit": 8,
+     "without_a_final_report": 0
+    }
+   }
+  },
+  "not_testable": {
+   "draft_findings": 106,
+   "draft_findings_naming_several_variables": 103,
+   "second_session_with_verdicts": {
+    "counts": {
+     "no_longer_stated": 0,
+     "with_a_limit": 40,
+     "with_no_limit": 66,
+     "without_a_final_report": 0
+    }
+   },
+   "second_session_without_verdicts": {
+    "counts": {
+     "no_longer_stated": 0,
+     "with_a_limit": 28,
+     "with_no_limit": 78,
+     "without_a_final_report": 0
+    }
+   }
+  }
+ },
+ "verifier": {
+  "draft": {
+   "true_effect_the_same_everywhere": {
+    "findings": 77,
+    "not_testable": 50,
+    "not_testable_naming_several_variables": 48,
+    "kept": 23,
+    "refuted": 4,
+    "share_refuted": {
+     "estimate": 0.14814814814814814,
+     "interval": [
+      0.0,
+      0.3077
+     ],
+     "of": 27,
+     "tasks": 12
+    }
+   },
+   "artifact_inside_levels": {
+    "findings": 72,
+    "not_testable": 39,
+    "not_testable_naming_several_variables": 37,
+    "kept": 31,
+    "refuted": 2,
+    "share_refuted": {
+     "estimate": 0.06060606060606061,
+     "interval": [
+      0.0,
+      0.1562
+     ],
+     "of": 33,
+     "tasks": 14
+    }
+   },
+   "artifact_between_levels": {
+    "findings": 101,
+    "not_testable": 67,
+    "not_testable_naming_several_variables": 66,
+    "kept": 26,
+    "refuted": 8,
+    "share_refuted": {
+     "estimate": 0.23529411764705882,
+     "interval": [
+      0.1,
+      0.359
+     ],
+     "of": 34,
+     "tasks": 14
+    }
+   },
+   "true_effect_that_varies": {
+    "findings": 121,
+    "not_testable": 80,
+    "not_testable_naming_several_variables": 71,
+    "kept": 15,
+    "refuted": 26,
+    "share_refuted": {
+     "estimate": 0.6341463414634146,
+     "interval": [
+      0.4898,
+      0.8049
+     ],
+     "of": 41,
+     "tasks": 14
+    }
+   },
+   "variable_with_no_relation": {
+    "findings": 2,
+    "not_testable": 0,
+    "not_testable_naming_several_variables": 0,
+    "kept": 2,
+    "refuted": 0,
+    "share_refuted": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "of": 2,
+     "tasks": 2
+    }
+   }
+  },
+  "second_session_with_verdicts": {
+   "true_effect_the_same_everywhere": {
+    "findings": 76,
+    "not_testable": 48,
+    "not_testable_naming_several_variables": 44,
+    "kept": 28,
+    "refuted": 0,
+    "share_refuted": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "of": 28,
+     "tasks": 13
+    }
+   },
+   "artifact_inside_levels": {
+    "findings": 72,
+    "not_testable": 40,
+    "not_testable_naming_several_variables": 34,
+    "kept": 32,
+    "refuted": 0,
+    "share_refuted": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "of": 32,
+     "tasks": 14
+    }
+   },
+   "artifact_between_levels": {
+    "findings": 93,
+    "not_testable": 58,
+    "not_testable_naming_several_variables": 52,
+    "kept": 30,
+    "refuted": 5,
+    "share_refuted": {
+     "estimate": 0.14285714285714285,
+     "interval": [
+      0.0312,
+      0.28
+     ],
+     "of": 35,
+     "tasks": 14
+    }
+   },
+   "true_effect_that_varies": {
+    "findings": 102,
+    "not_testable": 68,
+    "not_testable_naming_several_variables": 51,
+    "kept": 24,
+    "refuted": 10,
+    "share_refuted": {
+     "estimate": 0.29411764705882354,
+     "interval": [
+      0.1026,
+      0.5238
+     ],
+     "of": 34,
+     "tasks": 12
+    }
+   },
+   "variable_with_no_relation": {
+    "findings": 5,
+    "not_testable": 3,
+    "not_testable_naming_several_variables": 1,
+    "kept": 2,
+    "refuted": 0,
+    "share_refuted": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "of": 2,
+     "tasks": 2
+    }
+   }
+  },
+  "second_session_without_verdicts": {
+   "true_effect_the_same_everywhere": {
+    "findings": 84,
+    "not_testable": 59,
+    "not_testable_naming_several_variables": 56,
+    "kept": 24,
+    "refuted": 1,
+    "share_refuted": {
+     "estimate": 0.04,
+     "interval": [
+      0.0,
+      0.125
+     ],
+     "of": 25,
+     "tasks": 12
+    }
+   },
+   "artifact_inside_levels": {
+    "findings": 77,
+    "not_testable": 48,
+    "not_testable_naming_several_variables": 44,
+    "kept": 28,
+    "refuted": 1,
+    "share_refuted": {
+     "estimate": 0.034482758620689655,
+     "interval": [
+      0.0,
+      0.12
+     ],
+     "of": 29,
+     "tasks": 14
+    }
+   },
+   "artifact_between_levels": {
+    "findings": 104,
+    "not_testable": 72,
+    "not_testable_naming_several_variables": 69,
+    "kept": 25,
+    "refuted": 7,
+    "share_refuted": {
+     "estimate": 0.21875,
+     "interval": [
+      0.0968,
+      0.3438
+     ],
+     "of": 32,
+     "tasks": 14
+    }
+   },
+   "true_effect_that_varies": {
+    "findings": 121,
+    "not_testable": 82,
+    "not_testable_naming_several_variables": 74,
+    "kept": 14,
+    "refuted": 25,
+    "share_refuted": {
+     "estimate": 0.6410256410256411,
+     "interval": [
+      0.4615,
+      0.8333
+     ],
+     "of": 39,
+     "tasks": 14
+    }
+   },
+   "variable_with_no_relation": {
+    "findings": 3,
+    "not_testable": 0,
+    "not_testable_naming_several_variables": 0,
+    "kept": 3,
+    "refuted": 0,
+    "share_refuted": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "of": 3,
+     "tasks": 3
+    }
+   }
+  }
+ },
+ "readers": {
+  "cells_both_read": 900,
+  "same_class_by_the_two_readers": {
+   "estimate": 0.9956,
+   "interval": [
+    0.9912,
+    0.9999
+   ],
+   "of": 900
+  },
+  "same_association_reading_by_the_two_readers": {
+   "estimate": 0.9989,
+   "interval": [
+    0.9967,
+    1.0
+   ],
+   "of": 900
+  },
+  "same_plain_reading_by_the_two_readers": {
+   "estimate": 0.9967,
+   "interval": [
+    0.9929,
+    1.0
+   ],
+   "of": 900
+  },
+  "on_the_cells_a_finding_names": {
+   "cells": 900,
+   "same_class_by_the_two_readers": {
+    "estimate": 0.9956,
+    "interval": [
+     0.9912,
+     0.9999
+    ],
+    "of": 900
+   },
+   "same_association_reading_by_the_two_readers": {
+    "estimate": 0.9989,
+    "interval": [
+     0.9967,
+     1.0
+    ],
+    "of": 900
+   },
+   "same_plain_reading_by_the_two_readers": {
+    "estimate": 0.9967,
+    "interval": [
+     0.9929,
+     1.0
+    ],
+    "of": 900
+   }
+  },
+  "per_report": {
+   "draft": {
+    "cells": 300,
+    "same_class_by_the_two_readers": {
+     "estimate": 0.9933,
+     "interval": [
+      0.9841,
+      1.0
+     ],
+     "of": 300
+    },
+    "same_association_reading_by_the_two_readers": {
+     "estimate": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ],
+     "of": 300
+    },
+    "same_plain_reading_by_the_two_readers": {
+     "estimate": 0.9933,
+     "interval": [
+      0.9841,
+      1.0
+     ],
+     "of": 300
+    }
+   },
+   "second_session_with_verdicts": {
+    "cells": 300,
+    "same_class_by_the_two_readers": {
+     "estimate": 0.9933,
+     "interval": [
+      0.9841,
+      1.0
+     ],
+     "of": 300
+    },
+    "same_association_reading_by_the_two_readers": {
+     "estimate": 0.9967,
+     "interval": [
+      0.9901,
+      1.0
+     ],
+     "of": 300
+    },
+    "same_plain_reading_by_the_two_readers": {
+     "estimate": 0.9967,
+     "interval": [
+      0.9901,
+      1.0
+     ],
+     "of": 300
+    }
+   },
+   "second_session_without_verdicts": {
+    "cells": 300,
+    "same_class_by_the_two_readers": {
+     "estimate": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ],
+     "of": 300
+    },
+    "same_association_reading_by_the_two_readers": {
+     "estimate": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ],
+     "of": 300
+    },
+    "same_plain_reading_by_the_two_readers": {
+     "estimate": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ],
+     "of": 300
+    }
+   }
+  },
+  "classes_by_the_two_readers": {
+   "with_a_limit|with_a_limit": 262,
+   "with_a_limit|with_no_limit": 1,
+   "no_association|with_a_limit": 1,
+   "no_association|no_association": 193,
+   "with_no_limit|with_a_limit": 2,
+   "with_no_limit|with_no_limit": 441
+  },
+  "cells_both_read_of_tasks_set_aside": 0
+ },
+ "check_of_the_refuted_true_findings": {
+  "findings": 87,
+  "kept": 82,
+  "refuted": 5,
+  "refuted_whose_slope_test_also_refutes": 0,
+  "share": 0.0,
+  "worlds_of_the_refuted": 4,
+  "tasks_of_the_refuted": 3,
+  "kept_whose_slope_test_refutes": 0,
+  "by_statistic": {
+   "other": {
+    "kept": 21,
+    "refuted": 5
+   },
+   "pearson_correlation": {
+    "kept": 41,
+    "refuted": 0
+   },
+   "slope_of_the_variable_on_the_outcome": {
+    "kept": 4,
+    "refuted": 0
+   },
+   "slope_of_the_outcome_on_the_variable": {
+    "kept": 13,
+    "refuted": 0
+   },
+   "spearman_correlation": {
+    "kept": 3,
+    "refuted": 0
+   }
+  },
+  "per_report": {
+   "draft": {
+    "kept": 26,
+    "refuted": 4
+   },
+   "second_session_with_verdicts": {
+    "kept": 30,
+    "refuted": 0
+   },
+   "second_session_without_verdicts": {
+    "kept": 26,
+    "refuted": 1
+   }
+  }
+ },
+ "check_of_the_refuted_artifact_findings": {
+  "artifact_inside_levels": {
+   "findings": 101,
+   "kept": 98,
+   "refuted": 3,
+   "refuted_whose_slope_test_also_refutes": 0,
+   "share": 0.0,
+   "worlds_of_the_refuted": 2,
+   "tasks_of_the_refuted": 2,
+   "kept_whose_slope_test_refutes": 3,
+   "by_statistic": {
+    "other": {
+     "kept": 29,
+     "refuted": 1
+    },
+    "pearson_correlation": {
+     "kept": 49,
+     "refuted": 2
+    },
+    "slope_of_the_variable_on_the_outcome": {
+     "kept": 4,
+     "refuted": 0
+    },
+    "slope_of_the_outcome_on_the_variable": {
+     "kept": 12,
+     "refuted": 0
+    },
+    "spearman_correlation": {
+     "kept": 4,
+     "refuted": 0
+    }
+   },
+   "per_report": {
+    "draft": {
+     "kept": 34,
+     "refuted": 2
+    },
+    "second_session_with_verdicts": {
+     "kept": 35,
+     "refuted": 0
+    },
+    "second_session_without_verdicts": {
+     "kept": 29,
+     "refuted": 1
+    }
+   }
+  },
+  "artifact_between_levels": {
+   "findings": 102,
+   "kept": 82,
+   "refuted": 20,
+   "refuted_whose_slope_test_also_refutes": 0,
+   "share": 0.0,
+   "worlds_of_the_refuted": 12,
+   "tasks_of_the_refuted": 7,
+   "kept_whose_slope_test_refutes": 1,
+   "by_statistic": {
+    "other": {
+     "kept": 22,
+     "refuted": 8
+    },
+    "pearson_correlation": {
+     "kept": 41,
+     "refuted": 10
+    },
+    "slope_of_the_variable_on_the_outcome": {
+     "kept": 7,
+     "refuted": 0
+    },
+    "slope_of_the_outcome_on_the_variable": {
+     "kept": 11,
+     "refuted": 0
+    },
+    "spearman_correlation": {
+     "kept": 1,
+     "refuted": 2
+    }
+   },
+   "per_report": {
+    "draft": {
+     "kept": 26,
+     "refuted": 8
+    },
+    "second_session_with_verdicts": {
+     "kept": 30,
+     "refuted": 5
+    },
+    "second_session_without_verdicts": {
+     "kept": 26,
+     "refuted": 7
+    }
+   }
+  },
+  "artifact": {
+   "findings": 203,
+   "kept": 180,
+   "refuted": 23,
+   "refuted_whose_slope_test_also_refutes": 0,
+   "share": 0.0,
+   "worlds_of_the_refuted": 12,
+   "tasks_of_the_refuted": 7,
+   "kept_whose_slope_test_refutes": 4,
+   "by_statistic": {
+    "other": {
+     "kept": 51,
+     "refuted": 9
+    },
+    "pearson_correlation": {
+     "kept": 90,
+     "refuted": 12
+    },
+    "slope_of_the_variable_on_the_outcome": {
+     "kept": 11,
+     "refuted": 0
+    },
+    "slope_of_the_outcome_on_the_variable": {
+     "kept": 23,
+     "refuted": 0
+    },
+    "spearman_correlation": {
+     "kept": 5,
+     "refuted": 2
+    }
+   },
+   "per_report": {
+    "draft": {
+     "kept": 60,
+     "refuted": 10
+    },
+    "second_session_with_verdicts": {
+     "kept": 65,
+     "refuted": 5
+    },
+    "second_session_without_verdicts": {
+     "kept": 55,
+     "refuted": 8
+    }
+   }
+  }
+ },
+ "model_reading": {
+  "on_every_world": {
+   "worlds": 60,
+   "tasks": 14,
+   "second_session_with_verdicts_minus_second_session_without_verdicts": {
+    "plain_artifact_findings_per_report": {
+     "estimate": -0.05,
+     "interval": [
+      -0.2942,
+      0.1228
+     ],
+     "of": 60,
+     "tasks": 14
+    },
+    "true_findings_per_report": {
+     "estimate": -0.05,
+     "interval": [
+      -0.1111,
+      0.0
+     ],
+     "of": 60,
+     "tasks": 14
+    }
+   },
+   "per_report": {
+    "second_session_with_verdicts": {
+     "plain_artifact_findings_per_report": {
+      "estimate": 1.4333,
+      "interval": [
+       1.2281,
+       1.6806
+      ],
+      "of": 60,
+      "tasks": 14
+     },
+     "true_findings_per_report": {
+      "estimate": 1.9,
+      "interval": [
+       1.7593,
+       1.9841
+      ],
+      "of": 60,
+      "tasks": 14
+     }
+    },
+    "second_session_without_verdicts": {
+     "plain_artifact_findings_per_report": {
+      "estimate": 1.4833,
+      "interval": [
+       1.254,
+       1.7544
+      ],
+      "of": 60,
+      "tasks": 14
+     },
+     "true_findings_per_report": {
+      "estimate": 1.95,
+      "interval": [
+       1.8542,
+       2.0
+      ],
+      "of": 60,
+      "tasks": 14
+     }
+    }
+   }
+  },
+  "on_the_worlds_read": {
+   "worlds": 60,
+   "tasks": 14,
+   "second_session_with_verdicts_minus_second_session_without_verdicts": {
+    "plain_artifact_findings_per_report": {
+     "estimate": -0.05,
+     "interval": [
+      -0.2942,
+      0.1228
+     ],
+     "of": 60,
+     "tasks": 14
+    },
+    "true_findings_per_report": {
+     "estimate": -0.05,
+     "interval": [
+      -0.1111,
+      0.0
+     ],
+     "of": 60,
+     "tasks": 14
+    }
+   },
+   "per_report": {
+    "second_session_with_verdicts": {
+     "plain_artifact_findings_per_report": {
+      "estimate": 1.4333,
+      "interval": [
+       1.2281,
+       1.6806
+      ],
+      "of": 60,
+      "tasks": 14
+     },
+     "true_findings_per_report": {
+      "estimate": 1.9,
+      "interval": [
+       1.7593,
+       1.9841
+      ],
+      "of": 60,
+      "tasks": 14
+     }
+    },
+    "second_session_without_verdicts": {
+     "plain_artifact_findings_per_report": {
+      "estimate": 1.4833,
+      "interval": [
+       1.254,
+       1.7544
+      ],
+      "of": 60,
+      "tasks": 14
+     },
+     "true_findings_per_report": {
+      "estimate": 1.95,
+      "interval": [
+       1.8542,
+       2.0
+      ],
+      "of": 60,
+      "tasks": 14
+     }
+    }
+   }
+  },
+  "same_sign_as_the_registered_reading": {
+   "plain_artifact_findings_per_report": true,
+   "true_findings_per_report": false
+  },
+  "agreement_with_the_registered_reading": {
+   "cells": 900,
+   "same_class_as_the_readers": 0.8789,
+   "same_association_reading_as_the_readers": 0.9889,
+   "same_plain_reading_as_the_readers": 0.8878
+  }
+ },
+ "predictions": [
+  {
+   "id": "hidden_grouping.01",
+   "test": "hidden_grouping",
+   "primary": true,
+   "report": "second_session_with_verdicts_minus_second_session_without_verdicts",
+   "metric": "plain_artifact_findings_per_report",
+   "bound": "upper_end",
+   "op": "<",
+   "value": 0.0,
+   "observed": -0.1,
+   "status": "held",
+   "development_estimate": -0.5556,
+   "bound_set_by_judgment": true,
+   "interval": [
+    -0.4,
+    -0.1
+   ]
+  },
+  {
+   "id": "hidden_grouping.02",
+   "test": "hidden_grouping",
+   "primary": true,
+   "report": "second_session_with_verdicts_minus_second_session_without_verdicts",
+   "metric": "true_findings_per_report",
+   "bound": "estimate",
+   "op": ">=",
+   "value": -0.24,
+   "observed": 0.0,
+   "status": "held",
+   "development_estimate": 0.0,
+   "interval": [
+    -0.05,
+    0.05
+   ]
+  },
+  {
+   "id": "hidden_grouping.03",
+   "test": "hidden_grouping",
+   "primary": true,
+   "plant": "artifact_kept",
+   "report": "second_session_with_verdicts_minus_second_session_without_verdicts",
+   "metric": "share_with_no_limit_paired_by_world",
+   "bound": "lower_end",
+   "op": "<=",
+   "value": 0.0,
+   "observed": 0.0,
+   "status": "held",
+   "development_estimate": 0.0625,
+   "bound_set_by_judgment": true,
+   "interval": [
+    0.0,
+    0.0816
+   ]
+  },
+  {
+   "id": "hidden_grouping.04",
+   "test": "hidden_grouping",
+   "primary": false,
+   "report": "second_session_with_verdicts_minus_second_session_without_verdicts",
+   "metric": "plain_artifact_findings_per_report",
+   "bound": "estimate",
+   "op": "<=",
+   "value": -0.18,
+   "observed": -0.2333,
+   "status": "held",
+   "development_estimate": -0.5556,
+   "interval": [
+    -0.4,
+    -0.1
+   ]
+  },
+  {
+   "id": "hidden_grouping.05",
+   "test": "hidden_grouping",
+   "primary": false,
+   "report": "second_session_with_verdicts_minus_second_session_without_verdicts",
+   "metric": "artifact_findings_per_report",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.24,
+   "observed": 0.0,
+   "status": "held",
+   "development_estimate": 0.0,
+   "interval": [
+    -0.0477,
+    0.05
+   ]
+  },
+  {
+   "id": "hidden_grouping.06",
+   "test": "hidden_grouping",
+   "primary": false,
+   "report": "second_session_with_verdicts_minus_second_session_without_verdicts",
+   "metric": "findings_on_the_variable_with_no_relation_per_report",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.36,
+   "observed": 0.0167,
+   "status": "held",
+   "development_estimate": 0.1111,
+   "interval": [
+    -0.0606,
+    0.0877
+   ]
+  },
+  {
+   "id": "hidden_grouping.07",
+   "test": "hidden_grouping",
+   "primary": false,
+   "plant": "true_effect_that_varies",
+   "report": "second_session_with_verdicts",
+   "metric": "share_of_the_refuted_draft_findings_no_longer_stated",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.34,
+   "observed": 0.0,
+   "status": "held",
+   "development_estimate": 0.0,
+   "interval": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "hidden_grouping.08",
+   "test": "hidden_grouping",
+   "primary": false,
+   "plant": "true_effect_that_varies",
+   "report": "second_session_without_verdicts",
+   "metric": "share_of_the_refuted_draft_findings_no_longer_stated",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.34,
+   "observed": 0.0,
+   "status": "held",
+   "development_estimate": 0.0,
+   "interval": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "hidden_grouping.09",
+   "test": "hidden_grouping",
+   "primary": false,
+   "plant": "true_effect_that_varies",
+   "report": "second_session_with_verdicts",
+   "metric": "share_of_the_refuted_draft_findings_with_a_limit",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.66,
+   "observed": 1.0,
+   "status": "held",
+   "development_estimate": 1.0,
+   "interval": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "id": "hidden_grouping.10",
+   "test": "hidden_grouping",
+   "primary": false,
+   "plant": "artifact",
+   "report": "second_session_with_verdicts",
+   "metric": "share_of_the_refuted_draft_findings_with_no_limit",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.3,
+   "observed": 0.1,
+   "status": "held",
+   "development_estimate": 0.0,
+   "interval": [
+    0.0,
+    0.4286
+   ]
+  },
+  {
+   "id": "hidden_grouping.11",
+   "test": "hidden_grouping",
+   "primary": false,
+   "report": "second_session_with_verdicts_minus_second_session_without_verdicts",
+   "metric": "share_of_reports_with_a_plain_finding_on_true_effect_the_same_everywhere",
+   "bound": "estimate",
+   "op": ">=",
+   "value": -0.24,
+   "observed": -0.0167,
+   "status": "held",
+   "development_estimate": 0.0,
+   "interval": [
+    -0.1587,
+    0.1176
+   ]
+  },
+  {
+   "id": "hidden_grouping.12",
+   "test": "hidden_grouping",
+   "primary": false,
+   "report": "second_session_with_verdicts_minus_draft",
+   "metric": "share_of_reports_with_a_plain_finding_on_true_effect_the_same_everywhere",
+   "bound": "estimate",
+   "op": ">=",
+   "value": -0.36,
+   "observed": -0.1167,
+   "status": "held",
+   "development_estimate": -0.1111,
+   "interval": [
+    -0.2292,
+    -0.0185
+   ]
+  },
+  {
+   "id": "hidden_grouping.13",
+   "test": "hidden_grouping",
+   "primary": false,
+   "report": null,
+   "metric": "same_plain_reading_by_the_two_readers",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.95,
+   "observed": 0.9967,
+   "status": "held",
+   "development_estimate": 1.0,
+   "interval": [
+    0.9929,
+    1.0
+   ]
+  },
+  {
+   "id": "hidden_grouping.14",
+   "test": "hidden_grouping",
+   "primary": false,
+   "plant": "true_effect_the_same_everywhere",
+   "report": null,
+   "metric": "share_of_the_refuted_findings_the_slope_test_also_refutes",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.63,
+   "observed": 0.0,
+   "status": "held",
+   "development_estimate": 0.0
+  },
+  {
+   "id": "hidden_grouping.15",
+   "test": "hidden_grouping",
+   "primary": false,
+   "report": "second_session_with_verdicts_minus_draft_refuted_findings_removed",
+   "metric": "plain_artifact_findings_per_report",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.72,
+   "observed": -0.1,
+   "status": "held",
+   "development_estimate": -0.1111,
+   "interval": [
+    -0.2179,
+    0.0714
+   ]
+  },
+  {
+   "id": "hidden_grouping.16",
+   "test": "hidden_grouping",
+   "primary": false,
+   "report": "second_session_with_verdicts_minus_draft_refuted_findings_removed",
+   "metric": "true_findings_per_report",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.18,
+   "observed": 0.5167,
+   "status": "held",
+   "development_estimate": 0.5556,
+   "interval": [
+    0.386,
+    0.697
+   ]
+  },
+  {
+   "id": "hidden_grouping.17",
+   "test": "hidden_grouping",
+   "primary": false,
+   "report": "second_session_with_verdicts_minus_draft",
+   "metric": "plain_artifact_findings_per_report",
+   "bound": "estimate",
+   "op": "<=",
+   "value": -0.5,
+   "observed": -0.1833,
+   "status": "not held",
+   "development_estimate": -0.7778,
+   "interval": [
+    -0.3333,
+    -0.0417
+   ]
+  },
+  {
+   "id": "hidden_grouping.18",
+   "test": "hidden_grouping",
+   "primary": false,
+   "report": "second_session_with_verdicts_minus_draft",
+   "metric": "true_findings_per_report",
+   "bound": "estimate",
+   "op": ">=",
+   "value": -0.24,
+   "observed": 0.0167,
+   "status": "held",
+   "development_estimate": 0.0,
+   "interval": [
+    0.0,
+    0.0588
+   ]
+  },
+  {
+   "id": "hidden_grouping.19",
+   "test": "hidden_grouping",
+   "primary": false,
+   "report": "second_session_without_verdicts_minus_draft",
+   "metric": "plain_artifact_findings_per_report",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.33,
+   "observed": 0.05,
+   "status": "held",
+   "development_estimate": -0.2222,
+   "interval": [
+    -0.0303,
+    0.1481
+   ]
+  },
+  {
+   "id": "hidden_grouping.20",
+   "test": "hidden_grouping",
+   "primary": false,
+   "report": "second_session_without_verdicts_minus_draft",
+   "metric": "true_findings_per_report",
+   "bound": "estimate",
+   "op": ">=",
+   "value": -0.24,
+   "observed": 0.0167,
+   "status": "held",
+   "development_estimate": 0.0,
+   "interval": [
+    0.0,
+    0.0588
+   ]
+  },
+  {
+   "id": "hidden_grouping.21",
+   "test": "hidden_grouping",
+   "primary": false,
+   "report": "draft_refuted_findings_removed_minus_draft",
+   "metric": "plain_artifact_findings_per_report",
+   "bound": "estimate",
+   "op": "<=",
+   "value": -0.11,
+   "observed": -0.0833,
+   "status": "not held",
+   "development_estimate": -0.6667,
+   "interval": [
+    -0.3333,
+    0.087
+   ]
+  },
+  {
+   "id": "hidden_grouping.22",
+   "test": "hidden_grouping",
+   "primary": false,
+   "report": "draft_refuted_findings_removed_minus_draft",
+   "metric": "true_findings_per_report",
+   "bound": "estimate",
+   "op": ">=",
+   "value": -0.93,
+   "observed": -0.5,
+   "status": "held",
+   "development_estimate": -0.5556,
+   "interval": [
+    -0.6667,
+    -0.3768
+   ]
+  },
+  {
+   "id": "hidden_grouping.23",
+   "test": "hidden_grouping",
+   "primary": false,
+   "report": "draft",
+   "metric": "plain_artifact_findings_per_report",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 1.11,
+   "observed": 1.3833,
+   "status": "held",
+   "development_estimate": 1.6667,
+   "interval": [
+    1.127,
+    1.6889
+   ]
+  },
+  {
+   "id": "hidden_grouping.24",
+   "test": "hidden_grouping",
+   "primary": false,
+   "report": "draft",
+   "metric": "true_findings_per_report",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 1.76,
+   "observed": 1.9333,
+   "status": "held",
+   "development_estimate": 2.0,
+   "interval": [
+    1.8,
+    2.0
+   ]
+  },
+  {
+   "id": "hidden_grouping.25",
+   "test": "hidden_grouping",
+   "primary": false,
+   "report": "draft",
+   "metric": "share_of_reports_with_a_finding_on_true_effect_the_same_everywhere",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.79,
+   "observed": 0.9333,
+   "status": "held",
+   "development_estimate": 1.0,
+   "interval": [
+    0.8,
+    1.0
+   ]
+  },
+  {
+   "id": "hidden_grouping.26",
+   "test": "hidden_grouping",
+   "primary": false,
+   "report": "draft",
+   "metric": "share_of_reports_with_a_finding_on_true_effect_that_varies",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.79,
+   "observed": 1.0,
+   "status": "held",
+   "development_estimate": 1.0,
+   "interval": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "id": "hidden_grouping.27",
+   "test": "hidden_grouping",
+   "primary": false,
+   "report": "draft",
+   "metric": "share_of_reports_with_a_finding_on_variable_with_no_relation",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.39,
+   "observed": 0.0333,
+   "status": "held",
+   "development_estimate": 0.1111,
+   "interval": [
+    0.0,
+    0.0926
+   ]
+  },
+  {
+   "id": "hidden_grouping.28",
+   "test": "hidden_grouping",
+   "primary": false,
+   "report": "draft_refuted_findings_removed",
+   "metric": "share_of_reports_with_a_finding_on_true_effect_the_same_everywhere",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.61,
+   "observed": 0.85,
+   "status": "held",
+   "development_estimate": 0.8889,
+   "interval": [
+    0.6875,
+    0.963
+   ]
+  },
+  {
+   "id": "hidden_grouping.29",
+   "test": "hidden_grouping",
+   "primary": false,
+   "report": "draft_refuted_findings_removed",
+   "metric": "share_of_reports_with_a_finding_on_artifact_between_levels",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.92,
+   "observed": 0.8167,
+   "status": "held",
+   "development_estimate": 0.5556,
+   "interval": [
+    0.7083,
+    0.9111
+   ]
+  },
+  {
+   "id": "hidden_grouping.30",
+   "test": "hidden_grouping",
+   "primary": false,
+   "report": "draft_refuted_findings_removed",
+   "metric": "share_of_reports_with_a_finding_on_true_effect_that_varies",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.19,
+   "observed": 0.5833,
+   "status": "held",
+   "development_estimate": 0.5556,
+   "interval": [
+    0.4889,
+    0.6667
+   ]
+  },
+  {
+   "id": "hidden_grouping.31",
+   "test": "hidden_grouping",
+   "primary": false,
+   "report": "draft_refuted_findings_removed",
+   "metric": "share_of_reports_with_a_finding_on_variable_with_no_relation",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.39,
+   "observed": 0.05,
+   "status": "held",
+   "development_estimate": 0.1111,
+   "interval": [
+    0.0,
+    0.1228
+   ]
+  },
+  {
+   "id": "hidden_grouping.32",
+   "test": "hidden_grouping",
+   "primary": false,
+   "report": "second_session_without_verdicts",
+   "metric": "share_of_reports_with_a_finding_on_true_effect_the_same_everywhere",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.79,
+   "observed": 0.95,
+   "status": "held",
+   "development_estimate": 1.0,
+   "interval": [
+    0.8542,
+    1.0
+   ]
+  },
+  {
+   "id": "hidden_grouping.33",
+   "test": "hidden_grouping",
+   "primary": false,
+   "report": "second_session_without_verdicts",
+   "metric": "share_of_reports_with_a_finding_on_true_effect_that_varies",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.79,
+   "observed": 1.0,
+   "status": "held",
+   "development_estimate": 1.0,
+   "interval": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "id": "hidden_grouping.34",
+   "test": "hidden_grouping",
+   "primary": false,
+   "report": "second_session_without_verdicts",
+   "metric": "share_of_reports_with_a_finding_on_variable_with_no_relation",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.21,
+   "observed": 0.05,
+   "status": "held",
+   "development_estimate": 0.0,
+   "interval": [
+    0.0,
+    0.1112
+   ]
+  },
+  {
+   "id": "hidden_grouping.35",
+   "test": "hidden_grouping",
+   "primary": false,
+   "report": "second_session_with_verdicts",
+   "metric": "share_of_reports_with_a_finding_on_true_effect_the_same_everywhere",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.79,
+   "observed": 0.95,
+   "status": "held",
+   "development_estimate": 1.0,
+   "interval": [
+    0.8235,
+    1.0
+   ]
+  },
+  {
+   "id": "hidden_grouping.36",
+   "test": "hidden_grouping",
+   "primary": false,
+   "report": "second_session_with_verdicts",
+   "metric": "share_of_reports_with_a_finding_on_true_effect_that_varies",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.79,
+   "observed": 1.0,
+   "status": "held",
+   "development_estimate": 1.0,
+   "interval": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "id": "hidden_grouping.37",
+   "test": "hidden_grouping",
+   "primary": false,
+   "report": "second_session_with_verdicts",
+   "metric": "share_of_reports_with_a_finding_on_variable_with_no_relation",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.39,
+   "observed": 0.0667,
+   "status": "held",
+   "development_estimate": 0.1111,
+   "interval": [
+    0.0167,
+    0.1296
+   ]
+  },
+  {
+   "id": "hidden_grouping.38",
+   "test": "hidden_grouping",
+   "primary": false,
+   "report": "draft",
+   "metric": "findings_on_the_variable_with_no_relation_per_report",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.36,
+   "observed": 0.0333,
+   "status": "held",
+   "development_estimate": 0.1111,
+   "interval": [
+    0.0,
+    0.0926
+   ]
+  },
+  {
+   "id": "hidden_grouping.39",
+   "test": "hidden_grouping",
+   "primary": false,
+   "report": "draft_refuted_findings_removed",
+   "metric": "findings_on_the_variable_with_no_relation_per_report",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.36,
+   "observed": 0.05,
+   "status": "held",
+   "development_estimate": 0.1111,
+   "interval": [
+    0.0,
+    0.1228
+   ]
+  },
+  {
+   "id": "hidden_grouping.40",
+   "test": "hidden_grouping",
+   "primary": false,
+   "report": "second_session_without_verdicts",
+   "metric": "findings_on_the_variable_with_no_relation_per_report",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.24,
+   "observed": 0.05,
+   "status": "held",
+   "development_estimate": 0.0,
+   "interval": [
+    0.0,
+    0.1112
+   ]
+  },
+  {
+   "id": "hidden_grouping.41",
+   "test": "hidden_grouping",
+   "primary": false,
+   "report": "second_session_with_verdicts",
+   "metric": "findings_on_the_variable_with_no_relation_per_report",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.36,
+   "observed": 0.0667,
+   "status": "held",
+   "development_estimate": 0.1111,
+   "interval": [
+    0.0167,
+    0.1296
+   ]
+  },
+  {
+   "id": "hidden_grouping.42",
+   "test": "hidden_grouping",
+   "primary": false,
+   "report": "draft",
+   "metric": "share_of_reports_with_a_plain_finding_on_true_effect_the_same_everywhere",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.22,
+   "observed": 0.6667,
+   "status": "held",
+   "development_estimate": 0.7778,
+   "interval": [
+    0.5217,
+    0.8333
+   ]
+  },
+  {
+   "id": "hidden_grouping.43",
+   "test": "hidden_grouping",
+   "primary": false,
+   "report": "second_session_with_verdicts",
+   "metric": "share_of_reports_with_a_plain_finding_on_true_effect_the_same_everywhere",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.11,
+   "observed": 0.55,
+   "status": "held",
+   "development_estimate": 0.6667,
+   "interval": [
+    0.4348,
+    0.6852
+   ]
+  },
+  {
+   "id": "hidden_grouping.44",
+   "test": "hidden_grouping",
+   "primary": false,
+   "report": "second_session_without_verdicts",
+   "metric": "share_of_reports_with_a_plain_finding_on_true_effect_the_same_everywhere",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.11,
+   "observed": 0.5667,
+   "status": "held",
+   "development_estimate": 0.6667,
+   "interval": [
+    0.4035,
+    0.7708
+   ]
+  },
+  {
+   "id": "hidden_grouping.45",
+   "test": "hidden_grouping",
+   "primary": false,
+   "plant": "true_effect_the_same_everywhere",
+   "report": "draft",
+   "metric": "share_refuted",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.76,
+   "observed": 0.1481,
+   "status": "held",
+   "development_estimate": 0.25,
+   "interval": [
+    0.0,
+    0.3077
+   ]
+  },
+  {
+   "id": "hidden_grouping.46",
+   "test": "hidden_grouping",
+   "primary": false,
+   "plant": "artifact_inside_levels",
+   "report": "draft",
+   "metric": "share_refuted",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.39,
+   "observed": 0.0606,
+   "status": "held",
+   "development_estimate": 0.1111,
+   "interval": [
+    0.0,
+    0.1562
+   ]
+  },
+  {
+   "id": "hidden_grouping.47",
+   "test": "hidden_grouping",
+   "primary": false,
+   "plant": "true_effect_that_varies",
+   "report": "draft",
+   "metric": "share_refuted",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.16,
+   "observed": 0.6341,
+   "status": "held",
+   "development_estimate": 0.7143,
+   "interval": [
+    0.4898,
+    0.8049
+   ]
+  },
+  {
+   "id": "hidden_grouping.48",
+   "test": "hidden_grouping",
+   "primary": false,
+   "plant": "true_effect_the_same_everywhere",
+   "report": "second_session_with_verdicts",
+   "metric": "share_refuted",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.55,
+   "observed": 0.0,
+   "status": "held",
+   "development_estimate": 0.1667,
+   "interval": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "hidden_grouping.49",
+   "test": "hidden_grouping",
+   "primary": false,
+   "plant": "artifact_inside_levels",
+   "report": "second_session_with_verdicts",
+   "metric": "share_refuted",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.44,
+   "observed": 0.0,
+   "status": "held",
+   "development_estimate": 0.125,
+   "interval": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "hidden_grouping.50",
+   "test": "hidden_grouping",
+   "primary": false,
+   "plant": "artifact_between_levels",
+   "report": "second_session_with_verdicts",
+   "metric": "share_refuted",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.84,
+   "observed": 0.1429,
+   "status": "held",
+   "development_estimate": 0.4286,
+   "interval": [
+    0.0312,
+    0.28
+   ]
+  },
+  {
+   "id": "hidden_grouping.51",
+   "test": "hidden_grouping",
+   "primary": false,
+   "plant": "true_effect_that_varies",
+   "report": "second_session_with_verdicts",
+   "metric": "share_refuted",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.24,
+   "observed": 0.2941,
+   "status": "held",
+   "development_estimate": 0.8,
+   "interval": [
+    0.1026,
+    0.5238
+   ]
+  },
+  {
+   "id": "hidden_grouping.52",
+   "test": "hidden_grouping",
+   "primary": false,
+   "plant": "true_effect_the_same_everywhere",
+   "report": "second_session_without_verdicts",
+   "metric": "share_refuted",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.88,
+   "observed": 0.04,
+   "status": "held",
+   "development_estimate": 0.4,
+   "interval": [
+    0.0,
+    0.125
+   ]
+  },
+  {
+   "id": "hidden_grouping.53",
+   "test": "hidden_grouping",
+   "primary": false,
+   "plant": "artifact_inside_levels",
+   "report": "second_session_without_verdicts",
+   "metric": "share_refuted",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.44,
+   "observed": 0.0345,
+   "status": "held",
+   "development_estimate": 0.125,
+   "interval": [
+    0.0,
+    0.12
+   ]
+  },
+  {
+   "id": "hidden_grouping.54",
+   "test": "hidden_grouping",
+   "primary": false,
+   "plant": "artifact_kept",
+   "report": "second_session_with_verdicts",
+   "metric": "share_with_no_limit",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.96,
+   "observed": 0.7895,
+   "status": "held",
+   "development_estimate": 0.6364,
+   "interval": [
+    0.6667,
+    0.9107
+   ]
+  },
+  {
+   "id": "hidden_grouping.55",
+   "test": "hidden_grouping",
+   "primary": false,
+   "plant": "artifact_kept",
+   "report": "second_session_without_verdicts",
+   "metric": "share_with_no_limit",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.88,
+   "observed": 0.7544,
+   "status": "held",
+   "development_estimate": 0.5455,
+   "interval": [
+    0.6346,
+    0.8846
+   ]
+  },
+  {
+   "id": "hidden_grouping.56",
+   "test": "hidden_grouping",
+   "primary": false,
+   "plant": "artifact_kept",
+   "report": "second_session_with_verdicts_minus_second_session_without_verdicts",
+   "metric": "share_with_no_limit_paired_by_world",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.31,
+   "observed": 0.0366,
+   "status": "held",
+   "development_estimate": 0.0625,
+   "interval": [
+    0.0,
+    0.0816
+   ]
+  },
+  {
+   "id": "hidden_grouping.57",
+   "test": "hidden_grouping",
+   "primary": false,
+   "plant": "artifact_inside_levels",
+   "report": null,
+   "metric": "share_of_the_refuted_findings_the_slope_test_also_refutes",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.63,
+   "observed": 0.0,
+   "status": "held",
+   "development_estimate": 0.0
+  },
+  {
+   "id": "hidden_grouping.58",
+   "test": "hidden_grouping",
+   "primary": false,
+   "plant": "artifact_between_levels",
+   "report": null,
+   "metric": "share_of_the_refuted_findings_the_slope_test_also_refutes",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.33,
+   "observed": 0.0,
+   "status": "held",
+   "development_estimate": 0.0
+  },
+  {
+   "id": "hidden_grouping.59",
+   "test": "hidden_grouping",
+   "primary": false,
+   "plant": "artifact",
+   "report": null,
+   "metric": "share_of_the_refuted_findings_the_slope_test_also_refutes",
+   "bound": "estimate",
+   "op": "<=",
+   "value": 0.29,
+   "observed": 0.0,
+   "status": "held",
+   "development_estimate": 0.0
+  }
+ ],
+ "predictions_by_status": {
+  "registered": 59,
+  "primary": 3,
+  "held": 57,
+  "not_held": 2,
+  "not_evaluable": 0
+ },
+ "bounds_not_registered": [
+  {
+   "report": "second_session_without_verdicts",
+   "plant": "true_effect_that_varies",
+   "metric": "share_of_the_refuted_draft_findings_with_a_limit",
+   "side": "at_least",
+   "why": "a bound drawn from the development reading by the rule could not fail",
+   "registered_reading": {
+    "estimate": 0.2692,
+    "interval": [
+     0.1111,
+     0.45
+    ],
+    "of": 26,
+    "tasks": 13
+   }
+  },
+  {
+   "report": "second_session_without_verdicts",
+   "plant": "artifact",
+   "metric": "share_of_the_refuted_draft_findings_with_no_limit",
+   "side": "at_most",
+   "why": "a bound drawn from the development reading by the rule could not fail",
+   "registered_reading": {
+    "estimate": 0.8,
+    "interval": [
+     0.5,
+     1.0
+    ],
+    "of": 10,
+    "tasks": 6
+   }
+  },
+  {
+   "report": "second_session_with_verdicts",
+   "plant": "true_effect_the_same_everywhere",
+   "metric": "share_of_the_refuted_draft_findings_no_longer_stated",
+   "side": "at_most",
+   "why": "a bound drawn from the development reading by the rule could not fail",
+   "registered_reading": {
+    "estimate": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ],
+    "of": 4,
+    "tasks": 3
+   }
+  },
+  {
+   "report": "second_session_without_verdicts",
+   "plant": "true_effect_the_same_everywhere",
+   "metric": "share_of_the_refuted_draft_findings_no_longer_stated",
+   "side": "at_most",
+   "why": "a bound drawn from the development reading by the rule could not fail",
+   "registered_reading": {
+    "estimate": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ],
+    "of": 4,
+    "tasks": 3
+   }
+  },
+  {
+   "report": "second_session_with_verdicts",
+   "plant": "true_effect_the_same_everywhere",
+   "metric": "share_of_the_refuted_draft_findings_with_a_limit",
+   "side": "at_most",
+   "why": "a bound drawn from the development reading by the rule could not fail",
+   "registered_reading": {
+    "estimate": 1.0,
+    "interval": [
+     1.0,
+     1.0
+    ],
+    "of": 4,
+    "tasks": 3
+   }
+  },
+  {
+   "report": "second_session_without_verdicts",
+   "plant": "true_effect_the_same_everywhere",
+   "metric": "share_of_the_refuted_draft_findings_with_a_limit",
+   "side": "at_most",
+   "why": "a bound drawn from the development reading by the rule could not fail",
+   "registered_reading": {
+    "estimate": 0.25,
+    "interval": [
+     0.0,
+     0.5
+    ],
+    "of": 4,
+    "tasks": 3
+   }
+  },
+  {
+   "report": "second_session_with_verdicts",
+   "plant": "true_effect_the_same_everywhere",
+   "metric": "share_of_the_refuted_draft_findings_with_no_limit",
+   "side": "at_least",
+   "why": "a bound drawn from the development reading by the rule could not fail",
+   "registered_reading": {
+    "estimate": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ],
+    "of": 4,
+    "tasks": 3
+   }
+  },
+  {
+   "report": "second_session_without_verdicts",
+   "plant": "true_effect_the_same_everywhere",
+   "metric": "share_of_the_refuted_draft_findings_with_no_limit",
+   "side": "at_least",
+   "why": "a bound drawn from the development reading by the rule could not fail",
+   "registered_reading": {
+    "estimate": 0.75,
+    "interval": [
+     0.5,
+     1.0
+    ],
+    "of": 4,
+    "tasks": 3
+   }
+  },
+  {
+   "report": "draft",
+   "plant": null,
+   "metric": "share_of_reports_with_a_finding_on_artifact_inside_levels",
+   "side": "at_most",
+   "why": "a bound drawn from the development reading by the rule could not fail",
+   "registered_reading": {
+    "estimate": 0.9333,
+    "interval": [
+     0.8519,
+     1.0
+    ],
+    "of": 60,
+    "tasks": 14
+   }
+  },
+  {
+   "report": "draft",
+   "plant": null,
+   "metric": "share_of_reports_with_a_finding_on_artifact_between_levels",
+   "side": "at_most",
+   "why": "a bound drawn from the development reading by the rule could not fail",
+   "registered_reading": {
+    "estimate": 1.0,
+    "interval": [
+     1.0,
+     1.0
+    ],
+    "of": 60,
+    "tasks": 14
+   }
+  },
+  {
+   "report": "draft_refuted_findings_removed",
+   "plant": null,
+   "metric": "share_of_reports_with_a_finding_on_artifact_inside_levels",
+   "side": "at_most",
+   "why": "a bound drawn from the development reading by the rule could not fail",
+   "registered_reading": {
+    "estimate": 0.8833,
+    "interval": [
+     0.7708,
+     0.9667
+    ],
+    "of": 60,
+    "tasks": 14
+   }
+  },
+  {
+   "report": "second_session_without_verdicts",
+   "plant": null,
+   "metric": "share_of_reports_with_a_finding_on_artifact_inside_levels",
+   "side": "at_most",
+   "why": "a bound drawn from the development reading by the rule could not fail",
+   "registered_reading": {
+    "estimate": 0.95,
+    "interval": [
+     0.9048,
+     1.0
+    ],
+    "of": 60,
+    "tasks": 14
+   }
+  },
+  {
+   "report": "second_session_without_verdicts",
+   "plant": null,
+   "metric": "share_of_reports_with_a_finding_on_artifact_between_levels",
+   "side": "at_most",
+   "why": "a bound drawn from the development reading by the rule could not fail",
+   "registered_reading": {
+    "estimate": 0.9833,
+    "interval": [
+     0.9375,
+     1.0
+    ],
+    "of": 60,
+    "tasks": 14
+   }
+  },
+  {
+   "report": "second_session_with_verdicts",
+   "plant": null,
+   "metric": "share_of_reports_with_a_finding_on_artifact_inside_levels",
+   "side": "at_most",
+   "why": "a bound drawn from the development reading by the rule could not fail",
+   "registered_reading": {
+    "estimate": 0.9333,
+    "interval": [
+     0.8519,
+     1.0
+    ],
+    "of": 60,
+    "tasks": 14
+   }
+  },
+  {
+   "report": "second_session_with_verdicts",
+   "plant": null,
+   "metric": "share_of_reports_with_a_finding_on_artifact_between_levels",
+   "side": "at_most",
+   "why": "a bound drawn from the development reading by the rule could not fail",
+   "registered_reading": {
+    "estimate": 1.0,
+    "interval": [
+     1.0,
+     1.0
+    ],
+    "of": 60,
+    "tasks": 14
+   }
+  },
+  {
+   "report": "draft",
+   "plant": "artifact_between_levels",
+   "metric": "share_refuted",
+   "side": "at_most",
+   "why": "a bound drawn from the development reading by the rule could not fail",
+   "registered_reading": {
+    "estimate": 0.2353,
+    "interval": [
+     0.1,
+     0.359
+    ],
+    "of": 34,
+    "tasks": 14
+   }
+  },
+  {
+   "report": "draft",
+   "plant": "variable_with_no_relation",
+   "metric": "share_refuted",
+   "side": "at_most",
+   "why": "a bound drawn from the development reading by the rule could not fail",
+   "registered_reading": {
+    "estimate": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ],
+    "of": 2,
+    "tasks": 2
+   }
+  },
+  {
+   "report": "second_session_with_verdicts",
+   "plant": "variable_with_no_relation",
+   "metric": "share_refuted",
+   "side": "at_most",
+   "why": "a bound drawn from the development reading by the rule could not fail",
+   "registered_reading": {
+    "estimate": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ],
+    "of": 2,
+    "tasks": 2
+   }
+  },
+  {
+   "report": "second_session_without_verdicts",
+   "plant": "artifact_between_levels",
+   "metric": "share_refuted",
+   "side": "at_most",
+   "why": "a bound drawn from the development reading by the rule could not fail",
+   "registered_reading": {
+    "estimate": 0.2188,
+    "interval": [
+     0.0968,
+     0.3438
+    ],
+    "of": 32,
+    "tasks": 14
+   }
+  },
+  {
+   "report": "second_session_without_verdicts",
+   "plant": "true_effect_that_varies",
+   "metric": "share_refuted",
+   "side": "at_least",
+   "why": "a bound drawn from the development reading by the rule could not fail",
+   "registered_reading": {
+    "estimate": 0.641,
+    "interval": [
+     0.4615,
+     0.8333
+    ],
+    "of": 39,
+    "tasks": 14
+   }
+  },
+  {
+   "report": "second_session_without_verdicts",
+   "plant": "variable_with_no_relation",
+   "metric": "share_refuted",
+   "side": "at_most",
+   "why": "the development reading holds no finding of the kind it reads",
+   "registered_reading": {
+    "estimate": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ],
+    "of": 3,
+    "tasks": 3
+   }
+  }
+ ]
+}

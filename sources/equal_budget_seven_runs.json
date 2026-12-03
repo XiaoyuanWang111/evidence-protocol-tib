@@ -1,0 +1,635 @@
+{
+ "budget": {
+  "baseline_run": {
+   "calls_total": 34.589285714285715,
+   "output_tokens": 24716.178571428572,
+   "prompt_tokens": 2269548.6160714286,
+   "runs": 224
+  },
+  "protocol_run": {
+   "calls_total": 226.6875,
+   "output_tokens": 161524.53125,
+   "prompt_tokens": 15267045.46875,
+   "runs": 32
+  },
+  "ratio_by_k": {
+   "1": {
+    "calls_total": 0.1525857654889913,
+    "output_tokens": 0.1530181105009619,
+    "prompt_tokens": 0.1486567011748901
+   },
+   "2": {
+    "calls_total": 0.3051715309779826,
+    "output_tokens": 0.3060362210019238,
+    "prompt_tokens": 0.2973134023497802
+   },
+   "3": {
+    "calls_total": 0.4577572964669739,
+    "output_tokens": 0.45905433150288566,
+    "prompt_tokens": 0.44597010352467026
+   },
+   "4": {
+    "calls_total": 0.6103430619559652,
+    "output_tokens": 0.6120724420038476,
+    "prompt_tokens": 0.5946268046995604
+   },
+   "5": {
+    "calls_total": 0.7629288274449565,
+    "output_tokens": 0.7650905525048095,
+    "prompt_tokens": 0.7432835058744505
+   },
+   "6": {
+    "calls_total": 0.9155145929339478,
+    "output_tokens": 0.9181086630057713,
+    "prompt_tokens": 0.8919402070493405
+   },
+   "7": {
+    "calls_total": 1.0681003584229392,
+    "output_tokens": 1.0711267735067331,
+    "prompt_tokens": 1.0405969082242306
+   },
+   "8": {
+    "calls_total": 1.2206861239119304,
+    "output_tokens": 1.2241448840076952,
+    "prompt_tokens": 1.1892536093991208
+   }
+  }
+ },
+ "hidden_target": {
+  "baseline_main_run_session_1": {
+   "mean": 3.515625,
+   "tasks": 32
+  },
+  "baseline_main_run_session_2": {
+   "mean": 3.671875,
+   "tasks": 32
+  },
+  "baseline_seven_seeds": {
+   "mean": 3.5407239819004523,
+   "tasks": 221
+  },
+  "protocol_third_seed_session_1": {
+   "mean": 3.203125,
+   "tasks": 32
+  },
+  "protocol_third_seed_session_2": {
+   "mean": 3.046875,
+   "tasks": 32
+  }
+ },
+ "join": {
+  "baseline_main_run_session_2_minus_1": {
+   "interval": [
+    -2.2438281250000003,
+    1.4187499999999993
+   ],
+   "mean": -0.39375000000000004,
+   "tasks": 32,
+   "tasks_above_0": 15,
+   "tasks_below_0": 17
+  },
+  "holds": false,
+  "limit": 2.0,
+  "protocol_third_seed_session_2_minus_1": {
+   "interval": [
+    -4.33765625,
+    -0.7998437500000036
+   ],
+   "mean": -2.5343750000000007,
+   "tasks": 32,
+   "tasks_above_0": 10,
+   "tasks_below_0": 21
+  },
+  "retest": {
+   "baseline_main_run": {
+    "mean_absolute_difference": 4.1499999999999995,
+    "runs": 32,
+    "sd_of_difference": 5.425860270723837
+   },
+   "protocol_third_seed": {
+    "mean_absolute_difference": 4.315625000000001,
+    "runs": 32,
+    "sd_of_difference": 5.211625303727389
+   }
+  }
+ },
+ "mode": "session2",
+ "prediction_1": {
+  "budget_ratio_prompt_tokens": 1.0405969082242306,
+  "budget_wording": "the same budget",
+  "difference": {
+   "interval": [
+    8.724921874999998,
+    14.168828124999994
+   ],
+   "mean": 11.371875,
+   "tasks": 32,
+   "tasks_above_0": 31,
+   "tasks_below_0": 1
+  },
+  "k": 7,
+  "verdict": "the interval lies above 0: the baseline's best of 7 does not reach one protocol run"
+ },
+ "readings": {
+  "missing_as_0": {
+   "baseline_best_of_k": {
+    "1": {
+     "mean": 39.776785714285715,
+     "tasks": 32
+    },
+    "2": {
+     "mean": 44.37172619047619,
+     "tasks": 32
+    },
+    "3": {
+     "mean": 46.39696428571428,
+     "tasks": 32
+    },
+    "4": {
+     "mean": 47.69267857142857,
+     "tasks": 32
+    },
+    "5": {
+     "mean": 48.664880952380955,
+     "tasks": 32
+    },
+    "6": {
+     "mean": 49.46071428571429,
+     "tasks": 32
+    },
+    "7": {
+     "mean": 50.125,
+     "tasks": 32
+    }
+   },
+   "difference_by_k": {
+    "1": {
+     "interval": [
+      19.404386160714285,
+      24.06895089285714
+     ],
+     "mean": 21.720089285714288,
+     "tasks": 32,
+     "tasks_above_0": 32,
+     "tasks_below_0": 0
+    },
+    "2": {
+     "interval": [
+      14.656223958333333,
+      19.684229910714283
+     ],
+     "mean": 17.125148809523807,
+     "tasks": 32,
+     "tasks_above_0": 32,
+     "tasks_below_0": 0
+    },
+    "3": {
+     "interval": [
+      12.644109374999998,
+      17.620649553571425
+     ],
+     "mean": 15.099910714285713,
+     "tasks": 32,
+     "tasks_above_0": 32,
+     "tasks_below_0": 0
+    },
+    "4": {
+     "interval": [
+      11.270011160714285,
+      16.370683035714283
+     ],
+     "mean": 13.804196428571426,
+     "tasks": 32,
+     "tasks_above_0": 31,
+     "tasks_below_0": 1
+    },
+    "5": {
+     "interval": [
+      10.241183035714286,
+      15.46907738095238
+     ],
+     "mean": 12.831994047619046,
+     "tasks": 32,
+     "tasks_above_0": 31,
+     "tasks_below_0": 1
+    },
+    "6": {
+     "interval": [
+      9.410669642857142,
+      14.77994419642857
+     ],
+     "mean": 12.036160714285714,
+     "tasks": 32,
+     "tasks_above_0": 31,
+     "tasks_below_0": 1
+    },
+    "7": {
+     "interval": [
+      8.724921874999998,
+      14.168828124999994
+     ],
+     "mean": 11.371875,
+     "tasks": 32,
+     "tasks_above_0": 31,
+     "tasks_below_0": 1
+    }
+   },
+   "gain_of_each_further_run": {
+    "2": {
+     "interval": [
+      4.029151785714286,
+      5.204196428571429
+     ],
+     "mean": 4.5949404761904775,
+     "tasks": 32,
+     "tasks_above_0": 32,
+     "tasks_below_0": 0
+    },
+    "3": {
+     "interval": [
+      1.7471398809523802,
+      2.3169747023809526
+     ],
+     "mean": 2.025238095238095,
+     "tasks": 32,
+     "tasks_above_0": 32,
+     "tasks_below_0": 0
+    },
+    "4": {
+     "interval": [
+      1.0643727678571429,
+      1.5400111607142848
+     ],
+     "mean": 1.2957142857142856,
+     "tasks": 32,
+     "tasks_above_0": 32,
+     "tasks_below_0": 0
+    },
+    "5": {
+     "interval": [
+      0.7704449404761893,
+      1.189971726190476
+     ],
+     "mean": 0.9722023809523805,
+     "tasks": 32,
+     "tasks_above_0": 32,
+     "tasks_below_0": 0
+    },
+    "6": {
+     "interval": [
+      0.6110007440476187,
+      0.9872061011904765
+     ],
+     "mean": 0.7958333333333334,
+     "tasks": 32,
+     "tasks_above_0": 32,
+     "tasks_below_0": 0
+    },
+    "7": {
+     "interval": [
+      0.4883928571428571,
+      0.850011160714287
+     ],
+     "mean": 0.6642857142857148,
+     "tasks": 32,
+     "tasks_above_0": 32,
+     "tasks_below_0": 0
+    }
+   },
+   "protocol_one_run": {
+    "mean": 61.496874999999996,
+    "tasks": 32
+   },
+   "with_main_run": {
+    "baseline_best_of_k": {
+     "mean": 51.396875,
+     "tasks": 32
+    },
+    "difference": {
+     "interval": [
+      7.543749999999999,
+      12.949999999999998
+     ],
+     "mean": 10.099999999999998,
+     "tasks": 32,
+     "tasks_above_0": 31,
+     "tasks_below_0": 1
+    }
+   }
+  },
+  "scored": {
+   "baseline_best_of_k": {
+    "1": {
+     "mean": 40.31576354679803,
+     "tasks": 29
+    },
+    "2": {
+     "mean": 44.37172619047619,
+     "tasks": 32
+    },
+    "3": {
+     "mean": 46.39696428571428,
+     "tasks": 32
+    },
+    "4": {
+     "mean": 47.69267857142857,
+     "tasks": 32
+    },
+    "5": {
+     "mean": 48.664880952380955,
+     "tasks": 32
+    },
+    "6": {
+     "mean": 49.46071428571429,
+     "tasks": 32
+    },
+    "7": {
+     "mean": 50.125,
+     "tasks": 32
+    }
+   },
+   "difference_by_k": {
+    "1": {
+     "interval": [
+      19.367894088669953,
+      24.421219211822663
+     ],
+     "mean": 21.88768472906404,
+     "tasks": 29,
+     "tasks_above_0": 29,
+     "tasks_below_0": 0
+    },
+    "2": {
+     "interval": [
+      14.64681175595238,
+      19.596428571428568
+     ],
+     "mean": 17.125148809523807,
+     "tasks": 32,
+     "tasks_above_0": 32,
+     "tasks_below_0": 0
+    },
+    "3": {
+     "interval": [
+      12.628287946428571,
+      17.61507366071428
+     ],
+     "mean": 15.099910714285713,
+     "tasks": 32,
+     "tasks_above_0": 32,
+     "tasks_below_0": 0
+    },
+    "4": {
+     "interval": [
+      11.278957589285714,
+      16.453178571428566
+     ],
+     "mean": 13.804196428571426,
+     "tasks": 32,
+     "tasks_above_0": 31,
+     "tasks_below_0": 1
+    },
+    "5": {
+     "interval": [
+      10.319564732142858,
+      15.50299851190476
+     ],
+     "mean": 12.831994047619046,
+     "tasks": 32,
+     "tasks_above_0": 31,
+     "tasks_below_0": 1
+    },
+    "6": {
+     "interval": [
+      9.47361607142857,
+      14.728136160714284
+     ],
+     "mean": 12.036160714285714,
+     "tasks": 32,
+     "tasks_above_0": 31,
+     "tasks_below_0": 1
+    },
+    "7": {
+     "interval": [
+      8.759374999999999,
+      14.168906249999996
+     ],
+     "mean": 11.371875,
+     "tasks": 32,
+     "tasks_above_0": 31,
+     "tasks_below_0": 1
+    }
+   },
+   "gain_of_each_further_run": {
+    "2": {
+     "interval": [
+      3.7676436781609213,
+      4.618891625615763
+     ],
+     "mean": 4.200164203612481,
+     "tasks": 29,
+     "tasks_above_0": 29,
+     "tasks_below_0": 0
+    },
+    "3": {
+     "interval": [
+      1.7465736607142859,
+      2.3060431547619045
+     ],
+     "mean": 2.025238095238095,
+     "tasks": 32,
+     "tasks_above_0": 32,
+     "tasks_below_0": 0
+    },
+    "4": {
+     "interval": [
+      1.0694642857142855,
+      1.5399107142857134
+     ],
+     "mean": 1.2957142857142856,
+     "tasks": 32,
+     "tasks_above_0": 32,
+     "tasks_below_0": 0
+    },
+    "5": {
+     "interval": [
+      0.7691666666666661,
+      1.190834821428572
+     ],
+     "mean": 0.9722023809523805,
+     "tasks": 32,
+     "tasks_above_0": 32,
+     "tasks_below_0": 0
+    },
+    "6": {
+     "interval": [
+      0.6043154761904777,
+      0.992857142857142
+     ],
+     "mean": 0.7958333333333334,
+     "tasks": 32,
+     "tasks_above_0": 32,
+     "tasks_below_0": 0
+    },
+    "7": {
+     "interval": [
+      0.4870424107142867,
+      0.8482254464285718
+     ],
+     "mean": 0.6642857142857148,
+     "tasks": 32,
+     "tasks_above_0": 32,
+     "tasks_below_0": 0
+    }
+   },
+   "protocol_one_run": {
+    "mean": 61.496874999999996,
+    "tasks": 32
+   },
+   "with_main_run": {
+    "baseline_best_of_k": {
+     "mean": 51.396875,
+     "tasks": 32
+    },
+    "difference": {
+     "interval": [
+      7.559296875,
+      12.881406249999996
+     ],
+     "mean": 10.099999999999998,
+     "tasks": 32,
+     "tasks_above_0": 31,
+     "tasks_below_0": 1
+    }
+   }
+  }
+ },
+ "reference_earlier_scoring_minus_best_of_n": {
+  "interval": [
+   11.2343359375,
+   15.792343749999999
+  ],
+  "mean": 13.5546875,
+  "tasks": 32,
+  "tasks_above_0": 31,
+  "tasks_below_0": 1
+ },
+ "resamples": 10000,
+ "run_status": {
+  "completed": 221,
+  "failed": 3
+ },
+ "runs": {
+  "baseline_main_run_session_1": {
+   "runs": 32,
+   "scored": 32
+  },
+  "baseline_main_run_session_2": {
+   "runs": 32,
+   "scored": 32
+  },
+  "baseline_stage_1": {
+   "runs": 128,
+   "scored": 126
+  },
+  "baseline_stage_2": {
+   "runs": 96,
+   "scored": 95
+  },
+  "protocol_third_seed_session_1": {
+   "runs": 32,
+   "scored": 32
+  },
+  "protocol_third_seed_session_2": {
+   "runs": 32,
+   "scored": 32
+  }
+ },
+ "seed_means": {
+  "mean_stage_1": 40.337500000000006,
+  "mean_stage_2": 39.02916666666667,
+  "missing_as_0": [
+   37.646875,
+   42.053125,
+   42.778125,
+   38.871875,
+   38.225,
+   39.1875,
+   39.675
+  ],
+  "main_run_session_1": {
+   "mean": 43.51875,
+   "tasks": 32
+  },
+  "main_run_session_2": {
+   "mean": 43.125,
+   "tasks": 32
+  },
+  "scored": [
+   38.86129032258064,
+   42.053125,
+   42.778125,
+   40.12580645161291,
+   39.458064516129035,
+   39.1875,
+   39.675
+  ],
+  "sd_missing_as_0": 1.9283325262633622
+ },
+ "seeds": [
+  "s11",
+  "s12",
+  "s13",
+  "s14",
+  "s15",
+  "s16",
+  "s17"
+ ],
+ "seeds_stage_1": [
+  "s11",
+  "s12",
+  "s13",
+  "s14"
+ ],
+ "seeds_stage_2": [
+  "s15",
+  "s16",
+  "s17"
+ ],
+ "sensitivity": {},
+ "stage_1_alone": {
+  "missing_as_0": {
+   "baseline_best_of_k": {
+    "mean": 48.025,
+    "tasks": 32
+   },
+   "difference": {
+    "interval": [
+     10.506171874999998,
+     16.60625
+    ],
+    "mean": 13.471874999999999,
+    "tasks": 32,
+    "tasks_above_0": 31,
+    "tasks_below_0": 1
+   }
+  },
+  "scored": {
+   "baseline_best_of_k": {
+    "mean": 48.025,
+    "tasks": 32
+   },
+   "difference": {
+    "interval": [
+     10.46875,
+     16.5875
+    ],
+    "mean": 13.471874999999999,
+    "tasks": 32,
+    "tasks_above_0": 31,
+    "tasks_below_0": 1
+   }
+  }
+ },
+ "tasks": 32
+}

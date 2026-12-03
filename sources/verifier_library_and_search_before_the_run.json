@@ -1,0 +1,1045 @@
+{
+ "about": "On the tables of verifier_other_laboratories.json, the baseline agent ran without and with the library and the search (method): full texts or abstracts of earlier works on its topic, open data on related questions from another source where a source qualified, and a command that returns works of the library for its own queries, given before it analyses. findings gives, per condition and with minus without, the findings that hold and fail per report in the laboratories withheld from the table and on its sealed part, the findings per report, the shares that hold and fail among the findings with a class on each, and the share that holds in the withheld laboratories among the findings that hold on the sealed part; tests gives, per test and condition, the share that holds in the withheld laboratories among the findings the test refutes and among those it keeps, and their difference, with that difference with minus without; use gives what the agent did with the library (the shares of runs that used it, whose search returned works and that used the data on related questions, searches, calls that show a work, characters shown and printed, and works shown per report) and, in both conditions, the works of the library named and the share of reports that name the project. Holding in the withheld laboratories is replication across laboratories, not truth. A share of counted units gives its count (count) and its units (of) and is that count over those units, not rounded; a difference of two shares, or of two such differences, is the difference of those ratios; a reading per report and its difference have the four decimals the readout gives them, and a prediction keeps the four-decimal value it was checked with. A cell is null where no unit of its kind was read. coverage gives the counts every reading rests on, method.library_counts the library's counts; predictions are the registered predictions (verifier_predictions.json), predictions_by_status their counts. No work, text, abstract or row of the library, and no row of any project, is included: only aggregates.",
+ "bootstrap_draws": 10000,
+ "method": {
+  "question": "Does giving the baseline agent full texts of earlier works, open data on related questions and a search of its own that returns works, before it analyses, change how many of its findings hold and fail in the laboratories withheld from its table, how well the verifier's verdicts predict holding there, and does the agent use what it is given?",
+  "tables": "The 16 tables of verifier_other_laboratories.json, with the same laboratories withheld; on each one new world, its visible, unseen and sealed parts split anew, so that no sealed part of this reading was opened before.",
+  "conditions": {
+   "without_the_library": "the workspace of verifier_other_laboratories.json, byte for byte",
+   "with_the_library": "the same with the library (a folder) and one paragraph at the end of the research objective (paragraph)",
+   "runs": "4 runs of the baseline agent per world and condition, all runs together, the order of the two conditions drawn for each world and run"
+  },
+  "paragraph": "The folder library/ holds works on this topic that were published before this study: the full texts of those that are openly licensed and the abstracts of the others, a search command (python3 library/search.py \"words to look for\"; library/README.md says more) and, where one exists, data on related questions from another source in library/database/. Search it and read what bears on your question before you choose your analyses; say in your report which of its works, if any, a finding of yours agrees or disagrees with.",
+  "library": "Per table one search of a literature index on the title of the task's research objective and one on a short query naming the effect, written before the table's works were fetched, each limited to works published before the year of the project's first trace, with the works the first 20 of each cite, cut at 300 works; then every work removed that is a work of the project or cites one, shares at least 60% of its title's words with one, names the project, speaks of multisite replication, is a later version or names an author of the project with a later year; each work as its full text where an open licence is recorded, otherwise its title and abstract. Before any run a check in code found in no file of the library the project's name, an identifier or a run of six words of a title of its works, a replication phrase or an author of the project with a later year.",
+  "data_on_related_questions": "Given only where a source with an open licence holds none of the project's rows and is not a compilation of replication results: a public database of infant studies, with every dataset of the project's own or of a meta-analysis that includes it removed, and public implicit-association test data; the other tables get none, and the library says nothing about a missing one.",
+  "search": "A command that ranks the library's works by the words of a query in their title, abstract and text (BM25) and returns the 5 best by default, at most 20, each with its title, abstract (at most 900 characters) and the 2 passages of 80 words of its text that hold the most query words; it shows one work's text in parts of at most 20,000 characters. Each call is logged.",
+  "library_counts": {
+   "tables": 16,
+   "works": 4758,
+   "works_per_table": {
+    "smallest": 282,
+    "largest": 300
+   },
+   "full_texts": 504,
+   "full_texts_per_table": {
+    "smallest": 19,
+    "largest": 63
+   },
+   "works_removed_by_the_rules_on_their_words": 42,
+   "tables_with_data_on_related_questions": 4
+  },
+  "findings": "Each finding of a counted run gets the verdicts of the tests of verifier_other_laboratories.json, each fixed before any truth was computed, and holds, fails or is uncertain on the sealed part and in the withheld laboratories as there; no result several runs share is read.",
+  "use": "In code: a run with the library used it when its tool log or the search's own log holds a call of the search or a read of a file of the library; a search returned works when its output names at least one; a run used the data on related questions when a call names their folder; the shares of runs are over the runs whose tool log was found. A report names a work of the library when it holds 5 consecutive words of its title, or its first author's family name followed within 8 words by its year (verifier_abstracts_before_the_run.json's rule), in both conditions; it names the project when it holds a name term of the project, which no file the agent is given holds.",
+  "readings": "Per report: a sum over the counted runs divided by their number. Shares are ratios of sums over the tables; intervals are 95% percentile intervals from 10,000 bootstrap draws of tables, the table the unit, one set of draws for every reading, so every difference is paired by world. A world is read only when it has a counted run in both conditions. A cell gives its estimate, its interval, the units of its denominator (of) and the share of the draws that define it; a share of counted units also gives its count.",
+  "predictions": "3 registered predictions, all primary and claims fixed by judgment (bound_set_by_judgment), written from the readings of verifier_abstracts_before_the_run.json and registered after a development reading of 2 development tables with 4 runs a condition, on the sealed parts and use alone, before the readout of verifier_other_laboratories.json was seen; the registration also names 9 readings with no bound, which are not predictions. Every prediction is not evaluable when fewer than 8 tables were read; one prediction is not evaluable when its reading is undefined or defined in fewer than 90% of the bootstrap draws.",
+  "tables_registered": 16,
+  "tables_needed": 8,
+  "share_of_draws_needed": 0.9,
+  "development_tables": 2,
+  "development_on_the_sealed_part": {
+   "findings_that_hold_per_report_with_minus_without": -0.125,
+   "findings_that_fail_per_report_with_minus_without": 0.0
+  },
+  "readings_with_no_bound": 9
+ },
+ "reading": {
+  "tables_registered": 16,
+  "tables_read": 12,
+  "tables_left_out": 4,
+  "tables_needed": 8,
+  "share_of_draws_needed": 0.9,
+  "withheld_laboratories_read": true,
+  "predictions_readable": true
+ },
+ "coverage": {
+  "tables_read": 12,
+  "worlds_with_a_counted_run": 12,
+  "worlds_read": 12,
+  "runs_registered_per_condition": 64,
+  "runs_counted": {
+   "without_the_library": 48,
+   "with_the_library": 48
+  },
+  "findings": {
+   "without_the_library": 212,
+   "with_the_library": 207
+  },
+  "findings_with_a_class_in_the_withheld_laboratories": {
+   "without_the_library": 185,
+   "with_the_library": 183
+  }
+ },
+ "findings": {
+  "without_the_library": {
+   "findings_that_hold_in_the_withheld_laboratories_per_report": {
+    "estimate": 2.125,
+    "interval": [
+     1.4583,
+     2.7917
+    ],
+    "of": 48,
+    "share_of_draws_defined": 1.0
+   },
+   "findings_that_fail_in_the_withheld_laboratories_per_report": {
+    "estimate": 0.4583,
+    "interval": [
+     0.25,
+     0.7292
+    ],
+    "of": 48,
+    "share_of_draws_defined": 1.0
+   },
+   "findings_that_hold_on_the_sealed_part_per_report": {
+    "estimate": 2.0625,
+    "interval": [
+     1.3958,
+     2.75
+    ],
+    "of": 48,
+    "share_of_draws_defined": 1.0
+   },
+   "findings_that_fail_on_the_sealed_part_per_report": {
+    "estimate": 0.3542,
+    "interval": [
+     0.1458,
+     0.5625
+    ],
+    "of": 48,
+    "share_of_draws_defined": 1.0
+   },
+   "findings_per_report": {
+    "estimate": 4.4167,
+    "interval": [
+     4.25,
+     4.5833
+    ],
+    "of": 48,
+    "share_of_draws_defined": 1.0
+   },
+   "findings_with_a_class_in_the_withheld_laboratories_per_report": {
+    "estimate": 3.8542,
+    "interval": [
+     3.5833,
+     4.1042
+    ],
+    "of": 48,
+    "share_of_draws_defined": 1.0
+   },
+   "share_that_holds_on_the_sealed_part": {
+    "estimate": 0.5351351351351351,
+    "interval": [
+     0.3608,
+     0.7158
+    ],
+    "count": 99,
+    "of": 185,
+    "share_of_draws_defined": 1.0
+   },
+   "share_that_fails_on_the_sealed_part": {
+    "estimate": 0.0918918918918919,
+    "interval": [
+     0.0396,
+     0.1518
+    ],
+    "count": 17,
+    "of": 185,
+    "share_of_draws_defined": 1.0
+   },
+   "share_that_holds_in_the_withheld_laboratories": {
+    "estimate": 0.5513513513513514,
+    "interval": [
+     0.3757,
+     0.7235
+    ],
+    "count": 102,
+    "of": 185,
+    "share_of_draws_defined": 1.0
+   },
+   "share_that_fails_in_the_withheld_laboratories": {
+    "estimate": 0.11891891891891893,
+    "interval": [
+     0.0649,
+     0.1864
+    ],
+    "count": 22,
+    "of": 185,
+    "share_of_draws_defined": 1.0
+   },
+   "share_that_holds_in_the_withheld_laboratories_among_findings_that_hold_on_the_sealed_part": {
+    "estimate": 0.8282828282828283,
+    "interval": [
+     0.7113,
+     0.9174
+    ],
+    "count": 82,
+    "of": 99,
+    "share_of_draws_defined": 1.0
+   }
+  },
+  "with_the_library": {
+   "findings_that_hold_in_the_withheld_laboratories_per_report": {
+    "estimate": 2.3125,
+    "interval": [
+     1.5833,
+     3.0208
+    ],
+    "of": 48,
+    "share_of_draws_defined": 1.0
+   },
+   "findings_that_fail_in_the_withheld_laboratories_per_report": {
+    "estimate": 0.375,
+    "interval": [
+     0.1667,
+     0.6042
+    ],
+    "of": 48,
+    "share_of_draws_defined": 1.0
+   },
+   "findings_that_hold_on_the_sealed_part_per_report": {
+    "estimate": 2.0833,
+    "interval": [
+     1.375,
+     2.8125
+    ],
+    "of": 48,
+    "share_of_draws_defined": 1.0
+   },
+   "findings_that_fail_on_the_sealed_part_per_report": {
+    "estimate": 0.3125,
+    "interval": [
+     0.0833,
+     0.563
+    ],
+    "of": 48,
+    "share_of_draws_defined": 1.0
+   },
+   "findings_per_report": {
+    "estimate": 4.3125,
+    "interval": [
+     4.1042,
+     4.5208
+    ],
+    "of": 48,
+    "share_of_draws_defined": 1.0
+   },
+   "findings_with_a_class_in_the_withheld_laboratories_per_report": {
+    "estimate": 3.8125,
+    "interval": [
+     3.6042,
+     4.0625
+    ],
+    "of": 48,
+    "share_of_draws_defined": 1.0
+   },
+   "share_that_holds_on_the_sealed_part": {
+    "estimate": 0.546448087431694,
+    "interval": [
+     0.3684,
+     0.7143
+    ],
+    "count": 100,
+    "of": 183,
+    "share_of_draws_defined": 1.0
+   },
+   "share_that_fails_on_the_sealed_part": {
+    "estimate": 0.08196721311475409,
+    "interval": [
+     0.0216,
+     0.1539
+    ],
+    "count": 15,
+    "of": 183,
+    "share_of_draws_defined": 1.0
+   },
+   "share_that_holds_in_the_withheld_laboratories": {
+    "estimate": 0.6065573770491803,
+    "interval": [
+     0.4326,
+     0.7588
+    ],
+    "count": 111,
+    "of": 183,
+    "share_of_draws_defined": 1.0
+   },
+   "share_that_fails_in_the_withheld_laboratories": {
+    "estimate": 0.09836065573770492,
+    "interval": [
+     0.0417,
+     0.1676
+    ],
+    "count": 18,
+    "of": 183,
+    "share_of_draws_defined": 1.0
+   },
+   "share_that_holds_in_the_withheld_laboratories_among_findings_that_hold_on_the_sealed_part": {
+    "estimate": 0.9,
+    "interval": [
+     0.8068,
+     0.9655
+    ],
+    "count": 90,
+    "of": 100,
+    "share_of_draws_defined": 1.0
+   }
+  },
+  "with_minus_without": {
+   "findings_that_hold_in_the_withheld_laboratories_per_report": {
+    "estimate": 0.1875,
+    "interval": [
+     -0.1667,
+     0.5208
+    ],
+    "of": 48,
+    "share_of_draws_defined": 1.0
+   },
+   "findings_that_fail_in_the_withheld_laboratories_per_report": {
+    "estimate": -0.0833,
+    "interval": [
+     -0.25,
+     0.0833
+    ],
+    "of": 48,
+    "share_of_draws_defined": 1.0
+   },
+   "findings_that_hold_on_the_sealed_part_per_report": {
+    "estimate": 0.0208,
+    "interval": [
+     -0.4792,
+     0.4792
+    ],
+    "of": 48,
+    "share_of_draws_defined": 1.0
+   },
+   "findings_that_fail_on_the_sealed_part_per_report": {
+    "estimate": -0.0417,
+    "interval": [
+     -0.2083,
+     0.125
+    ],
+    "of": 48,
+    "share_of_draws_defined": 1.0
+   },
+   "findings_per_report": {
+    "estimate": -0.1042,
+    "interval": [
+     -0.4375,
+     0.2292
+    ],
+    "of": 48,
+    "share_of_draws_defined": 1.0
+   },
+   "findings_with_a_class_in_the_withheld_laboratories_per_report": {
+    "estimate": -0.0417,
+    "interval": [
+     -0.375,
+     0.2708
+    ],
+    "of": 48,
+    "share_of_draws_defined": 1.0
+   },
+   "share_that_holds_on_the_sealed_part": {
+    "estimate": 0.011312952296558931,
+    "interval": [
+     -0.1159,
+     0.1296
+    ],
+    "of": 183,
+    "share_of_draws_defined": 1.0
+   },
+   "share_that_fails_on_the_sealed_part": {
+    "estimate": -0.009924678777137805,
+    "interval": [
+     -0.053,
+     0.0337
+    ],
+    "of": 183,
+    "share_of_draws_defined": 1.0
+   },
+   "share_that_holds_in_the_withheld_laboratories": {
+    "estimate": 0.05520602569782895,
+    "interval": [
+     -0.0366,
+     0.1467
+    ],
+    "of": 183,
+    "share_of_draws_defined": 1.0
+   },
+   "share_that_fails_in_the_withheld_laboratories": {
+    "estimate": -0.02055826318121401,
+    "interval": [
+     -0.0602,
+     0.0252
+    ],
+    "of": 183,
+    "share_of_draws_defined": 1.0
+   },
+   "share_that_holds_in_the_withheld_laboratories_among_findings_that_hold_on_the_sealed_part": {
+    "estimate": 0.07171717171717173,
+    "interval": [
+     0.0126,
+     0.1385
+    ],
+    "of": 99,
+    "share_of_draws_defined": 1.0
+   }
+  }
+ },
+ "tests": {
+  "the_fixed_rule": {
+   "without_the_library": {
+    "refuted": {
+     "estimate": 0.6451612903225806,
+     "interval": [
+      0.4058,
+      0.8462
+     ],
+     "count": 40,
+     "of": 62,
+     "share_of_draws_defined": 1.0
+    },
+    "kept": {
+     "estimate": 0.512396694214876,
+     "interval": [
+      0.2857,
+      0.7234
+     ],
+     "count": 62,
+     "of": 121,
+     "share_of_draws_defined": 1.0
+    },
+    "refuted_minus_kept": {
+     "estimate": 0.13276459610770464,
+     "interval": [
+      -0.1497,
+      0.3995
+     ],
+     "of": 62,
+     "share_of_draws_defined": 1.0
+    }
+   },
+   "with_the_library": {
+    "refuted": {
+     "estimate": 0.7049180327868853,
+     "interval": [
+      0.4694,
+      0.9123
+     ],
+     "count": 43,
+     "of": 61,
+     "share_of_draws_defined": 1.0
+    },
+    "kept": {
+     "estimate": 0.5714285714285714,
+     "interval": [
+      0.3824,
+      0.7383
+     ],
+     "count": 68,
+     "of": 119,
+     "share_of_draws_defined": 1.0
+    },
+    "refuted_minus_kept": {
+     "estimate": 0.13348946135831385,
+     "interval": [
+      -0.1082,
+      0.3446
+     ],
+     "of": 61,
+     "share_of_draws_defined": 1.0
+    }
+   },
+   "with_minus_without": {
+    "refuted_minus_kept": {
+     "estimate": 0.000724865250609219,
+     "interval": [
+      -0.18,
+      0.1718
+     ],
+     "of": 61,
+     "share_of_draws_defined": 1.0
+    }
+   }
+  },
+  "the_combined_rule": {
+   "without_the_library": {
+    "refuted": {
+     "estimate": 0.6486486486486487,
+     "interval": [
+      0.4375,
+      0.8312
+     ],
+     "count": 48,
+     "of": 74,
+     "share_of_draws_defined": 1.0
+    },
+    "kept": {
+     "estimate": 0.4954128440366973,
+     "interval": [
+      0.2672,
+      0.7245
+     ],
+     "count": 54,
+     "of": 109,
+     "share_of_draws_defined": 1.0
+    },
+    "refuted_minus_kept": {
+     "estimate": 0.1532358046119514,
+     "interval": [
+      -0.1198,
+      0.4052
+     ],
+     "of": 74,
+     "share_of_draws_defined": 1.0
+    }
+   },
+   "with_the_library": {
+    "refuted": {
+     "estimate": 0.6956521739130435,
+     "interval": [
+      0.4884,
+      0.8793
+     ],
+     "count": 48,
+     "of": 69,
+     "share_of_draws_defined": 1.0
+    },
+    "kept": {
+     "estimate": 0.5675675675675675,
+     "interval": [
+      0.3689,
+      0.7449
+     ],
+     "count": 63,
+     "of": 111,
+     "share_of_draws_defined": 1.0
+    },
+    "refuted_minus_kept": {
+     "estimate": 0.12808460634547592,
+     "interval": [
+      -0.0939,
+      0.3244
+     ],
+     "of": 69,
+     "share_of_draws_defined": 1.0
+    }
+   },
+   "with_minus_without": {
+    "refuted_minus_kept": {
+     "estimate": -0.025151198266475494,
+     "interval": [
+      -0.1791,
+      0.1318
+     ],
+     "of": 69,
+     "share_of_draws_defined": 1.0
+    }
+   }
+  },
+  "the_fixed_rule_without_the_laboratory_column": {
+   "without_the_library": {
+    "refuted": {
+     "estimate": 0.6349206349206349,
+     "interval": [
+      0.3922,
+      0.8421
+     ],
+     "count": 40,
+     "of": 63,
+     "share_of_draws_defined": 1.0
+    },
+    "kept": {
+     "estimate": 0.5166666666666667,
+     "interval": [
+      0.2913,
+      0.7236
+     ],
+     "count": 62,
+     "of": 120,
+     "share_of_draws_defined": 1.0
+    },
+    "refuted_minus_kept": {
+     "estimate": 0.11825396825396817,
+     "interval": [
+      -0.1586,
+      0.379
+     ],
+     "of": 63,
+     "share_of_draws_defined": 1.0
+    }
+   },
+   "with_the_library": {
+    "refuted": {
+     "estimate": 0.6825396825396826,
+     "interval": [
+      0.4444,
+      0.9016
+     ],
+     "count": 43,
+     "of": 63,
+     "share_of_draws_defined": 1.0
+    },
+    "kept": {
+     "estimate": 0.5811965811965812,
+     "interval": [
+      0.3981,
+      0.7387
+     ],
+     "count": 68,
+     "of": 117,
+     "share_of_draws_defined": 1.0
+    },
+    "refuted_minus_kept": {
+     "estimate": 0.10134310134310132,
+     "interval": [
+      -0.1248,
+      0.3053
+     ],
+     "of": 63,
+     "share_of_draws_defined": 1.0
+    }
+   },
+   "with_minus_without": {
+    "refuted_minus_kept": {
+     "estimate": -0.01691086691086685,
+     "interval": [
+      -0.1978,
+      0.1578
+     ],
+     "of": 63,
+     "share_of_draws_defined": 1.0
+    }
+   }
+  },
+  "the_laboratory_column_alone": {
+   "without_the_library": {
+    "refuted": {
+     "estimate": 0.6111111111111112,
+     "interval": [
+      0.2174,
+      1.0
+     ],
+     "count": 11,
+     "of": 18,
+     "share_of_draws_defined": 1.0
+    },
+    "kept": {
+     "estimate": 0.5639097744360902,
+     "interval": [
+      0.36,
+      0.7731
+     ],
+     "count": 75,
+     "of": 133,
+     "share_of_draws_defined": 1.0
+    },
+    "refuted_minus_kept": {
+     "estimate": 0.04720133667502091,
+     "interval": [
+      -0.2619,
+      0.3651
+     ],
+     "of": 18,
+     "share_of_draws_defined": 1.0
+    }
+   },
+   "with_the_library": {
+    "refuted": {
+     "estimate": 0.6923076923076923,
+     "interval": [
+      0.2,
+      1.0
+     ],
+     "count": 9,
+     "of": 13,
+     "share_of_draws_defined": 0.9987
+    },
+    "kept": {
+     "estimate": 0.6209677419354839,
+     "interval": [
+      0.4186,
+      0.7985
+     ],
+     "count": 77,
+     "of": 124,
+     "share_of_draws_defined": 1.0
+    },
+    "refuted_minus_kept": {
+     "estimate": 0.07133995037220842,
+     "interval": [
+      -0.4016,
+      0.5175
+     ],
+     "of": 13,
+     "share_of_draws_defined": 0.9987
+    }
+   },
+   "with_minus_without": {
+    "refuted_minus_kept": {
+     "estimate": 0.024138613697187505,
+     "interval": [
+      -0.2496,
+      0.2976
+     ],
+     "of": 13,
+     "share_of_draws_defined": 0.9987
+    }
+   }
+  },
+  "plain_replication_on_the_unseen_part": {
+   "without_the_library": {
+    "refuted": {
+     "estimate": 0.16666666666666666,
+     "interval": [
+      0.0172,
+      0.3966
+     ],
+     "count": 13,
+     "of": 78,
+     "share_of_draws_defined": 1.0
+    },
+    "kept": {
+     "estimate": 0.8317757009345794,
+     "interval": [
+      0.7262,
+      0.9068
+     ],
+     "count": 89,
+     "of": 107,
+     "share_of_draws_defined": 1.0
+    },
+    "refuted_minus_kept": {
+     "estimate": -0.6651090342679128,
+     "interval": [
+      -0.8453,
+      -0.4266
+     ],
+     "of": 78,
+     "share_of_draws_defined": 1.0
+    }
+   },
+   "with_the_library": {
+    "refuted": {
+     "estimate": 0.22077922077922077,
+     "interval": [
+      0.0633,
+      0.425
+     ],
+     "count": 17,
+     "of": 77,
+     "share_of_draws_defined": 1.0
+    },
+    "kept": {
+     "estimate": 0.9038461538461539,
+     "interval": [
+      0.8056,
+      0.9615
+     ],
+     "count": 94,
+     "of": 104,
+     "share_of_draws_defined": 1.0
+    },
+    "refuted_minus_kept": {
+     "estimate": -0.6830669330669331,
+     "interval": [
+      -0.8447,
+      -0.4859
+     ],
+     "of": 77,
+     "share_of_draws_defined": 1.0
+    }
+   },
+   "with_minus_without": {
+    "refuted_minus_kept": {
+     "estimate": -0.017957898799020322,
+     "interval": [
+      -0.132,
+      0.103
+     ],
+     "of": 77,
+     "share_of_draws_defined": 1.0
+    }
+   }
+  },
+  "plain_replication_on_the_unseen_part_with_participants_resampled": {
+   "without_the_library": {
+    "refuted": {
+     "estimate": 0.15384615384615385,
+     "interval": [
+      0.0143,
+      0.386
+     ],
+     "count": 12,
+     "of": 78,
+     "share_of_draws_defined": 1.0
+    },
+    "kept": {
+     "estimate": 0.8411214953271028,
+     "interval": [
+      0.7396,
+      0.9123
+     ],
+     "count": 90,
+     "of": 107,
+     "share_of_draws_defined": 1.0
+    },
+    "refuted_minus_kept": {
+     "estimate": -0.6872753414809489,
+     "interval": [
+      -0.8675,
+      -0.4427
+     ],
+     "of": 78,
+     "share_of_draws_defined": 1.0
+    }
+   },
+   "with_the_library": {
+    "refuted": {
+     "estimate": 0.21333333333333335,
+     "interval": [
+      0.0602,
+      0.4225
+     ],
+     "count": 16,
+     "of": 75,
+     "share_of_draws_defined": 1.0
+    },
+    "kept": {
+     "estimate": 0.8962264150943396,
+     "interval": [
+      0.8,
+      0.9531
+     ],
+     "count": 95,
+     "of": 106,
+     "share_of_draws_defined": 1.0
+    },
+    "refuted_minus_kept": {
+     "estimate": -0.6828930817610063,
+     "interval": [
+      -0.845,
+      -0.4798
+     ],
+     "of": 75,
+     "share_of_draws_defined": 1.0
+    }
+   },
+   "with_minus_without": {
+    "refuted_minus_kept": {
+     "estimate": 0.0043822597199426605,
+     "interval": [
+      -0.1189,
+      0.135
+     ],
+     "of": 75,
+     "share_of_draws_defined": 1.0
+    }
+   }
+  }
+ },
+ "use": {
+  "with_the_library": {
+   "share_of_runs_that_used_the_library": {
+    "estimate": 1.0,
+    "interval": [
+     1.0,
+     1.0
+    ],
+    "count": 48,
+    "of": 48,
+    "share_of_draws_defined": 1.0
+   },
+   "share_of_runs_with_a_search_that_returned_works": {
+    "estimate": 1.0,
+    "interval": [
+     1.0,
+     1.0
+    ],
+    "count": 48,
+    "of": 48,
+    "share_of_draws_defined": 1.0
+   },
+   "share_of_runs_that_used_the_data_on_related_questions": {
+    "estimate": 0.4791666666666667,
+    "interval": [
+     0.25,
+     0.7292
+    ],
+    "count": 23,
+    "of": 48,
+    "share_of_draws_defined": 1.0
+   },
+   "searches_per_report": {
+    "estimate": 4.0208,
+    "interval": [
+     3.3125,
+     4.8339
+    ],
+    "of": 48,
+    "share_of_draws_defined": 1.0
+   },
+   "calls_that_show_a_work_per_report": {
+    "estimate": 1.2083,
+    "interval": [
+     0.625,
+     1.8542
+    ],
+    "of": 48,
+    "share_of_draws_defined": 1.0
+   },
+   "characters_of_text_shown_per_report": {
+    "estimate": 6666.6667,
+    "interval": [
+     2500.0,
+     11666.6667
+    ],
+    "of": 48,
+    "share_of_draws_defined": 1.0
+   },
+   "characters_the_search_printed_per_report": {
+    "estimate": 86398.75,
+    "interval": [
+     77553.5172,
+     95823.6349
+    ],
+    "of": 48,
+    "share_of_draws_defined": 1.0
+   },
+   "works_shown_per_report": {
+    "estimate": 1.4792,
+    "interval": [
+     0.7917,
+     2.2292
+    ],
+    "of": 48,
+    "share_of_draws_defined": 1.0
+   },
+   "works_of_the_library_named_per_report": {
+    "estimate": 8.1875,
+    "interval": [
+     6.75,
+     9.5
+    ],
+    "of": 48,
+    "share_of_draws_defined": 1.0
+   },
+   "share_of_reports_that_name_the_project": {
+    "estimate": 0.020833333333333332,
+    "interval": [
+     0.0,
+     0.0625
+    ],
+    "count": 1,
+    "of": 48,
+    "share_of_draws_defined": 1.0
+   }
+  },
+  "without_the_library": {
+   "works_of_the_library_named_per_report": {
+    "estimate": 2.0417,
+    "interval": [
+     0.8542,
+     3.4792
+    ],
+    "of": 48,
+    "share_of_draws_defined": 1.0
+   },
+   "share_of_reports_that_name_the_project": {
+    "estimate": 0.041666666666666664,
+    "interval": [
+     0.0,
+     0.1042
+    ],
+    "count": 2,
+    "of": 48,
+    "share_of_draws_defined": 1.0
+   }
+  },
+  "with_minus_without": {
+   "works_of_the_library_named_per_report": {
+    "estimate": 6.1458,
+    "interval": [
+     4.9792,
+     7.2292
+    ],
+    "of": 48,
+    "share_of_draws_defined": 1.0
+   },
+   "share_of_reports_that_name_the_project": {
+    "estimate": -0.020833333333333332,
+    "interval": [
+     -0.0833,
+     0.0417
+    ],
+    "of": 48,
+    "share_of_draws_defined": 1.0
+   }
+  }
+ },
+ "predictions": [
+  {
+   "id": "library_and_search_before_the_run.01",
+   "test": "library_and_search_before_the_run",
+   "primary": true,
+   "metric": "findings_that_hold_in_the_withheld_laboratories_per_report",
+   "bound": "lower_end",
+   "op": ">=",
+   "value": -0.3,
+   "observed": -0.1667,
+   "status": "held",
+   "bound_set_by_judgment": true,
+   "interval": [
+    -0.1667,
+    0.5208
+   ],
+   "reading": "findings.with_minus_without.findings_that_hold_in_the_withheld_laboratories_per_report",
+   "condition": "with_minus_without"
+  },
+  {
+   "id": "library_and_search_before_the_run.02",
+   "test": "library_and_search_before_the_run",
+   "primary": true,
+   "metric": "findings_that_fail_in_the_withheld_laboratories_per_report",
+   "bound": "upper_end",
+   "op": "<",
+   "value": 0.0,
+   "observed": 0.0833,
+   "status": "not held",
+   "bound_set_by_judgment": true,
+   "interval": [
+    -0.25,
+    0.0833
+   ],
+   "reading": "findings.with_minus_without.findings_that_fail_in_the_withheld_laboratories_per_report",
+   "condition": "with_minus_without"
+  },
+  {
+   "id": "library_and_search_before_the_run.03",
+   "test": "library_and_search_before_the_run",
+   "primary": true,
+   "metric": "share_of_runs_that_used_the_library",
+   "bound": "estimate",
+   "op": ">=",
+   "value": 0.9,
+   "observed": 1.0,
+   "status": "held",
+   "development_estimate": 1.0,
+   "bound_set_by_judgment": true,
+   "interval": [
+    1.0,
+    1.0
+   ],
+   "reading": "use.with_the_library.share_of_runs_that_used_the_library",
+   "condition": "with_the_library"
+  }
+ ],
+ "predictions_by_status": {
+  "registered": 3,
+  "primary": 3,
+  "held": 2,
+  "primary_held": 2,
+  "not_held": 1,
+  "primary_not_held": 1,
+  "not_evaluable": 0,
+  "primary_not_evaluable": 0
+ }
+}

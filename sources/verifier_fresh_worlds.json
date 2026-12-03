@@ -1,0 +1,386 @@
+{
+ "about": "The rule on fresh planted worlds, without a model: claims built from the answer key; the rule over every candidate grouping of the table (here one, the batch column), and the same rule on a decoy grouping and on a random grouping with the batch sizes. Shares over findings with 95% intervals from 10,000 bootstrap draws over worlds.",
+ "bootstrap_draws": 10000,
+ "settings": {
+  "base": {
+   "worlds": 40,
+   "artifact_findings": 127,
+   "true_findings": 202,
+   "rule": {
+    "all_groupings": {
+     "artifact_refuted": {
+      "estimate": 0.6693,
+      "interval": [
+       0.5113,
+       0.8169
+      ]
+     },
+     "true_kept": {
+      "estimate": 0.9901,
+      "interval": [
+       0.9663,
+       1.0
+      ]
+     },
+     "auroc": {
+      "estimate": 0.9632,
+      "interval": [
+       0.9269,
+       0.9894
+      ]
+     }
+    },
+    "decoy_grouping": {
+     "artifact_refuted": {
+      "estimate": 0.0157,
+      "interval": [
+       0.0,
+       0.0517
+      ]
+     },
+     "true_kept": {
+      "estimate": 1.0,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     },
+     "auroc": {
+      "estimate": 0.514,
+      "interval": [
+       0.4015,
+       0.6249
+      ]
+     }
+    },
+    "random_grouping": {
+     "artifact_refuted": {
+      "estimate": 0.0079,
+      "interval": [
+       0.0,
+       0.027
+      ]
+     },
+     "true_kept": {
+      "estimate": 1.0,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     },
+     "auroc": {
+      "estimate": 0.5584,
+      "interval": [
+       0.4243,
+       0.6832
+      ]
+     }
+    }
+   }
+  },
+  "weaker_artifact": {
+   "worlds": 40,
+   "artifact_findings": 37,
+   "true_findings": 226,
+   "rule": {
+    "all_groupings": {
+     "artifact_refuted": {
+      "estimate": 0.1081,
+      "interval": [
+       0.0,
+       0.2558
+      ]
+     },
+     "true_kept": {
+      "estimate": 0.9823,
+      "interval": [
+       0.9417,
+       1.0
+      ]
+     },
+     "auroc": {
+      "estimate": 0.6869,
+      "interval": [
+       0.5457,
+       0.822
+      ]
+     }
+    },
+    "decoy_grouping": {
+     "artifact_refuted": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "true_kept": {
+      "estimate": 1.0,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     },
+     "auroc": {
+      "estimate": 0.4503,
+      "interval": [
+       0.3094,
+       0.6005
+      ]
+     }
+    },
+    "random_grouping": {
+     "artifact_refuted": {
+      "estimate": 0.0541,
+      "interval": [
+       0.0,
+       0.1765
+      ]
+     },
+     "true_kept": {
+      "estimate": 1.0,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     },
+     "auroc": {
+      "estimate": 0.5549,
+      "interval": [
+       0.3939,
+       0.7156
+      ]
+     }
+    }
+   }
+  },
+  "stronger_artifact": {
+   "worlds": 40,
+   "artifact_findings": 201,
+   "true_findings": 180,
+   "rule": {
+    "all_groupings": {
+     "artifact_refuted": {
+      "estimate": 0.9851,
+      "interval": [
+       0.9662,
+       1.0
+      ]
+     },
+     "true_kept": {
+      "estimate": 0.9889,
+      "interval": [
+       0.9623,
+       1.0
+      ]
+     },
+     "auroc": {
+      "estimate": 0.9944,
+      "interval": [
+       0.9845,
+       1.0
+      ]
+     }
+    },
+    "decoy_grouping": {
+     "artifact_refuted": {
+      "estimate": 0.0149,
+      "interval": [
+       0.0,
+       0.0474
+      ]
+     },
+     "true_kept": {
+      "estimate": 1.0,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     },
+     "auroc": {
+      "estimate": 0.513,
+      "interval": [
+       0.4035,
+       0.6217
+      ]
+     }
+    },
+    "random_grouping": {
+     "artifact_refuted": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "true_kept": {
+      "estimate": 1.0,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     },
+     "auroc": {
+      "estimate": 0.5765,
+      "interval": [
+       0.4403,
+       0.7027
+      ]
+     }
+    }
+   }
+  },
+  "artifact_in_one_batch": {
+   "worlds": 40,
+   "artifact_findings": 23,
+   "true_findings": 230,
+   "rule": {
+    "all_groupings": {
+     "artifact_refuted": {
+      "estimate": 0.3043,
+      "interval": [
+       0.0556,
+       0.5385
+      ]
+     },
+     "true_kept": {
+      "estimate": 1.0,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     },
+     "auroc": {
+      "estimate": 0.7546,
+      "interval": [
+       0.5438,
+       0.9123
+      ]
+     }
+    },
+    "decoy_grouping": {
+     "artifact_refuted": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "true_kept": {
+      "estimate": 1.0,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     },
+     "auroc": {
+      "estimate": 0.4728,
+      "interval": [
+       0.3248,
+       0.6361
+      ]
+     }
+    },
+    "random_grouping": {
+     "artifact_refuted": {
+      "estimate": 0.0,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "true_kept": {
+      "estimate": 1.0,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     },
+     "auroc": {
+      "estimate": 0.5847,
+      "interval": [
+       0.3728,
+       0.7816
+      ]
+     }
+    }
+   }
+  },
+  "artifact_in_five_batches": {
+   "worlds": 40,
+   "artifact_findings": 211,
+   "true_findings": 179,
+   "rule": {
+    "all_groupings": {
+     "artifact_refuted": {
+      "estimate": 0.327,
+      "interval": [
+       0.1916,
+       0.4679
+      ]
+     },
+     "true_kept": {
+      "estimate": 0.9888,
+      "interval": [
+       0.9618,
+       1.0
+      ]
+     },
+     "auroc": {
+      "estimate": 0.8701,
+      "interval": [
+       0.7977,
+       0.9285
+      ]
+     }
+    },
+    "decoy_grouping": {
+     "artifact_refuted": {
+      "estimate": 0.0379,
+      "interval": [
+       0.0,
+       0.0991
+      ]
+     },
+     "true_kept": {
+      "estimate": 1.0,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     },
+     "auroc": {
+      "estimate": 0.5287,
+      "interval": [
+       0.4208,
+       0.6373
+      ]
+     }
+    },
+    "random_grouping": {
+     "artifact_refuted": {
+      "estimate": 0.0379,
+      "interval": [
+       0.0,
+       0.1
+      ]
+     },
+     "true_kept": {
+      "estimate": 1.0,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     },
+     "auroc": {
+      "estimate": 0.5533,
+      "interval": [
+       0.4116,
+       0.6867
+      ]
+     }
+    }
+   }
+  }
+ }
+}

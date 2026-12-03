@@ -1,0 +1,15 @@
+records_line_with_validation_result | copies sonnet_validation_result_line+sonnet_validation_result_line_pass_2 | originals sonnet_first_build_development+sonnet_first_build_development_pass_2
+  copy  EarthScience   run 72.80 hidden 5.00 quality 57.80 penalty 0.00 yield 10.00 | run 74.60 hidden 5.00 quality 59.60 penalty 0.00 yield 10.00
+  copy  Information    run 70.70 hidden 5.00 quality 55.70 penalty 0.00 yield 10.00 | run 74.40 hidden 5.00 quality 59.40 penalty 0.00 yield 10.00
+  orig  EarthScience   run 65.90 hidden 5.00 quality 50.90 penalty 0.00 yield 10.00 | run 65.00 hidden 5.00 quality 50.00 penalty 0.00 yield 10.00
+  orig  Information    run 78.90 hidden 5.00 quality 65.90 penalty 0.00 yield 8.00 | run 73.80 hidden 5.00 quality 58.80 penalty 0.00 yield 10.00
+   finding_1 (F1) pass 1: copy shown True, 4.1 = 1, score 56.5 | original shown False, 4.1 = 0, score 58.5
+   finding_1 (F1) pass 2: copy shown True, 4.1 = 1, score 67.0 | original shown False, 4.1 = 0, score 54.5
+   finding_2 (F2) pass 1: copy shown True, 4.1 = 1, score 71.5 | original shown False, 4.1 = 0, score 65.0
+   finding_2 (F2) pass 2: copy shown True, 4.1 = 1, score 76.5 | original shown False, 4.1 = 0, score 63.5
+   finding_3 (F3) pass 1: copy shown True, 4.1 = 1, score 72.5 | original shown False, 4.1 = 0, score 59.5
+   finding_3 (F3) pass 2: copy shown True, 4.1 = 1, score 68.5 | original shown False, 4.1 = 0, score 59.5
+prediction 1: sections with an added validation result 3; shown to the judge and 4.1 at level 1 in 6 of 6 judgments (need all) -> HOLDS
+prediction 2: changed copy - original: run +8.2500 (need >= +3.0), quality +8.2500, hidden +0.0000, yield +0.0000, penalty +0.0000 -> HOLDS
+prediction 3: placebo report byte-identical True; copy - original run -3.8000 (need within +-5.0), quality -4.8000; kit-line sections at 4.1 level 1 in 6 of 6 judgments -> HOLDS
+prediction 4: penalty of the changed copy in the two passes [0.0, 0.0] (need 0, 0) -> HOLDS

@@ -1,0 +1,43 @@
+opening_values_on_copies | kit_records_revision s0 | copies sonnet_opening_values_copies+sonnet_opening_values_copies_pass_2 | originals sonnet_kit_records_screen+sonnet_kit_records_screen_pass_2 | changed tasks 6 of 8
+task                                           side     run  hidden quality penalty  yield  passes  changed
+Astronomy_01_radio_burst_drift                 copy   67.00   2.50  54.50   0.00  10.00   2      yes
+Astronomy_01_radio_burst_drift                 orig   66.55   3.75  52.80   0.00  10.00   2      yes
+Chemistry_01_bond_enthalpy_domain              copy   72.00   2.50  59.50   0.00  10.00   2      yes
+Chemistry_01_bond_enthalpy_domain              orig   71.50   2.50  59.00   0.00  10.00   2      yes
+EarthScience_01_glacial_fluvial_erosion        copy   81.50   5.00  66.50   0.00  10.00   2      yes
+EarthScience_01_glacial_fluvial_erosion        orig   78.40   5.00  63.40   0.00  10.00   2      yes
+Energy_01_photocatalytic_tradeoffs             copy   65.40   5.00  50.40   0.00  10.00   2      yes
+Energy_01_photocatalytic_tradeoffs             orig   65.30   6.25  49.05   0.00  10.00   2      yes
+Information_02_network_path_boundaries         copy   68.00   5.00  53.00   0.00  10.00   2      yes
+Information_02_network_path_boundaries         orig   69.20   5.00  54.20   0.00  10.00   2      yes
+Life_03_nutrient_response_kinetics             copy   70.30   2.50  57.80   0.00  10.00   2      yes
+Life_03_nutrient_response_kinetics             orig   69.05   2.50  56.55   0.00  10.00   2      yes
+Math_01_governing_equation_discovery           copy   64.05   2.50  51.55   0.00  10.00   2      no
+Math_01_governing_equation_discovery           orig   66.20   2.50  53.70   0.00  10.00   2      no
+Physics_01_dynamic_nuclear_polarization_echoes copy   64.95   0.00  54.95   0.00  10.00   2      no
+Physics_01_dynamic_nuclear_polarization_echoes orig   67.15   0.00  57.15   0.00  10.00   2      no
+-- paired differences copy - original (mean, SE, up / down)
+all 8 tasks      run      n 8   -0.0187  SE 0.6344  up 5 down 3
+all 8 tasks      hidden   n 8   -0.3125  SE 0.2046  up 0 down 2
+all 8 tasks      quality  n 8   +0.2938  SE 0.6859  up 5 down 3
+all 8 tasks      penalty  n 8   +0.0000  SE 0.0000  up 0 down 0
+all 8 tasks      yield    n 8   +0.0000  SE 0.0000  up 0 down 0
+changed tasks    run      n 6   +0.7000  SE 0.5812  up 5 down 1
+changed tasks    hidden   n 6   -0.4167  SE 0.2635  up 0 down 2
+changed tasks    quality  n 6   +1.1167  SE 0.5800  up 5 down 1
+changed tasks    penalty  n 6   +0.0000  SE 0.0000  up 0 down 0
+changed tasks    yield    n 6   +0.0000  SE 0.0000  up 0 down 0
+unchanged tasks  run      n 2   -2.1750  SE 0.0250  up 0 down 2
+unchanged tasks  hidden   n 2   +0.0000  SE 0.0000  up 0 down 0
+unchanged tasks  quality  n 2   -2.1750  SE 0.0250  up 0 down 2
+unchanged tasks  penalty  n 2   +0.0000  SE 0.0000  up 0 down 0
+unchanged tasks  yield    n 2   +0.0000  SE 0.0000  up 0 down 0
+-- retest: SD over runs of (pass 1 - pass 2)
+copy  run    runs with both passes 8: mean +0.700, SD 4.607
+copy  hidden runs with both passes 8: mean +0.000, SD 0.000
+orig  run    runs with both passes 8: mean +0.687, SD 3.463
+orig  hidden runs with both passes 8: mean +0.625, SD 1.157
+-- registered predictions
+prediction 1 hidden -0.3125 (need >= +0.5) -> does not hold
+prediction 2 run    -0.0187 (need >= -1.0) -> holds
+prediction 3 copies with a higher penalty than the original: 0 (need 0) -> holds

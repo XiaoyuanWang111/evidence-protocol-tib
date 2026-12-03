@@ -1,0 +1,17 @@
+{
+ "tasks": 32,
+ "runs": [
+  "baseline:s0",
+  "protocol:s7"
+ ],
+ "card_judgments": 128,
+ "judgments_that_changed_level": 12,
+ "single_scoring_hidden": 3.359375,
+ "noise_only_pooled_gain_two_scorings": {
+  "mean": 0.234375,
+  "interval": [
+   0.1171875,
+   0.3515625
+  ]
+ }
+}

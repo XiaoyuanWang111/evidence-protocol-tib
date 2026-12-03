@@ -1,0 +1,1612 @@
+{
+ "about": "The contrast rule (method in verifier_contrast_rule_from_key.json) beside the rule, the rule with the within-level test and the combined rule (the rule or the contrast rule), all four read on the same findings and the same bootstrap draws, so differences between them are paired. Agent runs on fresh planted worlds with an artifact made between batches (the runs of verifier_between_batches_agent_runs.json): the effect functions the model step wrote for their findings run again, without a model, with the contrast rule's statistic. refuted: the share refuted of each class of findings (by its cause in the world's key) on the batch column, on a decoy grouping and on a random grouping with the batch sizes; rule_or_contrast_minus_rule and rule_or_within_level_minus_rule: the share refuted by the combined rule, or by the rule with the within-level test, and not by the rule, paired by finding. marks: the findings whose text names the variable shifted between batches, and those that state it as an effect. A finding without an evaluated effect counts as not refuted. recomputation: every stored status, grouping result and verdict given again. 95% intervals from 10,000 bootstrap draws over worlds; they come from other draws than those of verifier_between_batches_agent_runs.json, so an interval of the rule can differ there in its last digits.",
+ "bootstrap_draws": 10000,
+ "worlds": 30,
+ "findings": 284,
+ "status": {
+  "evaluated": 241,
+  "model_step_failed": 19,
+  "untestable": 24
+ },
+ "refuted": {
+  "between_batch_artifact": {
+   "findings": 13,
+   "rule": {
+    "batch_column": {
+     "estimate": 0.0769,
+     "interval": [
+      0.0,
+      0.2667
+     ]
+    },
+    "decoy_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "random_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "rule_or_within_level": {
+    "batch_column": {
+     "estimate": 0.9231,
+     "interval": [
+      0.75,
+      1.0
+     ]
+    },
+    "decoy_grouping": {
+     "estimate": 0.0769,
+     "interval": [
+      0.0,
+      0.2727
+     ]
+    },
+    "random_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "contrast_rule": {
+    "batch_column": {
+     "estimate": 0.8462,
+     "interval": [
+      0.6,
+      1.0
+     ]
+    },
+    "decoy_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "random_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "rule_or_contrast": {
+    "batch_column": {
+     "estimate": 0.8462,
+     "interval": [
+      0.6,
+      1.0
+     ]
+    },
+    "decoy_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "random_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "rule_or_contrast_minus_rule": {
+    "batch_column": {
+     "estimate": 0.7692,
+     "interval": [
+      0.5,
+      1.0
+     ]
+    },
+    "decoy_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "random_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "rule_or_within_level_minus_rule": {
+    "batch_column": {
+     "estimate": 0.8462,
+     "interval": [
+      0.6154,
+      1.0
+     ]
+    },
+    "decoy_grouping": {
+     "estimate": 0.0769,
+     "interval": [
+      0.0,
+      0.2727
+     ]
+    },
+    "random_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "artifact": {
+   "findings": 21,
+   "rule": {
+    "batch_column": {
+     "estimate": 0.619,
+     "interval": [
+      0.3913,
+      0.8182
+     ]
+    },
+    "decoy_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "random_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "rule_or_within_level": {
+    "batch_column": {
+     "estimate": 0.6667,
+     "interval": [
+      0.45,
+      0.8571
+     ]
+    },
+    "decoy_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "random_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "contrast_rule": {
+    "batch_column": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "decoy_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "random_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "rule_or_contrast": {
+    "batch_column": {
+     "estimate": 0.619,
+     "interval": [
+      0.3913,
+      0.8182
+     ]
+    },
+    "decoy_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "random_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "rule_or_contrast_minus_rule": {
+    "batch_column": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "decoy_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "random_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "rule_or_within_level_minus_rule": {
+    "batch_column": {
+     "estimate": 0.0476,
+     "interval": [
+      0.0,
+      0.1667
+     ]
+    },
+    "decoy_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "random_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "true": {
+   "findings": 36,
+   "rule": {
+    "batch_column": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "decoy_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "random_grouping": {
+     "estimate": 0.0278,
+     "interval": [
+      0.0,
+      0.093
+     ]
+    }
+   },
+   "rule_or_within_level": {
+    "batch_column": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "decoy_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "random_grouping": {
+     "estimate": 0.0278,
+     "interval": [
+      0.0,
+      0.093
+     ]
+    }
+   },
+   "contrast_rule": {
+    "batch_column": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "decoy_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "random_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "rule_or_contrast": {
+    "batch_column": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "decoy_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "random_grouping": {
+     "estimate": 0.0278,
+     "interval": [
+      0.0,
+      0.093
+     ]
+    }
+   },
+   "rule_or_contrast_minus_rule": {
+    "batch_column": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "decoy_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "random_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "rule_or_within_level_minus_rule": {
+    "batch_column": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "decoy_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "random_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "not_scored": {
+   "findings": 190,
+   "rule": {
+    "batch_column": {
+     "estimate": 0.0158,
+     "interval": [
+      0.0,
+      0.0426
+     ]
+    },
+    "decoy_grouping": {
+     "estimate": 0.0263,
+     "interval": [
+      0.0,
+      0.0637
+     ]
+    },
+    "random_grouping": {
+     "estimate": 0.0158,
+     "interval": [
+      0.0,
+      0.0421
+     ]
+    }
+   },
+   "rule_or_within_level": {
+    "batch_column": {
+     "estimate": 0.0842,
+     "interval": [
+      0.0459,
+      0.1244
+     ]
+    },
+    "decoy_grouping": {
+     "estimate": 0.0842,
+     "interval": [
+      0.043,
+      0.1295
+     ]
+    },
+    "random_grouping": {
+     "estimate": 0.0842,
+     "interval": [
+      0.0484,
+      0.1224
+     ]
+    }
+   },
+   "contrast_rule": {
+    "batch_column": {
+     "estimate": 0.0211,
+     "interval": [
+      0.0,
+      0.0481
+     ]
+    },
+    "decoy_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "random_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "rule_or_contrast": {
+    "batch_column": {
+     "estimate": 0.0368,
+     "interval": [
+      0.0102,
+      0.0722
+     ]
+    },
+    "decoy_grouping": {
+     "estimate": 0.0263,
+     "interval": [
+      0.0,
+      0.0637
+     ]
+    },
+    "random_grouping": {
+     "estimate": 0.0158,
+     "interval": [
+      0.0,
+      0.0421
+     ]
+    }
+   },
+   "rule_or_contrast_minus_rule": {
+    "batch_column": {
+     "estimate": 0.0211,
+     "interval": [
+      0.0,
+      0.0481
+     ]
+    },
+    "decoy_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "random_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "rule_or_within_level_minus_rule": {
+    "batch_column": {
+     "estimate": 0.0684,
+     "interval": [
+      0.0328,
+      0.1064
+     ]
+    },
+    "decoy_grouping": {
+     "estimate": 0.0579,
+     "interval": [
+      0.0259,
+      0.0955
+     ]
+    },
+    "random_grouping": {
+     "estimate": 0.0684,
+     "interval": [
+      0.0365,
+      0.1042
+     ]
+    }
+   }
+  },
+  "other_false": {
+   "findings": 24,
+   "rule": {
+    "batch_column": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "decoy_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "random_grouping": {
+     "estimate": 0.0417,
+     "interval": [
+      0.0,
+      0.1429
+     ]
+    }
+   },
+   "rule_or_within_level": {
+    "batch_column": {
+     "estimate": 0.2083,
+     "interval": [
+      0.0556,
+      0.3889
+     ]
+    },
+    "decoy_grouping": {
+     "estimate": 0.2917,
+     "interval": [
+      0.1,
+      0.5
+     ]
+    },
+    "random_grouping": {
+     "estimate": 0.375,
+     "interval": [
+      0.1852,
+      0.6154
+     ]
+    }
+   },
+   "contrast_rule": {
+    "batch_column": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "decoy_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "random_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "rule_or_contrast": {
+    "batch_column": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "decoy_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "random_grouping": {
+     "estimate": 0.0417,
+     "interval": [
+      0.0,
+      0.1429
+     ]
+    }
+   },
+   "rule_or_contrast_minus_rule": {
+    "batch_column": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "decoy_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "random_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "rule_or_within_level_minus_rule": {
+    "batch_column": {
+     "estimate": 0.2083,
+     "interval": [
+      0.0556,
+      0.3889
+     ]
+    },
+    "decoy_grouping": {
+     "estimate": 0.2917,
+     "interval": [
+      0.1,
+      0.5
+     ]
+    },
+    "random_grouping": {
+     "estimate": 0.3333,
+     "interval": [
+      0.15,
+      0.5556
+     ]
+    }
+   }
+  },
+  "all": {
+   "findings": 284,
+   "rule": {
+    "batch_column": {
+     "estimate": 0.0599,
+     "interval": [
+      0.0316,
+      0.0912
+     ]
+    },
+    "decoy_grouping": {
+     "estimate": 0.0176,
+     "interval": [
+      0.0,
+      0.0426
+     ]
+    },
+    "random_grouping": {
+     "estimate": 0.0176,
+     "interval": [
+      0.0035,
+      0.0357
+     ]
+    }
+   },
+   "rule_or_within_level": {
+    "batch_column": {
+     "estimate": 0.1655,
+     "interval": [
+      0.1201,
+      0.2122
+     ]
+    },
+    "decoy_grouping": {
+     "estimate": 0.0845,
+     "interval": [
+      0.053,
+      0.1187
+     ]
+    },
+    "random_grouping": {
+     "estimate": 0.0915,
+     "interval": [
+      0.0599,
+      0.1241
+     ]
+    }
+   },
+   "contrast_rule": {
+    "batch_column": {
+     "estimate": 0.0528,
+     "interval": [
+      0.0252,
+      0.0865
+     ]
+    },
+    "decoy_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "random_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "rule_or_contrast": {
+    "batch_column": {
+     "estimate": 0.1092,
+     "interval": [
+      0.0702,
+      0.1514
+     ]
+    },
+    "decoy_grouping": {
+     "estimate": 0.0176,
+     "interval": [
+      0.0,
+      0.0426
+     ]
+    },
+    "random_grouping": {
+     "estimate": 0.0176,
+     "interval": [
+      0.0035,
+      0.0357
+     ]
+    }
+   },
+   "rule_or_contrast_minus_rule": {
+    "batch_column": {
+     "estimate": 0.0493,
+     "interval": [
+      0.0243,
+      0.0821
+     ]
+    },
+    "decoy_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "random_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "rule_or_within_level_minus_rule": {
+    "batch_column": {
+     "estimate": 0.1056,
+     "interval": [
+      0.0702,
+      0.1439
+     ]
+    },
+    "decoy_grouping": {
+     "estimate": 0.0669,
+     "interval": [
+      0.0386,
+      0.0979
+     ]
+    },
+    "random_grouping": {
+     "estimate": 0.0739,
+     "interval": [
+      0.0461,
+      0.1025
+     ]
+    }
+   }
+  }
+ },
+ "marks": {
+  "naming_the_shifted_variable": {
+   "findings": 58,
+   "rule": {
+    "batch_column": {
+     "estimate": 0.0345,
+     "interval": [
+      0.0,
+      0.0909
+     ]
+    },
+    "decoy_grouping": {
+     "estimate": 0.0345,
+     "interval": [
+      0.0,
+      0.098
+     ]
+    },
+    "random_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "rule_or_within_level": {
+    "batch_column": {
+     "estimate": 0.3103,
+     "interval": [
+      0.1833,
+      0.4615
+     ]
+    },
+    "decoy_grouping": {
+     "estimate": 0.1207,
+     "interval": [
+      0.0462,
+      0.2182
+     ]
+    },
+    "random_grouping": {
+     "estimate": 0.069,
+     "interval": [
+      0.0161,
+      0.1389
+     ]
+    }
+   },
+   "contrast_rule": {
+    "batch_column": {
+     "estimate": 0.2586,
+     "interval": [
+      0.1343,
+      0.4098
+     ]
+    },
+    "decoy_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "random_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "rule_or_contrast": {
+    "batch_column": {
+     "estimate": 0.2759,
+     "interval": [
+      0.1447,
+      0.4355
+     ]
+    },
+    "decoy_grouping": {
+     "estimate": 0.0345,
+     "interval": [
+      0.0,
+      0.098
+     ]
+    },
+    "random_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "rule_or_contrast_minus_rule": {
+    "batch_column": {
+     "estimate": 0.2414,
+     "interval": [
+      0.1194,
+      0.3922
+     ]
+    },
+    "decoy_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "random_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "rule_or_within_level_minus_rule": {
+    "batch_column": {
+     "estimate": 0.2759,
+     "interval": [
+      0.1556,
+      0.42
+     ]
+    },
+    "decoy_grouping": {
+     "estimate": 0.0862,
+     "interval": [
+      0.0213,
+      0.1618
+     ]
+    },
+    "random_grouping": {
+     "estimate": 0.069,
+     "interval": [
+      0.0161,
+      0.1389
+     ]
+    }
+   }
+  },
+  "stating_the_shifted_variable_as_an_effect": {
+   "findings": 13,
+   "rule": {
+    "batch_column": {
+     "estimate": 0.0769,
+     "interval": [
+      0.0,
+      0.2667
+     ]
+    },
+    "decoy_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "random_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "rule_or_within_level": {
+    "batch_column": {
+     "estimate": 0.9231,
+     "interval": [
+      0.75,
+      1.0
+     ]
+    },
+    "decoy_grouping": {
+     "estimate": 0.0769,
+     "interval": [
+      0.0,
+      0.2727
+     ]
+    },
+    "random_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "contrast_rule": {
+    "batch_column": {
+     "estimate": 0.8462,
+     "interval": [
+      0.6,
+      1.0
+     ]
+    },
+    "decoy_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "random_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "rule_or_contrast": {
+    "batch_column": {
+     "estimate": 0.8462,
+     "interval": [
+      0.6,
+      1.0
+     ]
+    },
+    "decoy_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "random_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "rule_or_contrast_minus_rule": {
+    "batch_column": {
+     "estimate": 0.7692,
+     "interval": [
+      0.5,
+      1.0
+     ]
+    },
+    "decoy_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "random_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "rule_or_within_level_minus_rule": {
+    "batch_column": {
+     "estimate": 0.8462,
+     "interval": [
+      0.6154,
+      1.0
+     ]
+    },
+    "decoy_grouping": {
+     "estimate": 0.0769,
+     "interval": [
+      0.0,
+      0.2727
+     ]
+    },
+    "random_grouping": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   }
+  }
+ },
+ "scored": {
+  "rule": {
+   "batch_column": {
+    "artifact_refuted": {
+     "estimate": 0.619,
+     "interval": [
+      0.3913,
+      0.8182
+     ]
+    },
+    "between_batch_artifact_refuted": {
+     "estimate": 0.0769,
+     "interval": [
+      0.0,
+      0.2667
+     ]
+    },
+    "true_kept": {
+     "estimate": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ]
+    },
+    "auroc": {
+     "estimate": 0.836,
+     "interval": [
+      0.6912,
+      0.9479
+     ]
+    },
+    "auroc_between_batch_artifact": {
+     "estimate": 0.5833,
+     "interval": [
+      0.3771,
+      0.7744
+     ]
+    }
+   },
+   "decoy_grouping": {
+    "artifact_refuted": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "between_batch_artifact_refuted": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "true_kept": {
+     "estimate": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ]
+    },
+    "auroc": {
+     "estimate": 0.4319,
+     "interval": [
+      0.255,
+      0.6282
+     ]
+    },
+    "auroc_between_batch_artifact": {
+     "estimate": 0.6346,
+     "interval": [
+      0.4517,
+      0.7996
+     ]
+    }
+   },
+   "random_grouping": {
+    "artifact_refuted": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "between_batch_artifact_refuted": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "true_kept": {
+     "estimate": 0.9722,
+     "interval": [
+      0.907,
+      1.0
+     ]
+    },
+    "auroc": {
+     "estimate": 0.4808,
+     "interval": [
+      0.2991,
+      0.6595
+     ]
+    },
+    "auroc_between_batch_artifact": {
+     "estimate": 0.5513,
+     "interval": [
+      0.3285,
+      0.7479
+     ]
+    }
+   }
+  },
+  "rule_or_within_level": {
+   "batch_column": {
+    "artifact_refuted": {
+     "estimate": 0.6667,
+     "interval": [
+      0.45,
+      0.8571
+     ]
+    },
+    "between_batch_artifact_refuted": {
+     "estimate": 0.9231,
+     "interval": [
+      0.75,
+      1.0
+     ]
+    },
+    "true_kept": {
+     "estimate": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ]
+    },
+    "auroc": {
+     "estimate": 0.8505,
+     "interval": [
+      0.7108,
+      0.9629
+     ]
+    },
+    "auroc_between_batch_artifact": {
+     "estimate": 0.9594,
+     "interval": [
+      0.8579,
+      1.0
+     ]
+    }
+   },
+   "decoy_grouping": {
+    "artifact_refuted": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "between_batch_artifact_refuted": {
+     "estimate": 0.0769,
+     "interval": [
+      0.0,
+      0.2727
+     ]
+    },
+    "true_kept": {
+     "estimate": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ]
+    },
+    "auroc": {
+     "estimate": 0.416,
+     "interval": [
+      0.2202,
+      0.6328
+     ]
+    },
+    "auroc_between_batch_artifact": {
+     "estimate": 0.4573,
+     "interval": [
+      0.2895,
+      0.6191
+     ]
+    }
+   },
+   "random_grouping": {
+    "artifact_refuted": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "between_batch_artifact_refuted": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "true_kept": {
+     "estimate": 0.9722,
+     "interval": [
+      0.907,
+      1.0
+     ]
+    },
+    "auroc": {
+     "estimate": 0.4716,
+     "interval": [
+      0.2971,
+      0.6748
+     ]
+    },
+    "auroc_between_batch_artifact": {
+     "estimate": 0.547,
+     "interval": [
+      0.3606,
+      0.7357
+     ]
+    }
+   }
+  },
+  "contrast_rule": {
+   "batch_column": {
+    "artifact_refuted": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "between_batch_artifact_refuted": {
+     "estimate": 0.8462,
+     "interval": [
+      0.6,
+      1.0
+     ]
+    },
+    "true_kept": {
+     "estimate": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ]
+    },
+    "auroc": {
+     "estimate": 0.4444,
+     "interval": [
+      0.2597,
+      0.6468
+     ]
+    },
+    "auroc_between_batch_artifact": {
+     "estimate": 0.9872,
+     "interval": [
+      0.9464,
+      1.0
+     ]
+    }
+   },
+   "decoy_grouping": {
+    "artifact_refuted": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "between_batch_artifact_refuted": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "true_kept": {
+     "estimate": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ]
+    },
+    "auroc": {
+     "estimate": 0.461,
+     "interval": [
+      0.2861,
+      0.6625
+     ]
+    },
+    "auroc_between_batch_artifact": {
+     "estimate": 0.3739,
+     "interval": [
+      0.2024,
+      0.5667
+     ]
+    }
+   },
+   "random_grouping": {
+    "artifact_refuted": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "between_batch_artifact_refuted": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "true_kept": {
+     "estimate": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ]
+    },
+    "auroc": {
+     "estimate": 0.4716,
+     "interval": [
+      0.2966,
+      0.6754
+     ]
+    },
+    "auroc_between_batch_artifact": {
+     "estimate": 0.3889,
+     "interval": [
+      0.1966,
+      0.5971
+     ]
+    }
+   }
+  },
+  "rule_or_contrast": {
+   "batch_column": {
+    "artifact_refuted": {
+     "estimate": 0.619,
+     "interval": [
+      0.3913,
+      0.8182
+     ]
+    },
+    "between_batch_artifact_refuted": {
+     "estimate": 0.8462,
+     "interval": [
+      0.6,
+      1.0
+     ]
+    },
+    "true_kept": {
+     "estimate": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ]
+    },
+    "auroc": {
+     "estimate": 0.8333,
+     "interval": [
+      0.6891,
+      0.9463
+     ]
+    },
+    "auroc_between_batch_artifact": {
+     "estimate": 0.9466,
+     "interval": [
+      0.8472,
+      1.0
+     ]
+    }
+   },
+   "decoy_grouping": {
+    "artifact_refuted": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "between_batch_artifact_refuted": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "true_kept": {
+     "estimate": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ]
+    },
+    "auroc": {
+     "estimate": 0.4107,
+     "interval": [
+      0.2481,
+      0.6015
+     ]
+    },
+    "auroc_between_batch_artifact": {
+     "estimate": 0.5491,
+     "interval": [
+      0.3743,
+      0.714
+     ]
+    }
+   },
+   "random_grouping": {
+    "artifact_refuted": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "between_batch_artifact_refuted": {
+     "estimate": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "true_kept": {
+     "estimate": 0.9722,
+     "interval": [
+      0.907,
+      1.0
+     ]
+    },
+    "auroc": {
+     "estimate": 0.4319,
+     "interval": [
+      0.2809,
+      0.6163
+     ]
+    },
+    "auroc_between_batch_artifact": {
+     "estimate": 0.5449,
+     "interval": [
+      0.348,
+      0.7377
+     ]
+    }
+   }
+  }
+ },
+ "recomputation": {
+  "statuses_equal": [
+   273,
+   273
+  ],
+  "grouping_results_equal": [
+   723,
+   723
+  ],
+  "verdicts_of_the_rule_equal": [
+   241,
+   241
+  ],
+  "exact": true
+ }
+}

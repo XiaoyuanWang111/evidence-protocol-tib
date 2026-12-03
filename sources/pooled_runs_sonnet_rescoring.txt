@@ -1,0 +1,2 @@
+retest: 32 tasks, runs baseline:s0, protocol:s7; 12 of 128 card judgments changed level between the two scorings
+hidden target of one scoring 3.36; best of two scorings of the same run +0.23 [+0.12, +0.35] (the pooled gain from noise alone)

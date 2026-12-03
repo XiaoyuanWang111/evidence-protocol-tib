@@ -1,0 +1,2 @@
+validation_result_citations | arm final | set development (5 tasks, s0) | totals only
+TOTAL {"citing_kit_code": 9, "citing_kit_code_and_validation_result": 0, "citing_validation_result": 0, "records_lines": 16, "reports_read": 5, "runs_with_a_line_citing_validation_result": 0, "runs_with_a_records_line": 4}

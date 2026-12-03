@@ -1,0 +1,275 @@
+{
+ "arms": {
+  "baseline": {
+   "mean_over_scored_runs": 58.42613636363637,
+   "runs": 96,
+   "runs_scored": 88,
+   "tasks_by_scored_seeds": {
+    "0": 0,
+    "1": 1,
+    "2": 6,
+    "3": 25
+   }
+  },
+  "review_phases": {
+   "mean_over_scored_runs": 70.57590361445784,
+   "runs": 96,
+   "runs_scored": 83,
+   "tasks_by_scored_seeds": {
+    "0": 0,
+    "1": 3,
+    "2": 7,
+    "3": 22
+   }
+  },
+  "self_review": {
+   "mean_over_scored_runs": 66.19213483146066,
+   "runs": 96,
+   "runs_scored": 89,
+   "tasks_by_scored_seeds": {
+    "0": 0,
+    "1": 1,
+    "2": 5,
+    "3": 26
+   }
+  }
+ },
+ "readings": {
+  "missing_as_0": {
+   "baseline_best_of_k": {
+    "1": {
+     "mean": 53.55729166666667,
+     "tasks": 32
+    },
+    "2": {
+     "mean": 60.46666666666667,
+     "tasks": 32
+    },
+    "3": {
+     "mean": 62.440625,
+     "tasks": 32
+    }
+   },
+   "baseline_best_of_scored_seeds": {
+    "mean": 62.440625,
+    "tasks": 32
+   },
+   "differences": {
+    "baseline best of 3 - baseline": {
+     "interval": [
+      5.85,
+      12.444817708333334
+     ],
+     "mean": 8.883333333333333,
+     "tasks": 32,
+     "tasks_above_0": 32
+    },
+    "review_phases - baseline": {
+     "interval": [
+      0.7003645833333344,
+      13.893828124999995
+     ],
+     "mean": 7.461458333333331,
+     "tasks": 32,
+     "tasks_above_0": 23
+    },
+    "review_phases - baseline best of 2": {
+     "interval": [
+      -5.180312500000005,
+      6.000182291666662
+     ],
+     "mean": 0.5520833333333307,
+     "tasks": 32,
+     "tasks_above_0": 20
+    },
+    "review_phases - baseline best of 3": {
+     "interval": [
+      -7.6167708333333355,
+      4.292786458333332
+     ],
+     "mean": -1.4218750000000016,
+     "tasks": 32,
+     "tasks_above_0": 19
+    },
+    "review_phases - baseline best of scored seeds": {
+     "interval": [
+      -7.609531250000002,
+      4.206562499999993
+     ],
+     "mean": -1.4218750000000016,
+     "tasks": 32,
+     "tasks_above_0": 19
+    },
+    "self_review - baseline": {
+     "interval": [
+      2.212500000000002,
+      12.996901041666666
+     ],
+     "mean": 7.808333333333333,
+     "tasks": 32,
+     "tasks_above_0": 26
+    },
+    "self_review - baseline best of 2": {
+     "interval": [
+      -3.196927083333332,
+      4.37208333333333
+     ],
+     "mean": 0.8989583333333326,
+     "tasks": 32,
+     "tasks_above_0": 25
+    },
+    "self_review - baseline best of 3": {
+     "interval": [
+      -5.318828124999998,
+      2.4813020833333326
+     ],
+     "mean": -1.0749999999999997,
+     "tasks": 32,
+     "tasks_above_0": 20
+    },
+    "self_review - baseline best of scored seeds": {
+     "interval": [
+      -5.353281249999998,
+      2.4531510416666653
+     ],
+     "mean": -1.0749999999999997,
+     "tasks": 32,
+     "tasks_above_0": 20
+    }
+   },
+   "one_run": {
+    "baseline": {
+     "mean": 53.55729166666667,
+     "tasks": 32
+    },
+    "review_phases": {
+     "mean": 61.01875,
+     "tasks": 32
+    },
+    "self_review": {
+     "mean": 61.365624999999994,
+     "tasks": 32
+    }
+   }
+  },
+  "scored": {
+   "baseline_best_of_k": {
+    "1": {
+     "mean": 58.6953125,
+     "tasks": 32
+    },
+    "2": {
+     "mean": 61.20537634408603,
+     "tasks": 31
+    },
+    "3": {
+     "mean": 62.448,
+     "tasks": 25
+    }
+   },
+   "baseline_best_of_scored_seeds": {
+    "mean": 62.440625,
+    "tasks": 32
+   },
+   "differences": {
+    "baseline best of 3 - baseline": {
+     "interval": [
+      3.383999999999999,
+      5.533333333333332
+     ],
+     "mean": 4.419999999999999,
+     "tasks": 25,
+     "tasks_above_0": 25
+    },
+    "review_phases - baseline": {
+     "interval": [
+      9.830716145833332,
+      13.8125
+     ],
+     "mean": 11.832812499999998,
+     "tasks": 32,
+     "tasks_above_0": 31
+    },
+    "review_phases - baseline best of 2": {
+     "interval": [
+      7.146223118279566,
+      11.370981182795694
+     ],
+     "mean": 9.281720430107521,
+     "tasks": 31,
+     "tasks_above_0": 27
+    },
+    "review_phases - baseline best of 3": {
+     "interval": [
+      5.104649999999996,
+      10.204066666666664
+     ],
+     "mean": 7.678666666666666,
+     "tasks": 25,
+     "tasks_above_0": 22
+    },
+    "review_phases - baseline best of scored seeds": {
+     "interval": [
+      5.878645833333332,
+      10.174492187499997
+     ],
+     "mean": 8.087499999999999,
+     "tasks": 32,
+     "tasks_above_0": 28
+    },
+    "self_review - baseline": {
+     "interval": [
+      5.882695312499997,
+      8.857291666666665
+     ],
+     "mean": 7.378645833333333,
+     "tasks": 32,
+     "tasks_above_0": 30
+    },
+    "self_review - baseline best of 2": {
+     "interval": [
+      3.3031854838709673,
+      5.951639784946237
+     ],
+     "mean": 4.627419354838709,
+     "tasks": 31,
+     "tasks_above_0": 28
+    },
+    "self_review - baseline best of 3": {
+     "interval": [
+      1.260583333333333,
+      4.144049999999998
+     ],
+     "mean": 2.720666666666667,
+     "tasks": 25,
+     "tasks_above_0": 18
+    },
+    "self_review - baseline best of scored seeds": {
+     "interval": [
+      2.2687369791666674,
+      4.995872395833333
+     ],
+     "mean": 3.6333333333333337,
+     "tasks": 32,
+     "tasks_above_0": 25
+    }
+   },
+   "one_run": {
+    "baseline": {
+     "mean": 58.6953125,
+     "tasks": 32
+    },
+    "review_phases": {
+     "mean": 70.528125,
+     "tasks": 32
+    },
+    "self_review": {
+     "mean": 66.07395833333334,
+     "tasks": 32
+    }
+   }
+  }
+ },
+ "resamples": 10000,
+ "tasks": 32
+}

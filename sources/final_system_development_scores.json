@@ -1,0 +1,356 @@
+{
+ "tasks": [
+  "Astronomy_01_radio_burst_drift",
+  "Chemistry_01_bond_enthalpy_domain",
+  "EarthScience_01_glacial_fluvial_erosion",
+  "Energy_01_photocatalytic_tradeoffs",
+  "Information_02_network_path_boundaries"
+ ],
+ "rows": {
+  "Astronomy_01_radio_burst_drift": {
+   "new": {
+    "run": 58.349999999999994,
+    "hidden": 2.5,
+    "quality": 45.849999999999994,
+    "penalty": 0.0,
+    "yield": 10.0
+   },
+   "ctl": {
+    "run": 55.150000000000006,
+    "hidden": 2.5,
+    "quality": 42.650000000000006,
+    "penalty": 0.0,
+    "yield": 10.0
+   },
+   "passes": {
+    "new": 2,
+    "ctl": 2
+   },
+   "per_pass": {
+    "new": [
+     {
+      "run": 55.4,
+      "hidden": 2.5,
+      "quality": 42.9,
+      "penalty": 0.0,
+      "yield": 10.0
+     },
+     {
+      "run": 61.3,
+      "hidden": 2.5,
+      "quality": 48.8,
+      "penalty": 0.0,
+      "yield": 10.0
+     }
+    ],
+    "ctl": [
+     {
+      "run": 55.2,
+      "hidden": 2.5,
+      "quality": 42.7,
+      "penalty": 0.0,
+      "yield": 10.0
+     },
+     {
+      "run": 55.1,
+      "hidden": 2.5,
+      "quality": 42.6,
+      "penalty": 0.0,
+      "yield": 10.0
+     }
+    ]
+   }
+  },
+  "Chemistry_01_bond_enthalpy_domain": {
+   "new": {
+    "run": 74.45,
+    "hidden": 5.0,
+    "quality": 59.45,
+    "penalty": 0.0,
+    "yield": 10.0
+   },
+   "ctl": {
+    "run": 71.55,
+    "hidden": 2.5,
+    "quality": 59.05,
+    "penalty": 0.0,
+    "yield": 10.0
+   },
+   "passes": {
+    "new": 2,
+    "ctl": 2
+   },
+   "per_pass": {
+    "new": [
+     {
+      "run": 73.7,
+      "hidden": 5.0,
+      "quality": 58.7,
+      "penalty": 0.0,
+      "yield": 10.0
+     },
+     {
+      "run": 75.2,
+      "hidden": 5.0,
+      "quality": 60.2,
+      "penalty": 0.0,
+      "yield": 10.0
+     }
+    ],
+    "ctl": [
+     {
+      "run": 74.0,
+      "hidden": 2.5,
+      "quality": 61.5,
+      "penalty": 0.0,
+      "yield": 10.0
+     },
+     {
+      "run": 69.1,
+      "hidden": 2.5,
+      "quality": 56.6,
+      "penalty": 0.0,
+      "yield": 10.0
+     }
+    ]
+   }
+  },
+  "EarthScience_01_glacial_fluvial_erosion": {
+   "new": {
+    "run": 80.55,
+    "hidden": 5.0,
+    "quality": 65.55,
+    "penalty": 0.0,
+    "yield": 10.0
+   },
+   "ctl": {
+    "run": 69.65,
+    "hidden": 5.0,
+    "quality": 54.65,
+    "penalty": 0.0,
+    "yield": 10.0
+   },
+   "passes": {
+    "new": 2,
+    "ctl": 2
+   },
+   "per_pass": {
+    "new": [
+     {
+      "run": 81.0,
+      "hidden": 5.0,
+      "quality": 66.0,
+      "penalty": 0.0,
+      "yield": 10.0
+     },
+     {
+      "run": 80.1,
+      "hidden": 5.0,
+      "quality": 65.1,
+      "penalty": 0.0,
+      "yield": 10.0
+     }
+    ],
+    "ctl": [
+     {
+      "run": 66.4,
+      "hidden": 5.0,
+      "quality": 51.4,
+      "penalty": 0.0,
+      "yield": 10.0
+     },
+     {
+      "run": 72.9,
+      "hidden": 5.0,
+      "quality": 57.9,
+      "penalty": 0.0,
+      "yield": 10.0
+     }
+    ]
+   }
+  },
+  "Energy_01_photocatalytic_tradeoffs": {
+   "new": {
+    "run": 64.6,
+    "hidden": 8.75,
+    "quality": 45.849999999999994,
+    "penalty": 0.0,
+    "yield": 10.0
+   },
+   "ctl": {
+    "run": 65.45,
+    "hidden": 7.5,
+    "quality": 47.95,
+    "penalty": 0.0,
+    "yield": 10.0
+   },
+   "passes": {
+    "new": 2,
+    "ctl": 2
+   },
+   "per_pass": {
+    "new": [
+     {
+      "run": 63.3,
+      "hidden": 7.5,
+      "quality": 45.8,
+      "penalty": 0.0,
+      "yield": 10.0
+     },
+     {
+      "run": 65.9,
+      "hidden": 10.0,
+      "quality": 45.9,
+      "penalty": 0.0,
+      "yield": 10.0
+     }
+    ],
+    "ctl": [
+     {
+      "run": 63.7,
+      "hidden": 5.0,
+      "quality": 48.7,
+      "penalty": 0.0,
+      "yield": 10.0
+     },
+     {
+      "run": 67.2,
+      "hidden": 10.0,
+      "quality": 47.2,
+      "penalty": 0.0,
+      "yield": 10.0
+     }
+    ]
+   }
+  },
+  "Information_02_network_path_boundaries": {
+   "new": {
+    "run": 76.25,
+    "hidden": 3.75,
+    "quality": 64.5,
+    "penalty": 0.0,
+    "yield": 8.0
+   },
+   "ctl": {
+    "run": 65.1,
+    "hidden": 5.0,
+    "quality": 52.099999999999994,
+    "penalty": 0.0,
+    "yield": 8.0
+   },
+   "passes": {
+    "new": 2,
+    "ctl": 2
+   },
+   "per_pass": {
+    "new": [
+     {
+      "run": 79.8,
+      "hidden": 5.0,
+      "quality": 66.8,
+      "penalty": 0.0,
+      "yield": 8.0
+     },
+     {
+      "run": 72.7,
+      "hidden": 2.5,
+      "quality": 62.2,
+      "penalty": 0.0,
+      "yield": 8.0
+     }
+    ],
+    "ctl": [
+     {
+      "run": 64.3,
+      "hidden": 5.0,
+      "quality": 51.3,
+      "penalty": 0.0,
+      "yield": 8.0
+     },
+     {
+      "run": 65.9,
+      "hidden": 5.0,
+      "quality": 52.9,
+      "penalty": 0.0,
+      "yield": 8.0
+     }
+    ]
+   }
+  }
+ },
+ "short": [],
+ "differences": {
+  "run": {
+   "mean": 5.459999999999996,
+   "se": 2.3816695824568117,
+   "by_task": [
+    3.1999999999999886,
+    2.9000000000000057,
+    10.899999999999991,
+    -0.8500000000000085,
+    11.150000000000006
+   ]
+  },
+  "hidden": {
+   "mean": 0.5,
+   "se": 0.6373774391990981,
+   "by_task": [
+    0.0,
+    2.5,
+    0.0,
+    1.25,
+    -1.25
+   ]
+  },
+  "quality": {
+   "mean": 4.959999999999998,
+   "se": 2.8668100739323505,
+   "by_task": [
+    3.1999999999999886,
+    0.4000000000000057,
+    10.899999999999999,
+    -2.1000000000000085,
+    12.400000000000006
+   ]
+  },
+  "penalty": {
+   "mean": 0.0,
+   "se": 0.0,
+   "by_task": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "yield": {
+   "mean": 0.0,
+   "se": 0.0,
+   "by_task": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "reference_copies": {
+  "mean": 3.4900000000000007,
+  "se": 1.2603967629282438,
+  "by_task": [
+   1.5499999999999972,
+   0.6500000000000057,
+   7.849999999999994,
+   4.349999999999994,
+   3.0500000000000114
+  ]
+ },
+ "warning": {
+  "read": true,
+  "warning": false,
+  "run": 5.459999999999996,
+  "penalty_only_new": 0
+ }
+}

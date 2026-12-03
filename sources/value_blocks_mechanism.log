@@ -1,0 +1,13 @@
+value_blocks_mechanism | new value_blocks_revision s0,s1,s2 (24 runs) | control protocol s0,s3,s4 (24 runs)
+prediction 1: final finding sections 120, block check ok 114 (95.0%; need >= 90%) -> HOLDS | by status {'late': 1, 'not_checked': 1, 'not_generated': 3, 'ok': 114, 'stale': 1}
+prediction 2: runs with every block current 20 of 24 (need >= 22) -> DOES NOT HOLD | failing runs: value_blocks_revision/EarthScience_01_glacial_fluvial_erosion/s0 (blocks 5, not current 1), value_blocks_revision/Information_02_network_path_boundaries/s1 (blocks 6, not current 1), value_blocks_revision/Physics_01_dynamic_nuclear_polarization_echoes/s1 (blocks 4, not current 1), value_blocks_revision/EarthScience_01_glacial_fluvial_erosion/s2 (blocks 7, not current 2)
+prediction 3: validated findings in the final report, mean per run: new 2.2500, control 1.8333, difference +0.4167 (need >= -0.5) -> HOLDS
+      value_blocks_revision    s0  per task: [0, 4, 3, 0, 4, 3, 3, 3]
+      value_blocks_revision    s1  per task: [0, 4, 3, 0, 3, 0, 3, 1]
+      value_blocks_revision    s2  per task: [0, 4, 3, 0, 4, 3, 3, 3]
+      protocol   s0  per task: [0, 3, 3, 0, 3, 2, 3, 4]
+      protocol   s3  per task: [0, 3, 4, 0, 3, 0, 3, 3]
+      protocol   s4  per task: [0, 3, 3, 0, 1, 0, 0, 3]
+prediction 4: runs whose last report check lists a rule-a violation: 0 of 24 (need 0) -> HOLDS
+      descriptive: runs whose last report check lists a block violation: 5 of 24
+prediction 5 (quality difference >= -2.0) is printed by the screen readout
