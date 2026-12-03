@@ -6,7 +6,7 @@ that a file also holds and stops on any difference. Held-out numbers are aggrega
 or per-run value anywhere).
 
 The readout files and the checks below use the as-run names under which the systems and the tests ran
-(sources/README.md lists them). The files written to data/ use plain names. The 96 predictions of the record (95
+(sources/README.md lists them). The files written to data/ use plain names. The 102 predictions of the record (101
 registered, and the held-out stage of a revision that was not run, with no criteria set) are built here from the
 readouts under their as-run names; prediction_text.json states each of them in plain words, and the script checks
 that the plain wording has the same status and every number before it writes data/predictions.csv.
@@ -1272,6 +1272,49 @@ fig6 = {
 }
 with open(os.path.join(DATA, "fig6_heldout_confirmation.json"), "w", encoding="utf-8", newline="\n") as fo:
     json.dump(fig6, fo, indent=1)
+# ----------------------------------------------------- the protocol and the baseline at the paper's context limits
+# One run per held-out task and system at OpenScience's default limits for a locally served model (32,768 tokens of
+# context and 8,192 of output), official judge: its six registered predictions join the record, read from
+# sources/scores_at_the_paper_settings.json when it exists. A reading is printed at two decimals, or with as many more
+# as keep each of its numbers on the side of the bound that the full value is on.
+PAPER_SETTINGS = os.path.join(SRC, "scores_at_the_paper_settings.json")
+PAPER_SETTINGS_SIDE = {
+    2: lambda m, lo, hi: lo > 0,
+    3: lambda m, lo, hi: m >= 10.0 - 1e-9,
+    4: lambda m, lo, hi: lo > 0,
+    5: lambda m, lo, hi: lo >= -4.0 - 1e-9 and hi <= 4.0 + 1e-9,
+    6: lambda m, lo, hi: abs(m) <= 1.5 + 1e-9,
+}
+
+
+def paper_settings_reading(p):
+    """A registered prediction's reading at the paper's settings: its mean, signed, with its interval but for item 3."""
+    values = (p["mean"], p.get("lower_end_90", p.get("lower_end")), p.get("upper_end_90", p.get("upper_end")))
+    side = PAPER_SETTINGS_SIDE[p["item"]]
+    full = side(*values)
+    digits = next(d for d in range(2, 13) if side(*(None if v is None else float(f"{v:.{d}f}") for v in values)) == full)
+
+    def shown(v):
+        s = f"{v:+.{digits}f}"
+        return f"{0:.{digits}f}" if float(s) == 0 else s.replace("-", "−")
+
+    if p["item"] == 3:
+        return shown(values[0])
+    return f"{shown(values[0])} [{shown(values[1])}, {shown(values[2])}]"
+
+
+if os.path.isfile(PAPER_SETTINGS):
+    paper_settings = js(PAPER_SETTINGS)
+    done = paper_settings["runs_completed"]
+    n_tasks = paper_settings["tasks"]
+    add(
+        f"completed: protocol {done['protocol']} of {n_tasks}, baseline {done['baseline']} of {n_tasks}; "
+        f"{paper_settings['pairs']} pairs, {paper_settings['tasks_without_a_pair']} tasks without a pair",
+        paper_settings["predictions"][0]["status"],
+    )
+    for p in paper_settings["predictions"][1:]:
+        read = p["status"] != "not read"
+        add(paper_settings_reading(p) if read else "not read: more than 2 tasks have no pair", p["status"])
 # The rows of P are built from the readouts and carry the as-run names of the systems and the tests.
 # prediction_text.json states the same rows in plain words, in the same order. A row's plain wording must have the
 # row's status and every number of its threshold and its outcome; then the plain rows are written, by group.

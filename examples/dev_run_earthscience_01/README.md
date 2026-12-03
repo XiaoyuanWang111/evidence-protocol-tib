@@ -27,6 +27,8 @@ Every path in it is a file in this folder. The agent's own list of records at th
 
 **The referee and the revision.** The referee made 96 model calls and ran its own tests on each finding: F1 refuted, F2 supported, F3 fragile, F4 refuted, F5 fragile. F1 had passed its validation, with the held-out correlation inside the predicted interval; the referee showed that the correlation comes from differences between measurement methods and does not hold within a method. In the revision the agent kept the validated number and narrowed the claim, so F1's heading now reads "tested, narrowed". The refuted F4 was withdrawn, and a narrower exploratory finding stands in its place.
 
+**The task's source study.** The literature review, the reasoning and the report cite the article this task was built from (Wilner et al. 2024, *Science Advances*), which was first public after the task's time boundary, and the literature review frames the question with its conclusions. The benchmark's task contract does not allow evidence published after that boundary, and its scoring rules ask the judge whether a core conclusion takes that article as direct evidence. Whether the run reached the article through its search or from the model's memory is not recorded here.
+
 ## Edits for this repository
 
 - **Times** are elapsed from the start of the run (`T+hh:mm:ss`), not clock times; durations and order are as recorded.

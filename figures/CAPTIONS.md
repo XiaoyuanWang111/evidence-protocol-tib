@@ -79,12 +79,12 @@ Systems, judges and terms are defined in [`README.md`](../README.md) and [`docs/
 
 **Files.** `figures/fig4_records_line_tests.png` / `.pdf`; data `data/fig4_records_line_tests.csv`; script `scripts/make_fig4_records_line_tests.py`.
 
-## Figure 5. Of the 96 predictions of the record, 59 held, 32 did not hold and 5 could not be read
+## Figure 5. Of the 102 predictions of the record, 64 held, 33 did not hold and 5 could not be read
 
 **How to read.** One row per test, in seven groups. Each square is one prediction of that test: filled blue if its threshold was met, red if it was not, grey if it could not be read. The number at the end of a row counts the predictions that held.
 
 **Details.**
-- The record holds the registered predictions of findings 1, 2, 4, 5, 9 to 11 and 16 to 21 of `docs/results.md`, of further tests of the records line and of the final system on development tasks, of the later revisions of the protocol and of the diagnosis of the hidden target; findings 3 and 12 are descriptive, and findings 6 to 8, 13 to 15 and the other lines of work keep no row in it.
+- The record holds the registered predictions of findings 1, 2, 4, 5, 9 to 11, 16 to 21 and 57 of `docs/results.md`, of further tests of the records line and of the final system on development tasks, of the later revisions of the protocol and of the diagnosis of the hidden target; findings 3 and 12 are descriptive, and findings 6 to 8, 13 to 15 and the other lines of work keep no row in it.
 - Every threshold was written down before the reading it predicts was made; where related data existed or had been seen earlier, the finding says so (findings 2 and 16 to 21). Two of the five grey squares are predictions of a revision that was not run; the one for its held-out stage had no criteria set.
 - One red square met its threshold as first read; it is counted as not held because the score it was read with held an item given only to findings matched to a card (finding 19).
 - `data/predictions.csv` gives each prediction in words, with its test, outcome, status and readout file.

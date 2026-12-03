@@ -1,0 +1,314 @@
+{
+ "about": "The protocol and the baseline agent at the TIB paper's own settings: one run per held-out task and system with OpenScience's default limits for a locally served model (context and output limits in settings), scored by the official judge; the baseline is the benchmark's own adapter. runs_completed and runs_completed_and_scored count each system's runs; pairs are the tasks whose two runs are both completed and scored, and every reading is over them. predictions are the six registered predictions with their readings and status (data/predictions.csv); a 95% interval is a bootstrap interval over tasks, and baseline_against_the_paper gives the 90% interval its prediction reads. systems gives each system's mean run score and parts with 95% intervals, protocol_minus_baseline the paired differences, the two baseline_minus readings the baseline against the paper's OpenScience run and its best system's published per-task scores, earlier_runs the comparison with the earlier runs of the same tasks at a larger context (withheld or not available where the registered rule gives no reading). runs gives, per system, the runs configured at the paper's limits, the runs whose workspace held the hidden card, the mean compactions, tokens and dollars per run over the runs with a record and the literature databases' requests, without naming a host. source_study counts the runs that cite their task's source study, were shown it by a tool result or name it, and the paired run-score difference over the tasks where neither run cites it, and where neither cites or was shown it (withheld where the registered rule gives no reading); earlier_held_out_runs_source_study gives the same counts for the earlier held-out runs where they were scanned. Numbers are as the readout gives them. No task, run or per-task value is included: only aggregates.",
+ "tasks": 32,
+ "judge": "official",
+ "settings": {
+  "context_limit_tokens": 32768,
+  "output_limit_tokens": 8192
+ },
+ "runs_completed": {
+  "protocol": 32,
+  "baseline": 32
+ },
+ "runs_completed_and_scored": {
+  "protocol": 32,
+  "baseline": 32
+ },
+ "pairs": 32,
+ "tasks_without_a_pair": 0,
+ "predictions_read": true,
+ "predictions": [
+  {
+   "item": 1,
+   "reading": "runs_completed",
+   "status": "held"
+  },
+  {
+   "item": 2,
+   "reading": "gain",
+   "status": "held",
+   "mean": 24.065625,
+   "lower_end": 21.690546875,
+   "upper_end": 26.4625,
+   "pairs": 32
+  },
+  {
+   "item": 3,
+   "reading": "gain_size",
+   "status": "held",
+   "mean": 24.065625,
+   "bound": 10.0
+  },
+  {
+   "item": 4,
+   "reading": "against_the_paper_best_system",
+   "status": "held",
+   "mean": 15.362499999999999,
+   "lower_end": 12.990625000000001,
+   "upper_end": 17.6375,
+   "pairs": 32,
+   "paper_best_system_mean": 60.684375
+  },
+  {
+   "item": 5,
+   "reading": "baseline_against_the_paper",
+   "status": "not held",
+   "mean": -7.468750000000003,
+   "lower_end_90": -9.396875000000003,
+   "upper_end_90": -5.612500000000003,
+   "pairs": 32,
+   "paper_openscience_mean": 59.45,
+   "bound": 4.0
+  },
+  {
+   "item": 6,
+   "reading": "hidden_target",
+   "status": "held",
+   "mean": 0.9375,
+   "lower_end": -0.3125,
+   "upper_end": 2.1875,
+   "pairs": 32,
+   "bound": 1.5
+  }
+ ],
+ "systems": {
+  "protocol": {
+   "run_score": {
+    "mean": 76.046875,
+    "lower_end": 74.24375,
+    "upper_end": 77.88765625
+   },
+   "quality": {
+    "mean": 60.74999999999999,
+    "lower_end": 59.065625,
+    "upper_end": 62.393828125
+   },
+   "hidden_target": {
+    "mean": 5.703125,
+    "lower_end": 4.53125,
+    "upper_end": 6.875
+   },
+   "yield": {
+    "mean": 9.75,
+    "lower_end": 9.4375,
+    "upper_end": 10.0
+   },
+   "penalty": {
+    "mean": 0.15625,
+    "lower_end": 0.0,
+    "upper_end": 0.46875
+   },
+   "runs_with_a_penalty": 1
+  },
+  "baseline": {
+   "run_score": {
+    "mean": 51.98125,
+    "lower_end": 49.6625,
+    "upper_end": 54.193828125
+   },
+   "quality": {
+    "mean": 39.746875,
+    "lower_end": 38.15,
+    "upper_end": 41.381249999999994
+   },
+   "hidden_target": {
+    "mean": 4.765625,
+    "lower_end": 3.59375,
+    "upper_end": 5.9375
+   },
+   "yield": {
+    "mean": 7.625,
+    "lower_end": 6.875,
+    "upper_end": 8.3125
+   },
+   "penalty": {
+    "mean": 0.15625,
+    "lower_end": 0.0,
+    "upper_end": 0.46875
+   },
+   "runs_with_a_penalty": 1
+  }
+ },
+ "protocol_minus_baseline": {
+  "run_score": {
+   "mean": 24.065625,
+   "lower_end": 21.690546875,
+   "upper_end": 26.4625,
+   "standard_error": 1.2559102965112854,
+   "tasks_up": 32,
+   "tasks_down": 0
+  },
+  "quality": {
+   "mean": 21.003125,
+   "lower_end": 19.025,
+   "upper_end": 22.946875,
+   "standard_error": 1.0205201509662736,
+   "tasks_up": 32,
+   "tasks_down": 0
+  },
+  "hidden_target": {
+   "mean": 0.9375,
+   "lower_end": -0.3125,
+   "upper_end": 2.1875,
+   "standard_error": 0.6617235254950123,
+   "tasks_up": 15,
+   "tasks_down": 9
+  },
+  "yield": {
+   "mean": 2.125,
+   "lower_end": 1.5,
+   "upper_end": 2.75,
+   "standard_error": 0.32300878845529085,
+   "tasks_up": 24,
+   "tasks_down": 1
+  },
+  "penalty": {
+   "mean": 0.0,
+   "lower_end": -0.46875,
+   "upper_end": 0.46875,
+   "standard_error": 0.22450662753346862,
+   "tasks_up": 1,
+   "tasks_down": 1
+  }
+ },
+ "baseline_minus_the_paper_openscience_run": {
+  "mean": -7.468750000000003,
+  "lower_end": -9.787500000000003,
+  "upper_end": -5.256171875000003,
+  "pairs": 32
+ },
+ "baseline_minus_the_paper_best_system": {
+  "mean": -8.703125,
+  "lower_end": -11.275078125000002,
+  "upper_end": -6.093515625000003,
+  "pairs": 32
+ },
+ "earlier_runs": {
+  "protocol_minus_the_earlier_protocol": {
+   "mean": -3.1703125000000005,
+   "lower_end": -4.671953124999998,
+   "upper_end": -1.6859375,
+   "pairs": 32,
+   "earlier_mean": 79.21718750000001
+  },
+  "baseline_minus_the_earlier_baseline": {
+   "mean": -7.859375,
+   "lower_end": -10.381250000000001,
+   "upper_end": -5.234375,
+   "pairs": 32,
+   "earlier_mean": 59.840625
+  }
+ },
+ "runs": {
+  "protocol": {
+   "runs": 32,
+   "configured_at_the_paper_limits": 32,
+   "hidden_card_in_the_workspace": 0,
+   "report_written": 32,
+   "compactions_per_run": {
+    "mean": 8.25,
+    "runs": 32
+   },
+   "input_tokens_per_run": {
+    "mean": 15075091.5,
+    "runs": 32
+   },
+   "cached_input_tokens_per_run": {
+    "mean": 13896224.0,
+    "runs": 32
+   },
+   "output_tokens_per_run": {
+    "mean": 200640.0625,
+    "runs": 32
+   },
+   "dollars_per_run": {
+    "mean": 0.39472125,
+    "runs": 32
+   },
+   "dollars": 12.63108,
+   "literature_requests": {
+    "runs_with_a_record": 32,
+    "allowed": 377,
+    "allowed_without_an_answer_of_200": 0,
+    "refused": 573,
+    "other": 0,
+    "hosts_answered": 6,
+    "hosts_refused": 16
+   }
+  },
+  "baseline": {
+   "runs": 32,
+   "configured_at_the_paper_limits": 32,
+   "hidden_card_in_the_workspace": 0,
+   "report_written": 32,
+   "compactions_per_run": {
+    "mean": 1.5625,
+    "runs": 32
+   },
+   "input_tokens_per_run": {
+    "mean": 2192296.28125,
+    "runs": 32
+   },
+   "cached_input_tokens_per_run": {
+    "mean": 2038352.0,
+    "runs": 32
+   },
+   "output_tokens_per_run": {
+    "mean": 27456.3125,
+    "runs": 32
+   },
+   "dollars_per_run": {
+    "mean": 0.055487406249999996,
+    "runs": 32
+   },
+   "dollars": 1.775597,
+   "literature_requests": {
+    "runs_with_a_record": 32,
+    "allowed": 62,
+    "allowed_without_an_answer_of_200": 0,
+    "refused": 202,
+    "other": 0,
+    "hosts_answered": 3,
+    "hosts_refused": 6
+   }
+  }
+ },
+ "source_study": {
+  "protocol": {
+   "runs_scanned": 32,
+   "cite_it": 1,
+   "shown_it_by_a_tool_result": 3,
+   "cite_it_without_being_shown_it": 0,
+   "name_it": 3,
+   "without_a_runtime_folder": 0,
+   "files_too_large_to_scan": 0
+  },
+  "baseline": {
+   "runs_scanned": 32,
+   "cite_it": 0,
+   "shown_it_by_a_tool_result": 0,
+   "cite_it_without_being_shown_it": 0,
+   "name_it": 0,
+   "without_a_runtime_folder": 0,
+   "files_too_large_to_scan": 0
+  },
+  "paired": {
+   "pairs": 32,
+   "pairs_without_a_scan_row": 0,
+   "pairs_in_the_first_subset_not_in_the_second": 2,
+   "neither_run_cites_it": {
+    "pairs": 31,
+    "left_out": 1,
+    "reading": "withheld",
+    "withheld_because": "fewer than 4 pairs in the subset or in the pairs it leaves out"
+   },
+   "neither_run_cites_it_or_was_shown_it": {
+    "pairs": 29,
+    "left_out": 3,
+    "reading": "withheld",
+    "withheld_because": "fewer than 4 pairs in the subset or in the pairs it leaves out"
+   }
+  }
+ },
+ "earlier_held_out_runs_source_study": "not scanned"
+}

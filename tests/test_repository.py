@@ -395,7 +395,9 @@ def test_finding_counts_on_pages_equal_numbered_findings():
 
     assert numbers == list(range(1, len(numbers) + 1))
     assert stated in results_page()
-    assert f"(#the-verifier-across-runs) (22 to {len(numbers)}) ·" in results_page()  # the contents line
+    # the contents line: the verifier's range, then the section of the score at the paper's settings
+    verifier_last = papset_verifier_last(results_page())
+    assert f"(#the-verifier-across-runs) (22 to {verifier_last}){papset_contents()} ·" in results_page()
     assert front_page().count(stated) == 2  # the results section and the repository map
 
 
@@ -2144,10 +2146,11 @@ def test_summary_and_five_questions_on_the_front_page_equal_their_data():
     # the summary: the score gain and its distance to the paper's best system, the hidden target with its interval
     # and sealed truth
     assert f"{protocol - baseline:.2f}" == f"{gain[0]:.2f}"
-    assert (
+    summary = (
         f"by {gain[0]:.2f} points, from {baseline:.2f} to {protocol:.2f} on the 32 held-out tasks, {best[0]:.1f} above "
         "the TIB paper's best system, and neither measure of truth rises with it:** the *hidden target*"
-    ) in front
+    )
+    assert papset_tldr(summary) in front
     assert hidden["lo"] < 0 < hidden["hi"] and sealed[1] < 0 < sealed[2]
     assert (
         f"moves by {signed(hidden['mean'])} [{signed(hidden['lo'])}, {signed(hidden['hi'])}], and *sealed truth*"
@@ -2169,13 +2172,14 @@ def test_summary_and_five_questions_on_the_front_page_equal_their_data():
 
     # the second row of the five questions: the answer on run score first, then the larger context limit, with our
     # baseline beside the paper's own run of the same agent
-    assert (
+    second_row = (
         f"| Yes in run score: **{protocol:.2f}** and **{final:.2f}** against "
         f"**{paper['Claude Code (best system in the paper)']:.2f}** for the TIB paper's best system. Ours ran with a "
         f"larger context limit, where our baseline scored {baseline:.2f} against the paper's "
         f"{paper['OpenScience (paper)']:.2f} for the same agent; most of the gain is in code-checked records (one "
         "test). |"
-    ) in front
+    )
+    assert papset_row(second_row) in front
     # the first row, the section on the score and the records line restate the same readings
     if (ROOT / "sources" / "verifier_domain_evidence_before_the_run.json").is_file():  # the row of finding 34
         restated = (
@@ -2201,7 +2205,10 @@ def test_summary_and_five_questions_on_the_front_page_equal_their_data():
         f"On these 32 tasks the paper's own OpenScience run scores {paper['OpenScience (paper)']:.2f}, our baseline "
         f"{baseline:.2f}."
     ) in finding(2)
-    assert "All three systems ran with a 262K/32K context, where the paper's adapter uses 32K/8K." in front
+    assert (
+        papset_comparison("All three systems ran with a 262K/32K context, where the paper's adapter uses 32K/8K.")
+        in front
+    )
     # the fourth row: what the loop of self-improvement showed, from the experiment's log, in at most 40 words
     row = front[front.index("| Does the system improve itself as it is used?") :].split("\n")[0]
     result = row.rstrip(" |").split(" | ")[-1]
@@ -2227,7 +2234,7 @@ TLDR_WORDS_AT_MOST = 460  # counted as the front page's words are, the heading i
 
 def test_tldr_is_short_and_holds_the_score_figure_0_and_the_terms_in_that_order():
     tldr = front_tldr()
-    assert len([w for w in tldr.split() if re.search(r"[!-~]", w)]) <= TLDR_WORDS_AT_MOST
+    assert len([w for w in tldr.split() if re.search(r"[!-~]", w)]) <= TLDR_WORDS_AT_MOST + papset_tldr_words()
     paragraphs = tldr.rstrip("\n").split("\n\n")
     score = [i for i, p in enumerate(paragraphs) if p.startswith("**An *evidence protocol*, ")]
     figure = [i for i, p in enumerate(paragraphs) if p == "![Summary of effects](figures/fig0_summary.png)"]
@@ -4237,7 +4244,7 @@ IN_LETTERS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7:
 # the front page's words as wc -w counts them in the POSIX locale (a word holds a printable ASCII character); the
 # bounds on what each finding adds still count the TL;DR text it added before the TL;DR was shortened, so each such
 # count is an upper bound
-FRONT_PAGE_WORDS_AT_MOST = 6229
+FRONT_PAGE_WORDS_AT_MOST = 6372
 
 
 def planted_released():
@@ -8089,7 +8096,7 @@ def test_designed_finding_and_table_equal_the_readout():
     n, t = designed_number(), designed_table_number()
     # the finding and its table stand after the table of the finding before it
     assert finding(n) == designed_finding(d, n, t)
-    after = f"{n + 1}. **" if page.count(f"\n{n + 1}. **") else "## What these results do not show\n"
+    after = papset_after(n, page)
     assert f"\n\n{finding(n)}\n\n{designed_table(d, n, t)}\n\n{after}" in page
     assert page.index(f"**Table {t - 1}. ") < page.index(f"\n{n}. **")
     # the row of the lines of work, the last finding's before the line that stopped
@@ -8275,7 +8282,7 @@ def gate_table_number():
 def next_after(number):
     """What follows a finding (and its table) on the results page: the next finding, or what these results do not
     show when it is the last."""
-    return f"{number + 1}. **" if f"\n{number + 1}. **" in results_page() else "## What these results do not show\n"
+    return papset_after(number, results_page())
 
 
 def gate_after_findings():
@@ -9444,7 +9451,7 @@ def test_levels_finding_and_table_equal_the_readout():
     page = results_page()
     number, table = levels_number(), levels_table_number()
     assert finding(number) == levels_finding(d, mine, number, table)
-    after = f"{number + 1}. **" if f"\n{number + 1}. **" in page else "## What these results do not show\n"
+    after = papset_after(number, page)
     assert f"\n\n{finding(number)}\n\n{levels_table(d, number, table)}\n\n{after}" in page
     assert page.index(f"**Table {table - 1}. ") < page.index(f"\n{number}. **")
     # its parts are list items, as the findings before it
@@ -12482,7 +12489,7 @@ def test_link_finding_and_table_equal_the_readout():
     text = finding(x.n)
     assert text == lk_finding(x)
     # the table stands directly after the finding, before the next finding or what these results do not show
-    after = f"{x.n + 1}. **" if f"\n{x.n + 1}. **" in page else "## What these results do not show\n"
+    after = papset_after(x.n, page)
     assert f"\n\n{text}\n\n{lk_table(x)}\n\n{after}" in page
     assert page.index(f"**Table {x.table - 1}. ") < page.index(f"\n{x.n}. **")
     # a prediction that did not hold is never written as no effect
@@ -13555,7 +13562,7 @@ def test_outside_finding_and_table_equal_the_readout():
     for got, want in zip(paragraphs, expected, strict=True):
         assert got == want
     # the table stands directly after the finding, before the next finding or what these results do not show
-    after = f"{x.n + 1}. **" if f"\n{x.n + 1}. **" in page else "## What these results do not show\n"
+    after = papset_after(x.n, page)
     assert f"\n\n{text}\n\n{oc_table(x)}\n\n{after}" in page
     assert page.index(f"**Table {x.table - 1}. ") < page.index(f"\n{x.n}. **")
     # a prediction that did not hold is never written as no effect
@@ -14468,7 +14475,7 @@ def test_sentence_finding_and_table_equal_the_readout():
     assert len(paragraphs) == len(expected)
     for got, want in zip(paragraphs, expected, strict=True):
         assert got == want
-    after = f"{x.n + 1}. **" if f"\n{x.n + 1}. **" in page else "## What these results do not show\n"
+    after = papset_after(x.n, page)
     assert f"\n\n{text}\n\n{sn_table(x)}\n\n{after}" in page
     assert page.index(f"**Table {x.table - 1}. ") < page.index(f"\n{x.n}. **")
     # never no effect, never a result on verdict texts, never no fall
@@ -15444,7 +15451,7 @@ def test_abstracts_finding_and_table_equal_the_readout():
     assert len(paragraphs) == len(expected)
     for got, want in zip(paragraphs, expected, strict=True):
         assert got == want
-    after = f"{x.n + 1}. **" if f"\n{x.n + 1}. **" in page else "## What these results do not show\n"
+    after = papset_after(x.n, page)
     assert f"\n\n{text}\n\n{ab_table(x)}\n\n{after}" in page
     assert page.index(f"**Table {x.table - 1}. ") < page.index(f"\n{x.n}. **")
     # never a result of literature, never no effect, never a claim beyond the interval
@@ -16387,7 +16394,7 @@ def test_calibration_finding_and_table_equal_the_readout():
     n, filled = calibration_number(), calib_filled()
     text, table = filled["results_finding.md"].strip("\n").split("\n\n**Table ", 1)
     assert finding(n) == text
-    after = f"{n + 1}. **" if f"\n{n + 1}. **" in page else "## What these results do not show\n"
+    after = papset_after(n, page)
     assert f"\n\n{text}\n\n**Table {table}\n\n{after}" in page
     # never a claim of calibration beyond the readings: no "no difference", and the truth is said to be planted
     assert "no difference." not in text and "Where the truth is planted, and only there" in text
@@ -16397,7 +16404,7 @@ def test_calibration_finding_and_table_equal_the_readout():
     assert f"\n{parts['table_6_row']}\n{later('table_6_row', after=calibration_table_6_row)}| All | " in page
     assert f"\n{parts['fixed_after_related_readings']}\n{later('fixed', after=calibration_fixed)}\n" in page
     assert f"{parts['verifier_question']}{later('question', after=calibration_question)}.\n" in page
-    last = max(int(x) for x in re.findall(r"^(\d+)\. \*\*", page, re.M))
+    last = papset_verifier_last(page)
     line = next(x for x in page.split("\n") if x.startswith("**Findings 22 to ") and " by question.** " in x)
     assert line.startswith(f"**Findings 22 to {last} by question.** ")  # the line names the last finding
     assert line.endswith(f" {parts['by_question']}{later('by_question', after=calibration_by_question)}")
@@ -17177,7 +17184,7 @@ def test_router_finding_and_table_equal_the_readout():
     n, filled = router_number(), router_filled()
     text, table = filled["results_finding.md"].strip("\n").split("\n\n**Table ", 1)
     assert finding(n) == text
-    after = f"{n + 1}. **" if f"\n{n + 1}. **" in page else "## What these results do not show\n"
+    after = papset_after(n, page)
     assert f"\n\n{text}\n\n**Table {table}\n\n{after}" in page
     # never a claim beyond planted truth: the bold sentence says the truth is planted, and the text claims no "no
     # difference" (but in saying that a prediction that did not hold is not such a finding)
@@ -17189,7 +17196,7 @@ def test_router_finding_and_table_equal_the_readout():
     assert f"\n{parts['table_6_row']}\n{later('table_6_row', after=router_table_6_row)}| All | " in page
     assert f"\n{parts['fixed_after_related_readings']}\n{later('fixed', after=router_fixed)}\n" in page
     assert f"{parts['verifier_question']}{later('question', after=router_question)}.\n" in page
-    last = max(int(x) for x in re.findall(r"^(\d+)\. \*\*", page, re.M))
+    last = papset_verifier_last(page)
     line = next(x for x in page.split("\n") if x.startswith("**Findings 22 to ") and " by question.** " in x)
     assert line.startswith(f"**Findings 22 to {last} by question.** ")  # the line names the last finding
     assert line.endswith(f" {parts['by_question']}{later('by_question', after=router_by_question)}")
@@ -17988,7 +17995,7 @@ def test_bench_finding_and_table_equal_the_readout():
     n, filled, keys = bench_number(), bench_filled(), bench_keys()
     text, table = filled["results_finding.md"].strip("\n").split("\n\n**Table ", 1)
     assert finding(n) == text
-    after = f"{n + 1}. **" if f"\n{n + 1}. **" in page else "## What these results do not show\n"
+    after = papset_after(n, page)
     assert f"\n\n{text}\n\n**Table {table}\n\n{after}" in page
     # never a claim beyond planted truth: the bold sentence says the truth is planted
     assert "Where the truth is planted, and only there" in text.split("**")[1]
@@ -17998,7 +18005,7 @@ def test_bench_finding_and_table_equal_the_readout():
     assert f"\n{parts['table_6_row']}\n{later('table_6_row', after=bench_table_6_row)}| All | " in page
     assert f"\n{parts['fixed_after_related_readings']}\n{later('fixed', after=bench_fixed)}\n" in page
     assert f"{parts['verifier_question']}{later('question', after=bench_question)}.\n" in page
-    last = max(int(x) for x in re.findall(r"^(\d+)\. \*\*", page, re.M))
+    last = papset_verifier_last(page)
     line = next(x for x in page.split("\n") if x.startswith("**Findings 22 to ") and " by question.** " in x)
     assert line.startswith(f"**Findings 22 to {last} by question.** ")  # the line names the last finding
     assert line.endswith(f" {parts['by_question']}{later('by_question', after=bench_by_question)}")
@@ -18793,7 +18800,7 @@ def test_inpart_finding_and_table_equal_the_readout():
     n, filled, keys = inpart_number(), inpart_filled(), inpart_keys()
     text, table = filled["results_finding.md"].strip("\n").split("\n\n**Table ", 1)
     assert finding(n) == text
-    after = f"{n + 1}. **" if f"\n{n + 1}. **" in page else "## What these results do not show\n"
+    after = papset_after(n, page)
     assert f"\n\n{text}\n\n**Table {table}\n\n{after}" in page
     # never a claim beyond planted truth: the bold sentence says the truth is planted
     assert "Where the truth is planted, and only there" in text.split("**")[1]
@@ -18803,7 +18810,7 @@ def test_inpart_finding_and_table_equal_the_readout():
     assert f"\n{parts['table_6_row']}\n{later('table_6_row', after=inpart_table_6_row)}| All | " in page
     assert f"\n{parts['fixed_after_related_readings']}\n{later('fixed', after=inpart_fixed)}\n" in page
     assert f"{parts['verifier_question']}{later('question', after=inpart_question)}.\n" in page
-    last = max(int(x) for x in re.findall(r"^(\d+)\. \*\*", page, re.M))
+    last = papset_verifier_last(page)
     line = next(x for x in page.split("\n") if x.startswith("**Findings 22 to ") and " by question.** " in x)
     assert line.startswith(f"**Findings 22 to {last} by question.** ")  # the line names the last finding
     assert line.endswith(f" {parts['by_question']}{later('by_question', after=inpart_by_question)}")
@@ -19931,7 +19938,7 @@ def test_labs_finding_and_table_equal_the_readout():
     n, filled, keys = labs_number(), labs_filled(), labs_keys()
     text, table = filled["results_finding.md"].strip("\n").split("\n\n**Table ", 1)
     assert finding(n) == text
-    after = f"{n + 1}. **" if f"\n{n + 1}. **" in page else "## What these results do not show\n"
+    after = papset_after(n, page)
     assert f"\n\n{text}\n\n**Table {table}\n\n{after}" in page
     # never a claim beyond replication: the finding says that holding in the withheld laboratories is not truth
     assert "Holding in the withheld laboratories is replication across laboratories, not truth" in text
@@ -19942,7 +19949,7 @@ def test_labs_finding_and_table_equal_the_readout():
     assert f"\n{parts['fixed_after_related_readings']}\n{later('fixed', after=labs_fixed)}\n" in page
     assert parts["fixed_after_related_readings"].endswith(f"finding {n} says so.")
     assert f"{parts['verifier_question']}{later('question', after=labs_question)}.\n" in page
-    last = max(int(x) for x in re.findall(r"^(\d+)\. \*\*", page, re.M))
+    last = papset_verifier_last(page)
     line = next(x for x in page.split("\n") if x.startswith("**Findings 22 to ") and " by question.** " in x)
     assert line.startswith(f"**Findings 22 to {last} by question.** ")  # the line names the last finding
     assert line.endswith(f" {parts['by_question']}{later('by_question', after=labs_by_question)}")
@@ -20858,7 +20865,7 @@ def test_vpart_finding_and_table_equal_the_readout():
     n, filled = vpart_number(), vpart_filled()
     text, table = filled["results_finding.md"].strip("\n").split("\n\n**Table ", 1)
     assert finding(n) == text
-    after = f"{n + 1}. **" if f"\n{n + 1}. **" in page else "## What these results do not show\n"
+    after = papset_after(n, page)
     assert f"\n\n{text}\n\n**Table {table}\n\n{after}" in page
     # the classes are a model's with the answer key, said once in the design and once in the limits
     assert text.count("classed by a model given the answer key, as registered, not by readers") == 2
@@ -20868,7 +20875,7 @@ def test_vpart_finding_and_table_equal_the_readout():
     assert f"\n{parts['table_6_row']}\n{later('table_6_row', after=vpart_table_6_row)}| All | " in page
     assert f"\n{parts['fixed_after_related_readings']}\n{later('fixed', after=vpart_fixed)}\n" in page
     assert f"{parts['verifier_question']}{later('question', after=vpart_question)}.\n" in page
-    last = max(int(x) for x in re.findall(r"^(\d+)\. \*\*", page, re.M))
+    last = papset_verifier_last(page)
     line = next(x for x in page.split("\n") if x.startswith("**Findings 22 to ") and " by question.** " in x)
     assert line.startswith(f"**Findings 22 to {last} by question.** ")  # the line names the last finding
     assert line.endswith(f" {parts['by_question']}{later('by_question', after=vpart_by_question)}")
@@ -21968,7 +21975,7 @@ def test_libr_finding_and_table_equal_the_readout():
     n, filled, keys = libr_number(), libr_filled(), libr_keys()
     text, table = filled["results_finding.md"].strip("\n").split("\n\n**Table ", 1)
     assert finding(n) == text
-    after = f"{n + 1}. **" if f"\n{n + 1}. **" in page else "## What these results do not show\n"
+    after = papset_after(n, page)
     assert f"\n\n{text}\n\n**Table {table}\n\n{after}" in page
     # never a claim beyond replication, never a result of no difference
     assert "Holding in the withheld laboratories is replication across laboratories, not truth" in text
@@ -21983,7 +21990,7 @@ def test_libr_finding_and_table_equal_the_readout():
     assert f"\n{parts['fixed_after_related_readings']}\n{later('fixed', after=libr_fixed)}\n" in page
     assert parts["fixed_after_related_readings"].endswith(f"finding {n} says so.")
     assert f"{parts['verifier_question']}{later('question', after=libr_question)}.\n" in page
-    last = max(int(x) for x in re.findall(r"^(\d+)\. \*\*", page, re.M))
+    last = papset_verifier_last(page)
     line = next(x for x in page.split("\n") if x.startswith("**Findings 22 to ") and " by question.** " in x)
     assert line.startswith(f"**Findings 22 to {last} by question.** ")  # the line names the last finding
     assert line.endswith(f" {parts['by_question']}{later('by_question', after=libr_by_question)}")
@@ -22992,7 +22999,7 @@ def test_gout_finding_and_table_equal_the_readout():
     n, filled, keys = gout_number(), gout_filled(), gout_keys()
     text, table = filled["results_finding.md"].strip("\n").split("\n\n**Table ", 1)
     assert finding(n) == text
-    after = f"{n + 1}. **" if f"\n{n + 1}. **" in page else "## What these results do not show\n"
+    after = papset_after(n, page)
     assert f"\n\n{text}\n\n**Table {table}\n\n{after}" in page
     # never a claim beyond replication, never a result of no difference
     assert "Holding in the withheld laboratories is replication across laboratories, not truth" in text
@@ -23007,7 +23014,7 @@ def test_gout_finding_and_table_equal_the_readout():
     assert f"\n{parts['fixed_after_related_readings']}\n{later('fixed', after=gout_fixed)}\n" in page
     assert parts["fixed_after_related_readings"].endswith(f"finding {n} says so.")
     assert f"{parts['verifier_question']}{later('question', after=gout_question)}.\n" in page
-    last = max(int(x) for x in re.findall(r"^(\d+)\. \*\*", page, re.M))
+    last = papset_verifier_last(page)
     line = next(x for x in page.split("\n") if x.startswith("**Findings 22 to ") and " by question.** " in x)
     assert line.startswith(f"**Findings 22 to {last} by question.** ")  # the line names the last finding
     assert line.endswith(f" {parts['by_question']}{later('by_question', after=gout_by_question)}")
@@ -23068,3 +23075,1095 @@ LATER["fixed"].append(gout_fixed)
 LATER["by_question"].append(gout_by_question)
 LATER["files_row"].append(gout_files_row)
 LATER["words_row"].append(gout_words_row)
+
+
+# ------------------------------------------------------- the protocol and the baseline at the paper's context limits
+# One run per held-out task and system at OpenScience's default limits for a locally served model (32,768 tokens of
+# context, 8,192 of output), official judge: the protocol against the baseline, run by the benchmark's own adapter, and
+# against the TIB paper's best system, with six registered predictions in the record (data/predictions.csv). The
+# finding stands in a section of its own after the verifier's, which keeps its own range. The pages are written for
+# every shape of the released file: the variables of the shape (papset_shape) are computed from the released file
+# alone, and every text is rebuilt from them and the file's numbers. Without the released file every hook gives its
+# text unchanged and the tests skip.
+PAPSET = "scores_at_the_paper_settings"
+PAPSET_HEAD = "### The score at the paper's settings"
+PAPSET_CAPTION = "The protocol and the baseline at the paper's context limits"
+PAPSET_TEST = "Protocol against baseline at the paper's context limits (32 held-out tasks, official judge)"
+PAPSET_GROUP = "The protocol against the baseline"
+PAPSET_SOURCE = "sources/scores_at_the_paper_settings.json"
+PAPSET_GROWTH = 160  # the words this finding may add to the front page
+PAPSET_BEST = "above the TIB paper's best system"
+PAPSET_TITLE = "<p><strong>A protocol that raises "
+PAPSET_ROW = "| Does it beat the current best systems? |"
+PAPSET_ROW_OPENING = "Yes in run score:"
+PAPSET_ROW_FINAL_AT = "** against **"
+PAPSET_ROW_BASELINE_OLD = "system. Ours ran with a larger context limit, where our baseline scored"
+PAPSET_ROW_SENTENCE_OLD = "agent; most"
+PAPSET_COMPARISON = "- **The comparison with the paper.** "
+PAPSET_COMPARISON_OLD = "All three systems ran with a 262K/32K context, where the paper's adapter uses 32K/8K."
+PAPSET_EXACT = "- **The paper's exact setup.** "
+PAPSET_RECORD_FINDINGS = "findings 1, 2, 4, 5, 9 to 11 and 16 to 21"
+PAPSET_TASKS = 32
+PAPSET_SETTINGS = {"context_limit_tokens": 32768, "output_limit_tokens": 8192}
+PAPSET_READINGS = (
+    "runs_completed",
+    "gain",
+    "gain_size",
+    "against_the_paper_best_system",
+    "baseline_against_the_paper",
+    "hidden_target",
+)
+PAPSET_NOT_READ = "more than 2 tasks have no pair"
+PAPSET_NESTED = "fewer than 4 pairs in the first subset but not in this one"
+PAPSET_PER_RUN = (
+    "compactions_per_run",
+    "input_tokens_per_run",
+    "cached_input_tokens_per_run",
+    "output_tokens_per_run",
+    "dollars_per_run",
+)
+PAPSET_ALIASES = {
+    "$SY": "systems",
+    "$P1": "predictions/0",
+    "$P2": "predictions/1",
+    "$P3": "predictions/2",
+    "$P4": "predictions/3",
+    "$P5": "predictions/4",
+    "$P6": "predictions/5",
+    "$PB": "protocol_minus_baseline",
+    "$EA": "earlier_runs",
+    "$RP": "runs/protocol",
+    "$RB": "runs/baseline",
+    "$LP": "runs/protocol/literature_requests",
+    "$LB": "runs/baseline/literature_requests",
+    "$SS": "source_study",
+    "$SP": "source_study/paired",
+    "$ES": "earlier_held_out_runs_source_study",
+}
+PAPSET_DOMAINS = {
+    "read": ("read", "incomplete"),
+    "p1": ("held", "not_held"),
+    "p2": ("held", "not_held", "not_read"),
+    "p3": ("held", "not_held", "not_read"),
+    "p4": ("held", "not_held", "not_read"),
+    "p5": ("held", "not_held", "not_read"),
+    "p6": ("held", "not_held", "not_read"),
+    "best": ("above", "level", "below", "not_read"),
+    "base": ("below", "above", "within", "not_read"),
+    "missed": ("some", "none"),
+    "without": ("none", "some"),
+    "earlier": ("printed", "withheld", "not_available", "not_read"),
+    "status": ("given", "not_available"),
+    "card": ("none", "some", "not_available"),
+    "route": ("plain", "other"),
+    "source": ("given", "not_available"),
+    "cite": ("none", "some"),
+    "shown": ("none", "some"),
+    "noruntime": ("none", "some"),
+    "large": ("none", "some"),
+    "sub1": ("printed", "withheld", "not_read", "not_available"),
+    "sub2": ("printed", "withheld", "nested", "not_read", "not_available"),
+    "escan": ("not_scanned", "scanned"),
+    "w1": ("few", "one", "some", "none"),
+    "w2": ("few", "short", "one", "some", "none"),
+}
+# the words of the sources page's row, each by the block of the released file that holds it (absent where that block
+# is not read or not available)
+PAPSET_WORDS_IN = {
+    "tasks_without_a_pair": "",
+    "configured_at_the_paper_limits": "runs",
+    "hidden_card_in_the_workspace": "runs",
+    "allowed_without_an_answer_of_200": "runs",
+    "cite_it": "source_study",
+    "shown_it_by_a_tool_result": "source_study",
+    "cite_it_without_being_shown_it": "source_study",
+    "name_it": "source_study",
+    "without_a_runtime_folder": "source_study",
+    "neither_run_cites_it": "source_study/paired",
+    "neither_run_cites_it_or_was_shown_it": "source_study/paired",
+    "earlier_held_out_runs_source_study": "",
+}
+
+
+# >>> renderer
+# the pages of this finding as written for every shape of its released file (PAPSET_PAGES), filled from the released file
+# by the variables of its shape: each block <<VAR=V1,V2>>text<<VAR=V3>>text<</VAR>> gives the text of the branch that
+# names the value of VAR, and each slot {{FMT:PATH}} a value of the file at PATH (keys joined by "/", with the aliases
+# of the finding) written in the format FMT; {{name}} is a number read from the results page
+PAPSET_TAG = re.compile(r"<<(/?)(\w+)(?:=([\w.,]+))?>>")
+
+
+def papset_pick(text, shape):
+    """The text with every block of alternatives replaced by the branch that the shape picks."""
+
+    def run(pos, closing):
+        out = []
+        while True:
+            m = PAPSET_TAG.search(text, pos)
+            if m is None:
+                assert closing is None, f"a block of {closing} is not closed"
+                return "".join(out) + text[pos:], len(text), None
+            out.append(text[pos : m.start()])
+            end, var, values = m.groups()
+            if var == closing:
+                return "".join(out), m.end(), m
+            assert not end and values, m.group(0)
+            chosen, pos, names = None, m.end(), values.split(",")
+            while True:
+                body, pos, tag = run(pos, var)
+                assert tag is not None, f"a block of {var} is not closed"
+                if shape[var] in names:
+                    chosen = body
+                if tag.group(1):
+                    break
+                names = tag.group(3).split(",")
+            assert chosen is not None, f"no branch for {var}={shape[var]}"
+            out.append(chosen)
+
+    return run(0, None)[0]
+
+
+def papset_at(d, path, optional=()):
+    """The value at a path of the released file; None where a key the finding names as optional is missing."""
+    x = d
+    for key in path.split("/"):
+        if isinstance(x, list):
+            x = x[int(key)]
+        elif key in x:
+            x = x[key]
+        else:
+            assert key in optional, path
+            return None
+    return x
+
+
+def papset_fill(text, d, shape, aliases, formats, keys, optional=()):
+    """A page of the finding filled: its blocks picked by the shape, its aliases expanded, its slots written."""
+    text = papset_pick(text, shape)
+
+    def slot(m):
+        body = m.group(1)
+        if ":" not in body:
+            return f"{keys[body]:,d}"
+        fmt, path = body.split(":", 1)
+        for _ in range(2):
+            path = re.sub(r"\$[A-Z][A-Z0-9]*", lambda a: aliases[a.group(0)], path)
+        return formats[fmt](papset_at(d, path, optional))
+
+    text = re.sub(r"\{\{([^{}]+)\}\}", slot, text)
+    assert not re.search(r"\{\{|\}\}|<<|>>|\$[A-Z]", text), text[:200]
+    return text
+
+
+def papset_parts(text):
+    """The parts of a filled page of the other places: {name: text}, its "Where:" line dropped."""
+    out = {}
+    for block in re.split(r"^=== PART ", text, flags=re.M)[1:]:
+        name, rest = block.split("\n", 1)
+        where, body = rest.split("\n", 1)
+        assert where.startswith("Where: "), name
+        out[name.strip()] = body.strip("\n")
+    return out
+
+
+# <<< renderer
+
+
+# >>> pages
+PAPSET_PAGES = {
+    "results_finding.md": (
+        "{{finding}}. **Does the protocol still score above the baseline and the TIB paper's best system at the paper's "
+        "own context limits? With a context of {{d:settings/context_limit_tokens}} tokens and an output limit of "
+        "{{d:settings/output_limit_tokens}}, one run per held-out task and system, <<read=read>>the protocol scores "
+        "{{s:$SY/protocol/run_score/mean}} and the baseline, run by the benchmark's own adapter, "
+        "{{s:$SY/baseline/run_score/mean}}: the protocol minus the baseline is {{pv:$P2}} (registered: lower end above "
+        "0; <<p2=held>>held<<p2=not_held,not_read>>did not hold<</p2>>), and its mean, {{pv:$P3}}, "
+        "<<p3=held>>reaches<<p3=not_held,not_read>>does not reach<</p3>> the registered +10 "
+        "(<<p3=held>>held<<p3=not_held,not_read>>did not hold<</p3>>); the protocol minus the best system's published "
+        "score of the same task is {{pv:$P4}} (registered: lower end above 0; "
+        "<<p4=held>>held<<p4=not_held,not_read>>did not hold<</p4>>).** The baseline minus the paper's own OpenScience "
+        "run on these tasks, which scores {{s:$P5/paper_openscience_mean}}, is {{pv:$P5}} with a 90% interval "
+        "(registered: within ±4; <<p5=held>>held<<p5=not_held,not_read>>did not hold<</p5>>), and the hidden target, "
+        "protocol minus baseline, moves by {{pv:$P6}} (registered: mean within ±1.5; "
+        "<<p6=held>>held<<p6=not_held,not_read>>did not hold<</p6>>). The protocol completed "
+        "{{d:runs_completed/protocol}} of its {{d:tasks}} runs and the baseline {{d:runs_completed/baseline}} "
+        "(registered: at least 31 each; <<p1=held>>held<<p1=not_held>>did not hold<</p1>>).<<read=incomplete>>the "
+        "protocol completed {{d:runs_completed/protocol}} of its {{d:tasks}} runs and the baseline "
+        "{{d:runs_completed/baseline}} (registered: at least 31 each; <<p1=held>>held<<p1=not_held>>did not "
+        "hold<</p1>>), and {{d:tasks_without_a_pair}} tasks have no pair of completed and scored runs, more than the 2 "
+        "the registration allows: the reading is incomplete, and the other five registered predictions could not be "
+        "read.**<</read>> The main readings ran all three systems with a context of 262,144 tokens and an output limit "
+        "of 32,768 (findings 2 and 10); the limits here are those the paper's adapter sets for a locally served model.\n"
+        "\n"
+        "    **Design.** The {{d:tasks}} held-out tasks, one run per task and system, scored by the official judge as "
+        "in the main readings. The baseline is the benchmark's own OpenScience adapter, which the paper ran; the "
+        "protocol is the delivered protocol with its kit and referee, unchanged. Both run OpenScience 2.0.1 with its "
+        "default limits for a locally served model, which the paper's adapter uses: a context of "
+        "{{d:settings/context_limit_tokens}} tokens and an output limit of {{d:settings/output_limit_tokens}}, with up "
+        "to 8 continuations; the model is DeepSeek-V4-Flash, as in the main readings, with thinking off. The agent's "
+        "network reached only the 29 hosts of the literature databases that OpenScience's search calls. A *pair* is a "
+        "task whose two runs both completed and were scored; every reading is over the pairs. Intervals are 95% "
+        "bootstrap intervals over tasks, but the baseline against the paper's OpenScience run reads a 90% interval, as "
+        "finding 1's equivalence bound does. The paper's best system is Claude Code, read against its published score "
+        "of each task.\n"
+        "\n"
+        "    **Readings.** <<read=read>>Over the {{d:pairs}} pairs<<without=some>> ({{d:tasks_without_a_pair}} of the "
+        "{{d:tasks}} tasks have none)<<without=none>><</without>>, the protocol scores {{ivs:$SY/protocol/run_score}} "
+        "and the baseline {{ivs:$SY/baseline/run_score}} (Table {{table}}). The protocol minus the baseline is "
+        "{{iv:$PB/quality}} in quality, {{iv:$PB/yield}} in yield and {{iv:$PB/penalty}} in the penalty, and the run "
+        "score rose on {{d:$PB/run_score/tasks_up}} tasks and fell on {{d:$PB/run_score/tasks_down}}. The baseline "
+        "minus the paper's best system on the same tasks is {{iv:baseline_minus_the_paper_best_system}}. "
+        "<<earlier=printed>>Against the runs of the main readings on the same tasks, the protocol here minus the mean "
+        "of the protocol's two seeds there, {{s:$EA/protocol_minus_the_earlier_protocol/earlier_mean}}, is "
+        "{{iv:$EA/protocol_minus_the_earlier_protocol}}, and the baseline here minus the baseline there, "
+        "{{s:$EA/baseline_minus_the_earlier_baseline/earlier_mean}}, is "
+        "{{iv:$EA/baseline_minus_the_earlier_baseline}}.<<earlier=withheld>>The comparison with the runs of the main "
+        "readings on the same tasks is withheld: with fewer than {{d:tasks}} pairs, the published means over all "
+        "{{d:tasks}} tasks would give one task's earlier score.<<earlier=not_available>>No comparison with the runs of "
+        "the main readings on the same tasks is given.<<earlier=not_read>><</earlier>><<read=incomplete>>With "
+        "{{d:tasks_without_a_pair}} tasks without a pair, no score is read.<</read>> <<status=given>>A protocol run "
+        "compacted its history {{s:$RP/compactions_per_run/mean}} times on average, sent "
+        "{{m2:$RP/input_tokens_per_run/mean}} million input tokens and {{k1:$RP/output_tokens_per_run/mean}} thousand "
+        "output tokens and cost {{usd3:$RP/dollars_per_run/mean}} dollars; a baseline run "
+        "{{s:$RB/compactions_per_run/mean}} times, {{m2:$RB/input_tokens_per_run/mean}} million and "
+        "{{k1:$RB/output_tokens_per_run/mean}} thousand tokens and {{usd3:$RB/dollars_per_run/mean}} dollars. Of "
+        "{{d:$RP/runs}} protocol runs and {{d:$RB/runs}} baseline runs, {{d:$RP/configured_at_the_paper_limits}} and "
+        "{{d:$RB/configured_at_the_paper_limits}} read these limits in their own configuration. <<card=none>>No run's "
+        "workspace held the hidden card.<<card=some>>The workspace held the hidden card in "
+        "{{d:$RP/hidden_card_in_the_workspace}} protocol runs and {{d:$RB/hidden_card_in_the_workspace}} baseline "
+        "runs.<<card=not_available>><</card>> Requests let through to the literature databases: {{d:$LP/allowed}} from "
+        "the protocol's runs, to {{d:$LP/hosts_answered}} of the hosts, and {{d:$LB/allowed}} from the baseline's, to "
+        "{{d:$LB/hosts_answered}}; requests to other hosts, all refused: {{d:$LP/refused}} and "
+        "{{d:$LB/refused}}<<route=other>>; requests with another outcome: {{d:$LP/other}} and "
+        "{{d:$LB/other}}<<route=plain>><</route>>.<<status=not_available>>No record of the runs' compactions, tokens "
+        "and dollars is given.<</status>>\n"
+        "\n"
+        "    *The task's source study.* Nothing kept an agent from the published article its task was built from, which "
+        "the benchmark's task contract does not allow as evidence: a literature database or the model's own memory "
+        "could supply it, as in the paper. The judge's scoring rules ask whether a core conclusion takes that article "
+        "as direct evidence. <<source=given>>The runs that cite it in a file they deliver: {{d:$SS/protocol/cite_it}} "
+        "of {{d:$SS/protocol/runs_scanned}} protocol runs and {{d:$SS/baseline/cite_it}} of "
+        "{{d:$SS/baseline/runs_scanned}} baseline runs; shown it by a tool result: "
+        "{{d:$SS/protocol/shown_it_by_a_tool_result}} and {{d:$SS/baseline/shown_it_by_a_tool_result}}; citing it "
+        "without a tool result showing it: {{d:$SS/protocol/cite_it_without_being_shown_it}} and "
+        "{{d:$SS/baseline/cite_it_without_being_shown_it}}; naming it anywhere: {{d:$SS/protocol/name_it}} and "
+        "{{d:$SS/baseline/name_it}}.<<noruntime=some>> For {{d:$SS/protocol/without_a_runtime_folder}} protocol runs "
+        "and {{d:$SS/baseline/without_a_runtime_folder}} baseline runs no tool results were kept, so whether one showed "
+        "it cannot be told.<<noruntime=none>><</noruntime>><<large=some>> Files over 50 MB were not read: "
+        "{{d:$SS/protocol/files_too_large_to_scan}} of the protocol's runs and "
+        "{{d:$SS/baseline/files_too_large_to_scan}} of the baseline's.<<large=none>><</large>> <<sub1=printed>>Over the "
+        "{{d:$SP/neither_run_cites_it/pairs}} pairs where neither run cites it, the protocol minus the baseline is "
+        "{{iv:$SP/neither_run_cites_it}}<<sub1=withheld>>Over the {{d:$SP/neither_run_cites_it/pairs}} pairs where "
+        "neither run cites it the difference is withheld, because <<w1=few>>it holds fewer than 4 pairs<<w1=one>>it "
+        "leaves out 1 pair and would come near to giving that task's score<<w1=some>>it leaves out "
+        "{{d:$SP/neither_run_cites_it/left_out}} pairs and would come near to giving those tasks' "
+        "scores<<w1=none>><</w1>><<sub1=not_read>>The differences over the pairs where neither run cites it, or neither "
+        "cites or was shown it, were not read, because items 2 to 6 were "
+        "not<<sub1=not_available>><</sub1>><<sub2=printed>>, and over the "
+        "{{d:$SP/neither_run_cites_it_or_was_shown_it/pairs}} where neither cites it or was shown it, the difference is "
+        "{{iv:$SP/neither_run_cites_it_or_was_shown_it}}.<<sub2=withheld>>; over the "
+        "{{d:$SP/neither_run_cites_it_or_was_shown_it/pairs}} where neither cites it or was shown it the difference is "
+        "withheld, because <<w2=few>>it holds fewer than 4 pairs<<w2=short>>it leaves out "
+        "{{d:$SP/neither_run_cites_it_or_was_shown_it/left_out}}<<w2=one>>it leaves out 1 pair and would come near to "
+        "giving that task's score<<w2=some>>it leaves out {{d:$SP/neither_run_cites_it_or_was_shown_it/left_out}} pairs "
+        "and would come near to giving those tasks' scores<<w2=none>><</w2>>.<<sub2=nested>>; over the "
+        "{{d:$SP/neither_run_cites_it_or_was_shown_it/pairs}} where neither cites it or was shown it the difference is "
+        "withheld, because they differ from the first subset by 1 to 3 "
+        "pairs.<<sub2=not_read>>.<<sub2=not_available>><</sub2>><<source=not_available>>Whether the runs cite their "
+        "task's source study was not read.<</source>> <<escan=not_scanned>>The runs of the main readings were not "
+        "scanned for their source studies.<<escan=scanned>>Of the {{d:$ES/runs_scanned}} runs of the main readings "
+        "scanned for their source studies, {{d:$ES/protocol_runs_that_cite_their_source_study}} protocol runs and "
+        "{{d:$ES/baseline_runs_that_cite_their_source_study}} baseline runs cite theirs.<</escan>>\n"
+        "\n"
+        "    **Predictions.** {{record:predictions}} ([`data/predictions.csv`](../data/predictions.csv) gives each). "
+        "<<read=read>>A prediction that did not hold is not a finding of no difference: the estimates with their "
+        "intervals are the result.<<read=incomplete>>With more than 2 tasks without a pair, the registration reads only "
+        "the first.<</read>>\n"
+        "\n"
+        "    *How the predictions were set.* The six predictions were registered before any held-out run of this test, "
+        "after the readings of findings 1, 2 and 10 on the same tasks with the larger context: the size of the gain, "
+        "+10, is about half of finding 2's 19.38 points; the band of the baseline against the paper is finding 1's "
+        "equivalence bound; the band of the hidden target is finding 10's.\n"
+        "\n"
+        "    **Limits.** The limit of {{d:settings/context_limit_tokens}} tokens is OpenScience's own accounting: it "
+        "compacts the history and, when compaction does not bring it under the limit, sends it on, and the model's "
+        "provider accepted prompts longer than {{d:settings/context_limit_tokens}} tokens; the window of the paper's "
+        "server is not known, so the window here is not shown to be the paper's. The agent reached only the literature "
+        "databases, where the paper ran it on the host network; an open network would reach the benchmark's public "
+        "repository, which holds the hidden cards. Nothing kept an agent from its task's source study, as in the paper. "
+        "One run per task and system, with one model; the final system did not run at these limits, and the paper's "
+        "per-task scores are those it published.\n"
+        "\n"
+        "**Table {{table}}. The protocol and the baseline at the paper's context limits** (finding {{finding}}). The "
+        "{{d:tasks}} held-out tasks, one run per task and system, official judge; a context of "
+        "{{d:settings/context_limit_tokens}} tokens and an output limit of {{d:settings/output_limit_tokens}}. Scores "
+        "are means over the pairs with 95% intervals over tasks, and the last row is the paired difference; compactions "
+        "and dollars are means over the runs with a record. The released file also gives the tokens, the literature "
+        "requests, the baseline against the paper's runs and the source study; — marks a value that was not read.\n"
+        "\n"
+        "| System | Runs completed | Run score | Quality | Hidden target | Yield | Penalty | Compactions per run | "
+        "Dollars per run |\n"
+        "|---|---|---|---|---|---|---|---|---|\n"
+        "<<read=read>>| Protocol | {{d:runs_completed/protocol}} | {{ivs:$SY/protocol/run_score}} | "
+        "{{ivs:$SY/protocol/quality}} | {{ivs:$SY/protocol/hidden_target}} | {{ivs:$SY/protocol/yield}} | "
+        "{{ivs:$SY/protocol/penalty}} | <<status=given>>{{s:$RP/compactions_per_run/mean}} | "
+        "{{usd3:$RP/dollars_per_run/mean}}<<status=not_available>>— | —<</status>> |\n"
+        "| Baseline | {{d:runs_completed/baseline}} | {{ivs:$SY/baseline/run_score}} | {{ivs:$SY/baseline/quality}} | "
+        "{{ivs:$SY/baseline/hidden_target}} | {{ivs:$SY/baseline/yield}} | {{ivs:$SY/baseline/penalty}} | "
+        "<<status=given>>{{s:$RB/compactions_per_run/mean}} | "
+        "{{usd3:$RB/dollars_per_run/mean}}<<status=not_available>>— | —<</status>> |\n"
+        "| Protocol − baseline, paired | {{d:pairs}} pairs | {{iv:$PB/run_score}} | {{iv:$PB/quality}} | "
+        "{{iv:$PB/hidden_target}} | {{iv:$PB/yield}} | {{iv:$PB/penalty}} | | |<<read=incomplete>>| Protocol | "
+        "{{d:runs_completed/protocol}} | — | — | — | — | — | <<status=given>>{{s:$RP/compactions_per_run/mean}} | "
+        "{{usd3:$RP/dollars_per_run/mean}}<<status=not_available>>— | —<</status>> |\n"
+        "| Baseline | {{d:runs_completed/baseline}} | — | — | — | — | — | "
+        "<<status=given>>{{s:$RB/compactions_per_run/mean}} | "
+        "{{usd3:$RB/dollars_per_run/mean}}<<status=not_available>>— | —<</status>> |\n"
+        "| Protocol − baseline, paired | {{d:pairs}} pairs | — | — | — | — | — | | |<</read>>\n"
+    ),
+    "results_other.md": (
+        "=== PART contents\n"
+        'Where: docs/results.md, the contents line: directly after "[the verifier across '
+        "runs](#the-verifier-across-runs) (22 to N)\", N the last finding of the verifier's section.\n"
+        "\n"
+        ", [the score at the paper's settings](#the-score-at-the-papers-settings) ({{finding}})\n"
+        "\n"
+        "=== PART heading\n"
+        'Where: docs/results.md: a new section directly before "## What these results do not show", after the last '
+        "table of the verifier's section; the finding and its table follow this heading.\n"
+        "\n"
+        "### The score at the paper's settings\n"
+        "\n"
+        "=== PART lines_of_work\n"
+        'Where: docs/results.md, the table under "Every line of work, including those that stopped.": a new row '
+        'directly after the row that starts "| Does the protocol raise the TIB score? |".\n'
+        "\n"
+        "| Does the protocol still score above the baseline at the paper's own context limits? | One run of the "
+        "protocol and one of the baseline, through the benchmark's own adapter, per held-out task, with a context of "
+        "{{d:settings/context_limit_tokens}} tokens and an output limit of {{d:settings/output_limit_tokens}}; the "
+        "official judge | <<read=read>><<p2=held>>Yes<<p2=not_held,not_read>>Not shown<</p2>>: protocol minus baseline "
+        "{{pv:$P2}}; protocol minus the paper's best system {{pv:$P4}}; the baseline minus the paper's own OpenScience "
+        "run {{pv:$P5}} (90% interval)<<read=incomplete>>Not read: {{d:tasks_without_a_pair}} of the {{d:tasks}} tasks "
+        "have no pair of completed and scored runs<</read>> |\n"
+        "\n"
+        "=== PART score_pointer\n"
+        'Where: docs/results.md, "### The score", finding 2 (the line that starts "2. **The protocol adds about 19 '
+        'points.**"): appended at its end after one space.\n'
+        "\n"
+        "Finding {{finding}} reads both comparisons again at the paper's own context limits.\n"
+        "\n"
+        "=== PART record_findings\n"
+        "Where: docs/results.md, the paragraph on the record, and figures/CAPTIONS.md, the details of figure 5: the "
+        'words "findings 1, 2, 4, 5, 9 to 11 and 16 to 21" become this text in each.\n'
+        "\n"
+        "findings 1, 2, 4, 5, 9 to 11, 16 to 21 and {{finding}}\n"
+        "\n"
+        "=== PART exact_setup\n"
+        'Where: docs/results.md, "What these results do not show", the bullet that starts "- **The paper\'s exact '
+        'setup.** ": its text after the head is replaced by this text.\n'
+        "\n"
+        "In the main readings the baseline, the protocol and the final system ran with a 262K/32K context; the paper's "
+        "adapter uses 32K/8K. At 32K/8K the protocol and the baseline ran once per task (finding {{finding}}), with the "
+        "agent's network limited to the literature databases, where the paper ran the agent on the host network, and "
+        "with a model provider that accepted prompts longer than OpenScience's limit, where the window of the paper's "
+        "server is not known; the final system did not run there.\n"
+        "\n"
+        "=== PART record_1\n"
+        "Where: scripts/prediction_text.json: the first of the six rows of this test, appended after the last row "
+        "(lines: the prediction, the outcome, the status).\n"
+        "\n"
+        "at least 31/32 runs per system completed; with more than 2 tasks without a pair of completed and scored runs "
+        "the other five predictions are not read\n"
+        "completed: protocol {{d:runs_completed/protocol}} of {{d:tasks}}, baseline {{d:runs_completed/baseline}} of "
+        "{{d:tasks}}; {{d:pairs}} pairs, {{d:tasks_without_a_pair}} tasks without a pair\n"
+        "{{st:$P1}}\n"
+        "\n"
+        "=== PART record_2\n"
+        "Where: scripts/prediction_text.json: the second row of this test.\n"
+        "\n"
+        "run score, protocol − baseline at the paper's context limits, paired by task: 95% bootstrap lower bound above 0"
+        "\n"
+        "<<p2=held,not_held>>{{pv:$P2}} (SE {{s:$PB/run_score/standard_error}}; tasks up {{d:$PB/run_score/tasks_up}}, "
+        "down {{d:$PB/run_score/tasks_down}}; {{d:pairs}} pairs)<<p2=not_read>>not read: more than 2 tasks have no "
+        "pair<</p2>>\n"
+        "{{st:$P2}}\n"
+        "\n"
+        "=== PART record_3\n"
+        "Where: scripts/prediction_text.json: the third row of this test.\n"
+        "\n"
+        "run score, protocol − baseline at the paper's context limits: mean at least +10\n"
+        "<<p3=held,not_held>>{{pv:$P3}}<<p3=not_read>>not read: more than 2 tasks have no pair<</p3>>\n"
+        "{{st:$P3}}\n"
+        "\n"
+        "=== PART record_4\n"
+        "Where: scripts/prediction_text.json: the fourth row of this test.\n"
+        "\n"
+        "run score, protocol at the paper's context limits − Claude Code as reported in the paper on the same 32 tasks "
+        "(60.68): 95% lower bound above 0\n"
+        "<<p4=held,not_held>>{{pv:$P4}} (paper mean on the 32 tasks {{s:$P4/paper_best_system_mean}})<<p4=not_read>>not "
+        "read: more than 2 tasks have no pair<</p4>>\n"
+        "{{st:$P4}}\n"
+        "\n"
+        "=== PART record_5\n"
+        "Where: scripts/prediction_text.json: the fifth row of this test.\n"
+        "\n"
+        "run score, baseline at the paper's context limits − the paper's own OpenScience run on the same 32 tasks "
+        "(59.45): 90% bootstrap interval within ±4\n"
+        "<<p5=held,not_held>>{{pv:$P5}} (90% interval; paper mean {{s:$P5/paper_openscience_mean}})<<p5=not_read>>not "
+        "read: more than 2 tasks have no pair<</p5>>\n"
+        "{{st:$P5}}\n"
+        "\n"
+        "=== PART record_6\n"
+        "Where: scripts/prediction_text.json: the sixth row of this test.\n"
+        "\n"
+        "hidden target, protocol − baseline at the paper's context limits: mean within ±1.5\n"
+        "<<p6=held,not_held>>{{pv:$P6}}<<p6=not_read>>not read: more than 2 tasks have no pair<</p6>>\n"
+        "{{st:$P6}}\n"
+        "\n"
+        "=== PART wdnw_missed\n"
+        'Where: docs/what_did_not_work.md, "### The protocol and the score": a new last bullet of its list, when this '
+        "text is not empty (a prediction of this test did not hold and the others were read).\n"
+        "\n"
+        "<<missed=some>>- **The score at the paper's context limits (finding {{finding}}).** <<p1=not_held>>At least 31 "
+        "of {{d:tasks}} runs completed in each system: {{d:runs_completed/protocol}} and {{d:runs_completed/baseline}} "
+        "(*execution*). <<p1=held>><</p1>><<p2=not_held>>The protocol above the baseline: {{pv:$P2}} (*not there*). "
+        "<<p2=held,not_read>><</p2>><<p3=not_held>>A gain of at least +10: {{pv:$P3}} (*not there* at the size "
+        "registered). <<p3=held,not_read>><</p3>><<p4=not_held>>The protocol above the paper's best system: {{pv:$P4}} "
+        "(<<best=level>>*size*: one run per task<<best=below>>*not there*<<best=above,not_read>><</best>>). "
+        "<<p4=held,not_read>><</p4>><<p5=not_held>>The baseline within ±4 of the paper's own OpenScience run: "
+        "{{pv:$P5}}, 90% interval (*design*: the network and the model's window differ from the paper's, and which of "
+        "them <<base=below>>lowered<<base=above>>raised<<base=within,not_read>><</base>> the baseline was not tested). "
+        "<<p5=held,not_read>><</p5>><<p6=not_held>>The hidden target within ±1.5: {{pv:$P6}} (*not there*: the hidden "
+        "target moved). <<p6=held,not_read>><</p6>>*Gave*: the protocol's gain over the baseline at the paper's own "
+        "context limits, {{pv:$P2}}, and its {{s:$SY/protocol/run_score/mean}} against the paper's best system's "
+        "{{s:$P4/paper_best_system_mean}}.<<missed=none>><</missed>>\n"
+        "\n"
+        "=== PART wdnw_unread\n"
+        'Where: docs/what_did_not_work.md, "### Studies that could not be read": a new last bullet of its list, when '
+        "this text is not empty (the reading is incomplete).\n"
+        "\n"
+        "<<read=incomplete>>- **The score at the paper's context limits (finding {{finding}}).** "
+        "{{d:tasks_without_a_pair}} of the {{d:tasks}} tasks have no pair of completed and scored runs, more than the 2 "
+        "the registration allows, so five of its six predictions could not be read<<p1=not_held>>, and fewer than 31 "
+        "runs completed in a system (*execution*)<<p1=held>><</p1>>.<<read=read>><</read>>\n"
+        "\n"
+        "=== PART example_paragraph\n"
+        'Where: examples/dev_run_earthscience_01/README.md, "## What this run shows": a new last paragraph, after the '
+        'paragraph that starts "**The referee and the revision.**" and directly before "## Edits for this '
+        'repository".\n'
+        "\n"
+        "**The task's source study.** The literature review, the reasoning and the report cite the article this task "
+        "was built from (Wilner et al. 2024, *Science Advances*), which was first public after the task's time "
+        "boundary, and the literature review frames the question with its conclusions. The benchmark's task contract "
+        "does not allow evidence published after that boundary, and its scoring rules ask the judge whether a core "
+        "conclusion takes that article as direct evidence. Whether the run reached the article through its search or "
+        "from the model's memory is not recorded here.\n"
+    ),
+    "readme.md": (
+        "=== PART title\n"
+        'Where: README.md, the title (the bold line under the heading): directly after its words "above the TIB '
+        'paper\'s best system" and before ", without raising either measure of truth" (empty where prediction 4 held; '
+        "the text starts with a space).\n"
+        "\n"
+        "<<best=above>><<best=level,below,not_read>> at a larger context limit<</best>>\n"
+        "\n"
+        "=== PART tldr\n"
+        'Where: README.md, "## 🔬 TL;DR", the bold opening: directly after its words "above the TIB paper\'s best '
+        'system" and before ", and neither measure of truth rises with it:**" (empty where prediction 4 held; the '
+        "text starts with a space).\n"
+        "\n"
+        "<<best=above>><<best=level>> at a larger context limit (at the paper's own context limits, not shown above "
+        "it)<<best=below>> at a larger context limit (at the paper's own context limits, below it)<<best=not_read>> at "
+        "a larger context limit (at the paper's own context limits, it could not be read)<</best>>\n"
+        "\n"
+        "=== PART row_opening\n"
+        'Where: README.md, "## 🎯 Five questions", the row that starts "| Does it beat the current best systems? |": '
+        'its words "Yes in run score:" become this text (the yes limited to the larger context limit where prediction '
+        "4 did not hold or was not read).\n"
+        "\n"
+        "<<best=above>>Yes in run score:<<best=level,below,not_read>>Yes in run score at a larger context "
+        "limit:<</best>>\n"
+        "\n"
+        "=== PART row_final\n"
+        "Where: the same row: directly after the bold final system's score, before \" against **\" and the paper's best "
+        "system's score (empty where prediction 4 did not hold or was not read, where the opening says it; the text "
+        "starts with a space).\n"
+        "\n"
+        "<<best=above>> at a larger context limit<<best=level,below,not_read>><</best>>\n"
+        "\n"
+        "=== PART row_baseline\n"
+        'Where: the same row: its words "system. Ours ran with a larger context limit, where our baseline scored" '
+        "become this text (the baseline's score and the paper's run of the same agent stay after it).\n"
+        "\n"
+        "system, with our baseline at\n"
+        "\n"
+        "=== PART row\n"
+        'Where: the same row: its words "agent; most" (before "of the gain is in code-checked records (one test). '
+        '|") become this text.\n'
+        "\n"
+        "agent. <<read=read>>At the paper's own context limits the protocol's **{{s:$SY/protocol/run_score/mean}}** is "
+        "<<best=above>>above it too<<best=level>>not shown above it<<best=below>>below it<<best=not_read>><</best>>, "
+        "and our baseline's {{s:$SY/baseline/run_score/mean}} is "
+        "<<base=below>>below<<base=above>>above<<base=within>>within 4 of<<base=not_read>><</base>> the paper's "
+        "{{s:$P5/paper_openscience_mean}} (finding {{finding}}).<<read=incomplete>>At the paper's own context limits "
+        "too few runs were completed and scored to read it (finding {{finding}}).<</read>> Most\n"
+        "\n"
+        "=== PART score\n"
+        'Where: README.md, "### The score": appended to its paragraph after one space (after "from +15.5 to '
+        '+24.9.").\n'
+        "\n"
+        "<<read=read>>At the paper's own context limits the difference is {{pv:$P2}} and the protocol<<best=above>>, at "
+        "{{s:$SY/protocol/run_score/mean}}, is above<<best=level>> is not shown above<<best=below>> is "
+        "below<<best=not_read>><</best>> the paper's best system; our baseline there scored "
+        "{{s:$SY/baseline/run_score/mean}}, <<base=below>>{{a2:$P5/mean}} below<<base=above>>{{a2:$P5/mean}} "
+        "above<<base=within>>within 4 of<<base=not_read>><</base>> the paper's own run of it (finding "
+        "{{finding}}).<<read=incomplete>>At the paper's own context limits too few runs were completed and scored, so "
+        "neither could be read (finding {{finding}}).<</read>>\n"
+        "\n"
+        "=== PART comparison\n"
+        'Where: README.md, "## ⚠️ Limits", the bullet "- **The comparison with the paper.** All three systems ran '
+        "with a 262K/32K context, where the paper's adapter uses 32K/8K.\": its text after the head is replaced by this "
+        "text.\n"
+        "\n"
+        "In the main readings all three systems ran with a 262K/32K context, where the paper's adapter uses 32K/8K. "
+        "<<read=read>>At 32K/8K (finding {{finding}}) only literature databases were reachable, and the provider "
+        "accepted prompts beyond OpenScience's limit; the paper's server window is unknown.<<read=incomplete>>At 32K/8K "
+        "too few runs were completed and scored (finding {{finding}}).<</read>>\n"
+        "\n"
+        "=== PART source_studies\n"
+        'Where: README.md, "## ⚠️ Limits": a new bullet directly after the bullet of the comparison with the paper.\n'
+        "\n"
+        "- **Source studies.** Nothing kept an agent from its task's source study, as in the paper. <<source=given>>At "
+        "32K/8K, of {{d:$SS/protocol/runs_scanned}} protocol and {{d:$SS/baseline/runs_scanned}} baseline runs, "
+        "<<cite=none>>none cites its own<<cite=some>>{{d:$SS/protocol/cite_it}} and {{d:$SS/baseline/cite_it}} cite "
+        "theirs<</cite>> and <<shown=none>>no<<noruntime=some>> kept<<noruntime=none>><</noruntime>> tool result showed "
+        "one<<shown=some>>{{d:$SS/protocol/shown_it_by_a_tool_result}} and {{d:$SS/baseline/shown_it_by_a_tool_result}} "
+        "were shown theirs by a tool result<</shown>> (finding {{finding}})<<source=not_available>>Whether the runs at "
+        "32K/8K cite theirs was not read (finding {{finding}})<</source>>; the [example "
+        "run](examples/dev_run_earthscience_01/README.md) cites its own. <<escan=not_scanned>>The main readings' runs "
+        "were not scanned.<<escan=scanned>>Of {{d:$ES/runs_scanned}} runs of the main readings, "
+        "{{d:$ES/protocol_runs_that_cite_their_source_study}} protocol and "
+        "{{d:$ES/baseline_runs_that_cite_their_source_study}} baseline runs cite theirs.<</escan>>\n"
+    ),
+    "sources.md": (
+        "=== PART files_row\n"
+        'Where: sources/README.md, the table of the files: a new row directly after the row that starts "| '
+        '`confirmation_records_{final,protocol}.*`".\n'
+        "\n"
+        "| `scores_at_the_paper_settings.json` | the protocol and the baseline at the paper's own context limits "
+        "({{d:settings/context_limit_tokens}} tokens of context, {{d:settings/output_limit_tokens}} of output), one run "
+        "per held-out task, official judge: the runs completed and the pairs, the six registered predictions with their "
+        "readings and status, each system's mean run score and parts with 95% intervals, the paired differences, the "
+        "baseline against the paper's OpenScience run and its best system's published scores, the comparison with the "
+        "runs of the main readings where the registered rule allows it, compactions, tokens, dollars and literature "
+        "requests per system (`runs`), and the runs that cite their task's source study (`source_study`). Aggregates "
+        "only: no task, run or per-task value |\n"
+        "\n"
+        "=== PART words_row\n"
+        "Where: sources/README.md, the table of the words used in the files: a new row directly before the row of "
+        "`check_a`, `check_b`, `check_c`.\n"
+        "\n"
+        "| `tasks_without_a_pair`, `configured_at_the_paper_limits`, `hidden_card_in_the_workspace`, "
+        "`allowed_without_an_answer_of_200`, `cite_it`, `shown_it_by_a_tool_result`, `cite_it_without_being_shown_it`, "
+        "`name_it`, `without_a_runtime_folder`, `neither_run_cites_it`, `neither_run_cites_it_or_was_shown_it`, "
+        "`earlier_held_out_runs_source_study` | in `scores_at_the_paper_settings.json`: the tasks whose two runs are "
+        "not both completed and scored (a *pair* is a task whose two runs are, and every reading is over the pairs); "
+        "the runs whose own configuration reads the paper's limits, and those whose workspace held the task's hidden "
+        "card; requests let through to a literature database whose answer was not 200; the runs that cite their task's "
+        "source study in a file they deliver, those to which a tool result showed it, those that cite it with no tool "
+        "result showing it, those that name it anywhere, and those that kept no tool results; the paired run-score "
+        "difference over the tasks where neither run cites it, or neither cites it or was shown it, withheld where it "
+        "would come near to giving single tasks' scores; the same counts for the runs of the main readings, where they "
+        "were scanned |\n"
+    ),
+}
+# <<< pages
+
+
+def papset_file():
+    return ROOT / "sources" / f"{PAPSET}.json"
+
+
+def papset_number():
+    """The number of the finding at the paper's settings, from its table."""
+    m = re.search(rf"^\*\*Table \d+\. {re.escape(PAPSET_CAPTION)}\*\* \(finding (\d+)\)", results_page(), re.M)
+    return int(m.group(1)) if m else None
+
+
+def papset_table():
+    m = re.search(rf"^\*\*Table (\d+)\. {re.escape(PAPSET_CAPTION)}\*\*", results_page(), re.M)
+    return int(m.group(1)) if m else None
+
+
+def papset_present():
+    """Its released file, its section and its table come together or not at all."""
+    present = papset_file().is_file()
+    assert present == (papset_number() is not None) == (f"\n{PAPSET_HEAD}\n" in results_page())
+    return present
+
+
+def papset_released():
+    if not papset_present():
+        pytest.skip("the readout at the paper's settings is not released")
+
+
+def papset_data():
+    return json.loads(papset_file().read_text(encoding="utf-8"))
+
+
+def papset_fixed(x, digits, signed):
+    """x at the given decimals with a true minus sign; a value that shows as 0 carries no sign."""
+    shown = f"{x:+.{digits}f}" if signed else f"{x:.{digits}f}"
+    return f"{0:.{digits}f}" if float(shown) == 0 else shown.replace("-", "−")
+
+
+def papset_interval(c, signed=True):
+    parts = [papset_fixed(c[k], 2, signed) for k in ("mean", "lower_end", "upper_end")]
+    return f"{parts[0]} [{parts[1]}, {parts[2]}]"
+
+
+def papset_ends(p):
+    return p["mean"], p.get("lower_end_90", p.get("lower_end")), p.get("upper_end_90", p.get("upper_end"))
+
+
+def papset_side(item, m, lo, hi):
+    """The registered rule of items 2 to 6 on a prediction's numbers."""
+    rules = {
+        2: lambda: lo > 0,
+        3: lambda: m >= 10.0 - 1e-9,
+        4: lambda: lo > 0,
+        5: lambda: lo >= -4.0 - 1e-9 and hi <= 4.0 + 1e-9,
+        6: lambda: abs(m) <= 1.5 + 1e-9,
+    }
+    return rules[item]()
+
+
+def papset_reading(p):
+    """A prediction's reading: two decimals, or as many more as keep each number on the side of its bound that the full
+    value is on; its interval after it but for item 3."""
+    values = papset_ends(p)
+    full = papset_side(p["item"], *values)
+    digits = 2
+    while papset_side(p["item"], *(None if v is None else float(f"{v:.{digits}f}") for v in values)) != full:
+        digits += 1
+    m, lo, hi = (None if v is None else papset_fixed(v, digits, True) for v in values)
+    return m if p["item"] == 3 else f"{m} [{lo}, {hi}]"
+
+
+def papset_record(predictions):
+    k = {s: sum(p["status"] == s for p in predictions) for s in ("held", "not held", "not read")}
+    if k["held"] == len(predictions):
+        return f"All {len(predictions)} registered predictions held"
+    said = [f"{k['held']} held"] + [f"{k['not held']} did not"] * bool(k["not held"])
+    said += [f"{k['not read']} could not be read"] * bool(k["not read"])
+    return f"Of the {len(predictions)} registered predictions, " + (
+        said[0] if len(said) == 1 else ", ".join(said[:-1]) + " and " + said[-1]
+    )
+
+
+def papset_formats():
+    return {
+        "d": lambda x: f"{x:,d}",
+        "s": lambda x: papset_fixed(x, 2, False),
+        "a2": lambda x: papset_fixed(abs(x), 2, False),
+        "iv": lambda c: papset_interval(c, True),
+        "ivs": lambda c: papset_interval(c, False),
+        "pv": papset_reading,
+        "m2": lambda x: papset_fixed(x / 1e6, 2, False),
+        "k1": lambda x: papset_fixed(x / 1e3, 1, False),
+        "usd3": lambda x: papset_fixed(x, 3, False),
+        "st": lambda p: p["status"],
+        "record": papset_record,
+    }
+
+
+def papset_kind(v):
+    """The form of an earlier comparison or of a subset of readout B."""
+    if v == "not available":
+        return "not_available"
+    return "withheld" if v.get("reading") == "withheld" else "printed"
+
+
+def papset_withheld_why(subset):
+    """Why a withheld subset of readout B is withheld: fewer than 4 pairs in it, or the 1 to 3 pairs it leaves out."""
+    if subset["pairs"] < 4:
+        return "few"
+    assert subset["left_out"] in (1, 2, 3), subset
+    return "one" if subset["left_out"] == 1 else "some"
+
+
+def papset_shape(d):
+    """The variables of the pages, from the released file alone (the kit's fill.py computes them its own way); every
+    status is read again from its numbers by the registered rule."""
+    assert d["tasks"] == PAPSET_TASKS and d["judge"] == "official" and d["settings"] == PAPSET_SETTINGS
+    done, pairs, without = d["runs_completed"], d["pairs"], d["tasks_without_a_pair"]
+    assert pairs + without == PAPSET_TASKS
+    read = without <= 2 and pairs >= 2
+    assert d["predictions_read"] is read
+    preds = d["predictions"]
+    assert [p["reading"] for p in preds] == list(PAPSET_READINGS) and [p["item"] for p in preds] == [1, 2, 3, 4, 5, 6]
+    held = [min(done["protocol"], done["baseline"]) >= PAPSET_TASKS - 1]
+    for p in preds[1:]:
+        held.append(papset_side(p["item"], *papset_ends(p)) if read else None)
+    shape = {"read": "read" if read else "incomplete"}
+    for p, h in zip(preds, held, strict=True):
+        assert p["status"] == ("not read" if h is None else "held" if h else "not held"), p["item"]
+        assert h is not None or p["not_read_because"] == PAPSET_NOT_READ
+        shape[f"p{p['item']}"] = "not_read" if h is None else "held" if h else "not_held"
+    lo4, hi4 = papset_ends(preds[3])[1:] if read else (None, None)
+    shape["best"] = "not_read" if not read else "above" if lo4 > 0 else "below" if hi4 < 0 else "level"
+    m5 = preds[4]["mean"] if read else None
+    assert not read or held[4] or m5 != 0, "item 5 did not hold with a mean of 0"
+    shape["base"] = "not_read" if not read else "within" if held[4] else "below" if m5 < 0 else "above"
+    shape["missed"] = "some" if read and False in held else "none"
+    shape["without"] = "some" if without else "none"
+    earlier = d["earlier_runs"]
+    kinds = {"not_read"} if earlier == "not read" else {papset_kind(v) for v in earlier.values()}
+    assert len(kinds) == 1 and (kinds == {"not_read"}) is not read
+    shape["earlier"] = kinds.pop()
+    runs = d["runs"]
+    if runs == "not available":
+        shape.update(status="not_available", card="not_available", route="plain")
+    else:
+        assert all(runs[s][k] is not None for s in ("protocol", "baseline") for k in PAPSET_PER_RUN)
+        card = sum(runs[s]["hidden_card_in_the_workspace"] for s in ("protocol", "baseline"))
+        other = sum(runs[s]["literature_requests"]["other"] for s in ("protocol", "baseline"))
+        shape.update(status="given", card="some" if card else "none", route="other" if other else "plain")
+    sb = d["source_study"]
+    if sb == "not available":
+        shape.update(source="not_available", cite="none", shown="none", noruntime="none", large="none")
+        shape.update(sub1="not_available", sub2="not_available", w1="none", w2="none")
+    else:
+        shape["source"] = "given"
+        for var, key in (
+            ("cite", "cite_it"),
+            ("shown", "shown_it_by_a_tool_result"),
+            ("noruntime", "without_a_runtime_folder"),
+            ("large", "files_too_large_to_scan"),
+        ):
+            shape[var] = "some" if sb["protocol"][key] or sb["baseline"][key] else "none"
+        paired = sb["paired"]
+        assert (paired == "not read") is not read
+        if paired == "not read":
+            shape.update(sub1="not_read", sub2="not_read", w1="none", w2="none")
+        else:
+            second = paired["neither_run_cites_it_or_was_shown_it"]
+            shape["sub1"] = papset_kind(paired["neither_run_cites_it"])
+            nested = second.get("withheld_because") == PAPSET_NESTED
+            shape["sub2"] = "nested" if nested else papset_kind(second)
+            first = paired["neither_run_cites_it"]
+            shape["w1"] = papset_withheld_why(first) if shape["sub1"] == "withheld" else "none"
+            shape["w2"] = papset_withheld_why(second) if shape["sub2"] == "withheld" else "none"
+            if shape["w2"] in ("one", "some") and shape["w1"] in ("one", "some"):
+                shape["w2"] = "short"
+    shape["escan"] = "not_scanned" if d["earlier_held_out_runs_source_study"] == "not scanned" else "scanned"
+    assert set(shape) == set(PAPSET_DOMAINS) and all(shape[k] in v for k, v in PAPSET_DOMAINS.items()), shape
+    return shape
+
+
+def papset_filled(d=None, n=None, table=None):
+    """The four pages of the finding filled from the released file (or from d, with the finding's and the table's
+    numbers n and table, for the kit's check of every variant): {page: text}."""
+    d = papset_data() if d is None else d
+    shape = papset_shape(d)
+    keys = {"finding": papset_number() if n is None else n, "table": papset_table() if table is None else table}
+    formats = papset_formats()
+    return {page: papset_fill(text, d, shape, PAPSET_ALIASES, formats, keys) for page, text in PAPSET_PAGES.items()}
+
+
+def papset_part(page, name):
+    return papset_parts(papset_filled()[page])[name]
+
+
+def papset_words(text):
+    return len([w for w in text.split() if re.search(r"[!-~]", w)])
+
+
+# the hooks the tests of other findings read: each gives its text unchanged (or the page's own reading) while this
+# finding is not applied
+def papset_verifier_last(page):
+    """The last finding of the verifier's section: the last numbered finding before this finding's section."""
+    head = page.find(f"\n{PAPSET_HEAD}\n")
+    return max(int(x) for x in re.findall(r"^(\d+)\. \*\*", page if head < 0 else page[:head], re.M))
+
+
+def papset_contents():
+    """This finding's entry in the contents line, after the verifier's range."""
+    return papset_part("results_other.md", "contents") if papset_present() else ""
+
+
+def papset_after(n, page):
+    """What follows finding n and its table: the next finding, this finding's section or what the results do not
+    show."""
+    head, nxt = page.find(f"\n{PAPSET_HEAD}\n"), page.find(f"\n{n + 1}. **")
+    if nxt >= 0 and (head < 0 or nxt < head):
+        return f"{n + 1}. **"
+    return f"{PAPSET_HEAD}\n" if head >= 0 else "## What these results do not show\n"
+
+
+def papset_front_growth(parts):
+    """The words this finding adds to the front page, from its filled parts of the front page."""
+    return (
+        papset_words(parts["title"])
+        + papset_words(parts["tldr"])
+        + papset_words(parts["row_opening"])
+        - papset_words(PAPSET_ROW_OPENING)
+        + papset_words(parts["row_final"])
+        + papset_words(parts["row_baseline"])
+        - papset_words(PAPSET_ROW_BASELINE_OLD)
+        + papset_words(parts["row"])
+        - papset_words(PAPSET_ROW_SENTENCE_OLD)
+        + papset_words(parts["score"])
+        + papset_words(parts["comparison"])
+        - papset_words(PAPSET_COMPARISON_OLD)
+        + papset_words(parts["source_studies"])
+    )
+
+
+def papset_tldr(text):
+    """The TL;DR's bold opening, with this finding's qualifier after "the TIB paper's best system" (none where
+    prediction 4 held)."""
+    if not papset_present():
+        return text
+    anchor = f"{PAPSET_BEST}, and neither measure of truth"
+    assert text.count(anchor) == 1, text
+    return text.replace(anchor, f"{PAPSET_BEST}{papset_part('readme.md', 'tldr')}, and neither measure of truth")
+
+
+def papset_tldr_words():
+    """The words of that qualifier, which the TL;DR's bound lets in (0 where prediction 4 held or without the
+    finding)."""
+    return papset_words(papset_part("readme.md", "tldr")) if papset_present() else 0
+
+
+def papset_row(text):
+    """The second row of the five questions with this finding: the larger context limit named after the final system's
+    score where prediction 4 held and in the opening otherwise, the baseline beside the paper's run of the same agent
+    in a clause, and the reading at the paper's own context limits as a sentence of its own; its numbers stay."""
+    if not papset_present():
+        return text
+    parts = papset_parts(papset_filled()["readme.md"])
+    opening = f"| {PAPSET_ROW_OPENING} **"
+    for old in (opening, PAPSET_ROW_FINAL_AT, PAPSET_ROW_BASELINE_OLD, PAPSET_ROW_SENTENCE_OLD):
+        assert text.count(old) == 1, (old, text)
+    text = text.replace(PAPSET_ROW_SENTENCE_OLD, parts["row"]).replace(PAPSET_ROW_BASELINE_OLD, parts["row_baseline"])
+    text = text.replace(PAPSET_ROW_FINAL_AT, f"**{parts['row_final']} against **")
+    return text.replace(opening, f"| {parts['row_opening']} **")
+
+
+def papset_comparison(text):
+    """The first sentence of the limit of the comparison with the paper: the main readings' context."""
+    if not papset_present():
+        return text
+    assert text == PAPSET_COMPARISON_OLD, text
+    return "In the main readings " + text[0].lower() + text[1:]
+
+
+def papset_words_row():
+    """This finding's row in the sources page's table of words, after the verifier's last finding's row: the tests of
+    the findings before it read the rows that follow theirs through LATER."""
+    return papset_part("sources.md", "words_row") + "\n" if papset_present() else ""
+
+
+LATER["words_row"].append(papset_words_row)
+
+
+def test_papset_released_file_holds_aggregates_only():
+    papset_released()
+    d = papset_data()
+    assert set(d) == {
+        "about",
+        "tasks",
+        "judge",
+        "settings",
+        "runs_completed",
+        "runs_completed_and_scored",
+        "pairs",
+        "tasks_without_a_pair",
+        "predictions_read",
+        "predictions",
+        "systems",
+        "protocol_minus_baseline",
+        "baseline_minus_the_paper_openscience_run",
+        "baseline_minus_the_paper_best_system",
+        "earlier_runs",
+        "runs",
+        "source_study",
+        "earlier_held_out_runs_source_study",
+    }
+    assert "No task, run or per-task value is included: only aggregates." in d["about"]
+
+    def walk(x):  # no list but the six predictions, no text but plain words
+        if isinstance(x, dict):
+            for v in x.values():
+                walk(v)
+        else:
+            assert not isinstance(x, list)
+            assert not isinstance(x, str) or not re.search(r"\d{4}|_\d|[A-Z][a-z]+_\d", x), x
+
+    walk({k: v for k, v in d.items() if k not in ("predictions", "about")})
+    for p in d["predictions"]:
+        walk(p)
+    assert papset_shape(d)
+
+
+def test_papset_finding_and_table_equal_the_readout():
+    papset_released()
+    page = results_page()
+    n, table_number, filled = papset_number(), papset_table(), papset_filled()
+    text, table = filled["results_finding.md"].strip("\n").split("\n\n**Table ", 1)
+    assert finding(n) == text
+    assert f"\n{PAPSET_HEAD}\n\n{text}\n\n**Table {table}\n\n## What these results do not show\n" in page
+    # the finding follows every other finding, in a section of its own; its table follows every other table
+    numbers = [int(x) for x in re.findall(r"^(\d+)\. \*\*", page, re.M)]
+    assert numbers[-1] == n == papset_verifier_last(page) + 1
+    assert table_number == max(int(x) for x in re.findall(r"^\*\*Table (\d+)\.", page, re.M))
+    parts = papset_parts(filled["results_other.md"])
+    contents = f"(#the-verifier-across-runs) (22 to {n - 1}){parts['contents']} ·"
+    assert page.count(contents) == 1 and parts["contents"].endswith(f"({n})")
+    # the lines of work, finding 2's pointer, the record's findings and the paper's exact setup
+    rows = page.split("\n")
+    at = next(i for i, x in enumerate(rows) if x.startswith("| Does the protocol raise the TIB score? |"))
+    assert rows[at + 1] == parts["lines_of_work"]
+    assert finding(2).endswith(" " + parts["score_pointer"]) and f"Finding {n} reads both" in parts["score_pointer"]
+    assert PAPSET_RECORD_FINDINGS not in page and page.count(parts["record_findings"]) == 1
+    assert parts["record_findings"].endswith(f" and {n}")
+    limits = page[page.index("## What these results do not show") :]
+    assert f"\n{PAPSET_EXACT}{parts['exact_setup']}\n" in limits
+    # never a result of no difference, and the readings of the six predictions in the bold opening or the readings
+    assert "no effect" not in text and "no difference." not in text
+    d = papset_data()
+    if d["predictions_read"]:
+        for p in d["predictions"][1:]:
+            assert papset_reading(p) in text, p["item"]
+    assert f"| Protocol | {d['runs_completed']['protocol']:,d} |" in table
+
+
+def test_papset_front_page():
+    papset_released()
+    front, parts = front_page(), papset_parts(papset_filled()["readme.md"])
+    n, best = papset_number(), papset_shape(papset_data())["best"]
+    # the title and the TL;DR's bold opening: as published where prediction 4 held, otherwise the larger context limit
+    # named after "the TIB paper's best system" (in the TL;DR with the reading at the paper's own context limits)
+    title = next(x for x in front.split("\n") if x.startswith(PAPSET_TITLE))
+    assert f"{PAPSET_BEST}{parts['title']}, without raising either measure of truth" in title
+    assert f"{PAPSET_BEST}{parts['tldr']}, and neither measure of truth rises with it:**" in front_tldr()
+    assert (parts["title"] == "") is (parts["tldr"] == "") is (best == "above")
+    # the second row of the five questions: one structure in every alternative, its numbers as the head has them (the
+    # test of the five questions reads them from the data), the reading at the paper's own context limits a sentence
+    # of its own, the larger context limit named once
+    row = next(x for x in front.split("\n") if x.startswith(PAPSET_ROW))
+    at = [row.index(x) for x in (f"| {parts['row_opening']} **", f"**{parts['row_final']} against **")]
+    at += [row.index(x) for x in (parts["row_baseline"], parts["row"])]
+    assert at == sorted(at) and f"(finding {n})." in parts["row"] and row.count("at a larger context limit") == 1
+    assert PAPSET_ROW_BASELINE_OLD not in row and PAPSET_ROW_SENTENCE_OLD not in row
+    assert (parts["row_opening"] == PAPSET_ROW_OPENING) is (parts["row_final"] != "") is (best == "above")
+    # the paragraph on the score ends with the pointer to this finding
+    score = front[front.index("\n### The score\n\n") :].split("\n\n")[1]
+    assert score.endswith(" " + parts["score"]) and parts["score"].endswith(f"(finding {n}).")
+    # the limits: the comparison with the paper rewritten, the source studies after it
+    limits = front[front.index("## ⚠️ Limits\n\n") + len("## ⚠️ Limits\n\n") : front.index("\n\n## 📚")].split("\n")
+    at = next(i for i, x in enumerate(limits) if x.startswith(PAPSET_COMPARISON))
+    assert limits[at] == PAPSET_COMPARISON + parts["comparison"] and limits[at + 1] == parts["source_studies"]
+    assert parts["comparison"].startswith("In the main readings " + PAPSET_COMPARISON_OLD[0].lower())
+    assert "](examples/dev_run_earthscience_01/README.md)" in parts["source_studies"]
+    # the front page grows by at most the bound of this finding
+    assert papset_front_growth(parts) <= PAPSET_GROWTH
+
+
+def test_papset_predictions_in_the_record():
+    papset_released()
+    d, parts = papset_data(), papset_parts(papset_filled()["results_other.md"])
+    plain = json.loads((ROOT / "scripts" / "prediction_text.json").read_text(encoding="utf-8"))
+    mine = [r for r in plain if r["source"] == PAPSET_SOURCE]
+    assert plain[-6:] == mine and len(mine) == 6
+    for k, (row, p) in enumerate(zip(mine, d["predictions"], strict=True), start=1):
+        prediction, outcome, status = parts[f"record_{k}"].split("\n")
+        assert row == {
+            "group": PAPSET_GROUP,
+            "test": PAPSET_TEST,
+            "prediction": prediction,
+            "outcome": outcome,
+            "status": status,
+            "source": PAPSET_SOURCE,
+        }
+        assert status == p["status"]
+    with open(ROOT / "data" / "predictions.csv", encoding="utf-8") as f:
+        rows = [r for r in csv.DictReader(f) if r["test"] == PAPSET_TEST]
+    assert [(r["prediction"], r["outcome"], r["status"]) for r in rows] == [
+        (r["prediction"], r["outcome"], r["status"]) for r in mine
+    ]
+
+
+PAPSET_WORDS = {
+    1: "one",
+    2: "two",
+    3: "three",
+    4: "four",
+    5: "five",
+    6: "six",
+    7: "seven",
+    8: "eight",
+    9: "nine",
+    10: "ten",
+    11: "eleven",
+    12: "twelve",
+}
+
+
+def test_papset_record_counts():
+    """Every count of the record on the pages, in the caption page, in build_data.py's docstring and on the page on what
+    did not work follows data/predictions.csv, this finding's six rows included."""
+    with open(ROOT / "data" / "predictions.csv", encoding="utf-8") as f:
+        status = [r["status"] for r in csv.DictReader(f)]
+    t, h, x, r = len(status), status.count("held"), status.count("not held"), status.count("not read")
+    said = f"{h} held, {x} did not hold and {r} could not be read"
+    page, front = results_page(), front_page()
+    assert f"The record holds {t} predictions, {t - 1} of them registered;" in page
+    assert f" Of the {t}, {said}, " in page and f"apart from the {t}:" in page
+    assert f"\n**Of the {t} predictions of the record, {said}.**" in page
+    assert f"Of the {t} predictions in the record, {said};" in front
+    captions = (ROOT / "figures" / "CAPTIONS.md").read_text(encoding="utf-8")
+    assert f"\n## Figure 5. Of the {t} predictions of the record, {said}\n" in captions
+    assert f"Two of the {PAPSET_WORDS[r]} grey squares" in captions
+    build = (ROOT / "scripts" / "build_data.py").read_text(encoding="utf-8")
+    assert f"The {t} predictions of the record ({t - 1}\nregistered" in build
+    path = ROOT / "docs" / "what_did_not_work.md"
+    if path.is_file():
+        missed = f"{x + r} of the {t} predictions of the record ({x} did not hold, {r} could not be read)"
+        assert missed in path.read_text(encoding="utf-8")
+
+
+def test_papset_other_pages():
+    papset_released()
+    filled, d = papset_filled(), papset_data()
+    other, src = papset_parts(filled["results_other.md"]), papset_parts(filled["sources.md"])
+    # the sources page: the released file's row after the confirmation's records, its words before the recompute's
+    sources = sources_page().split("\n")
+    at = next(i for i, x in enumerate(sources) if x.startswith("| `confirmation_records_{final,protocol}.*`"))
+    assert sources[at + 1] == src["files_row"] and "Aggregates only" in src["files_row"]
+    at = next(i for i, x in enumerate(sources) if x.startswith("| `check_a`, `check_b`, `check_c` |"))
+    assert sources[at - 1] == src["words_row"]
+    for name in re.findall(r"`(\w+)`", src["words_row"].split(" | ")[0]):
+        holder = d
+        for key in filter(None, PAPSET_WORDS_IN[name].split("/")):
+            holder = holder[key] if isinstance(holder, dict) else holder
+        assert isinstance(holder, str) or f'"{name}"' in json.dumps(holder), name
+    # figure 5's caption names this finding among the record's
+    captions = (ROOT / "figures" / "CAPTIONS.md").read_text(encoding="utf-8")
+    assert PAPSET_RECORD_FINDINGS not in captions and captions.count(other["record_findings"]) == 1
+    # the example run: the paragraph on its task's source study, last in what the run shows
+    example = (ROOT / "examples" / "dev_run_earthscience_01" / "README.md").read_text(encoding="utf-8")
+    assert f"\n\n{other['example_paragraph']}\n\n## Edits for this repository\n" in example
+    # the page on what did not work, where it stands: a bullet for the predictions that missed, or for the reading
+    # that could not be made
+    path = ROOT / "docs" / "what_did_not_work.md"
+    if path.is_file():
+        page = path.read_text(encoding="utf-8")
+        for head, part in (
+            ("\n### The protocol and the score\n\n", "wdnw_missed"),
+            ("\n### Studies that could not be read\n\n", "wdnw_unread"),
+        ):
+            section = page[page.index(head) + len(head) :].split("\n\n")[0].split("\n")
+            assert (section[-1] == other[part]) is bool(other[part]), part
+        assert page.count(f"(finding {papset_number()})") == bool(other["wdnw_missed"]) + bool(other["wdnw_unread"])

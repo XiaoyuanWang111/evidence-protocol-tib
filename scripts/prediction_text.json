@@ -766,5 +766,53 @@
   "outcome": "−0.31 [−1.25, +0.47]",
   "status": "not held",
   "source": "sources/evidence_selectors_official.txt; sources/evidence_selectors_official.json"
+ },
+ {
+  "group": "The protocol against the baseline",
+  "test": "Protocol against baseline at the paper's context limits (32 held-out tasks, official judge)",
+  "prediction": "at least 31/32 runs per system completed; with more than 2 tasks without a pair of completed and scored runs the other five predictions are not read",
+  "outcome": "completed: protocol 32 of 32, baseline 32 of 32; 32 pairs, 0 tasks without a pair",
+  "status": "held",
+  "source": "sources/scores_at_the_paper_settings.json"
+ },
+ {
+  "group": "The protocol against the baseline",
+  "test": "Protocol against baseline at the paper's context limits (32 held-out tasks, official judge)",
+  "prediction": "run score, protocol − baseline at the paper's context limits, paired by task: 95% bootstrap lower bound above 0",
+  "outcome": "+24.07 [+21.69, +26.46] (SE 1.26; tasks up 32, down 0; 32 pairs)",
+  "status": "held",
+  "source": "sources/scores_at_the_paper_settings.json"
+ },
+ {
+  "group": "The protocol against the baseline",
+  "test": "Protocol against baseline at the paper's context limits (32 held-out tasks, official judge)",
+  "prediction": "run score, protocol − baseline at the paper's context limits: mean at least +10",
+  "outcome": "+24.07",
+  "status": "held",
+  "source": "sources/scores_at_the_paper_settings.json"
+ },
+ {
+  "group": "The protocol against the baseline",
+  "test": "Protocol against baseline at the paper's context limits (32 held-out tasks, official judge)",
+  "prediction": "run score, protocol at the paper's context limits − Claude Code as reported in the paper on the same 32 tasks (60.68): 95% lower bound above 0",
+  "outcome": "+15.36 [+12.99, +17.64] (paper mean on the 32 tasks 60.68)",
+  "status": "held",
+  "source": "sources/scores_at_the_paper_settings.json"
+ },
+ {
+  "group": "The protocol against the baseline",
+  "test": "Protocol against baseline at the paper's context limits (32 held-out tasks, official judge)",
+  "prediction": "run score, baseline at the paper's context limits − the paper's own OpenScience run on the same 32 tasks (59.45): 90% bootstrap interval within ±4",
+  "outcome": "−7.47 [−9.40, −5.61] (90% interval; paper mean 59.45)",
+  "status": "not held",
+  "source": "sources/scores_at_the_paper_settings.json"
+ },
+ {
+  "group": "The protocol against the baseline",
+  "test": "Protocol against baseline at the paper's context limits (32 held-out tasks, official judge)",
+  "prediction": "hidden target, protocol − baseline at the paper's context limits: mean within ±1.5",
+  "outcome": "+0.94 [−0.31, +2.19]",
+  "status": "held",
+  "source": "sources/scores_at_the_paper_settings.json"
  }
 ]
