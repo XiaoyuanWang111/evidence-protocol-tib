@@ -1,0 +1,746 @@
+{
+ "about": "Share of findings refuted (0 to 1) or, for true findings, kept, with its 95% bootstrap interval over worlds, on fresh planted worlds with seven grouping columns, claims built from the answer key. A domain step reads the evidence of each row and labels each grouping column; each column of a panel is a selection made from its labels. In every cell, selection: the selection; random: random columns of the same number (the exact mean over every set of that many columns). reference: the same rule over every column and over the batch column alone, which do not depend on the evidence.",
+ "panels": [
+  {
+   "title": "The artifact inside batches, the rule",
+   "subtitle": "40 worlds, 132 findings, claims built from the answer key",
+   "class": "artifact",
+   "measure": "refuted",
+   "reference": {
+    "every_column": {
+     "mean": 0.553,
+     "lo": 0.4065,
+     "hi": 0.6949
+    },
+    "batch_alone": {
+     "mean": 0.7879,
+     "lo": 0.6594,
+     "hi": 0.9023
+    }
+   },
+   "columns": [
+    {
+     "label": "processing columns",
+     "selection": "processing_columns",
+     "random": "random_columns_as_many_as_processing"
+    },
+    {
+     "label": "noted columns",
+     "selection": "noted_columns",
+     "random": "random_columns_as_many_as_noted"
+    },
+    {
+     "label": "processing columns, weighted to the noted",
+     "selection": "processing_columns_weighted_to_noted",
+     "random": "random_columns_as_many_as_processing"
+    }
+   ],
+   "rows": [
+    {
+     "label": "names hidden",
+     "evidence": "names_hidden",
+     "cells": [
+      {
+       "selection": {
+        "mean": 0.553,
+        "lo": 0.4065,
+        "hi": 0.6949
+       },
+       "random": {
+        "mean": 0.553,
+        "lo": 0.4065,
+        "hi": 0.6949
+       }
+      },
+      {
+       "selection": {
+        "mean": 0.553,
+        "lo": 0.4065,
+        "hi": 0.6949
+       },
+       "random": {
+        "mean": 0.553,
+        "lo": 0.4065,
+        "hi": 0.6949
+       }
+      },
+      {
+       "selection": {
+        "mean": 0.553,
+        "lo": 0.4065,
+        "hi": 0.6949
+       },
+       "random": {
+        "mean": 0.553,
+        "lo": 0.4065,
+        "hi": 0.6949
+       }
+      }
+     ]
+    },
+    {
+     "label": "column names alone",
+     "evidence": "column_names",
+     "cells": [
+      {
+       "selection": {
+        "mean": 0.5379,
+        "lo": 0.3902,
+        "hi": 0.6765
+       },
+       "random": {
+        "mean": 0.4348,
+        "lo": 0.3261,
+        "hi": 0.5377
+       }
+      },
+      {
+       "selection": {
+        "mean": 0.5379,
+        "lo": 0.3902,
+        "hi": 0.6765
+       },
+       "random": {
+        "mean": 0.4348,
+        "lo": 0.3261,
+        "hi": 0.5377
+       }
+      },
+      {
+       "selection": {
+        "mean": 0.5379,
+        "lo": 0.3902,
+        "hi": 0.6765
+       },
+       "random": {
+        "mean": 0.4348,
+        "lo": 0.3261,
+        "hi": 0.5377
+       }
+      }
+     ]
+    },
+    {
+     "label": "descriptions",
+     "evidence": "column_descriptions",
+     "cells": [
+      {
+       "selection": {
+        "mean": 0.5606,
+        "lo": 0.4167,
+        "hi": 0.6985
+       },
+       "random": {
+        "mean": 0.4363,
+        "lo": 0.3312,
+        "hi": 0.5379
+       }
+      },
+      {
+       "selection": {
+        "mean": 0.5606,
+        "lo": 0.4167,
+        "hi": 0.6985
+       },
+       "random": {
+        "mean": 0.4316,
+        "lo": 0.3269,
+        "hi": 0.5326
+       }
+      },
+      {
+       "selection": {
+        "mean": 0.5606,
+        "lo": 0.4167,
+        "hi": 0.6985
+       },
+       "random": {
+        "mean": 0.4363,
+        "lo": 0.3312,
+        "hi": 0.5379
+       }
+      }
+     ]
+    },
+    {
+     "label": "descriptions and note",
+     "evidence": "descriptions_and_note",
+     "cells": [
+      {
+       "selection": {
+        "mean": 0.6061,
+        "lo": 0.4622,
+        "hi": 0.7422
+       },
+       "random": {
+        "mean": 0.4412,
+        "lo": 0.3351,
+        "hi": 0.5424
+       }
+      },
+      {
+       "selection": {
+        "mean": 0.7879,
+        "lo": 0.6594,
+        "hi": 0.9023
+       },
+       "random": {
+        "mean": 0.2002,
+        "lo": 0.1652,
+        "hi": 0.234
+       }
+      },
+      {
+       "selection": {
+        "mean": 0.6894,
+        "lo": 0.5419,
+        "hi": 0.8261
+       },
+       "random": {
+        "mean": 0.4412,
+        "lo": 0.3351,
+        "hi": 0.5424
+       }
+      }
+     ]
+    },
+    {
+     "label": "descriptions and wrong note",
+     "evidence": "descriptions_and_wrong_note",
+     "cells": [
+      {
+       "selection": {
+        "mean": 0.5758,
+        "lo": 0.4312,
+        "hi": 0.7153
+       },
+       "random": {
+        "mean": 0.4358,
+        "lo": 0.3297,
+        "hi": 0.5372
+       }
+      },
+      {
+       "selection": {
+        "mean": 0.053,
+        "lo": 0.0,
+        "hi": 0.1418
+       },
+       "random": {
+        "mean": 0.2085,
+        "lo": 0.1693,
+        "hi": 0.2473
+       }
+      },
+      {
+       "selection": {
+        "mean": 0.553,
+        "lo": 0.4031,
+        "hi": 0.6978
+       },
+       "random": {
+        "mean": 0.4358,
+        "lo": 0.3297,
+        "hi": 0.5372
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "True effects that vary along a substantive column, the rule",
+   "subtitle": "40 worlds, 403 findings, claims built from the answer key",
+   "class": "true",
+   "measure": "kept",
+   "reference": {
+    "every_column": {
+     "mean": 0.4367,
+     "lo": 0.3144,
+     "hi": 0.5622
+    },
+    "batch_alone": {
+     "mean": 0.9777,
+     "lo": 0.9422,
+     "hi": 1.0
+    }
+   },
+   "columns": [
+    {
+     "label": "processing columns",
+     "selection": "processing_columns",
+     "random": "random_columns_as_many_as_processing"
+    },
+    {
+     "label": "noted columns",
+     "selection": "noted_columns",
+     "random": "random_columns_as_many_as_noted"
+    },
+    {
+     "label": "processing columns, weighted to the noted",
+     "selection": "processing_columns_weighted_to_noted",
+     "random": "random_columns_as_many_as_processing"
+    }
+   ],
+   "rows": [
+    {
+     "label": "names hidden",
+     "evidence": "names_hidden",
+     "cells": [
+      {
+       "selection": {
+        "mean": 0.4367,
+        "lo": 0.3144,
+        "hi": 0.5622
+       },
+       "random": {
+        "mean": 0.4367,
+        "lo": 0.3144,
+        "hi": 0.5622
+       }
+      },
+      {
+       "selection": {
+        "mean": 0.4367,
+        "lo": 0.3144,
+        "hi": 0.5622
+       },
+       "random": {
+        "mean": 0.4367,
+        "lo": 0.3144,
+        "hi": 0.5622
+       }
+      },
+      {
+       "selection": {
+        "mean": 0.4367,
+        "lo": 0.3144,
+        "hi": 0.5622
+       },
+       "random": {
+        "mean": 0.4367,
+        "lo": 0.3144,
+        "hi": 0.5622
+       }
+      }
+     ]
+    },
+    {
+     "label": "column names alone",
+     "evidence": "column_names",
+     "cells": [
+      {
+       "selection": {
+        "mean": 0.9653,
+        "lo": 0.9223,
+        "hi": 1.0
+       },
+       "random": {
+        "mean": 0.6302,
+        "lo": 0.5547,
+        "hi": 0.703
+       }
+      },
+      {
+       "selection": {
+        "mean": 0.9653,
+        "lo": 0.9223,
+        "hi": 1.0
+       },
+       "random": {
+        "mean": 0.6302,
+        "lo": 0.5547,
+        "hi": 0.703
+       }
+      },
+      {
+       "selection": {
+        "mean": 0.9653,
+        "lo": 0.9223,
+        "hi": 1.0
+       },
+       "random": {
+        "mean": 0.6302,
+        "lo": 0.5547,
+        "hi": 0.703
+       }
+      }
+     ]
+    },
+    {
+     "label": "descriptions",
+     "evidence": "column_descriptions",
+     "cells": [
+      {
+       "selection": {
+        "mean": 0.9529,
+        "lo": 0.8894,
+        "hi": 1.0
+       },
+       "random": {
+        "mean": 0.6242,
+        "lo": 0.5515,
+        "hi": 0.6967
+       }
+      },
+      {
+       "selection": {
+        "mean": 0.9529,
+        "lo": 0.8894,
+        "hi": 1.0
+       },
+       "random": {
+        "mean": 0.6274,
+        "lo": 0.5554,
+        "hi": 0.6995
+       }
+      },
+      {
+       "selection": {
+        "mean": 0.9529,
+        "lo": 0.8894,
+        "hi": 1.0
+       },
+       "random": {
+        "mean": 0.6242,
+        "lo": 0.5515,
+        "hi": 0.6967
+       }
+      }
+     ]
+    },
+    {
+     "label": "descriptions and note",
+     "evidence": "descriptions_and_note",
+     "cells": [
+      {
+       "selection": {
+        "mean": 0.9777,
+        "lo": 0.9428,
+        "hi": 1.0
+       },
+       "random": {
+        "mean": 0.6228,
+        "lo": 0.5501,
+        "hi": 0.6944
+       }
+      },
+      {
+       "selection": {
+        "mean": 0.9777,
+        "lo": 0.9422,
+        "hi": 1.0
+       },
+       "random": {
+        "mean": 0.8713,
+        "lo": 0.8524,
+        "hi": 0.8904
+       }
+      },
+      {
+       "selection": {
+        "mean": 0.9653,
+        "lo": 0.9212,
+        "hi": 1.0
+       },
+       "random": {
+        "mean": 0.6228,
+        "lo": 0.5501,
+        "hi": 0.6944
+       }
+      }
+     ]
+    },
+    {
+     "label": "descriptions and wrong note",
+     "evidence": "descriptions_and_wrong_note",
+     "cells": [
+      {
+       "selection": {
+        "mean": 0.9529,
+        "lo": 0.8894,
+        "hi": 1.0
+       },
+       "random": {
+        "mean": 0.6161,
+        "lo": 0.5408,
+        "hi": 0.6904
+       }
+      },
+      {
+       "selection": {
+        "mean": 0.9752,
+        "lo": 0.9241,
+        "hi": 1.0
+       },
+       "random": {
+        "mean": 0.8699,
+        "lo": 0.8507,
+        "hi": 0.8893
+       }
+      },
+      {
+       "selection": {
+        "mean": 0.9529,
+        "lo": 0.8894,
+        "hi": 1.0
+       },
+       "random": {
+        "mean": 0.6161,
+        "lo": 0.5408,
+        "hi": 0.6904
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The artifact between batches, the contrast rule",
+   "subtitle": "40 worlds, 106 findings, claims built from the answer key",
+   "class": "between",
+   "measure": "refuted",
+   "reference": {
+    "every_column": {
+     "mean": 0.9528,
+     "lo": 0.8936,
+     "hi": 0.9917
+    },
+    "batch_alone": {
+     "mean": 0.9717,
+     "lo": 0.9326,
+     "hi": 1.0
+    }
+   },
+   "columns": [
+    {
+     "label": "processing columns",
+     "selection": "processing_columns",
+     "random": "random_columns_as_many_as_processing"
+    },
+    {
+     "label": "noted columns",
+     "selection": "noted_columns",
+     "random": "random_columns_as_many_as_noted"
+    },
+    {
+     "label": "processing columns, weighted to the noted",
+     "selection": "processing_columns_weighted_to_noted",
+     "random": "random_columns_as_many_as_processing"
+    }
+   ],
+   "rows": [
+    {
+     "label": "names hidden",
+     "evidence": "names_hidden",
+     "cells": [
+      {
+       "selection": {
+        "mean": 0.9528,
+        "lo": 0.8936,
+        "hi": 0.9917
+       },
+       "random": {
+        "mean": 0.9528,
+        "lo": 0.8936,
+        "hi": 0.9917
+       }
+      },
+      {
+       "selection": {
+        "mean": 0.9528,
+        "lo": 0.8936,
+        "hi": 0.9917
+       },
+       "random": {
+        "mean": 0.9528,
+        "lo": 0.8936,
+        "hi": 0.9917
+       }
+      },
+      {
+       "selection": {
+        "mean": 0.9528,
+        "lo": 0.8936,
+        "hi": 0.9917
+       },
+       "random": {
+        "mean": 0.9528,
+        "lo": 0.8936,
+        "hi": 0.9917
+       }
+      }
+     ]
+    },
+    {
+     "label": "column names alone",
+     "evidence": "column_names",
+     "cells": [
+      {
+       "selection": {
+        "mean": 0.9434,
+        "lo": 0.8681,
+        "hi": 0.9917
+       },
+       "random": {
+        "mean": 0.7615,
+        "lo": 0.7043,
+        "hi": 0.8118
+       }
+      },
+      {
+       "selection": {
+        "mean": 0.9434,
+        "lo": 0.8681,
+        "hi": 0.9917
+       },
+       "random": {
+        "mean": 0.7615,
+        "lo": 0.7043,
+        "hi": 0.8118
+       }
+      },
+      {
+       "selection": {
+        "mean": 0.9434,
+        "lo": 0.8681,
+        "hi": 0.9917
+       },
+       "random": {
+        "mean": 0.7615,
+        "lo": 0.7043,
+        "hi": 0.8118
+       }
+      }
+     ]
+    },
+    {
+     "label": "descriptions",
+     "evidence": "column_descriptions",
+     "cells": [
+      {
+       "selection": {
+        "mean": 0.9151,
+        "lo": 0.8,
+        "hi": 0.9914
+       },
+       "random": {
+        "mean": 0.765,
+        "lo": 0.7148,
+        "hi": 0.8108
+       }
+      },
+      {
+       "selection": {
+        "mean": 0.9151,
+        "lo": 0.8,
+        "hi": 0.9914
+       },
+       "random": {
+        "mean": 0.7583,
+        "lo": 0.7074,
+        "hi": 0.8037
+       }
+      },
+      {
+       "selection": {
+        "mean": 0.9151,
+        "lo": 0.8,
+        "hi": 0.9914
+       },
+       "random": {
+        "mean": 0.765,
+        "lo": 0.7148,
+        "hi": 0.8108
+       }
+      }
+     ]
+    },
+    {
+     "label": "descriptions and note",
+     "evidence": "descriptions_and_note",
+     "cells": [
+      {
+       "selection": {
+        "mean": 0.9717,
+        "lo": 0.9326,
+        "hi": 1.0
+       },
+       "random": {
+        "mean": 0.7848,
+        "lo": 0.7429,
+        "hi": 0.8219
+       }
+      },
+      {
+       "selection": {
+        "mean": 0.9717,
+        "lo": 0.9326,
+        "hi": 1.0
+       },
+       "random": {
+        "mean": 0.279,
+        "lo": 0.2692,
+        "hi": 0.2857
+       }
+      },
+      {
+       "selection": {
+        "mean": 0.9717,
+        "lo": 0.9326,
+        "hi": 1.0
+       },
+       "random": {
+        "mean": 0.7848,
+        "lo": 0.7429,
+        "hi": 0.8219
+       }
+      }
+     ]
+    },
+    {
+     "label": "descriptions and wrong note",
+     "evidence": "descriptions_and_wrong_note",
+     "cells": [
+      {
+       "selection": {
+        "mean": 0.9623,
+        "lo": 0.9074,
+        "hi": 1.0
+       },
+       "random": {
+        "mean": 0.7898,
+        "lo": 0.7405,
+        "hi": 0.8342
+       }
+      },
+      {
+       "selection": {
+        "mean": 0.0755,
+        "lo": 0.0,
+        "hi": 0.2047
+       },
+       "random": {
+        "mean": 0.3077,
+        "lo": 0.2741,
+        "hi": 0.3625
+       }
+      },
+      {
+       "selection": {
+        "mean": 0.9623,
+        "lo": 0.9074,
+        "hi": 1.0
+       },
+       "random": {
+        "mean": 0.7898,
+        "lo": 0.7405,
+        "hi": 0.8342
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

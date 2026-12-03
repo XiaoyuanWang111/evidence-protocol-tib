@@ -1,0 +1,1005 @@
+{
+ "about": "Share of findings refuted (0 to 1) or, for true findings, kept, with its 95% bootstrap interval, over worlds on planted worlds and over tasks on the benchmark. Four rules read on the same findings: the contrast rule, the rule, the rule with the within-level test and the combined rule (the rule or the contrast rule). Hollow rows: the same rule on a grouping that carries nothing (a decoy grouping, a random grouping with the batch sizes, or a random twin of each grouping column with the same level sizes on the same rows). The benchmark's first column counts only the findings the rule of that row decides; its last column is the difference of the second between the data's groupings and their random twins, on which a registered prediction of the contrast rule was not held. A finding without an evaluated effect counts as not refuted.",
+ "panels": [
+  {
+   "title": "Fresh planted worlds, claims from the answer key",
+   "subtitle": "40 worlds per setting; the last column from worlds whose true effects vary strongly between batches",
+   "columns": [
+    {
+     "label": "artifact between batches",
+     "findings": 90,
+     "class": "between",
+     "measure": "refuted"
+    },
+    {
+     "label": "artifact inside batches",
+     "findings": 93,
+     "class": "artifact",
+     "measure": "refuted"
+    },
+    {
+     "label": "true effects",
+     "findings": 177,
+     "class": "true",
+     "measure": "kept"
+    },
+    {
+     "label": "true effects that vary strongly",
+     "findings": 382,
+     "class": "true",
+     "measure": "kept"
+    }
+   ],
+   "rows": [
+    {
+     "label": "the contrast rule",
+     "kind": "data",
+     "cells": [
+      {
+       "mean": 0.9333,
+       "lo": 0.8642,
+       "hi": 0.9857
+      },
+      {
+       "mean": 0.0,
+       "lo": 0.0,
+       "hi": 0.0
+      },
+      {
+       "mean": 1.0,
+       "lo": 1.0,
+       "hi": 1.0
+      },
+      {
+       "mean": 1.0,
+       "lo": 1.0,
+       "hi": 1.0
+      }
+     ]
+    },
+    {
+     "label": "the same on a decoy grouping",
+     "kind": "decoy",
+     "cells": [
+      {
+       "mean": 0.0,
+       "lo": 0.0,
+       "hi": 0.0
+      },
+      {
+       "mean": 0.0,
+       "lo": 0.0,
+       "hi": 0.0
+      },
+      {
+       "mean": 1.0,
+       "lo": 1.0,
+       "hi": 1.0
+      },
+      {
+       "mean": 1.0,
+       "lo": 1.0,
+       "hi": 1.0
+      }
+     ]
+    },
+    {
+     "label": "the same on a random grouping",
+     "kind": "random",
+     "cells": [
+      {
+       "mean": 0.0,
+       "lo": 0.0,
+       "hi": 0.0
+      },
+      {
+       "mean": 0.0,
+       "lo": 0.0,
+       "hi": 0.0
+      },
+      {
+       "mean": 1.0,
+       "lo": 1.0,
+       "hi": 1.0
+      },
+      {
+       "mean": 1.0,
+       "lo": 1.0,
+       "hi": 1.0
+      }
+     ]
+    },
+    {
+     "label": "the rule",
+     "kind": "data",
+     "cells": [
+      {
+       "mean": 0.0,
+       "lo": 0.0,
+       "hi": 0.0
+      },
+      {
+       "mean": 0.7634,
+       "lo": 0.6404,
+       "hi": 0.8614
+      },
+      {
+       "mean": 0.9605,
+       "lo": 0.9045,
+       "hi": 1.0
+      },
+      {
+       "mean": 0.3246,
+       "lo": 0.2225,
+       "hi": 0.4324
+      }
+     ]
+    },
+    {
+     "label": "the rule with the within-level test",
+     "kind": "data",
+     "cells": [
+      {
+       "mean": 0.9889,
+       "lo": 0.963,
+       "hi": 1.0
+      },
+      {
+       "mean": 0.7849,
+       "lo": 0.6667,
+       "hi": 0.8796
+      },
+      {
+       "mean": 0.9605,
+       "lo": 0.9045,
+       "hi": 1.0
+      },
+      {
+       "mean": 0.3246,
+       "lo": 0.2225,
+       "hi": 0.4324
+      }
+     ]
+    },
+    {
+     "label": "the same on a random grouping",
+     "kind": "random",
+     "cells": [
+      {
+       "mean": 0.0333,
+       "lo": 0.0,
+       "hi": 0.1098
+      },
+      {
+       "mean": 0.0323,
+       "lo": 0.0,
+       "hi": 0.0741
+      },
+      {
+       "mean": 0.9492,
+       "lo": 0.8789,
+       "hi": 1.0
+      },
+      {
+       "mean": 0.9869,
+       "lo": 0.96,
+       "hi": 1.0
+      }
+     ]
+    },
+    {
+     "label": "the combined rule",
+     "kind": "data",
+     "cells": [
+      {
+       "mean": 0.9333,
+       "lo": 0.8642,
+       "hi": 0.9857
+      },
+      {
+       "mean": 0.7634,
+       "lo": 0.6404,
+       "hi": 0.8614
+      },
+      {
+       "mean": 0.9605,
+       "lo": 0.9045,
+       "hi": 1.0
+      },
+      {
+       "mean": 0.3246,
+       "lo": 0.2225,
+       "hi": 0.4324
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Fresh planted worlds, claims from the finding's text through the model step",
+   "subtitle": "40 worlds per setting; the last column from worlds whose true effects vary strongly between batches",
+   "columns": [
+    {
+     "label": "artifact between batches",
+     "findings": 93,
+     "class": "between",
+     "measure": "refuted"
+    },
+    {
+     "label": "artifact inside batches",
+     "findings": 120,
+     "class": "artifact",
+     "measure": "refuted"
+    },
+    {
+     "label": "true effects",
+     "findings": 166,
+     "class": "true",
+     "measure": "kept"
+    },
+    {
+     "label": "true effects that vary strongly",
+     "findings": 385,
+     "class": "true",
+     "measure": "kept"
+    }
+   ],
+   "rows": [
+    {
+     "label": "the contrast rule",
+     "kind": "data",
+     "cells": [
+      {
+       "mean": 0.9462,
+       "lo": 0.9012,
+       "hi": 0.9875
+      },
+      {
+       "mean": 0.0,
+       "lo": 0.0,
+       "hi": 0.0
+      },
+      {
+       "mean": 1.0,
+       "lo": 1.0,
+       "hi": 1.0
+      },
+      {
+       "mean": 1.0,
+       "lo": 1.0,
+       "hi": 1.0
+      }
+     ]
+    },
+    {
+     "label": "the same on a decoy grouping",
+     "kind": "decoy",
+     "cells": [
+      {
+       "mean": 0.0,
+       "lo": 0.0,
+       "hi": 0.0
+      },
+      {
+       "mean": 0.0,
+       "lo": 0.0,
+       "hi": 0.0
+      },
+      {
+       "mean": 1.0,
+       "lo": 1.0,
+       "hi": 1.0
+      },
+      {
+       "mean": 1.0,
+       "lo": 1.0,
+       "hi": 1.0
+      }
+     ]
+    },
+    {
+     "label": "the same on a random grouping",
+     "kind": "random",
+     "cells": [
+      {
+       "mean": 0.0,
+       "lo": 0.0,
+       "hi": 0.0
+      },
+      {
+       "mean": 0.0,
+       "lo": 0.0,
+       "hi": 0.0
+      },
+      {
+       "mean": 0.994,
+       "lo": 0.9797,
+       "hi": 1.0
+      },
+      {
+       "mean": 1.0,
+       "lo": 1.0,
+       "hi": 1.0
+      }
+     ]
+    },
+    {
+     "label": "the rule",
+     "kind": "data",
+     "cells": [
+      {
+       "mean": 0.0108,
+       "lo": 0.0,
+       "hi": 0.0366
+      },
+      {
+       "mean": 0.5667,
+       "lo": 0.4436,
+       "hi": 0.6803
+      },
+      {
+       "mean": 0.9759,
+       "lo": 0.9394,
+       "hi": 1.0
+      },
+      {
+       "mean": 0.3403,
+       "lo": 0.2578,
+       "hi": 0.4274
+      }
+     ]
+    },
+    {
+     "label": "the rule with the within-level test",
+     "kind": "data",
+     "cells": [
+      {
+       "mean": 0.957,
+       "lo": 0.9189,
+       "hi": 0.9897
+      },
+      {
+       "mean": 0.5833,
+       "lo": 0.4672,
+       "hi": 0.6911
+      },
+      {
+       "mean": 0.9699,
+       "lo": 0.9315,
+       "hi": 1.0
+      },
+      {
+       "mean": 0.3403,
+       "lo": 0.2578,
+       "hi": 0.4274
+      }
+     ]
+    },
+    {
+     "label": "the same on a random grouping",
+     "kind": "random",
+     "cells": [
+      {
+       "mean": 0.0,
+       "lo": 0.0,
+       "hi": 0.0
+      },
+      {
+       "mean": 0.0083,
+       "lo": 0.0,
+       "hi": 0.0275
+      },
+      {
+       "mean": 0.9518,
+       "lo": 0.8989,
+       "hi": 0.9937
+      },
+      {
+       "mean": 0.9688,
+       "lo": 0.9282,
+       "hi": 1.0
+      }
+     ]
+    },
+    {
+     "label": "the combined rule",
+     "kind": "data",
+     "cells": [
+      {
+       "mean": 0.9462,
+       "lo": 0.9012,
+       "hi": 0.9875
+      },
+      {
+       "mean": 0.5667,
+       "lo": 0.4436,
+       "hi": 0.6803
+      },
+      {
+       "mean": 0.9759,
+       "lo": 0.9394,
+       "hi": 1.0
+      },
+      {
+       "mean": 0.3403,
+       "lo": 0.2578,
+       "hi": 0.4274
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Findings agent runs wrote, worlds with an artifact between batches",
+   "subtitle": "30 worlds, 284 findings, the same runs as in figure 10",
+   "columns": [
+    {
+     "label": "artifact between batches",
+     "findings": 13,
+     "class": "between",
+     "measure": "refuted"
+    },
+    {
+     "label": "artifact inside batches",
+     "findings": 21,
+     "class": "artifact",
+     "measure": "refuted"
+    },
+    {
+     "label": "true effects",
+     "findings": 36,
+     "class": "true",
+     "measure": "kept"
+    },
+    {
+     "label": "all findings",
+     "findings": 284,
+     "class": "all",
+     "measure": "refuted"
+    }
+   ],
+   "rows": [
+    {
+     "label": "the contrast rule",
+     "kind": "data",
+     "cells": [
+      {
+       "mean": 0.8462,
+       "lo": 0.6,
+       "hi": 1.0
+      },
+      {
+       "mean": 0.0,
+       "lo": 0.0,
+       "hi": 0.0
+      },
+      {
+       "mean": 1.0,
+       "lo": 1.0,
+       "hi": 1.0
+      },
+      {
+       "mean": 0.0528,
+       "lo": 0.0252,
+       "hi": 0.0865
+      }
+     ]
+    },
+    {
+     "label": "the same on a decoy grouping",
+     "kind": "decoy",
+     "cells": [
+      {
+       "mean": 0.0,
+       "lo": 0.0,
+       "hi": 0.0
+      },
+      {
+       "mean": 0.0,
+       "lo": 0.0,
+       "hi": 0.0
+      },
+      {
+       "mean": 1.0,
+       "lo": 1.0,
+       "hi": 1.0
+      },
+      {
+       "mean": 0.0,
+       "lo": 0.0,
+       "hi": 0.0
+      }
+     ]
+    },
+    {
+     "label": "the same on a random grouping",
+     "kind": "random",
+     "cells": [
+      {
+       "mean": 0.0,
+       "lo": 0.0,
+       "hi": 0.0
+      },
+      {
+       "mean": 0.0,
+       "lo": 0.0,
+       "hi": 0.0
+      },
+      {
+       "mean": 1.0,
+       "lo": 1.0,
+       "hi": 1.0
+      },
+      {
+       "mean": 0.0,
+       "lo": 0.0,
+       "hi": 0.0
+      }
+     ]
+    },
+    {
+     "label": "the rule",
+     "kind": "data",
+     "cells": [
+      {
+       "mean": 0.0769,
+       "lo": 0.0,
+       "hi": 0.2667
+      },
+      {
+       "mean": 0.619,
+       "lo": 0.3913,
+       "hi": 0.8182
+      },
+      {
+       "mean": 1.0,
+       "lo": 1.0,
+       "hi": 1.0
+      },
+      {
+       "mean": 0.0599,
+       "lo": 0.0316,
+       "hi": 0.0912
+      }
+     ]
+    },
+    {
+     "label": "the rule with the within-level test",
+     "kind": "data",
+     "cells": [
+      {
+       "mean": 0.9231,
+       "lo": 0.75,
+       "hi": 1.0
+      },
+      {
+       "mean": 0.6667,
+       "lo": 0.45,
+       "hi": 0.8571
+      },
+      {
+       "mean": 1.0,
+       "lo": 1.0,
+       "hi": 1.0
+      },
+      {
+       "mean": 0.1655,
+       "lo": 0.1201,
+       "hi": 0.2122
+      }
+     ]
+    },
+    {
+     "label": "the same on a random grouping",
+     "kind": "random",
+     "cells": [
+      {
+       "mean": 0.0,
+       "lo": 0.0,
+       "hi": 0.0
+      },
+      {
+       "mean": 0.0,
+       "lo": 0.0,
+       "hi": 0.0
+      },
+      {
+       "mean": 0.9722,
+       "lo": 0.907,
+       "hi": 1.0
+      },
+      {
+       "mean": 0.0915,
+       "lo": 0.0599,
+       "hi": 0.1241
+      }
+     ]
+    },
+    {
+     "label": "the combined rule",
+     "kind": "data",
+     "cells": [
+      {
+       "mean": 0.8462,
+       "lo": 0.6,
+       "hi": 1.0
+      },
+      {
+       "mean": 0.619,
+       "lo": 0.3913,
+       "hi": 0.8182
+      },
+      {
+       "mean": 1.0,
+       "lo": 1.0,
+       "hi": 1.0
+      },
+      {
+       "mean": 0.1092,
+       "lo": 0.0702,
+       "hi": 0.1514
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Findings agent runs wrote, base worlds with seven grouping columns",
+   "subtitle": "14 worlds, 413 findings",
+   "columns": [
+    {
+     "label": "artifact inside batches",
+     "findings": 40,
+     "class": "artifact",
+     "measure": "refuted"
+    },
+    {
+     "label": "true effects",
+     "findings": 79,
+     "class": "true",
+     "measure": "kept"
+    },
+    {
+     "label": "all findings",
+     "findings": 413,
+     "class": "all",
+     "measure": "refuted"
+    }
+   ],
+   "rows": [
+    {
+     "label": "the contrast rule",
+     "kind": "data",
+     "cells": [
+      {
+       "mean": 0.0,
+       "lo": 0.0,
+       "hi": 0.0
+      },
+      {
+       "mean": 1.0,
+       "lo": 1.0,
+       "hi": 1.0
+      },
+      {
+       "mean": 0.0073,
+       "lo": 0.0,
+       "hi": 0.0146
+      }
+     ]
+    },
+    {
+     "label": "the same on a decoy grouping",
+     "kind": "decoy",
+     "cells": [
+      {
+       "mean": 0.0,
+       "lo": 0.0,
+       "hi": 0.0
+      },
+      {
+       "mean": 1.0,
+       "lo": 1.0,
+       "hi": 1.0
+      },
+      {
+       "mean": 0.0,
+       "lo": 0.0,
+       "hi": 0.0
+      }
+     ]
+    },
+    {
+     "label": "the same on a random twin",
+     "kind": "random",
+     "cells": [
+      {
+       "mean": 0.0,
+       "lo": 0.0,
+       "hi": 0.0
+      },
+      {
+       "mean": 1.0,
+       "lo": 1.0,
+       "hi": 1.0
+      },
+      {
+       "mean": 0.0024,
+       "lo": 0.0,
+       "hi": 0.0073
+      }
+     ]
+    },
+    {
+     "label": "the rule",
+     "kind": "data",
+     "cells": [
+      {
+       "mean": 0.3,
+       "lo": 0.125,
+       "hi": 0.4524
+      },
+      {
+       "mean": 1.0,
+       "lo": 1.0,
+       "hi": 1.0
+      },
+      {
+       "mean": 0.0702,
+       "lo": 0.0457,
+       "hi": 0.0951
+      }
+     ]
+    },
+    {
+     "label": "the rule with the within-level test",
+     "kind": "data",
+     "cells": [
+      {
+       "mean": 0.425,
+       "lo": 0.2407,
+       "hi": 0.5938
+      },
+      {
+       "mean": 0.8734,
+       "lo": 0.8158,
+       "hi": 0.9259
+      },
+      {
+       "mean": 0.3051,
+       "lo": 0.2736,
+       "hi": 0.3382
+      }
+     ]
+    },
+    {
+     "label": "the same on a random twin",
+     "kind": "random",
+     "cells": [
+      {
+       "mean": 0.1,
+       "lo": 0.0213,
+       "hi": 0.2333
+      },
+      {
+       "mean": 0.7848,
+       "lo": 0.6438,
+       "hi": 0.9079
+      },
+      {
+       "mean": 0.2131,
+       "lo": 0.155,
+       "hi": 0.2732
+      }
+     ]
+    },
+    {
+     "label": "the combined rule",
+     "kind": "data",
+     "cells": [
+      {
+       "mean": 0.3,
+       "lo": 0.125,
+       "hi": 0.4524
+      },
+      {
+       "mean": 1.0,
+       "lo": 1.0,
+       "hi": 1.0
+      },
+      {
+       "mean": 0.0775,
+       "lo": 0.0506,
+       "hi": 0.1041
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The benchmark's own findings",
+   "subtitle": "14 held-out tasks, 837 findings, no truth label; filled rows on the data's own grouping columns",
+   "columns": [
+    {
+     "label": "among the findings it decides",
+     "findings": null,
+     "class": "all",
+     "measure": "refuted"
+    },
+    {
+     "label": "all findings",
+     "findings": 837,
+     "class": "all",
+     "measure": "refuted"
+    },
+    {
+     "label": "data's groupings minus random twins, all findings",
+     "findings": null,
+     "class": "all",
+     "measure": "difference"
+    }
+   ],
+   "rows": [
+    {
+     "label": "the contrast rule",
+     "kind": "data",
+     "cells": [
+      {
+       "mean": 0.0428,
+       "lo": 0.0126,
+       "hi": 0.0889
+      },
+      {
+       "mean": 0.0131,
+       "lo": 0.0036,
+       "hi": 0.025
+      },
+      {
+       "mean": 0.0048,
+       "lo": -0.0024,
+       "hi": 0.0118
+      }
+     ]
+    },
+    {
+     "label": "the same on random twins",
+     "kind": "random",
+     "cells": [
+      {
+       "mean": 0.029,
+       "lo": 0.0082,
+       "hi": 0.071
+      },
+      {
+       "mean": 0.0084,
+       "lo": 0.0024,
+       "hi": 0.0166
+      },
+      null
+     ]
+    },
+    {
+     "label": "the rule",
+     "kind": "data",
+     "cells": [
+      {
+       "mean": 0.7143,
+       "lo": 0.5724,
+       "hi": 0.7922
+      },
+      {
+       "mean": 0.221,
+       "lo": 0.1066,
+       "hi": 0.3503
+      },
+      {
+       "mean": 0.1935,
+       "lo": 0.0898,
+       "hi": 0.308
+      }
+     ]
+    },
+    {
+     "label": "the same on random twins",
+     "kind": "random",
+     "cells": [
+      {
+       "mean": 0.0947,
+       "lo": 0.0402,
+       "hi": 0.1657
+      },
+      {
+       "mean": 0.0275,
+       "lo": 0.0085,
+       "hi": 0.0482
+      },
+      null
+     ]
+    },
+    {
+     "label": "the rule with the within-level test",
+     "kind": "data",
+     "cells": [
+      {
+       "mean": 0.7838,
+       "lo": 0.7119,
+       "hi": 0.836
+      },
+      {
+       "mean": 0.2425,
+       "lo": 0.1283,
+       "hi": 0.3694
+      },
+      {
+       "mean": 0.1924,
+       "lo": 0.0884,
+       "hi": 0.3075
+      }
+     ]
+    },
+    {
+     "label": "the same on random twins",
+     "kind": "random",
+     "cells": [
+      {
+       "mean": 0.1728,
+       "lo": 0.0972,
+       "hi": 0.31
+      },
+      {
+       "mean": 0.0502,
+       "lo": 0.0255,
+       "hi": 0.0771
+      },
+      null
+     ]
+    },
+    {
+     "label": "the combined rule",
+     "kind": "data",
+     "cells": [
+      {
+       "mean": 0.722,
+       "lo": 0.5773,
+       "hi": 0.8024
+      },
+      {
+       "mean": 0.2234,
+       "lo": 0.1079,
+       "hi": 0.3536
+      },
+      {
+       "mean": 0.1912,
+       "lo": 0.0861,
+       "hi": 0.3076
+      }
+     ]
+    },
+    {
+     "label": "the same on random twins",
+     "kind": "random",
+     "cells": [
+      {
+       "mean": 0.1111,
+       "lo": 0.0484,
+       "hi": 0.2097
+      },
+      {
+       "mean": 0.0323,
+       "lo": 0.0109,
+       "hi": 0.0561
+      },
+      null
+     ]
+    }
+   ],
+   "registered": {
+    "row": 0,
+    "column": 2,
+    "bound": 0.0,
+    "status": "not held",
+    "text": "registered: lower end at least 0; not held"
+   }
+  }
+ ]
+}

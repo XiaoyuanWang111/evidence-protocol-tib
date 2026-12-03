@@ -1,0 +1,131 @@
+{
+ "about": "Hidden target (0 to 10) of a choice among the runs of one task minus one run, paired by task, 95% bootstrap interval over held-out tasks. A selector chooses five findings; a card counts at the level of a run whose matched finding was chosen. Hollow rows use the cards: the oracle, and every finding of the shared groups. Under the development judge the judge's per-finding score is read without rubric item 'frozen search for prior art', which that judge gave only to findings matched to a card.",
+ "panels": [
+  {
+   "title": "Official judge",
+   "pool": "three protocol runs per task, 32 tasks",
+   "one_run": 5.755208333333333,
+   "rows": [
+    {
+     "label": "best of each card over the runs (oracle)",
+     "kind": "oracle",
+     "mean": 1.9791666666666665,
+     "lo": 1.4583333333333333,
+     "hi": 2.5260416666666665
+    },
+    {
+     "label": "run with the best quality score",
+     "kind": "judge",
+     "mean": -0.2864583333333334,
+     "lo": -0.9635416666666667,
+     "hi": 0.3645833333333332
+    },
+    {
+     "label": "five best-scored findings",
+     "kind": "judge",
+     "mean": -1.4583333333333335,
+     "lo": -2.447916666666667,
+     "hi": -0.46875000000000006
+    },
+    {
+     "label": "five findings at random",
+     "kind": "chance",
+     "mean": -1.1200520833333336,
+     "lo": -1.4372395833333336,
+     "hi": -0.8143229166666668
+    },
+    {
+     "label": "model: five most important",
+     "kind": "model",
+     "mean": -0.13020833333333343,
+     "lo": -1.1197916666666667,
+     "hi": 0.8593749999999998
+    },
+    {
+     "label": "model, with earlier literature",
+     "kind": "model",
+     "mean": -0.4427083333333334,
+     "lo": -1.1979166666666667,
+     "hi": 0.31249999999999983
+    },
+    {
+     "label": "shared by most runs, judge picks the finding",
+     "kind": "shared",
+     "mean": 0.10416666666666656,
+     "lo": -0.5989583333333335,
+     "hi": 0.7812499999999999
+    },
+    {
+     "label": "shared by most runs, no judge score",
+     "kind": "shared",
+     "mean": 0.4947916666666666,
+     "lo": -0.26041666666666674,
+     "hi": 1.1979166666666665
+    }
+   ]
+  },
+  {
+   "title": "Development judge, score without the prior-art item",
+   "pool": "two protocol runs and two of the version before the released one per task, 31 tasks",
+   "one_run": 7.116935483870968,
+   "rows": [
+    {
+     "label": "best of each card over the runs (oracle)",
+     "kind": "oracle",
+     "mean": 2.0766129032258065,
+     "lo": 1.3709677419354838,
+     "hi": 2.8629032258064515
+    },
+    {
+     "label": "five best-scored findings",
+     "kind": "judge",
+     "mean": -0.9879032258064516,
+     "lo": -2.0161290322580645,
+     "hi": 0.08064516129032258
+    },
+    {
+     "label": "five findings at random",
+     "kind": "chance",
+     "mean": -1.660483870967742,
+     "lo": -1.999462365591398,
+     "hi": -1.3013440860215055
+    },
+    {
+     "label": "model: five most important",
+     "kind": "model",
+     "mean": -0.34274193548387094,
+     "lo": -1.1491935483870968,
+     "hi": 0.4435483870967742
+    },
+    {
+     "label": "model, with earlier literature",
+     "kind": "model",
+     "mean": -0.907258064516129,
+     "lo": -1.8346774193548387,
+     "hi": -0.04032258064516129
+    },
+    {
+     "label": "shared by most runs, judge picks the finding",
+     "kind": "shared",
+     "mean": -0.020161290322580645,
+     "lo": -1.0483870967741935,
+     "hi": 0.9274193548387096
+    },
+    {
+     "label": "shared by most runs, no judge score",
+     "kind": "shared",
+     "mean": 0.14112903225806453,
+     "lo": -0.7459677419354839,
+     "hi": 0.967741935483871
+    },
+    {
+     "label": "shared by most runs, every finding of the groups",
+     "kind": "oracle",
+     "mean": 1.4314516129032258,
+     "lo": 0.8467741935483871,
+     "hi": 2.056451612903226
+    }
+   ]
+  }
+ ]
+}

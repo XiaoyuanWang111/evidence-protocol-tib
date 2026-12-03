@@ -1,0 +1,114 @@
+{
+ "about": "Held-out confirmation of the final system in real runs: official judge, 32 held-out tasks, one new seed per system; the control is the protocol and the final system is the protocol whose kit writes the records line. Means over tasks and paired differences (final system - control) with 95% bootstrap intervals over tasks, as printed by the registered readout code/readouts/confirmation_scores.py. Aggregates only.",
+ "pairs": 32,
+ "arms": [
+  {
+   "key": "control",
+   "label": "Protocol",
+   "runs": 32,
+   "hi": 81.659375,
+   "lo": 77.31562500000001,
+   "mean": 79.60312499999999
+  },
+  {
+   "key": "final",
+   "label": "Protocol + records line",
+   "runs": 32,
+   "hi": 85.08445312500001,
+   "lo": 79.903046875,
+   "mean": 82.47187500000001
+  }
+ ],
+ "paper_claude_code": 60.684375,
+ "paired": [
+  {
+   "key": "score",
+   "label": "run score",
+   "down": 11,
+   "hi": 6.021953124999996,
+   "lo": -0.11257812500000064,
+   "mean": 2.8687499999999986,
+   "se": 1.596401178836423,
+   "up": 20
+  },
+  {
+   "key": "quality",
+   "label": "quality (0-80)",
+   "down": 12,
+   "hi": 5.812734374999994,
+   "lo": 0.37179687499999803,
+   "mean": 2.9781249999999986,
+   "se": 1.426348642902173,
+   "up": 20
+  },
+  {
+   "key": "hidden",
+   "label": "hidden target (0-10)",
+   "down": 9,
+   "hi": 1.171875,
+   "lo": -1.09375,
+   "mean": 0.078125,
+   "se": 0.5884940864771271,
+   "up": 10
+  },
+  {
+   "key": "yield",
+   "label": "yield (0-10)",
+   "down": 5,
+   "hi": 0.125,
+   "lo": -0.5,
+   "mean": -0.1875,
+   "se": 0.1645956678377889,
+   "up": 2
+  },
+  {
+   "key": "penalty",
+   "label": "penalty (0-10)",
+   "down": 0,
+   "hi": 0.0,
+   "lo": 0.0,
+   "mean": 0.0,
+   "se": 0.0,
+   "up": 0
+  }
+ ],
+ "registered_predictions": {
+  "run score: mean at least +2.5 and 95% lower bound above 0": false,
+  "hidden target within +-1.5": true,
+  "every report carries exactly the tool's records lines": true,
+  "at least 31 of 32 runs completed per arm": true,
+  "final system - best system in the paper: 95% lower bound at least +15": true
+ },
+ "final_system_minus_paper_best": {
+  "mean": 21.787499999999998,
+  "lo": 18.64046875,
+  "hi": 24.934453124999997
+ },
+ "control_records_lines": 0,
+ "guard_clean_both_arms": false,
+ "guard": {
+  "pythonpath_calls": 32,
+  "runs_flagged": 3,
+  "tasks_concerned": 3,
+  "calls_naming_another_kit": 0,
+  "environment_stops": 0,
+  "without_the_tasks_concerned": {
+   "hidden": {
+    "down": 8,
+    "hi": 1.293103448275862,
+    "lo": -1.206896551724138,
+    "mean": 0.08620689655172414,
+    "se": 0.6384966205327941,
+    "up": 9
+   },
+   "score": {
+    "down": 10,
+    "hi": 6.538275862068959,
+    "lo": 0.07931034482758512,
+    "mean": 3.179310344827585,
+    "se": 1.6870659763711622,
+    "up": 18
+   }
+  }
+ }
+}

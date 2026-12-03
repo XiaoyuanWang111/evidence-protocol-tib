@@ -1,0 +1,85 @@
+{
+ "about": "Registered two-by-two test of the earlier version of the protocol and of the review round: four systems, three seeds, 271 runs, development judge. Effects are means over tasks with 95% bootstrap intervals over tasks; the parts of the score overlap and are not a full breakdown. The values are reported from the experiment's log; no readout in this repository.",
+ "tib": [
+  {
+   "key": "total",
+   "label": "TIB run score",
+   "mean": 8.78,
+   "lo": 6.98,
+   "hi": 10.49
+  },
+  {
+   "key": "code",
+   "label": "items the scoring program checks by code",
+   "mean": 8.27,
+   "lo": 7.54,
+   "hi": 9.04
+  },
+  {
+   "key": "judge",
+   "label": "items the judge scores",
+   "mean": 3.21,
+   "lo": 2.45,
+   "hi": 3.95
+  },
+  {
+   "key": "conclusion",
+   "label": "of these: items on the conclusion itself",
+   "mean": 0.37,
+   "lo": -0.21,
+   "hi": 0.95
+  },
+  {
+   "key": "hidden",
+   "label": "hidden target",
+   "mean": -1.45,
+   "lo": -2.18,
+   "hi": -0.69
+  }
+ ],
+ "truth": [
+  {
+   "measurement": "first version",
+   "tasks": 21,
+   "protocol": [
+    -0.015,
+    -0.104,
+    0.067
+   ],
+   "review": [
+    0.074,
+    -0.055,
+    0.205
+   ]
+  },
+  {
+   "measurement": "second version",
+   "tasks": 22,
+   "protocol": [
+    -0.006,
+    -0.086,
+    0.067
+   ],
+   "review": [
+    0.077,
+    -0.024,
+    0.178
+   ]
+  },
+  {
+   "measurement": "third version",
+   "tasks": 23,
+   "protocol": [
+    -0.01,
+    -0.081,
+    0.058
+   ],
+   "review": [
+    0.005,
+    -0.077,
+    0.085
+   ]
+  }
+ ],
+ "registered_upper_bound": 0.15
+}

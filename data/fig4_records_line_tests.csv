@@ -1,0 +1,5 @@
+test,tasks,judge,unit,n,run_mean,run_se,hidden_mean,hidden_se,ctl_n,ctl_mean,ctl_se,source
+development copies,development,Claude Sonnet 5.5,runs,48,2.2364583333333328,0.7392308088769358,-0.10416666666666667,0.1333,14,-0.32500000000000184,0.7901305706535587,sources/records_line_development_copies.json; the SE of the hidden target is reported from the experiment's log; no readout in this repository
+held-out copies,held-out,Claude Sonnet 5.5,runs,64,3.835937500000001,0.745087639951058,0.0,0.167,11,-1.1999999999999977,1.5224,sources/records_line_heldout_copies_sonnet.json; the SEs of the hidden target and of the control are reported from the experiment's log; no readout in this repository
+"development copies, later runs",development,Claude Sonnet 5.5,tasks (2 judge passes averaged),8,2.6062499999999993,0.87216057151192,0.46875,0.22872657959731246,,,,sources/kit_records_revision_screen.json
+held-out copies,held-out,Official (GLM-5.1),runs,64,5.0656,0.7154,0.078125,0.2488,11,1.1818,1.0427,"sources/records_line_heldout_copies_official.{txt,json}"

@@ -1,0 +1,245 @@
+{
+ "about": "Share of findings refuted (0 to 1) with its 95% bootstrap interval, over worlds on planted worlds and over tasks on the benchmark. Colour: the finding's cause where the world's key gives it (an artifact planted inside batches, an artifact made between batches, a true effect); grey for all findings whatever their cause, and on the benchmark, where no truth is known. For true findings the share refuted is one minus the share kept. Hollow rows: the same check on a grouping that carries nothing (a random grouping with the batch sizes, or a random twin of each grouping column with the same level sizes on the same rows). Claims from the finding's text through the model step; a finding without an evaluated effect counts as not refuted, except in the benchmark's first two rows, which count only the findings the rule decides.",
+ "panels": [
+  {
+   "title": "Findings of agent runs on planted worlds",
+   "subtitle": "14 worlds, 40 artifact and 79 true findings",
+   "rows": [
+    {
+     "label": "the rule",
+     "class": "artifact",
+     "kind": "data",
+     "mean": 0.425,
+     "lo": 0.2353,
+     "hi": 0.6316
+    },
+    {
+     "label": "the rule",
+     "class": "true",
+     "kind": "data",
+     "mean": 0.0127,
+     "lo": 0.0,
+     "hi": 0.0423
+    },
+    {
+     "label": "the rule on a random grouping",
+     "class": "artifact",
+     "kind": "random",
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    },
+    {
+     "label": "the rule on a random grouping",
+     "class": "true",
+     "kind": "random",
+     "mean": 0.0759,
+     "lo": 0.0,
+     "hi": 0.2278
+    },
+    {
+     "label": "validation on a hold-out of random rows",
+     "class": "artifact",
+     "kind": "data",
+     "mean": 0.075,
+     "lo": 0.0,
+     "hi": 0.1667
+    },
+    {
+     "label": "validation on a hold-out of random rows",
+     "class": "true",
+     "kind": "data",
+     "mean": 0.0886,
+     "lo": 0.0,
+     "hi": 0.241
+    },
+    {
+     "label": "agreement between runs",
+     "class": "artifact",
+     "kind": "data",
+     "mean": 0.55,
+     "lo": 0.3902,
+     "hi": 0.7714
+    },
+    {
+     "label": "agreement between runs",
+     "class": "true",
+     "kind": "data",
+     "mean": 0.3418,
+     "lo": 0.2299,
+     "hi": 0.4865
+    },
+    {
+     "label": "testing on new batches, which no run can do",
+     "class": "artifact",
+     "kind": "data",
+     "mean": 0.875,
+     "lo": 0.7391,
+     "hi": 0.9744
+    },
+    {
+     "label": "testing on new batches, which no run can do",
+     "class": "true",
+     "kind": "data",
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    }
+   ]
+  },
+  {
+   "title": "Where the rule stops, with the model step",
+   "subtitle": "fresh planted worlds, 40 per setting",
+   "rows": [
+    {
+     "label": "seven grouping columns, rule over all",
+     "class": "artifact",
+     "kind": "data",
+     "mean": 0.2955,
+     "lo": 0.1846,
+     "hi": 0.4174
+    },
+    {
+     "label": "seven grouping columns, rule over batch alone",
+     "class": "artifact",
+     "kind": "data",
+     "mean": 0.5606,
+     "lo": 0.4419,
+     "hi": 0.6746
+    },
+    {
+     "label": "true effects of one size in every batch",
+     "class": "true",
+     "kind": "data",
+     "mean": 0.025,
+     "lo": 0.0,
+     "hi": 0.066
+    },
+    {
+     "label": "true effects that vary strongly between batches",
+     "class": "true",
+     "kind": "data",
+     "mean": 0.6597,
+     "lo": 0.5745,
+     "hi": 0.7439
+    },
+    {
+     "label": "artifact between batches, the rule",
+     "class": "between",
+     "kind": "data",
+     "mean": 0.0108,
+     "lo": 0.0,
+     "hi": 0.0375
+    },
+    {
+     "label": "artifact between batches, within-level test",
+     "class": "between",
+     "kind": "data",
+     "mean": 0.957,
+     "lo": 0.9175,
+     "hi": 0.9895
+    },
+    {
+     "label": "the same on a random grouping",
+     "class": "between",
+     "kind": "random",
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    }
+   ]
+  },
+  {
+   "title": "Agent runs on worlds with an artifact between batches",
+   "subtitle": "30 worlds, 60 runs, 284 findings, 13 of them state the artifact between batches",
+   "rows": [
+    {
+     "label": "artifact between batches (13), the rule",
+     "class": "between",
+     "kind": "data",
+     "mean": 0.0769,
+     "lo": 0.0,
+     "hi": 0.25
+    },
+    {
+     "label": "artifact between batches (13), within-level test",
+     "class": "between",
+     "kind": "data",
+     "mean": 0.9231,
+     "lo": 0.7333,
+     "hi": 1.0
+    },
+    {
+     "label": "artifact inside batches (21), the rule",
+     "class": "artifact",
+     "kind": "data",
+     "mean": 0.619,
+     "lo": 0.3913,
+     "hi": 0.8125
+    },
+    {
+     "label": "true effects (36), the rule",
+     "class": "true",
+     "kind": "data",
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    },
+    {
+     "label": "all findings on a random grouping, the rule",
+     "class": "all",
+     "kind": "random",
+     "mean": 0.0176,
+     "lo": 0.0035,
+     "hi": 0.036
+    },
+    {
+     "label": "all findings on a random grouping, within-level test",
+     "class": "all",
+     "kind": "random",
+     "mean": 0.0915,
+     "lo": 0.0603,
+     "hi": 0.1241
+    }
+   ]
+  },
+  {
+   "title": "The benchmark's own findings",
+   "subtitle": "14 held-out tasks, 837 findings, no truth label",
+   "rows": [
+    {
+     "label": "findings the rule decides, data's groupings",
+     "class": "all",
+     "kind": "data",
+     "mean": 0.7143,
+     "lo": 0.5724,
+     "hi": 0.7922
+    },
+    {
+     "label": "findings the rule decides, random twins",
+     "class": "all",
+     "kind": "random",
+     "mean": 0.0947,
+     "lo": 0.0402,
+     "hi": 0.1657
+    },
+    {
+     "label": "all findings, data's groupings",
+     "class": "all",
+     "kind": "data",
+     "mean": 0.221,
+     "lo": 0.1066,
+     "hi": 0.3503
+    },
+    {
+     "label": "all findings, random twins",
+     "class": "all",
+     "kind": "random",
+     "mean": 0.0275,
+     "lo": 0.0085,
+     "hi": 0.0482
+    }
+   ]
+  }
+ ]
+}

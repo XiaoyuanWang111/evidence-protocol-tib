@@ -1,0 +1,174 @@
+{
+ "about": "Official judge, 32 held-out tasks; run score = quality + hidden target + yield - penalty. Bars: means over tasks with 95% bootstrap intervals over tasks. protocol_minus_baseline: paired by task with its 95% interval (registered for quality, hidden target and yield; the penalty difference was computed for this file). records_line_minus_protocol: copy minus original with its SE over the 64 runs.",
+ "systems": [
+  [
+   "baseline",
+   "Baseline"
+  ],
+  [
+   "protocol",
+   "Protocol"
+  ],
+  [
+   "records_line",
+   "Protocol + records line"
+  ]
+ ],
+ "components": [
+  {
+   "key": "quality",
+   "label": "Quality",
+   "max": 80,
+   "bars": {
+    "baseline": {
+     "mean": 44.575,
+     "lo": 42.915625000000006,
+     "hi": 46.209375
+    },
+    "protocol": {
+     "mean": 63.63125000000001,
+     "lo": 62.34375,
+     "hi": 64.9172265625
+    },
+    "records_line": {
+     "mean": 68.65,
+     "lo": 67.088984375,
+     "hi": 70.15945312500001
+    }
+   },
+   "protocol_minus_baseline": {
+    "mean": 19.05625,
+    "lo": 17.339023437500003,
+    "hi": 20.7390625
+   },
+   "records_line_minus_protocol": {
+    "mean": 5.0188,
+    "se": 0.639
+   }
+  },
+  {
+   "key": "hidden",
+   "label": "Hidden target",
+   "max": 10,
+   "bars": {
+    "baseline": {
+     "mean": 6.796875,
+     "lo": 5.78125,
+     "hi": 7.734375
+    },
+    "protocol": {
+     "mean": 5.8203125,
+     "lo": 4.7265625,
+     "hi": 6.875
+    },
+    "records_line": {
+     "mean": 5.8984375,
+     "lo": 4.765625,
+     "hi": 6.953125
+    }
+   },
+   "protocol_minus_baseline": {
+    "mean": -0.9765625,
+    "lo": -2.03125,
+    "hi": 0.1171875
+   },
+   "records_line_minus_protocol": {
+    "mean": 0.0781,
+    "se": 0.2488
+   }
+  },
+  {
+   "key": "yield",
+   "label": "Yield",
+   "max": 10,
+   "bars": {
+    "baseline": {
+     "mean": 8.625,
+     "lo": 8.125,
+     "hi": 9.0625
+    },
+    "protocol": {
+     "mean": 9.84375,
+     "lo": 9.71875,
+     "hi": 9.96875
+    },
+    "records_line": {
+     "mean": 9.8125,
+     "lo": 9.65625,
+     "hi": 9.9375
+    }
+   },
+   "protocol_minus_baseline": {
+    "mean": 1.21875,
+    "lo": 0.71875,
+    "hi": 1.71875
+   },
+   "records_line_minus_protocol": {
+    "mean": -0.0312,
+    "se": 0.0544
+   }
+  },
+  {
+   "key": "penalty",
+   "label": "Penalty (subtracted)",
+   "max": 10,
+   "bars": {
+    "baseline": {
+     "mean": 0.15625,
+     "lo": 0.0,
+     "hi": 0.46875
+    },
+    "protocol": {
+     "mean": 0.078125,
+     "lo": 0.0,
+     "hi": 0.234375
+    },
+    "records_line": {
+     "mean": 0.078125,
+     "lo": 0.0,
+     "hi": 0.234375
+    }
+   },
+   "protocol_minus_baseline": {
+    "mean": -0.078125,
+    "lo": -0.46875,
+    "hi": 0.234375
+   },
+   "records_line_minus_protocol": {
+    "mean": 0.0,
+    "se": 0.1114
+   }
+  },
+  {
+   "key": "score",
+   "label": "Run score",
+   "max": 100,
+   "bars": {
+    "baseline": {
+     "mean": 59.840625,
+     "lo": 57.409375,
+     "hi": 62.096875
+    },
+    "protocol": {
+     "mean": 79.21718750000001,
+     "lo": 77.6452734375,
+     "hi": 80.834453125
+    },
+    "records_line": {
+     "mean": 84.28281249999999,
+     "lo": 82.7109375,
+     "hi": 85.87820312500001
+    }
+   },
+   "protocol_minus_baseline": {
+    "mean": 19.3765625,
+    "lo": 16.9703125,
+    "hi": 21.879687500000003
+   },
+   "records_line_minus_protocol": {
+    "mean": 5.0656,
+    "se": 0.7154
+   }
+  }
+ ]
+}
