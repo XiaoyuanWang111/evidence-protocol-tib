@@ -1,0 +1,367 @@
+{
+ "about": "The change of each part of the official judge's score between the two context settings, by system, on the 32 held-out tasks: the main readings (a context of 262,144 tokens, an output limit of 32,768) and the paper's settings (32,768 and 8,192). A descriptive reading, not registered. systems gives, for each system and part, the mean over the tasks at each setting and paper_settings_minus_main_readings, the paired change by task; protocol_change_minus_baseline_change gives the protocol's change minus the baseline's, paired by task; protocol_minus_baseline gives the protocol minus the baseline in the hidden target at each setting. In the main readings the protocol's value of a task is the mean of its two runs. yield_less_penalty is the run score minus quality minus the hidden target at both settings, since the main readings' score files keep only those three parts; at the paper's settings the run score equals quality + hidden target + yield - penalty for every run (check). route gives, from the logs of the route through which the runs at the paper's settings reached the network, per system: the runs with refused start-up requests (OpenScience's own requests at its start, to its model catalogue and a package registry); the runs whose own requests met the route, split into those with a refused request to the package index, with an allowed request (the literature databases) and with another refused request, with every overlap (runs_by_kind); the allowed requests and the hosts answered and refused, without naming a host; and the paired change of the run score, quality and the hidden target over the tasks whose run of that system made none of its own requests and over those whose run made some, each with its own bootstrap over the tasks of the subset. No task, run or per-task value is included: only aggregates.",
+ "check": {
+  "against_the_published_readouts": {
+   "values_compared": 44,
+   "values_that_differ": 0
+  },
+  "parts_sum_to_the_run_score_at_the_paper_settings": {
+   "largest_difference": 0.0,
+   "runs": 64,
+   "runs_within_tolerance": 64
+  }
+ },
+ "judge": "official",
+ "method": "per-task paired differences; mean over tasks; 95% percentile bootstrap over tasks, 10,000 resamples, numpy default_rng(0), 2.5 and 97.5 percentiles; SE = SD over tasks / sqrt(32); the protocol's two runs of the main readings averaged per task first",
+ "protocol_change_minus_baseline_change": {
+  "hidden_target": {
+   "lower_end": 0.625,
+   "mean": 1.9140625,
+   "standard_error": 0.6850772353701289,
+   "tasks_down": 8,
+   "tasks_up": 20,
+   "upper_end": 3.2421875
+  },
+  "quality": {
+   "lower_end": -0.0828515624999993,
+   "mean": 1.946874999999999,
+   "standard_error": 1.0601538078364672,
+   "tasks_down": 17,
+   "tasks_up": 15,
+   "upper_end": 4.028203124999996
+  },
+  "run_score": {
+   "lower_end": 1.7139453124999986,
+   "mean": 4.6890624999999995,
+   "standard_error": 1.5132791487799124,
+   "tasks_down": 9,
+   "tasks_up": 23,
+   "upper_end": 7.632929687499998
+  },
+  "yield_less_penalty": {
+   "lower_end": -0.04687499999999978,
+   "mean": 0.8281250000000007,
+   "standard_error": 0.4626195219363458,
+   "tasks_down": 8,
+   "tasks_up": 16,
+   "upper_end": 1.7500000000000004
+  }
+ },
+ "protocol_minus_baseline": {
+  "hidden_target": {
+   "main_readings": {
+    "lower_end": -2.03125,
+    "mean": -0.9765625,
+    "standard_error": 0.55202607198228,
+    "tasks_down": 15,
+    "tasks_up": 5,
+    "upper_end": 0.1171875
+   },
+   "paper_settings": {
+    "lower_end": -0.3125,
+    "mean": 0.9375,
+    "standard_error": 0.6617235254950123,
+    "tasks_down": 9,
+    "tasks_up": 15,
+    "upper_end": 2.1875
+   }
+  }
+ },
+ "route": {
+  "baseline": {
+   "allowed_requests": 62,
+   "hosts_answered": 3,
+   "hosts_refused": 6,
+   "runs": 32,
+   "runs_by_kind": {
+    "all_three": 0,
+    "allowed_and_another_refused": 1,
+    "allowed_only": 0,
+    "another_refused_only": 0,
+    "package_index_and_allowed": 0,
+    "package_index_and_another_refused": 0,
+    "package_index_only": 5
+   },
+   "runs_whose_own_requests_met_the_route": 6,
+   "runs_with_a_refused_request_to_the_package_index": 5,
+   "runs_with_an_allowed_request": 1,
+   "runs_with_another_refused_request": 1,
+   "runs_with_refused_start_up_requests": 32,
+   "start_up_requests_not_refused": 0,
+   "tasks_whose_run_made_none": {
+    "hidden_target": {
+     "lower_end": -3.3653846153846154,
+     "mean": -2.019230769230769,
+     "standard_error": 0.679638347964319,
+     "tasks_down": 16,
+     "tasks_up": 4,
+     "upper_end": -0.6730769230769231
+    },
+    "quality": {
+     "lower_end": -8.119230769230768,
+     "mean": -5.642307692307693,
+     "standard_error": 1.2727822108330311,
+     "tasks_down": 19,
+     "tasks_up": 7,
+     "upper_end": -3.223076923076923
+    },
+    "run_score": {
+     "lower_end": -11.23471153846154,
+     "mean": -8.430769230769231,
+     "standard_error": 1.4747283372333544,
+     "tasks_down": 23,
+     "tasks_up": 3,
+     "upper_end": -5.553749999999999
+    },
+    "tasks": 26
+   },
+   "tasks_whose_run_made_some": {
+    "hidden_target": {
+     "lower_end": -4.583333333333333,
+     "mean": -2.0833333333333335,
+     "standard_error": 1.1931517552730295,
+     "tasks_down": 3,
+     "tasks_up": 0,
+     "upper_end": -0.4166666666666667
+    },
+    "quality": {
+     "lower_end": -4.883333333333333,
+     "mean": -1.3000000000000007,
+     "standard_error": 2.0591260281974,
+     "tasks_down": 4,
+     "tasks_up": 2,
+     "upper_end": 2.466666666666665
+    },
+    "run_score": {
+     "lower_end": -11.050000000000002,
+     "mean": -5.3833333333333355,
+     "standard_error": 3.2807942805227994,
+     "tasks_down": 4,
+     "tasks_up": 2,
+     "upper_end": 0.7666666666666657
+    },
+    "tasks": 6
+   }
+  },
+  "protocol": {
+   "allowed_requests": 377,
+   "hosts_answered": 6,
+   "hosts_refused": 16,
+   "runs": 32,
+   "runs_by_kind": {
+    "all_three": 3,
+    "allowed_and_another_refused": 6,
+    "allowed_only": 5,
+    "another_refused_only": 0,
+    "package_index_and_allowed": 0,
+    "package_index_and_another_refused": 0,
+    "package_index_only": 2
+   },
+   "runs_whose_own_requests_met_the_route": 16,
+   "runs_with_a_refused_request_to_the_package_index": 5,
+   "runs_with_an_allowed_request": 14,
+   "runs_with_another_refused_request": 9,
+   "runs_with_refused_start_up_requests": 32,
+   "start_up_requests_not_refused": 0,
+   "tasks_whose_run_made_none": {
+    "hidden_target": {
+     "lower_end": -1.015625,
+     "mean": -0.390625,
+     "standard_error": 0.317024537365275,
+     "tasks_down": 6,
+     "tasks_up": 2,
+     "upper_end": 0.234375
+    },
+    "quality": {
+     "lower_end": -4.9937499999999995,
+     "mean": -2.7687500000000003,
+     "standard_error": 1.2073807308246498,
+     "tasks_down": 11,
+     "tasks_up": 5,
+     "upper_end": -0.3936718750000019
+    },
+    "run_score": {
+     "lower_end": -5.496875,
+     "mean": -3.0656250000000007,
+     "standard_error": 1.2872185675420473,
+     "tasks_down": 11,
+     "tasks_up": 5,
+     "upper_end": -0.6530468750000022
+    },
+    "tasks": 16
+   },
+   "tasks_whose_run_made_some": {
+    "hidden_target": {
+     "lower_end": -0.9375,
+     "mean": 0.15625,
+     "standard_error": 0.5804429881564597,
+     "tasks_down": 5,
+     "tasks_up": 5,
+     "upper_end": 1.25
+    },
+    "quality": {
+     "lower_end": -4.706328125000001,
+     "mean": -2.9937500000000017,
+     "standard_error": 0.9074790516406791,
+     "tasks_down": 10,
+     "tasks_up": 6,
+     "upper_end": -1.3311718750000023
+    },
+    "run_score": {
+     "lower_end": -4.981249999999999,
+     "mean": -3.2750000000000004,
+     "standard_error": 0.8971830916819599,
+     "tasks_down": 12,
+     "tasks_up": 4,
+     "upper_end": -1.6156250000000014
+    },
+    "tasks": 16
+   }
+  }
+ },
+ "settings": {
+  "main_readings": {
+   "context_limit_tokens": 262144,
+   "output_limit_tokens": 32768
+  },
+  "paper_settings": {
+   "context_limit_tokens": 32768,
+   "output_limit_tokens": 8192
+  }
+ },
+ "systems": {
+  "baseline": {
+   "hidden_target": {
+    "main_readings": {
+     "mean": 6.796875
+    },
+    "paper_settings": {
+     "mean": 4.765625
+    },
+    "paper_settings_minus_main_readings": {
+     "lower_end": -3.125,
+     "mean": -2.03125,
+     "standard_error": 0.5879920297216017,
+     "tasks_down": 19,
+     "tasks_up": 4,
+     "upper_end": -0.859375
+    }
+   },
+   "quality": {
+    "main_readings": {
+     "mean": 44.575
+    },
+    "paper_settings": {
+     "mean": 39.746875
+    },
+    "paper_settings_minus_main_readings": {
+     "lower_end": -7.034453125000001,
+     "mean": -4.828125,
+     "standard_error": 1.1324149399712815,
+     "tasks_down": 23,
+     "tasks_up": 9,
+     "upper_end": -2.653046875000001
+    }
+   },
+   "run_score": {
+    "main_readings": {
+     "mean": 59.840625
+    },
+    "paper_settings": {
+     "mean": 51.98125
+    },
+    "paper_settings_minus_main_readings": {
+     "lower_end": -10.381250000000001,
+     "mean": -7.859375,
+     "standard_error": 1.3402188929229362,
+     "tasks_down": 27,
+     "tasks_up": 5,
+     "upper_end": -5.234375
+    }
+   },
+   "yield_less_penalty": {
+    "main_readings": {
+     "mean": 8.46875
+    },
+    "paper_settings": {
+     "mean": 7.46875
+    },
+    "paper_settings_minus_main_readings": {
+     "lower_end": -1.812500000000001,
+     "mean": -1.0000000000000002,
+     "standard_error": 0.42121176958711604,
+     "tasks_down": 14,
+     "tasks_up": 6,
+     "upper_end": -0.18750000000000067
+    }
+   }
+  },
+  "protocol": {
+   "hidden_target": {
+    "main_readings": {
+     "mean": 5.8203125
+    },
+    "paper_settings": {
+     "mean": 5.703125
+    },
+    "paper_settings_minus_main_readings": {
+     "lower_end": -0.7421875,
+     "mean": -0.1171875,
+     "standard_error": 0.3289968974676612,
+     "tasks_down": 11,
+     "tasks_up": 7,
+     "upper_end": 0.5078125
+    }
+   },
+   "quality": {
+    "main_readings": {
+     "mean": 63.63125000000001
+    },
+    "paper_settings": {
+     "mean": 60.74999999999999
+    },
+    "paper_settings_minus_main_readings": {
+     "lower_end": -4.289101562500001,
+     "mean": -2.881250000000001,
+     "standard_error": 0.7431906950939261,
+     "tasks_down": 21,
+     "tasks_up": 11,
+     "upper_end": -1.4500000000000022
+    }
+   },
+   "run_score": {
+    "main_readings": {
+     "mean": 79.21718750000001
+    },
+    "paper_settings": {
+     "mean": 76.046875
+    },
+    "paper_settings_minus_main_readings": {
+     "lower_end": -4.671953124999998,
+     "mean": -3.1703125000000005,
+     "standard_error": 0.7719890110229036,
+     "tasks_down": 23,
+     "tasks_up": 9,
+     "upper_end": -1.6859375
+    }
+   },
+   "yield_less_penalty": {
+    "main_readings": {
+     "mean": 9.765625
+    },
+    "paper_settings": {
+     "mean": 9.59375
+    },
+    "paper_settings_minus_main_readings": {
+     "lower_end": -0.6874999999999978,
+     "mean": -0.17187499999999956,
+     "standard_error": 0.24450552367762782,
+     "tasks_down": 4,
+     "tasks_up": 6,
+     "upper_end": 0.2656249999999998
+    }
+   }
+  }
+ },
+ "tasks": 32
+}

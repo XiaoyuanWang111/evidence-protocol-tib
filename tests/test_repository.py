@@ -2172,7 +2172,7 @@ def test_summary_and_five_questions_on_the_front_page_equal_their_data():
     ) in front
 
 
-TLDR_WORDS_AT_MOST = 330  # counted as the front page's words are, the heading included
+TLDR_WORDS_AT_MOST = 345  # counted as the front page's words are, the heading included
 
 
 def test_tldr_is_short_and_holds_the_score_figure_0_and_the_terms_in_that_order():
@@ -3383,7 +3383,7 @@ PL_SAME, PL_INSIDE, PL_BETWEEN, PL_VARIES = (
 PL_PROCESSING, PL_SUBSTANTIVE = "column_labelled_processing", "column_labelled_substantive"
 IN_LETTERS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine"}
 # the front page's words as wc -w counts them in the POSIX locale (a word holds a printable ASCII character)
-FRONT_PAGE_WORDS_AT_MOST = 4330
+FRONT_PAGE_WORDS_AT_MOST = 4345
 
 
 def planted_released():
@@ -18209,13 +18209,16 @@ LATER["words_row"].append(gout_words_row)
 # against the TIB paper's best system, with six registered predictions in the record (data/predictions.csv). The
 # finding stands in a section of its own after the verifier's, which keeps its own range. The pages are written for
 # the registered outcome (PAPSET_REGISTERED), which papset_shape reads again from the released file, and every number
-# is filled from the file. Without the released file every hook gives its text unchanged and the tests skip.
+# is filled from the file, but the readings that were not registered of the change between the two context settings
+# and of the route the agent met, which are filled from their readout (PAPSET_BY_PART). Without the released file every
+# hook gives its text unchanged and the tests skip.
 PAPSET = "scores_at_the_paper_settings"
 PAPSET_HEAD = "### The score at the paper's settings"
 PAPSET_CAPTION = "The protocol and the baseline at the paper's context limits"
 PAPSET_TEST = "Protocol against baseline at the paper's context limits (32 held-out tasks, official judge)"
 PAPSET_GROUP = "The protocol against the baseline"
 PAPSET_SOURCE = "sources/scores_at_the_paper_settings.json"
+PAPSET_BY_PART = "context_settings_by_part"
 PAPSET_BEST = "above the TIB paper's best system"
 PAPSET_TITLE = "<p><strong>A protocol that raises "
 PAPSET_COMPARISON = "- **The comparison with the paper.** "
@@ -18256,6 +18259,10 @@ PAPSET_ALIASES = {
     "$SS": "source_study",
     "$SP": "source_study/paired",
     "$ES": "earlier_held_out_runs_source_study",
+    "$CS": PAPSET_BY_PART,
+    "$CR": "$CS/route/baseline",
+    "$CB": "$CS/systems/baseline",
+    "$CP": "$CS/systems/protocol",
 }
 # the registered outcome, as papset_shape reads it from the released file
 PAPSET_REGISTERED = {
@@ -18388,7 +18395,18 @@ PAPSET_PAGES = {
         "two seeds there, {{s:$EA/protocol_minus_the_earlier_protocol/earlier_mean}}, is "
         "{{iv:$EA/protocol_minus_the_earlier_protocol}}, and the baseline here minus the baseline there, "
         "{{s:$EA/baseline_minus_the_earlier_baseline/earlier_mean}}, is "
-        "{{iv:$EA/baseline_minus_the_earlier_baseline}}. A protocol run compacted its history "
+        "{{iv:$EA/baseline_minus_the_earlier_baseline}}. By part, in a reading that was not registered, the baseline's "
+        "fall is {{iv:$CB/quality/paper_settings_minus_main_readings}} in quality, "
+        "{{iv:$CB/hidden_target/paper_settings_minus_main_readings}} in the hidden target and "
+        "{{iv:$CB/yield_less_penalty/paper_settings_minus_main_readings}} in the yield less the penalty, and the "
+        "protocol's {{iv:$CP/quality/paper_settings_minus_main_readings}}, "
+        "{{iv:$CP/hidden_target/paper_settings_minus_main_readings}} and "
+        "{{iv:$CP/yield_less_penalty/paper_settings_minus_main_readings}}; in the hidden target the protocol's change "
+        "minus the baseline's is {{iv:$CS/protocol_change_minus_baseline_change/hidden_target}} "
+        "([`sources/context_settings_by_part.json`](../sources/context_settings_by_part.json)). The protocol minus the "
+        "baseline in the hidden target, {{iv:$CS/protocol_minus_baseline/hidden_target/main_readings}} in the main "
+        "readings (finding 5) and {{iv:$PB/hidden_target}} here, changes sign because the baseline's hidden target is "
+        "lower here, not because the protocol's is higher. A protocol run compacted its history "
         "{{s:$RP/compactions_per_run/mean}} times on average, sent {{m2:$RP/input_tokens_per_run/mean}} million input "
         "tokens and {{k1:$RP/output_tokens_per_run/mean}} thousand output tokens and cost "
         "{{usd3:$RP/dollars_per_run/mean}} dollars; a baseline run {{s:$RB/compactions_per_run/mean}} times, "
@@ -18432,8 +18450,18 @@ PAPSET_PAGES = {
         "provider accepted prompts longer than {{d:settings/context_limit_tokens}} tokens; the window of the paper's "
         "server is not known, so the window here is not shown to be the paper's. The agent reached only the "
         "literature databases, where the paper ran it on the host network; an open network would reach the "
-        "benchmark's public repository, which holds the hidden cards. Nothing kept an agent from its task's source "
-        "study, as in the paper. One run per task and system, with one model; the final system did not run at these "
+        "benchmark's public repository, which holds the hidden cards. In the runs' own records the baseline's "
+        "requests met the restricted network in {{d:$CR/runs_whose_own_requests_met_the_route}} of its "
+        "{{d:$CR/runs}} runs "
+        "({{d:$CR/runs_with_a_refused_request_to_the_package_index}} with package installs refused, "
+        "{{d:$CR/runs_with_an_allowed_request}} that reached the literature databases), and over the other "
+        "{{d:$CR/tasks_whose_run_made_none/tasks}} tasks the baseline here minus the baseline there is "
+        "{{iv:$CR/tasks_whose_run_made_none/run_score}}, against {{s:$EA/baseline_minus_the_earlier_baseline/mean}} "
+        "over all {{d:$CS/tasks}}: the restricted network, as the agent met it, does not account for the "
+        "baseline's fall. OpenScience's own requests at its start, to its model "
+        "catalogue and a package registry, were refused in every run of both systems. Nothing kept an agent from its "
+        "task's source study, as in the paper. One run per task and system, with one model; the final system did not "
+        "run at these "
         "limits, and the paper's per-task scores are those it published.\n"
         "\n"
         "**Table {{table}}. The protocol and the baseline at the paper's context limits** (finding {{finding}}). The "
@@ -18577,7 +18605,8 @@ PAPSET_PAGES = {
         '"In the earlier version\'s test".\n'
         "\n"
         "At the paper's own context limits the protocol scores {{s:$SY/protocol/run_score/mean}}, still above that "
-        "system (finding {{finding}}).\n"
+        "system, and the hidden target moves by {{iv:$PB/hidden_target}}, because the baseline's is lower there "
+        "(finding {{finding}}).\n"
         "\n"
         "=== PART score\n"
         'Where: README.md, "### The score": the end of its paragraph, after one space (after "from +15.5 to '
@@ -18819,12 +18848,17 @@ def papset_shape(d):
     return shape
 
 
+def papset_by_part():
+    return json.loads((ROOT / "sources" / f"{PAPSET_BY_PART}.json").read_text(encoding="utf-8"))
+
+
 def papset_filled(d=None, n=None, table=None):
     """The four pages of the finding filled from the released file (or from d, with the finding's and the table's
-    numbers n and table): {page: text}."""
+    numbers n and table) and from the readout of the change between the two context settings: {page: text}."""
     d = papset_data() if d is None else d
     shape = papset_shape(d)
     assert shape == PAPSET_REGISTERED, shape
+    d = {**d, PAPSET_BY_PART: papset_by_part()}
     keys = {"finding": papset_number() if n is None else n, "table": papset_table() if table is None else table}
     formats = papset_formats()
     return {page: papset_fill(text, d, PAPSET_ALIASES, formats, keys) for page, text in PAPSET_PAGES.items()}
@@ -18946,7 +18980,8 @@ def test_papset_front_page():
     tldr = front_tldr()
     assert f"{PAPSET_BEST}, and neither measure of truth rises with it:**" in tldr
     assert f" in a registered test of an earlier version. {parts['tldr']} In the earlier version's test, " in tldr
-    assert parts["tldr"].endswith(f", still above that system (finding {n}).")
+    assert ", still above that system, and the hidden target moves by " in parts["tldr"]
+    assert parts["tldr"].endswith(f", because the baseline's is lower there (finding {n}).")
     # the paragraph on the score ends with the pointer to this finding
     score = front[front.index("\n### The score\n\n") :].split("\n\n")[1]
     assert score.endswith(" " + parts["score"]) and parts["score"].endswith(f"(finding {n}).")
