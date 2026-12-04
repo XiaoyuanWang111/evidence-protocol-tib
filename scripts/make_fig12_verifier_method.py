@@ -4,7 +4,7 @@ Main path: the input, the model step, the test on data, the decision. Beside it:
 grouping columns before the rule runs, the control that refuted shares are read against, and the contrast rule. No
 data: the boxes are those of code/verifier/ (code/verifier/README.md), and every number in the figure is a constant
 read here from the rule's code. The forest plot inside the test is schematic.
-Output: figures/fig13_verifier_method.png (300 dpi), .pdf
+Output: figures/fig12_verifier_method.png (300 dpi), .pdf
 
     python scripts/make_fig13_verifier_method.py
 """
@@ -239,5 +239,5 @@ arrow((x_3c, TEST_TOP - TEST_H - 0.02), (x_3c, END_TOP + 0.02), color=FINAL)
 y_refuted = row_top - 0.08
 arrow((CONTRAST_X - 0.02, y_refuted), (DECISION_END + 0.02, y_refuted), color=FINAL)
 
-save(fig, "fig13_verifier_method")
-print("ok fig13")
+save(fig, "fig12_verifier_method")
+print("ok fig12")

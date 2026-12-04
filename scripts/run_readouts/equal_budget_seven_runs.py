@@ -5,7 +5,7 @@ The registered readout of the equal-budget test. It reads the best of seven new 
 against one protocol run (Sonnet judge), and the best of the first four as a check. The script was frozen before any
 score of the second scoring session existed.
 
-The first four new runs are stage 1, which equal_budget_four_runs.py reads on its own, and the other three stage 2.
+The first four new runs are stage 1 and the other three stage 2.
 Each stage is scored together with the same two anchor runs, a baseline run and a protocol run: stage 1 in the judge
 folder sonnet_first_session (session 1), stage 2 in sonnet_second_session (session 2). Both sessions use Claude Sonnet
 5.5, one scoring per run, lists ordered by task.

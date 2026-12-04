@@ -1,4 +1,4 @@
-"""Figure 11: the contrast rule beside the rule, the rule with the within-level test and the combined rule.
+"""Figure 10: the contrast rule beside the rule, the rule with the within-level test and the combined rule.
 
 One panel per test. Rows: the four rules, each on the data's grouping and, hollow, on a grouping that carries
 nothing. Columns: classes of findings by their cause in a planted world (an artifact made between batches, an artifact
@@ -7,8 +7,8 @@ difference between the data's groupings and their random twins, on which a regis
 was not held. Each cell is a share (0 to 1) with its 95% interval: refuted, or kept for true effects. No text is set
 below 10 points, so that the figure reads at the width of a page's column.
 
-Input: data/fig11_contrast_rule.json (build_data.py; held-out aggregates only).
-Output: figures/fig11_contrast_rule.png (300 dpi), .pdf
+Input: data/fig10_contrast_rule.json (build_data.py; held-out aggregates only).
+Output: figures/fig10_contrast_rule.png (300 dpi), .pdf
 
     python scripts/make_fig11_contrast_rule.py
 """
@@ -23,8 +23,8 @@ from fig_text import DATA, FINAL, GRID, INK, INK2, NOT_HELD, bare_axes, load_jso
 from matplotlib.lines import Line2D
 
 use_style()
-F11 = load_json(os.path.join(DATA, "fig11_contrast_rule.json"))
-# the finding's cause: colour and marker, as in figure 10
+F10 = load_json(os.path.join(DATA, "fig10_contrast_rule.json"))
+# the finding's cause: colour and marker, as in figure 9
 CLASS = {
     "between": (NOT_HELD, "D", "artifact between batches"),
     "artifact": (NOT_HELD, "o", "artifact inside batches"),
@@ -83,7 +83,7 @@ def header_height(panel):
     return LINE * (most + 1) + 0.08
 
 
-heights = [HEAD + header_height(p) + ROW * len(p["rows"]) + AXIS_ROOM for p in F11["panels"]]
+heights = [HEAD + header_height(p) + ROW * len(p["rows"]) + AXIS_ROOM for p in F10["panels"]]
 height = sum(heights) + LEGEND + 0.56
 fig.set_size_inches(WIDTH, height)
 
@@ -97,7 +97,7 @@ def fy(inches):
 
 
 top = height - 0.1
-for panel in F11["panels"]:
+for panel in F10["panels"]:
     n = len(panel["rows"])
     fig.text(fx(LABEL_X), fy(top - 0.2), panel["title"], fontsize=TITLE, fontweight="bold", va="center")
     fig.text(fx(LABEL_X), fy(top - 0.45), panel["subtitle"], fontsize=TEXT, color=INK2, va="center")
@@ -220,5 +220,5 @@ fig.text(
     va="bottom",
     linespacing=1.3,
 )
-save(fig, "fig11_contrast_rule")
-print("ok fig11")
+save(fig, "fig10_contrast_rule")
+print("ok fig10")

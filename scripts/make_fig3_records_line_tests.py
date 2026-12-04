@@ -1,9 +1,9 @@
-"""Figure 4: the records line added to copies of finished runs, in four tests under two judges.
+"""Figure 3: the records line added to copies of finished runs, in four tests under two judges.
 
 Left: the paired change in run score, copy - original. Right: the paired change in the hidden target.
 
-Input: data/fig4_records_line_tests.csv (build_data.py; held-out aggregates only).
-Output: figures/fig4_records_line_tests.png (300 dpi), .pdf
+Input: data/fig3_records_line_tests.csv (build_data.py; held-out aggregates only).
+Output: figures/fig3_records_line_tests.png (300 dpi), .pdf
 
     python scripts/make_fig4_records_line_tests.py
 """
@@ -18,7 +18,7 @@ import matplotlib.pyplot as plt
 from fig_text import DATA, INK, INK2, OFFICIAL, SONNET, bare_axes, estimate_with_interval, save, signed, use_style
 
 use_style()
-with open(os.path.join(DATA, "fig4_records_line_tests.csv"), encoding="utf-8") as f:
+with open(os.path.join(DATA, "fig3_records_line_tests.csv"), encoding="utf-8") as f:
     ROWS = list(csv.DictReader(f))
 
 
@@ -98,5 +98,5 @@ for j, (name, colour) in enumerate((("Claude Sonnet 5.5", SONNET), ("Official ju
     )
     fig.text(x0 + 0.024, y0, name, fontsize=8.5, va="center")
 
-save(fig, "fig4_records_line_tests")
-print("ok fig4")
+save(fig, "fig3_records_line_tests")
+print("ok fig3")

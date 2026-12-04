@@ -1,0 +1,132 @@
+power_and_headroom | the smallest effect a test shows with power 0.80 at the two-sided level 0.05: 2.8016 x SE | from the readouts in sources/
+values marked † are computed from values reported from the experiment's log; no readout in this repository
+== readings: estimate [95% interval] | SE (from) | SD per unit | smallest effect shown (on the side sought)
+   hidden_target_protocol_minus_baseline (finding 5, official, 32 tasks): hidden target, protocol (its two runs averaged per task) minus the baseline
+      -0.9766 [-2.0312, +0.1172] | SE 0.5520 (the readout) | SD 3.1227 | 1.5465 (gain side 1.5076)
+      at 1.000 (about half of the +1.98 that the best level of each card over three runs gains (finding 16)): power 0.4595, 77 tasks needed, excluded by the interval
+      at 1.500 (about three quarters of it): power 0.7960, 35 tasks needed, excluded by the interval
+   hidden_target_protocol_minus_baseline_sonnet (finding 5, Claude Sonnet 5.5, 32 tasks): hidden target, protocol minus the baseline (64 protocol runs, 32 baseline runs)
+      -0.8203 [-1.5625, -0.0781] | SE 0.3787 (the 95% interval) | SD 2.1421 | 1.0609 (gain side 1.0609)
+      at 1.000 (about half of the +1.98 that the best level of each card over three runs gains (finding 16)): power 0.7520, 37 tasks needed, excluded by the interval
+      at 1.500 (about three quarters of it): power 0.9773, 17 tasks needed, excluded by the interval
+   hidden_target_protocol_minus_baseline_haiku (finding 5, Claude Haiku 5.5, 29 tasks): hidden target, protocol minus the baseline (44 protocol runs, 29 baseline runs)
+      +0.0431 [-0.8190, +0.9052] | SE 0.4398 (the 95% interval) | SD 2.3686 | 1.2322 (gain side 1.2322)
+      at 1.000 (about half of the +1.98 that the best level of each card over three runs gains (finding 16)): power 0.6231, 45 tasks needed, excluded by the interval
+      at 1.500 (about three quarters of it): power 0.9265, 20 tasks needed, excluded by the interval
+   hidden_target_final_system_minus_control (finding 10, official, 32 tasks): hidden target, final system minus the control (one run each)
+      +0.0781 [-1.0938, +1.1719] | SE 0.5885 (the readout) | SD 3.3290 | 1.6487 (gain side 1.6751)
+      at 1.000 (about half of the +1.98 that the best level of each card over three runs gains (finding 16)): power 0.3869, 87 tasks needed, inside the interval
+      at 1.500 (about three quarters of it): power 0.7084, 39 tasks needed, excluded by the interval
+   hidden_target_at_the_paper_settings (finding 57, official, 32 tasks): hidden target, protocol minus the baseline at the paper's context limits (one run each)
+      +0.9375 [-0.3125, +2.1875] | SE 0.6617 (the readout) | SD 3.7433 | 1.8539 (gain side 1.7868)
+      at 1.000 (about half of the +1.98 that the best level of each card over three runs gains (finding 16)): power 0.3475, 110 tasks needed, inside the interval
+      at 1.500 (about three quarters of it): power 0.6525, 49 tasks needed, inside the interval
+   sealed_truth_protocol (finding 8, development, 21 tasks): the protocol's effect on sealed truth, first version of the measure
+      -0.0150 [-0.1040, +0.0670]† | SE 0.0436† (the 95% interval) | SD 0.1999† | 0.1222† (gain side 0.1272†)
+      at 0.100 (the effect the registered power was set at): power 0.5957†, 32† tasks needed, excluded by the interval
+      at 0.050 (half of it): power 0.1952†, 126† tasks needed, inside the interval
+   sealed_truth_review_round (finding 8, development, 21 tasks): the review round's effect on sealed truth, first version of the measure
+      +0.0740 [-0.0550, +0.2050]† | SE 0.0663† (the 95% interval) | SD 0.3040† | 0.1858† (gain side 0.1844†)
+      at 0.100 (the effect the registered power was set at): power 0.3297†, 73† tasks needed, inside the interval
+      at 0.050 (half of it): power 0.1150†, 291† tasks needed, inside the interval
+   records_line_in_real_runs (finding 10, official, 32 tasks): run score, final system minus the control (one run each)
+      +2.8687 [-0.1126, +6.0220] | SE 1.5964 (the readout) | SD 9.0306 | 4.4725 (gain side 4.2615)
+      at 2.870 (its own estimate): power 0.4708, 78 tasks needed, inside the interval
+      at 5.070 (the gain of the copies with the records line (finding 9)): power 0.9151, 25 tasks needed, inside the interval
+   kit_written_records_on_copies (Claude Sonnet 5.5, 48 runs): run score, records line plus kit-written records minus the records line alone, on development copies
+      +0.4927 | SE 0.5604 (the readout) | SD 3.8825 | 1.5700 (gain side 1.5700)
+      at 0.500 (the registered threshold): power 0.1428, 474 runs needed, inside the interval
+   value_blocks_revision_hidden_target (Claude Sonnet 5.5, 8 tasks): hidden target, value-blocks revision minus the protocol (three runs each per task)
+      -0.2083 | SE 0.7512 (the readout) | SD 2.1246 | 2.1044 (gain side 2.1044)
+      at 1.000 (the registered screen): power 0.2648, 36 tasks needed, inside the interval
+   kit_records_revision_hidden_target (official, 6 tasks): hidden target, kit-records revision minus a control run of the protocol in the same setup (one run each)
+      -1.2500 | SE 1.5478 (the readout) | SD 3.7914 | 4.3364 (gain side 4.3364)
+      at 1.500 (the registered reading 'gain shows'): power 0.1609, 51 tasks needed, inside the interval
+   model_choice_minus_one_run (finding 19, development, 31 tasks): hidden target, the five findings a model names as the most important minus one run
+      -0.7460 [-1.5323, +0.0403] | SE 0.4012 (the 95% interval) | SD 2.2337 | 1.1239 (gain side 1.1239)
+      at 1.040 (the registered gain, half the oracle's gain): power 0.7364, 37 tasks needed, excluded by the interval
+   shared_results_without_the_prior_art_item_minus_one_run (finding 19, development, 31 tasks): hidden target, one finding of each of the five groups of results most runs share minus one run, read without the prior-art item
+      -0.0202 [-1.0484, +0.9274] | SE 0.5040 (the 95% interval) | SD 2.8064 | 1.4121 (gain side 1.4698)
+      at 1.040 (the registered gain, half the oracle's gain): power 0.5090, 58 tasks needed, excluded by the interval
+   model_choice_with_abstracts_minus_without_development_judge (finding 20, development, 31 tasks): hidden target, the model's choice with abstracts of earlier literature minus without
+      -0.5645 [-1.2903, +0.1613] | SE 0.3703 (the 95% interval) | SD 2.0618 | 1.0375 (gain side 1.0375)
+      at 1.040 (the registered gain, half the oracle's gain): power 0.8019, 31 tasks needed, excluded by the interval
+   model_choice_with_abstracts_minus_without_official_judge (finding 20, official, 32 tasks): hidden target, the model's choice with abstracts of earlier literature minus without
+      -0.3125 [-1.2500, +0.4688] | SE 0.4385 (the 95% interval) | SD 2.4803 | 1.2284 (gain side 1.3401)
+      at 1.040 (the registered gain, half the oracle's gain): power 0.5848, 45 tasks needed, excluded by the interval
+   shared_results_ranked_with_abstracts_minus_one_run_development_judge (finding 21, development, 31 tasks): hidden target, the results most runs share, ranked by the model with abstracts, minus one run
+      +0.1411 [-0.7460, +0.9677] | SE 0.4372 (the 95% interval) | SD 2.4341 | 1.2248 (gain side 1.2680)
+      at 1.040 (the registered gain, half the oracle's gain): power 0.6323, 43 tasks needed, excluded by the interval
+   shared_results_ranked_with_abstracts_minus_one_run_official_judge (finding 21, official, 32 tasks): hidden target, the results most runs share, ranked by the model with abstracts, minus one run
+      +0.4948 [-0.2604, +1.1979] | SE 0.3720 (the 95% interval) | SD 2.1045 | 1.0423 (gain side 1.0795)
+      at 1.040 (the registered gain, half the oracle's gain): power 0.7701, 33 tasks needed, inside the interval
+   run_the_verifier_refutes_least (finding 38, official, 14 tasks): hidden target, the run the verifier refutes least minus a run at random (three protocol runs a task)
+      +0.2381 [-0.3869, +0.8333] | SE 0.3113 (the 95% interval) | SD 1.1647 | 0.8721 (gain side 0.8934)
+      at 0.863 (half of what the best run holds over a run at random (1.726)): power 0.7723, 15 tasks needed, excluded by the interval
+      at 0.500 (about 0.3 of it): power 0.3475, 43 tasks needed, inside the interval
+   verdicts_before_the_final_report (finding 36, planted worlds, 60 worlds): artifact findings per report, with minus without the verdicts
+      -0.1333 [-0.2500, -0.0167] | SE 0.0595 (the 95% interval) | SD 0.4610 | 0.1667 (fall side 0.1667)
+      at 0.133 (its own estimate): power 0.6086, 95 worlds needed, inside the interval
+   verdicts_before_the_final_report_benchmark_tables (finding 39, benchmark tables, planted, 14 tasks): artifact findings stated with no limit per report, with minus without the verdicts
+      -0.2833 [-0.5088, -0.1159] | SE 0.1002 (the 95% interval) | SD 0.3750 | 0.2808 (fall side 0.2393)
+      at 0.283 (its own estimate): power 0.9120, 14 tasks needed, inside the interval
+   guidance_before_the_run (finding 34, planted worlds, 40 worlds): artifact findings per run, guidance minus the table alone
+      -0.0750 [-0.3000, +0.1500] | SE 0.1148 (the 95% interval) | SD 0.7260 | 0.3216 (fall side 0.3216)
+      at 0.133 (finding 36's fall with the verdicts, a change known to help): power 0.2114, 234 worlds needed, inside the interval
+   loop_final_test_artifact_findings (finding 41, planted worlds, 40 worlds): artifact findings per report, the advice accepted last minus the baseline agent, on fresh worlds
+      +0.1000 [-0.0500, +0.2500] | SE 0.0765 (the 95% interval) | SD 0.4840 | 0.2144 (fall side 0.2144)
+      at 0.133 (finding 36's fall with the verdicts, a change known to help): power 0.4121, 104 worlds needed, excluded by the interval
+   loop_against_withheld_laboratories (finding 56, multisite tables, 16 tables): findings that hold minus findings that fail in the withheld laboratories per report, proposal minus the current advice, over every pair
+      +0.1137 [-0.2275, +0.4479] | SE 0.1723 (the 95% interval) | SD 0.6892 | 0.4827 (gain side 0.4877)
+      at 0.250 (about the library's effect in finding 55 (+0.188 hold and -0.083 fail per report)): power 0.3002, 60 tables needed, inside the interval
+      at 0.500 (about the 0.567 over the pairs where the refuted share fell): power 0.8192, 15 tables needed, excluded by the interval
+   verdicts_against_withheld_laboratories (finding 53, multisite tables, 14 tables): the fixed rule, refuted minus kept, holding in the withheld laboratories minus on the sealed part
+      -0.0731 [-0.2266, +0.0679] | SE 0.0751 (the 95% interval) | SD 0.2811 | 0.2105 (fall side 0.2015)
+      at 0.139 (finding 46's fall on rows from other studies): power 0.4889, 33 tables needed, inside the interval
+      at 0.073 (its own estimate): power 0.1723, 117 tables needed, inside the interval
+   library_before_the_run (finding 55, multisite tables, 12 tables): findings that fail in the withheld laboratories per report, with minus without the library
+      -0.0833 [-0.2500, +0.0833] | SE 0.0850 (the 95% interval) | SD 0.2945 | 0.2382 (fall side 0.2381)
+      at 0.153 (finding 48's fall in findings that fail on a sealed part): power 0.4364, 30 tables needed, inside the interval
+      at 0.083 (its own estimate): power 0.1627, 99 tables needed, inside the interval
+   first_loops_positive_control (development, units not printed): run score, the positive control of the first self-improvement loops (a known change to the protocol, records and alternatives)
+      +6.2100 [+4.3300, +8.1000]† | SE 0.9618† (the 95% interval) | SD none† | 2.6944† (gain side 2.6873†)
+== runs per system and task, hidden target: the split (per-task variances)
+   per task variance first protocol run minus baseline: 11.9960
+   per task variance second protocol run minus baseline: 16.8788
+   per task variance two protocol runs averaged minus baseline: 9.7514
+   per task variance one protocol run minus baseline: 14.4374
+   part the two runs share: 5.0655
+   protocol run to run variance: 9.3719
+   per task variance final system minus control: 11.0824
+   the shared part all the baseline's run-to-run variation (more runs help most) (S 0.0000, W 14.4374), effect 1.00: tasks needed at k runs 1: 114, 2: 57, 3: 38, 4: 29, 6: 19, 8: 15; with unlimited runs any; runs needed on the 32 tasks read 4; smallest effect shown on them at one run 1.8818
+   the shared part all the baseline's run-to-run variation (more runs help most) (S 0.0000, W 14.4374), effect 1.50: tasks needed at k runs 1: 51, 2: 26, 3: 17, 4: 13, 6: 9, 8: 7; with unlimited runs any; runs needed on the 32 tasks read 2; smallest effect shown on them at one run 1.8818
+   the shared part all task by system (the protocol's run-to-run variance from its two runs) (S 5.0655, W 9.3719), effect 1.00: tasks needed at k runs 1: 114, 2: 77, 3: 65, 4: 59, 6: 53, 8: 49; with unlimited runs 40; runs needed on the 32 tasks read none suffices; smallest effect shown on them at one run 1.8818
+   the shared part all task by system (the protocol's run-to-run variance from its two runs) (S 5.0655, W 9.3719), effect 1.50: tasks needed at k runs 1: 51, 2: 35, 3: 29, 4: 26, 6: 24, 8: 22; with unlimited runs 18; runs needed on the 32 tasks read 3; smallest effect shown on them at one run 1.8818
+   the protocol's run-to-run variance at the bound finding 10's pair sets (half its variance), the rest task by system (S 8.8962, W 5.5412), effect 1.00: tasks needed at k runs 1: 114, 2: 92, 3: 85, 4: 81, 6: 78, 8: 76; with unlimited runs 70; runs needed on the 32 tasks read none suffices; smallest effect shown on them at one run 1.8818
+   the protocol's run-to-run variance at the bound finding 10's pair sets (half its variance), the rest task by system (S 8.8962, W 5.5412), effect 1.50: tasks needed at k runs 1: 51, 2: 41, 3: 38, 4: 36, 6: 35, 8: 34; with unlimited runs 32; runs needed on the 32 tasks read 20; smallest effect shown on them at one run 1.8818
+== runs per system and task, records line in real runs: the split (per-task variances)
+   per task variance first protocol run minus baseline: 77.2049
+   per task variance second protocol run minus baseline: 56.1876
+   per task variance two protocol runs averaged minus baseline: 52.5352
+   per task variance one protocol run minus baseline: 66.6962
+   part the two runs share: 38.3741
+   protocol run to run variance: 28.3222
+   protocol run to run variance from its third run: 23.2499
+   per task variance final system minus control: 81.5519
+   all of it run to run (S 0.0000, W 81.5519), effect 2.87: tasks needed at k runs 1: 78, 2: 39, 3: 26, 4: 20, 6: 13, 8: 10; with unlimited runs any; runs needed on the 32 tasks read 3; smallest effect shown on them at one run 4.4725
+   all of it run to run (S 0.0000, W 81.5519), effect 5.07: tasks needed at k runs 1: 25, 2: 13, 3: 9, 4: 7, 6: 5, 8: 4; with unlimited runs any; runs needed on the 32 tasks read 1; smallest effect shown on them at one run 4.4725
+   the run-to-run variance from the protocol's two runs, the rest task by system (S 24.9076, W 56.6443), effect 2.87: tasks needed at k runs 1: 78, 2: 51, 3: 42, 4: 38, 6: 33, 8: 31; with unlimited runs 24; runs needed on the 32 tasks read 7; smallest effect shown on them at one run 4.4725
+   the run-to-run variance from the protocol's two runs, the rest task by system (S 24.9076, W 56.6443), effect 5.07: tasks needed at k runs 1: 25, 2: 17, 3: 14, 4: 12, 6: 11, 8: 10; with unlimited runs 8; runs needed on the 32 tasks read 1; smallest effect shown on them at one run 4.4725
+   the run-to-run variance from the protocol's third run, the rest task by system (S 35.0520, W 46.4999), effect 2.87: tasks needed at k runs 1: 78, 2: 56, 3: 49, 4: 45, 6: 41, 8: 39; with unlimited runs 34; runs needed on the 32 tasks read none suffices; smallest effect shown on them at one run 4.4725
+   the run-to-run variance from the protocol's third run, the rest task by system (S 35.0520, W 46.4999), effect 5.07: tasks needed at k runs 1: 25, 2: 18, 3: 16, 4: 15, 6: 14, 8: 13; with unlimited runs 11; runs needed on the 32 tasks read 1; smallest effect shown on them at one run 4.4725
+== other sizes
+   gate of the loop on planted worlds: finding 41; level one sided 0.1; multiplier one sided 2.123173; worlds per round 24; proposals 9; proposals accepted 1; sd of refuted findings per world from the final test 0.726046; smallest fall of refuted findings per report accepted with power 0 80 0.314662; median se of a proposal from its p value 0.200688; smallest fall accepted with power 0 80 from the p values 0.426096; worlds per proposal and round a gate on truth needs {"0.133": 60}
+   final test of the loop against withheld laboratories: finding 56; worlds 96; worlds per table 6; smallest effect shown if all variance is between tables 0.48271; smallest effect shown if all variance is within tables 0.582928; tables needed {"0.25": {"if_all_variance_is_between_tables": 60, "if_all_variance_is_within_tables_at_6_worlds_a_table": 87}, "0.5": {"if_all_variance_is_between_tables": 15, "if_all_variance_is_within_tables_at_6_worlds_a_table": 22}}
+   library before the run at the registered tables: finding 55; tables 16; power {"0.153": 0.546902, "0.083": 0.202482}
+   registered rule of the records line in real runs: finding 10; mean at least 2.5; lower end above 0.0; probability the rule passes at the estimate 0.435278
+   main phenomena revision design: smallest effect shown with no task by system part 1.856894; smallest effect shown with a task by system part as large as the shared part 2.16576
+   first loops†: proposals 21; expected by chance 4.2; accepted 7; probability of as many acceptances by chance 0.108512; sd of the proposals true effects 1.87; smallest effect the positive control shows 2.694431; sd of the true effects below it true
+   verifier bounds from development cases: cases [2, 9]; half width of a 95 percent interval on a share near 0 5 {"2": 0.692952, "9": 0.326661}; cases needed for a half width of {"0.1": 97, "0.05": 385}
+== headroom of the hidden target, official judge, three protocol runs a task
+   cards 64: full in every run 19, reached by some runs 35, reached by no run 10
+   one run 5.7552; best level of each card over two runs 7.0573 (+1.3021), over three runs 7.7344 (+1.9792); the cards no run reached hold 1.5625 points, so no choice among the three runs exceeds 8.4375

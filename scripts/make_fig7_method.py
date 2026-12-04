@@ -3,7 +3,7 @@
 Two rows of three steps, then the records line that the final system adds when the run ends, then the kit that runs
 alongside every step. No data: the steps are those of the protocol text and the referee in code/ (code/README.md
 lists the phases).
-Output: figures/fig8_method.png (300 dpi), .pdf
+Output: figures/fig7_method.png (300 dpi), .pdf
 
     python scripts/make_fig8_method.py
 """
@@ -150,5 +150,5 @@ ax.text(
     color=INK,
     linespacing=1.2,
 )
-save(fig, "fig8_method")
-print("ok fig8")
+save(fig, "fig7_method")
+print("ok fig7")

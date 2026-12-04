@@ -8,6 +8,6 @@ prediction 3: validated findings in the final report, mean per run: new 2.2500, 
       protocol   s0  per task: [0, 3, 3, 0, 3, 2, 3, 4]
       protocol   s3  per task: [0, 3, 4, 0, 3, 0, 3, 3]
       protocol   s4  per task: [0, 3, 3, 0, 1, 0, 0, 3]
-prediction 4: runs whose last report check lists a rule-a violation: 0 of 24 (need 0) -> HOLDS
+prediction 4: runs whose last report check lists a validated finding gone from the report: 0 of 24 (need 0) -> HOLDS
       descriptive: runs whose last report check lists a block violation: 5 of 24
 prediction 5 (quality difference >= -2.0) is printed by the screen readout

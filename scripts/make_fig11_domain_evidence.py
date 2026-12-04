@@ -1,4 +1,4 @@
-"""Figure 12: domain evidence choosing which grouping columns the rule tests, on planted worlds with seven grouping
+"""Figure 11: domain evidence choosing which grouping columns the rule tests, on planted worlds with seven grouping
 columns.
 
 One panel per class of findings and rule. Rows: the evidence a domain step reads before it labels each grouping
@@ -9,8 +9,8 @@ column and the dotted line the rule over the batch column alone, neither of whic
 a share (0 to 1) with its 95% interval, named under each axis: refuted, or kept for true effects. Claims are built from
 the answer key. No text is set below 10 points, so that the figure reads at the width of a page's column.
 
-Input: data/fig12_domain_evidence.json (build_data.py; aggregates only).
-Output: figures/fig12_domain_evidence.png (300 dpi), .pdf
+Input: data/fig11_domain_evidence.json (build_data.py; aggregates only).
+Output: figures/fig11_domain_evidence.png (300 dpi), .pdf
 
     python scripts/make_fig12_domain_evidence.py
 """
@@ -25,13 +25,13 @@ import matplotlib.pyplot as plt
 from fig_text import DATA, FINAL, GRID, INK, INK2, NOT_HELD, bare_axes, load_json, save, use_style
 from matplotlib.lines import Line2D
 
-PATH = os.path.join(DATA, "fig12_domain_evidence.json")
+PATH = os.path.join(DATA, "fig11_domain_evidence.json")
 if not os.path.isfile(PATH):  # build_data.py writes it once its readout file is in sources/
-    print("no data/fig12_domain_evidence.json: figure 12 not drawn")
+    print("no data/fig11_domain_evidence.json: figure 11 not drawn")
     sys.exit(0)
 use_style()
-F12 = load_json(PATH)
-# the finding's cause: colour and marker, as in figures 10 and 11
+F11 = load_json(PATH)
+# the finding's cause: colour and marker, as in figures 9 and 10
 CLASS = {
     "artifact": (NOT_HELD, "o", "artifact inside batches"),
     "between": (NOT_HELD, "D", "artifact between batches"),
@@ -68,15 +68,15 @@ def wrap(text, room):
     return lines
 
 
-WIDTH_OF_CELL = (CELLS_RIGHT - CELLS_LEFT) / max(len(p["columns"]) for p in F12["panels"])
+WIDTH_OF_CELL = (CELLS_RIGHT - CELLS_LEFT) / max(len(p["columns"]) for p in F11["panels"])
 
 
 def header_lines(column):
     return wrap(column["label"], WIDTH_OF_CELL - PAD - 0.04)
 
 
-HEADER = max(LINE * len(header_lines(c)) for p in F12["panels"] for c in p["columns"]) + 0.14
-heights = [HEAD + HEADER + ROW * len(p["rows"]) + AXIS_ROOM for p in F12["panels"]]
+HEADER = max(LINE * len(header_lines(c)) for p in F11["panels"] for c in p["columns"]) + 0.14
+heights = [HEAD + HEADER + ROW * len(p["rows"]) + AXIS_ROOM for p in F11["panels"]]
 height = sum(heights) + LEGEND + 0.56
 fig.set_size_inches(WIDTH, height)
 
@@ -90,7 +90,7 @@ def fy(inches):
 
 
 top = height - 0.1
-for panel in F12["panels"]:
+for panel in F11["panels"]:
     n = len(panel["rows"])
     colour, marker, _ = CLASS[panel["class"]]
     ref = panel["reference"]
@@ -190,5 +190,5 @@ fig.text(
     va="bottom",
     linespacing=1.3,
 )
-save(fig, "fig12_domain_evidence")
-print("ok fig12")
+save(fig, "fig11_domain_evidence")
+print("ok fig11")

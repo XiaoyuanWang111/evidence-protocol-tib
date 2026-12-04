@@ -1,11 +1,11 @@
-"""Figure 6: the held-out confirmation of the final system in real runs, under the official judge.
+"""Figure 5: the held-out confirmation of the final system in real runs, under the official judge.
 
 Left: mean run score of the protocol (the control) and of the protocol with the records line (the final system),
 one new seed per system. Right: the paired differences, final system - control, for the run score and its four parts,
 with the two thresholds registered for them.
 
-Input: data/fig6_heldout_confirmation.json (build_data.py; held-out aggregates only).
-Output: figures/fig6_heldout_confirmation.png (300 dpi), .pdf
+Input: data/fig5_heldout_confirmation.json (build_data.py; held-out aggregates only).
+Output: figures/fig5_heldout_confirmation.png (300 dpi), .pdf
 
     python scripts/make_fig6_heldout_confirmation.py
 """
@@ -31,7 +31,7 @@ from fig_text import (
 )
 
 use_style()
-D = load_json(os.path.join(DATA, "fig6_heldout_confirmation.json"))
+D = load_json(os.path.join(DATA, "fig5_heldout_confirmation.json"))
 arms = {a["key"]: a for a in D["arms"]}
 paper = D["paper_claude_code"]
 ROW = {
@@ -126,5 +126,5 @@ bx.set_axisbelow(True)
 bx.tick_params(axis="y", length=0)
 bare_axes(bx, left=False)
 
-save(fig, "fig6_heldout_confirmation")
-print("ok fig6")
+save(fig, "fig5_heldout_confirmation")
+print("ok fig5")

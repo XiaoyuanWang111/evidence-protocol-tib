@@ -45,7 +45,7 @@
   "prediction": "under Claude Sonnet 5.5, hidden target, protocol − baseline: 95% interval contains 0",
   "outcome": "−0.82 [−1.56, −0.08]; the interval lies below 0",
   "status": "not held",
-  "source": "reported from the experiment's log; no readout in this repository"
+  "source": "sources/offline_item_runs_sonnet.txt; sources/offline_item_runs_sonnet.json"
  },
  {
   "group": "Scoring pipeline and further judges",
@@ -178,7 +178,7 @@
  {
   "group": "Later revisions of the protocol",
   "test": "Value-blocks revision, mechanism and official gate (48 development runs)",
-  "prediction": "value-blocks revision: 0 runs whose last report check lists a violation of the revision's report rule a",
+  "prediction": "value-blocks revision: 0 runs whose last report check lists a validated finding gone from the report",
   "outcome": "0 runs",
   "status": "held",
   "source": "sources/value_blocks_mechanism.log"

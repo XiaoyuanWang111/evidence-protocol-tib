@@ -25,12 +25,12 @@ testpaths = ["tests"]
 markers = ["slow: runs for minutes; skipped unless VERIFIER_SLOW is set"]
 
 # code/ keeps the layout of the code as it ran, and examples/ holds the files of a run; neither is reformatted.
-# The two readouts of the equal-budget test keep the layout of the registered files that ran, so that they differ
-# from those files only in their opening paragraph, names and paths; they are not reformatted either.
+# The readout of the equal-budget test keeps the layout of the registered file that ran, so that it differs from
+# that file only in its opening paragraph, names and paths; it is not reformatted either.
 [tool.ruff]
 line-length = 121
 target-version = "py312"
-extend-exclude = ["code/", "examples/", "scripts/run_readouts/equal_budget_four_runs.py", "scripts/run_readouts/equal_budget_seven_runs.py"]
+extend-exclude = ["code/", "examples/", "scripts/run_readouts/equal_budget_seven_runs.py"]
 
 [tool.ruff.lint]
 select = [
@@ -45,4 +45,4 @@ ignore = ["F722", "B008", "UP015", "UP046", "UP047", "A005", "E741", "RUF001"]
 line-length = 121
 target-version = ["py312"]
 preview = true
-extend-exclude = '(code/|examples/|scripts/run_readouts/equal_budget_(four|seven)_runs[.]py)'
+extend-exclude = '(code/|examples/|scripts/run_readouts/equal_budget_seven_runs[.]py)'

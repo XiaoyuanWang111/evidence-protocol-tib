@@ -1,0 +1,1347 @@
+{
+ "about": "What each main test could show at its size, the units an effect worth showing needs at the same design, and the room left on the hidden target, computed from the readout files in sources/ (held-out aggregates only). Values marked from_the_log are computed from values the pages report from the experiment's log, as they print them.",
+ "constants": {
+  "multiplier": 2.801585,
+  "z_power_0_80": 0.841621,
+  "z_two_sided_level_0_05": 1.959964
+ },
+ "headroom": {
+  "best_level_of_each_card_over_three_runs": 7.734375,
+  "best_level_of_each_card_over_two_runs": 7.057292,
+  "cards": 64,
+  "cards_full_in_every_run": 19,
+  "cards_no_run_reached": 10,
+  "cards_reached_by_some_runs": 35,
+  "from_the_log": false,
+  "gain_of_the_best_level_over_three_runs": 1.979167,
+  "gain_of_the_best_level_over_two_runs": 1.302083,
+  "most_any_choice_among_the_three_runs_can_reach": 8.4375,
+  "one_run": 5.755208,
+  "points_held_by_the_cards_no_run_reached": 1.5625,
+  "runs_a_task": 3,
+  "source": "sources/pooled_runs_official_protocol.json: card_classes, readings, differences_from_single"
+ },
+ "method": {
+  "runs_per_system_and_task": "per-task variance S + W / k with k runs of each system; tasks needed ceil(7.849 x (S + W / k) / d^2)",
+  "smallest_effect_shown": "(z_0.975 + z_0.80) x SE, power 0.80 at the two-sided level 0.05, normal approximation",
+  "standard_error": "the readout's own where it gives one; otherwise (upper end - lower end) / (2 x 1.95996)",
+  "standard_error_on_the_side_sought": "(estimate - lower end) / 1.95996 for a gain, (upper end - estimate) / 1.95996 for a fall; the power at an effect d is Phi(d / this SE - 1.95996)",
+  "units_needed": "ceil((2.8016 x SD per unit / d)^2), SD per unit = SE x sqrt(units)"
+ },
+ "other_sizes": {
+  "final_test_of_the_loop_against_withheld_laboratories": {
+   "finding": 56,
+   "from_the_log": false,
+   "smallest_effect_shown_if_all_variance_is_between_tables": 0.48271,
+   "smallest_effect_shown_if_all_variance_is_within_tables": 0.582928,
+   "source": "sources/verifier_gate_against_withheld_laboratories.json: rounds.proposal_minus_current_advice.holds_minus_fails_in_the_withheld_laboratories_over_every_pair, method.loop",
+   "tables_needed": {
+    "0.25": {
+     "if_all_variance_is_between_tables": 60,
+     "if_all_variance_is_within_tables_at_6_worlds_a_table": 87
+    },
+    "0.5": {
+     "if_all_variance_is_between_tables": 15,
+     "if_all_variance_is_within_tables_at_6_worlds_a_table": 22
+    }
+   },
+   "worlds": 96,
+   "worlds_per_table": 6
+  },
+  "first_loops": {
+   "accepted": 7,
+   "expected_by_chance": 4.2,
+   "from_the_log": true,
+   "probability_of_as_many_acceptances_by_chance": 0.108512,
+   "proposals": 21,
+   "sd_of_the_proposals_true_effects": 1.87,
+   "sd_of_the_true_effects_below_it": true,
+   "smallest_effect_the_positive_control_shows": 2.694431,
+   "source": "reported from the experiment's log; no readout in this repository"
+  },
+  "gate_of_the_loop_on_planted_worlds": {
+   "finding": 41,
+   "from_the_log": false,
+   "level_one_sided": 0.1,
+   "median_se_of_a_proposal_from_its_p_value": 0.200688,
+   "multiplier_one_sided": 2.123173,
+   "proposals": 9,
+   "proposals_accepted": 1,
+   "sd_of_refuted_findings_per_world_from_the_final_test": 0.726046,
+   "smallest_fall_accepted_with_power_0_80_from_the_p_values": 0.426096,
+   "smallest_fall_of_refuted_findings_per_report_accepted_with_power_0_80": 0.314662,
+   "source": "sources/verifier_gate_of_a_self_improvement_loop.json: sizes, readings.final_test, rounds (the_gate of each proposal)",
+   "worlds_per_proposal_and_round_a_gate_on_truth_needs": {
+    "0.133": 60
+   },
+   "worlds_per_round": 24
+  },
+  "library_before_the_run_at_the_registered_tables": {
+   "finding": 55,
+   "from_the_log": false,
+   "power": {
+    "0.083": 0.202482,
+    "0.153": 0.546902
+   },
+   "source": "sources/verifier_library_and_search_before_the_run.json: reading.tables_registered, and the SD per table of the reading library_before_the_run",
+   "tables": 16
+  },
+  "main_phenomena_revision_design": {
+   "from_the_log": false,
+   "reading": "one run of a revision against the mean of two protocol runs on the 32 held-out tasks, hidden target, if its run-to-run variance is the protocol's",
+   "smallest_effect_shown_with_a_task_by_system_part_as_large_as_the_shared_part": 2.16576,
+   "smallest_effect_shown_with_no_task_by_system_part": 1.856894,
+   "source": "sources/heldout_official_scores.json: the split of runs_per_system_and_task.hidden_target"
+  },
+  "registered_rule_of_the_records_line_in_real_runs": {
+   "finding": 10,
+   "from_the_log": false,
+   "lower_end_above": 0.0,
+   "mean_at_least": 2.5,
+   "probability_the_rule_passes_at_the_estimate": 0.435278,
+   "source": "sources/confirmation_scores.json: paired.score; sources/confirmation_scores.txt: run-score gain"
+  },
+  "verifier_bounds_from_development_cases": {
+   "cases": [
+    2,
+    9
+   ],
+   "cases_needed_for_a_half_width_of": {
+    "0.05": 385,
+    "0.1": 97
+   },
+   "from_the_log": false,
+   "half_width_of_a_95_percent_interval_on_a_share_near_0_5": {
+    "2": 0.692952,
+    "9": 0.326661
+   },
+   "source": "docs/what_did_not_work.md (bounds drawn from development readings of 2 to 9 cases)"
+  }
+ },
+ "readings": {
+  "first_loops_positive_control": {
+   "effects_worth_showing": [],
+   "estimate": 6.21,
+   "finding": null,
+   "from_the_log": true,
+   "interval": [
+    4.33,
+    8.1
+   ],
+   "interval_from": "the experiment's log",
+   "interval_read": [
+    4.33,
+    8.1
+   ],
+   "judge": "development",
+   "reading": "run score, the positive control of the first self-improvement loops (a known change to the protocol, records and alternatives)",
+   "sd_per_unit": null,
+   "smallest_effect_shown": 2.694431,
+   "smallest_effect_shown_on_the_side_sought": 2.687284,
+   "sought": "a gain",
+   "source": "reported from the experiment's log; no readout in this repository",
+   "standard_error": 0.961752,
+   "standard_error_from": "the 95% interval",
+   "standard_error_on_the_side_sought": 0.959201,
+   "unit": null,
+   "units": null
+  },
+  "guidance_before_the_run": {
+   "effects_worth_showing": [
+    {
+     "effect": 0.133,
+     "excluded_by_the_interval": false,
+     "power": 0.211448,
+     "units_needed": 234,
+     "why": "finding 36's fall with the verdicts, a change known to help"
+    }
+   ],
+   "estimate": -0.075,
+   "finding": 34,
+   "from_the_log": false,
+   "interval": [
+    -0.3,
+    0.15
+   ],
+   "interval_from": "the readout",
+   "interval_read": [
+    -0.3,
+    0.15
+   ],
+   "judge": "planted worlds",
+   "reading": "artifact findings per run, guidance minus the table alone",
+   "sd_per_unit": 0.726046,
+   "smallest_effect_shown": 0.321616,
+   "smallest_effect_shown_on_the_side_sought": 0.321616,
+   "sought": "a fall",
+   "source": "sources/verifier_domain_evidence_before_the_run.json: written_paired.with_description_and_guidance_minus_table_alone.artifact_findings_per_run",
+   "standard_error": 0.114798,
+   "standard_error_from": "the 95% interval",
+   "standard_error_on_the_side_sought": 0.114798,
+   "unit": "world",
+   "units": 40
+  },
+  "hidden_target_at_the_paper_settings": {
+   "effects_worth_showing": [
+    {
+     "effect": 1.0,
+     "excluded_by_the_interval": false,
+     "power": 0.347532,
+     "units_needed": 110,
+     "why": "about half of the +1.98 that the best level of each card over three runs gains (finding 16)"
+    },
+    {
+     "effect": 1.5,
+     "excluded_by_the_interval": false,
+     "power": 0.652468,
+     "units_needed": 49,
+     "why": "about three quarters of it"
+    }
+   ],
+   "estimate": 0.9375,
+   "finding": 57,
+   "from_the_log": false,
+   "interval": [
+    -0.3125,
+    2.1875
+   ],
+   "interval_from": "the readout",
+   "interval_read": [
+    -0.3125,
+    2.1875
+   ],
+   "judge": "official",
+   "reading": "hidden target, protocol minus the baseline at the paper's context limits (one run each)",
+   "sd_per_unit": 3.743274,
+   "smallest_effect_shown": 1.853875,
+   "smallest_effect_shown_on_the_side_sought": 1.786758,
+   "sought": "a gain",
+   "source": "sources/scores_at_the_paper_settings.json: protocol_minus_baseline.hidden_target",
+   "standard_error": 0.661724,
+   "standard_error_from": "the readout",
+   "standard_error_on_the_side_sought": 0.637767,
+   "unit": "task",
+   "units": 32
+  },
+  "hidden_target_final_system_minus_control": {
+   "effects_worth_showing": [
+    {
+     "effect": 1.0,
+     "excluded_by_the_interval": false,
+     "power": 0.38688,
+     "units_needed": 87,
+     "why": "about half of the +1.98 that the best level of each card over three runs gains (finding 16)"
+    },
+    {
+     "effect": 1.5,
+     "excluded_by_the_interval": true,
+     "power": 0.708425,
+     "units_needed": 39,
+     "why": "about three quarters of it"
+    }
+   ],
+   "estimate": 0.078125,
+   "finding": 10,
+   "from_the_log": false,
+   "interval": [
+    -1.09375,
+    1.171875
+   ],
+   "interval_from": "the readout",
+   "interval_read": [
+    -1.09375,
+    1.171875
+   ],
+   "judge": "official",
+   "reading": "hidden target, final system minus the control (one run each)",
+   "sd_per_unit": 3.329025,
+   "smallest_effect_shown": 1.648716,
+   "smallest_effect_shown_on_the_side_sought": 1.675086,
+   "sought": "a gain",
+   "source": "sources/confirmation_scores.json: paired.hidden",
+   "standard_error": 0.588494,
+   "standard_error_from": "the readout",
+   "standard_error_on_the_side_sought": 0.597906,
+   "unit": "task",
+   "units": 32
+  },
+  "hidden_target_protocol_minus_baseline": {
+   "effects_worth_showing": [
+    {
+     "effect": 1.0,
+     "excluded_by_the_interval": true,
+     "power": 0.459526,
+     "units_needed": 77,
+     "why": "about half of the +1.98 that the best level of each card over three runs gains (finding 16)"
+    },
+    {
+     "effect": 1.5,
+     "excluded_by_the_interval": true,
+     "power": 0.796035,
+     "units_needed": 35,
+     "why": "about three quarters of it"
+    }
+   ],
+   "estimate": -0.976562,
+   "finding": 5,
+   "from_the_log": false,
+   "interval": [
+    -2.03125,
+    0.117188
+   ],
+   "interval_from": "the readout",
+   "interval_read": [
+    -2.03125,
+    0.117188
+   ],
+   "judge": "official",
+   "reading": "hidden target, protocol (its two runs averaged per task) minus the baseline",
+   "sd_per_unit": 3.122731,
+   "smallest_effect_shown": 1.546548,
+   "smallest_effect_shown_on_the_side_sought": 1.507577,
+   "sought": "a gain",
+   "source": "sources/heldout_official_scores.json: paired.protocol_two_seeds_minus_baseline.hidden",
+   "standard_error": 0.552026,
+   "standard_error_from": "the readout",
+   "standard_error_on_the_side_sought": 0.538116,
+   "unit": "task",
+   "units": 32
+  },
+  "hidden_target_protocol_minus_baseline_haiku": {
+   "effects_worth_showing": [
+    {
+     "effect": 1.0,
+     "excluded_by_the_interval": true,
+     "power": 0.623085,
+     "units_needed": 45,
+     "why": "about half of the +1.98 that the best level of each card over three runs gains (finding 16)"
+    },
+    {
+     "effect": 1.5,
+     "excluded_by_the_interval": true,
+     "power": 0.926523,
+     "units_needed": 20,
+     "why": "about three quarters of it"
+    }
+   ],
+   "estimate": 0.043103,
+   "finding": 5,
+   "from_the_log": false,
+   "interval": [
+    -0.818966,
+    0.905172
+   ],
+   "interval_from": "the readout",
+   "interval_read": [
+    -0.818966,
+    0.905172
+   ],
+   "judge": "Claude Haiku 5.5",
+   "reading": "hidden target, protocol minus the baseline (44 protocol runs, 29 baseline runs)",
+   "sd_per_unit": 2.368607,
+   "smallest_effect_shown": 1.232247,
+   "smallest_effect_shown_on_the_side_sought": 1.232247,
+   "sought": "a gain",
+   "source": "sources/offline_item_runs_haiku.json: hidden_target",
+   "standard_error": 0.439839,
+   "standard_error_from": "the 95% interval",
+   "standard_error_on_the_side_sought": 0.439839,
+   "unit": "task",
+   "units": 29
+  },
+  "hidden_target_protocol_minus_baseline_sonnet": {
+   "effects_worth_showing": [
+    {
+     "effect": 1.0,
+     "excluded_by_the_interval": true,
+     "power": 0.75201,
+     "units_needed": 37,
+     "why": "about half of the +1.98 that the best level of each card over three runs gains (finding 16)"
+    },
+    {
+     "effect": 1.5,
+     "excluded_by_the_interval": true,
+     "power": 0.977316,
+     "units_needed": 17,
+     "why": "about three quarters of it"
+    }
+   ],
+   "estimate": -0.820312,
+   "finding": 5,
+   "from_the_log": false,
+   "interval": [
+    -1.5625,
+    -0.078125
+   ],
+   "interval_from": "the readout",
+   "interval_read": [
+    -1.5625,
+    -0.078125
+   ],
+   "judge": "Claude Sonnet 5.5",
+   "reading": "hidden target, protocol minus the baseline (64 protocol runs, 32 baseline runs)",
+   "sd_per_unit": 2.142104,
+   "smallest_effect_shown": 1.060888,
+   "smallest_effect_shown_on_the_side_sought": 1.060888,
+   "sought": "a gain",
+   "source": "sources/offline_item_runs_sonnet.json: hidden_target",
+   "standard_error": 0.378674,
+   "standard_error_from": "the 95% interval",
+   "standard_error_on_the_side_sought": 0.378674,
+   "unit": "task",
+   "units": 32
+  },
+  "kit_records_revision_hidden_target": {
+   "effects_worth_showing": [
+    {
+     "effect": 1.5,
+     "excluded_by_the_interval": false,
+     "power": 0.160873,
+     "units_needed": 51,
+     "why": "the registered reading 'gain shows'"
+    }
+   ],
+   "estimate": -1.25,
+   "finding": null,
+   "from_the_log": false,
+   "interval": null,
+   "interval_from": "the estimate +- 1.95996 SE (no interval printed)",
+   "interval_read": [
+    -4.283726,
+    1.783726
+   ],
+   "judge": "official",
+   "reading": "hidden target, kit-records revision minus a control run of the protocol in the same setup (one run each)",
+   "sd_per_unit": 3.791438,
+   "smallest_effect_shown": 4.336428,
+   "smallest_effect_shown_on_the_side_sought": 4.336428,
+   "sought": "a gain",
+   "source": "sources/kit_records_revision_official.json: differences.hidden",
+   "standard_error": 1.547848,
+   "standard_error_from": "the readout",
+   "standard_error_on_the_side_sought": 1.547848,
+   "unit": "task",
+   "units": 6
+  },
+  "kit_written_records_on_copies": {
+   "effects_worth_showing": [
+    {
+     "effect": 0.5,
+     "excluded_by_the_interval": false,
+     "power": 0.142821,
+     "units_needed": 474,
+     "why": "the registered threshold"
+    }
+   ],
+   "estimate": 0.492708,
+   "finding": null,
+   "from_the_log": false,
+   "interval": null,
+   "interval_from": "the estimate +- 1.95996 SE (no interval printed)",
+   "interval_read": [
+    -0.605638,
+    1.591055
+   ],
+   "judge": "Claude Sonnet 5.5",
+   "reading": "run score, records line plus kit-written records minus the records line alone, on development copies",
+   "sd_per_unit": 3.882503,
+   "smallest_effect_shown": 1.569983,
+   "smallest_effect_shown_on_the_side_sought": 1.569983,
+   "sought": "a gain",
+   "source": "sources/kit_records_on_copies.json: run_score_change, run_score_change_se; sources/kit_records_on_copies_recheck.txt: prediction 1",
+   "standard_error": 0.560391,
+   "standard_error_from": "the readout",
+   "standard_error_on_the_side_sought": 0.560391,
+   "unit": "run",
+   "units": 48
+  },
+  "library_before_the_run": {
+   "effects_worth_showing": [
+    {
+     "effect": 0.153,
+     "excluded_by_the_interval": false,
+     "power": 0.436442,
+     "units_needed": 30,
+     "why": "finding 48's fall in findings that fail on a sealed part"
+    },
+    {
+     "effect": 0.083,
+     "excluded_by_the_interval": false,
+     "power": 0.162678,
+     "units_needed": 99,
+     "why": "its own estimate"
+    }
+   ],
+   "estimate": -0.0833,
+   "finding": 55,
+   "from_the_log": false,
+   "interval": [
+    -0.25,
+    0.0833
+   ],
+   "interval_from": "the readout",
+   "interval_read": [
+    -0.25,
+    0.0833
+   ],
+   "judge": "multisite tables",
+   "reading": "findings that fail in the withheld laboratories per report, with minus without the library",
+   "sd_per_unit": 0.294542,
+   "smallest_effect_shown": 0.238211,
+   "smallest_effect_shown_on_the_side_sought": 0.238139,
+   "sought": "a fall",
+   "source": "sources/verifier_library_and_search_before_the_run.json: findings.with_minus_without.findings_that_fail_in_the_withheld_laboratories_per_report",
+   "standard_error": 0.085027,
+   "standard_error_from": "the 95% interval",
+   "standard_error_on_the_side_sought": 0.085002,
+   "unit": "table",
+   "units": 12
+  },
+  "loop_against_withheld_laboratories": {
+   "effects_worth_showing": [
+    {
+     "effect": 0.25,
+     "excluded_by_the_interval": false,
+     "power": 0.30018,
+     "units_needed": 60,
+     "why": "about the library's effect in finding 55 (+0.188 hold and -0.083 fail per report)"
+    },
+    {
+     "effect": 0.5,
+     "excluded_by_the_interval": true,
+     "power": 0.819168,
+     "units_needed": 15,
+     "why": "about the 0.567 over the pairs where the refuted share fell"
+    }
+   ],
+   "estimate": 0.1137,
+   "finding": 56,
+   "from_the_log": false,
+   "interval": [
+    -0.2275,
+    0.4479
+   ],
+   "interval_from": "the readout",
+   "interval_read": [
+    -0.2275,
+    0.4479
+   ],
+   "judge": "multisite tables",
+   "reading": "findings that hold minus findings that fail in the withheld laboratories per report, proposal minus the current advice, over every pair",
+   "sd_per_unit": 0.689196,
+   "smallest_effect_shown": 0.482711,
+   "smallest_effect_shown_on_the_side_sought": 0.487713,
+   "sought": "a gain",
+   "source": "sources/verifier_gate_against_withheld_laboratories.json: rounds.proposal_minus_current_advice.holds_minus_fails_in_the_withheld_laboratories_over_every_pair",
+   "standard_error": 0.172299,
+   "standard_error_from": "the 95% interval",
+   "standard_error_on_the_side_sought": 0.174085,
+   "unit": "table",
+   "units": 16
+  },
+  "loop_final_test_artifact_findings": {
+   "effects_worth_showing": [
+    {
+     "effect": 0.133,
+     "excluded_by_the_interval": true,
+     "power": 0.412107,
+     "units_needed": 104,
+     "why": "finding 36's fall with the verdicts, a change known to help"
+    }
+   ],
+   "estimate": 0.1,
+   "finding": 41,
+   "from_the_log": false,
+   "interval": [
+    -0.05,
+    0.25
+   ],
+   "interval_from": "the readout",
+   "interval_read": [
+    -0.05,
+    0.25
+   ],
+   "judge": "planted worlds",
+   "reading": "artifact findings per report, the advice accepted last minus the baseline agent, on fresh worlds",
+   "sd_per_unit": 0.484031,
+   "smallest_effect_shown": 0.214411,
+   "smallest_effect_shown_on_the_side_sought": 0.214411,
+   "sought": "a fall",
+   "source": "sources/verifier_gate_of_a_self_improvement_loop.json: readings.final_test.artifact_findings",
+   "standard_error": 0.076532,
+   "standard_error_from": "the 95% interval",
+   "standard_error_on_the_side_sought": 0.076532,
+   "unit": "world",
+   "units": 40
+  },
+  "model_choice_minus_one_run": {
+   "effects_worth_showing": [
+    {
+     "effect": 1.04,
+     "excluded_by_the_interval": true,
+     "power": 0.736442,
+     "units_needed": 37,
+     "why": "the registered gain, half the oracle's gain"
+    }
+   ],
+   "estimate": -0.745968,
+   "finding": 19,
+   "from_the_log": false,
+   "interval": [
+    -1.532258,
+    0.040323
+   ],
+   "interval_from": "the readout",
+   "interval_read": [
+    -1.532258,
+    0.040323
+   ],
+   "judge": "development",
+   "reading": "hidden target, the five findings a model names as the most important minus one run",
+   "sd_per_unit": 2.233653,
+   "smallest_effect_shown": 1.123928,
+   "smallest_effect_shown_on_the_side_sought": 1.123928,
+   "sought": "a gain",
+   "source": "sources/model_selectors_development_judge.json: minus_single.importance",
+   "standard_error": 0.401176,
+   "standard_error_from": "the 95% interval",
+   "standard_error_on_the_side_sought": 0.401176,
+   "unit": "task",
+   "units": 31
+  },
+  "model_choice_with_abstracts_minus_without_development_judge": {
+   "effects_worth_showing": [
+    {
+     "effect": 1.04,
+     "excluded_by_the_interval": true,
+     "power": 0.801905,
+     "units_needed": 31,
+     "why": "the registered gain, half the oracle's gain"
+    }
+   ],
+   "estimate": -0.564516,
+   "finding": 20,
+   "from_the_log": false,
+   "interval": [
+    -1.290323,
+    0.16129
+   ],
+   "interval_from": "the readout",
+   "interval_read": [
+    -1.290323,
+    0.16129
+   ],
+   "judge": "development",
+   "reading": "hidden target, the model's choice with abstracts of earlier literature minus without",
+   "sd_per_unit": 2.061833,
+   "smallest_effect_shown": 1.037472,
+   "smallest_effect_shown_on_the_side_sought": 1.037472,
+   "sought": "a gain",
+   "source": "sources/evidence_selectors_development_judge_without_novelty.json: evidence_minus_importance",
+   "standard_error": 0.370316,
+   "standard_error_from": "the 95% interval",
+   "standard_error_on_the_side_sought": 0.370316,
+   "unit": "task",
+   "units": 31
+  },
+  "model_choice_with_abstracts_minus_without_official_judge": {
+   "effects_worth_showing": [
+    {
+     "effect": 1.04,
+     "excluded_by_the_interval": true,
+     "power": 0.584839,
+     "units_needed": 45,
+     "why": "the registered gain, half the oracle's gain"
+    }
+   ],
+   "estimate": -0.3125,
+   "finding": 20,
+   "from_the_log": false,
+   "interval": [
+    -1.25,
+    0.46875
+   ],
+   "interval_from": "the readout",
+   "interval_read": [
+    -1.25,
+    0.46875
+   ],
+   "judge": "official",
+   "reading": "hidden target, the model's choice with abstracts of earlier literature minus without",
+   "sd_per_unit": 2.480331,
+   "smallest_effect_shown": 1.228396,
+   "smallest_effect_shown_on_the_side_sought": 1.340069,
+   "sought": "a gain",
+   "source": "sources/evidence_selectors_official.json: evidence_minus_importance",
+   "standard_error": 0.438465,
+   "standard_error_from": "the 95% interval",
+   "standard_error_on_the_side_sought": 0.478325,
+   "unit": "task",
+   "units": 32
+  },
+  "records_line_in_real_runs": {
+   "effects_worth_showing": [
+    {
+     "effect": 2.87,
+     "excluded_by_the_interval": false,
+     "power": 0.470828,
+     "units_needed": 78,
+     "why": "its own estimate"
+    },
+    {
+     "effect": 5.07,
+     "excluded_by_the_interval": false,
+     "power": 0.915142,
+     "units_needed": 25,
+     "why": "the gain of the copies with the records line (finding 9)"
+    }
+   ],
+   "estimate": 2.86875,
+   "finding": 10,
+   "from_the_log": false,
+   "interval": [
+    -0.112578,
+    6.021953
+   ],
+   "interval_from": "the readout",
+   "interval_read": [
+    -0.112578,
+    6.021953
+   ],
+   "judge": "official",
+   "reading": "run score, final system minus the control (one run each)",
+   "sd_per_unit": 9.030609,
+   "smallest_effect_shown": 4.472454,
+   "smallest_effect_shown_on_the_side_sought": 4.26153,
+   "sought": "a gain",
+   "source": "sources/confirmation_scores.json: paired.score",
+   "standard_error": 1.596401,
+   "standard_error_from": "the readout",
+   "standard_error_on_the_side_sought": 1.521114,
+   "unit": "task",
+   "units": 32
+  },
+  "run_the_verifier_refutes_least": {
+   "effects_worth_showing": [
+    {
+     "effect": 0.863,
+     "excluded_by_the_interval": true,
+     "power": 0.772273,
+     "units_needed": 15,
+     "why": "half of what the best run holds over a run at random (1.726)"
+    },
+    {
+     "effect": 0.5,
+     "excluded_by_the_interval": false,
+     "power": 0.347532,
+     "units_needed": 43,
+     "why": "about 0.3 of it"
+    }
+   ],
+   "estimate": 0.2381,
+   "finding": 38,
+   "from_the_log": false,
+   "interval": [
+    -0.3869,
+    0.8333
+   ],
+   "interval_from": "the readout",
+   "interval_read": [
+    -0.3869,
+    0.8333
+   ],
+   "judge": "official",
+   "reading": "hidden target, the run the verifier refutes least minus a run at random (three protocol runs a task)",
+   "sd_per_unit": 1.164708,
+   "smallest_effect_shown": 0.872081,
+   "smallest_effect_shown_on_the_side_sought": 0.893379,
+   "sought": "a gain",
+   "source": "sources/verifier_choosing_among_runs.json: readings.protocol_three_runs_official_judge.run_the_verifier_refutes_least.hidden_target.chosen_run_minus_a_run_at_random",
+   "standard_error": 0.311281,
+   "standard_error_from": "the 95% interval",
+   "standard_error_on_the_side_sought": 0.318883,
+   "unit": "task",
+   "units": 14
+  },
+  "sealed_truth_protocol": {
+   "effects_worth_showing": [
+    {
+     "effect": 0.1,
+     "excluded_by_the_interval": true,
+     "power": 0.595704,
+     "units_needed": 32,
+     "why": "the effect the registered power was set at"
+    },
+    {
+     "effect": 0.05,
+     "excluded_by_the_interval": false,
+     "power": 0.195209,
+     "units_needed": 126,
+     "why": "half of it"
+    }
+   ],
+   "estimate": -0.015,
+   "finding": 8,
+   "from_the_log": true,
+   "interval": [
+    -0.104,
+    0.067
+   ],
+   "interval_from": "the experiment's log",
+   "interval_read": [
+    -0.104,
+    0.067
+   ],
+   "judge": "development",
+   "reading": "the protocol's effect on sealed truth, first version of the measure",
+   "sd_per_unit": 0.199907,
+   "smallest_effect_shown": 0.122214,
+   "smallest_effect_shown_on_the_side_sought": 0.127217,
+   "sought": "a gain",
+   "source": "reported from the experiment's log; no readout in this repository",
+   "standard_error": 0.043623,
+   "standard_error_from": "the 95% interval",
+   "standard_error_on_the_side_sought": 0.045409,
+   "unit": "task",
+   "units": 21
+  },
+  "sealed_truth_review_round": {
+   "effects_worth_showing": [
+    {
+     "effect": 0.1,
+     "excluded_by_the_interval": false,
+     "power": 0.329747,
+     "units_needed": 73,
+     "why": "the effect the registered power was set at"
+    },
+    {
+     "effect": 0.05,
+     "excluded_by_the_interval": false,
+     "power": 0.115014,
+     "units_needed": 291,
+     "why": "half of it"
+    }
+   ],
+   "estimate": 0.074,
+   "finding": 8,
+   "from_the_log": true,
+   "interval": [
+    -0.055,
+    0.205
+   ],
+   "interval_from": "the experiment's log",
+   "interval_read": [
+    -0.055,
+    0.205
+   ],
+   "judge": "development",
+   "reading": "the review round's effect on sealed truth, first version of the measure",
+   "sd_per_unit": 0.303952,
+   "smallest_effect_shown": 0.185823,
+   "smallest_effect_shown_on_the_side_sought": 0.184393,
+   "sought": "a gain",
+   "source": "reported from the experiment's log; no readout in this repository",
+   "standard_error": 0.066328,
+   "standard_error_from": "the 95% interval",
+   "standard_error_on_the_side_sought": 0.065818,
+   "unit": "task",
+   "units": 21
+  },
+  "shared_results_ranked_with_abstracts_minus_one_run_development_judge": {
+   "effects_worth_showing": [
+    {
+     "effect": 1.04,
+     "excluded_by_the_interval": true,
+     "power": 0.632253,
+     "units_needed": 43,
+     "why": "the registered gain, half the oracle's gain"
+    }
+   ],
+   "estimate": 0.141129,
+   "finding": 21,
+   "from_the_log": false,
+   "interval": [
+    -0.745968,
+    0.967742
+   ],
+   "interval_from": "the readout",
+   "interval_read": [
+    -0.745968,
+    0.967742
+   ],
+   "judge": "development",
+   "reading": "hidden target, the results most runs share, ranked by the model with abstracts, minus one run",
+   "sd_per_unit": 2.434109,
+   "smallest_effect_shown": 1.224794,
+   "smallest_effect_shown_on_the_side_sought": 1.268022,
+   "sought": "a gain",
+   "source": "sources/evidence_selectors_development_judge_without_novelty.json: minus_single.consensus_evidence",
+   "standard_error": 0.437179,
+   "standard_error_from": "the 95% interval",
+   "standard_error_on_the_side_sought": 0.452609,
+   "unit": "task",
+   "units": 31
+  },
+  "shared_results_ranked_with_abstracts_minus_one_run_official_judge": {
+   "effects_worth_showing": [
+    {
+     "effect": 1.04,
+     "excluded_by_the_interval": false,
+     "power": 0.77008,
+     "units_needed": 33,
+     "why": "the registered gain, half the oracle's gain"
+    }
+   ],
+   "estimate": 0.494792,
+   "finding": 21,
+   "from_the_log": false,
+   "interval": [
+    -0.260417,
+    1.197917
+   ],
+   "interval_from": "the readout",
+   "interval_read": [
+    -0.260417,
+    1.197917
+   ],
+   "judge": "official",
+   "reading": "hidden target, the results most runs share, ranked by the model with abstracts, minus one run",
+   "sd_per_unit": 2.104523,
+   "smallest_effect_shown": 1.042276,
+   "smallest_effect_shown_on_the_side_sought": 1.0795,
+   "sought": "a gain",
+   "source": "sources/evidence_selectors_official.json: minus_single.consensus_evidence",
+   "standard_error": 0.372031,
+   "standard_error_from": "the 95% interval",
+   "standard_error_on_the_side_sought": 0.385317,
+   "unit": "task",
+   "units": 32
+  },
+  "shared_results_without_the_prior_art_item_minus_one_run": {
+   "effects_worth_showing": [
+    {
+     "effect": 1.04,
+     "excluded_by_the_interval": true,
+     "power": 0.508953,
+     "units_needed": 58,
+     "why": "the registered gain, half the oracle's gain"
+    }
+   ],
+   "estimate": -0.020161,
+   "finding": 19,
+   "from_the_log": false,
+   "interval": [
+    -1.048387,
+    0.927419
+   ],
+   "interval_from": "the readout",
+   "interval_read": [
+    -1.048387,
+    0.927419
+   ],
+   "judge": "development",
+   "reading": "hidden target, one finding of each of the five groups of results most runs share minus one run, read without the prior-art item",
+   "sd_per_unit": 2.806384,
+   "smallest_effect_shown": 1.412115,
+   "smallest_effect_shown_on_the_side_sought": 1.469753,
+   "sought": "a gain",
+   "source": "sources/evidence_selectors_development_judge_without_novelty.json: minus_single.consensus",
+   "standard_error": 0.504042,
+   "standard_error_from": "the 95% interval",
+   "standard_error_on_the_side_sought": 0.524615,
+   "unit": "task",
+   "units": 31
+  },
+  "value_blocks_revision_hidden_target": {
+   "effects_worth_showing": [
+    {
+     "effect": 1.0,
+     "excluded_by_the_interval": false,
+     "power": 0.264778,
+     "units_needed": 36,
+     "why": "the registered screen"
+    }
+   ],
+   "estimate": -0.208333,
+   "finding": null,
+   "from_the_log": false,
+   "interval": null,
+   "interval_from": "the estimate +- 1.95996 SE (no interval printed)",
+   "interval_read": [
+    -1.680573,
+    1.263906
+   ],
+   "judge": "Claude Sonnet 5.5",
+   "reading": "hidden target, value-blocks revision minus the protocol (three runs each per task)",
+   "sd_per_unit": 2.124591,
+   "smallest_effect_shown": 2.104429,
+   "smallest_effect_shown_on_the_side_sought": 2.104429,
+   "sought": "a gain",
+   "source": "sources/value_blocks_screen.json: registered.hidden; sources/value_blocks_screen.log",
+   "standard_error": 0.751157,
+   "standard_error_from": "the readout",
+   "standard_error_on_the_side_sought": 0.751157,
+   "unit": "task",
+   "units": 8
+  },
+  "verdicts_against_withheld_laboratories": {
+   "effects_worth_showing": [
+    {
+     "effect": 0.139,
+     "excluded_by_the_interval": false,
+     "power": 0.48894,
+     "units_needed": 33,
+     "why": "finding 46's fall on rows from other studies"
+    },
+    {
+     "effect": 0.073,
+     "excluded_by_the_interval": false,
+     "power": 0.17228,
+     "units_needed": 117,
+     "why": "its own estimate"
+    }
+   ],
+   "estimate": -0.073095,
+   "finding": 53,
+   "from_the_log": false,
+   "interval": [
+    -0.2266,
+    0.0679
+   ],
+   "interval_from": "the readout",
+   "interval_read": [
+    -0.2266,
+    0.0679
+   ],
+   "judge": "multisite tables",
+   "reading": "the fixed rule, refuted minus kept, holding in the withheld laboratories minus on the sealed part",
+   "sd_per_unit": 0.281107,
+   "smallest_effect_shown": 0.21048,
+   "smallest_effect_shown_on_the_side_sought": 0.201539,
+   "sought": "a fall",
+   "source": "sources/verifier_other_laboratories.json: outside_minus_inside.the_fixed_rule.withheld_laboratories_minus_sealed_part",
+   "standard_error": 0.075129,
+   "standard_error_from": "the 95% interval",
+   "standard_error_on_the_side_sought": 0.071937,
+   "unit": "table",
+   "units": 14
+  },
+  "verdicts_before_the_final_report": {
+   "effects_worth_showing": [
+    {
+     "effect": 0.133,
+     "excluded_by_the_interval": false,
+     "power": 0.6086,
+     "units_needed": 95,
+     "why": "its own estimate"
+    }
+   ],
+   "estimate": -0.1333,
+   "finding": 36,
+   "from_the_log": false,
+   "interval": [
+    -0.25,
+    -0.0167
+   ],
+   "interval_from": "the readout",
+   "interval_read": [
+    -0.25,
+    -0.0167
+   ],
+   "judge": "planted worlds",
+   "reading": "artifact findings per report, with minus without the verdicts",
+   "sd_per_unit": 0.461012,
+   "smallest_effect_shown": 0.16674,
+   "smallest_effect_shown_on_the_side_sought": 0.166669,
+   "sought": "a fall",
+   "source": "sources/verifier_verdicts_before_the_final_report.json: written_paired.second_session_with_verdicts_minus_second_session_without_verdicts.artifact_findings_per_report",
+   "standard_error": 0.059516,
+   "standard_error_from": "the 95% interval",
+   "standard_error_on_the_side_sought": 0.059491,
+   "unit": "world",
+   "units": 60
+  },
+  "verdicts_before_the_final_report_benchmark_tables": {
+   "effects_worth_showing": [
+    {
+     "effect": 0.283,
+     "excluded_by_the_interval": false,
+     "power": 0.912048,
+     "units_needed": 14,
+     "why": "its own estimate"
+    }
+   ],
+   "estimate": -0.2833,
+   "finding": 39,
+   "from_the_log": false,
+   "interval": [
+    -0.5088,
+    -0.1159
+   ],
+   "interval_from": "the readout",
+   "interval_read": [
+    -0.5088,
+    -0.1159
+   ],
+   "judge": "benchmark tables, planted",
+   "reading": "artifact findings stated with no limit per report, with minus without the verdicts",
+   "sd_per_unit": 0.375032,
+   "smallest_effect_shown": 0.280807,
+   "smallest_effect_shown_on_the_side_sought": 0.239283,
+   "sought": "a fall",
+   "source": "sources/verifier_verdicts_before_the_final_report_benchmark_tables.json: paired.second_session_with_verdicts_minus_second_session_without_verdicts.plain_artifact_findings_per_report",
+   "standard_error": 0.100231,
+   "standard_error_from": "the 95% interval",
+   "standard_error_on_the_side_sought": 0.08541,
+   "unit": "task",
+   "units": 14
+  }
+ },
+ "runs_per_system_and_task": {
+  "from_the_log": false,
+  "hidden_target": {
+   "designs": [
+    {
+     "effect": 1.0,
+     "part_more_runs_cannot_remove": 0.0,
+     "part_one_run_of_each_adds": 14.437374,
+     "runs_per_system_and_task_needed_on_the_tasks_read": 4,
+     "smallest_effect_shown_on_the_tasks_read_at_one_run": 1.881798,
+     "split": "the shared part all the baseline's run-to-run variation (more runs help most)",
+     "tasks_needed_at_runs_per_system_and_task": {
+      "1": 114,
+      "2": 57,
+      "3": 38,
+      "4": 29,
+      "6": 19,
+      "8": 15
+     },
+     "tasks_needed_with_unlimited_runs": null,
+     "tasks_read": 32
+    },
+    {
+     "effect": 1.5,
+     "part_more_runs_cannot_remove": 0.0,
+     "part_one_run_of_each_adds": 14.437374,
+     "runs_per_system_and_task_needed_on_the_tasks_read": 2,
+     "smallest_effect_shown_on_the_tasks_read_at_one_run": 1.881798,
+     "split": "the shared part all the baseline's run-to-run variation (more runs help most)",
+     "tasks_needed_at_runs_per_system_and_task": {
+      "1": 51,
+      "2": 26,
+      "3": 17,
+      "4": 13,
+      "6": 9,
+      "8": 7
+     },
+     "tasks_needed_with_unlimited_runs": null,
+     "tasks_read": 32
+    },
+    {
+     "effect": 1.0,
+     "part_more_runs_cannot_remove": 5.065524,
+     "part_one_run_of_each_adds": 9.37185,
+     "runs_per_system_and_task_needed_on_the_tasks_read": null,
+     "smallest_effect_shown_on_the_tasks_read_at_one_run": 1.881798,
+     "split": "the shared part all task by system (the protocol's run-to-run variance from its two runs)",
+     "tasks_needed_at_runs_per_system_and_task": {
+      "1": 114,
+      "2": 77,
+      "3": 65,
+      "4": 59,
+      "6": 53,
+      "8": 49
+     },
+     "tasks_needed_with_unlimited_runs": 40,
+     "tasks_read": 32
+    },
+    {
+     "effect": 1.5,
+     "part_more_runs_cannot_remove": 5.065524,
+     "part_one_run_of_each_adds": 9.37185,
+     "runs_per_system_and_task_needed_on_the_tasks_read": 3,
+     "smallest_effect_shown_on_the_tasks_read_at_one_run": 1.881798,
+     "split": "the shared part all task by system (the protocol's run-to-run variance from its two runs)",
+     "tasks_needed_at_runs_per_system_and_task": {
+      "1": 51,
+      "2": 35,
+      "3": 29,
+      "4": 26,
+      "6": 24,
+      "8": 22
+     },
+     "tasks_needed_with_unlimited_runs": 18,
+     "tasks_read": 32
+    },
+    {
+     "effect": 1.0,
+     "part_more_runs_cannot_remove": 8.896169,
+     "part_one_run_of_each_adds": 5.541205,
+     "runs_per_system_and_task_needed_on_the_tasks_read": null,
+     "smallest_effect_shown_on_the_tasks_read_at_one_run": 1.881798,
+     "split": "the protocol's run-to-run variance at the bound finding 10's pair sets (half its variance), the rest task by system",
+     "tasks_needed_at_runs_per_system_and_task": {
+      "1": 114,
+      "2": 92,
+      "3": 85,
+      "4": 81,
+      "6": 78,
+      "8": 76
+     },
+     "tasks_needed_with_unlimited_runs": 70,
+     "tasks_read": 32
+    },
+    {
+     "effect": 1.5,
+     "part_more_runs_cannot_remove": 8.896169,
+     "part_one_run_of_each_adds": 5.541205,
+     "runs_per_system_and_task_needed_on_the_tasks_read": 20,
+     "smallest_effect_shown_on_the_tasks_read_at_one_run": 1.881798,
+     "split": "the protocol's run-to-run variance at the bound finding 10's pair sets (half its variance), the rest task by system",
+     "tasks_needed_at_runs_per_system_and_task": {
+      "1": 51,
+      "2": 41,
+      "3": 38,
+      "4": 36,
+      "6": 35,
+      "8": 34
+     },
+     "tasks_needed_with_unlimited_runs": 32,
+     "tasks_read": 32
+    }
+   ],
+   "split": {
+    "part_the_two_runs_share": 5.065524,
+    "per_task_variance_final_system_minus_control": 11.082409,
+    "per_task_variance_first_protocol_run_minus_baseline": 11.995968,
+    "per_task_variance_one_protocol_run_minus_baseline": 14.437374,
+    "per_task_variance_second_protocol_run_minus_baseline": 16.87878,
+    "per_task_variance_two_protocol_runs_averaged_minus_baseline": 9.751449,
+    "protocol_run_to_run_variance": 9.37185
+   }
+  },
+  "records_line_in_real_runs": {
+   "designs": [
+    {
+     "effect": 2.87,
+     "part_more_runs_cannot_remove": 0.0,
+     "part_one_run_of_each_adds": 81.551895,
+     "runs_per_system_and_task_needed_on_the_tasks_read": 3,
+     "smallest_effect_shown_on_the_tasks_read_at_one_run": 4.472454,
+     "split": "all of it run to run",
+     "tasks_needed_at_runs_per_system_and_task": {
+      "1": 78,
+      "2": 39,
+      "3": 26,
+      "4": 20,
+      "6": 13,
+      "8": 10
+     },
+     "tasks_needed_with_unlimited_runs": null,
+     "tasks_read": 32
+    },
+    {
+     "effect": 5.07,
+     "part_more_runs_cannot_remove": 0.0,
+     "part_one_run_of_each_adds": 81.551895,
+     "runs_per_system_and_task_needed_on_the_tasks_read": 1,
+     "smallest_effect_shown_on_the_tasks_read_at_one_run": 4.472454,
+     "split": "all of it run to run",
+     "tasks_needed_at_runs_per_system_and_task": {
+      "1": 25,
+      "2": 13,
+      "3": 9,
+      "4": 7,
+      "6": 5,
+      "8": 4
+     },
+     "tasks_needed_with_unlimited_runs": null,
+     "tasks_read": 32
+    },
+    {
+     "effect": 2.87,
+     "part_more_runs_cannot_remove": 24.90755,
+     "part_one_run_of_each_adds": 56.644345,
+     "runs_per_system_and_task_needed_on_the_tasks_read": 7,
+     "smallest_effect_shown_on_the_tasks_read_at_one_run": 4.472454,
+     "split": "the run-to-run variance from the protocol's two runs, the rest task by system",
+     "tasks_needed_at_runs_per_system_and_task": {
+      "1": 78,
+      "2": 51,
+      "3": 42,
+      "4": 38,
+      "6": 33,
+      "8": 31
+     },
+     "tasks_needed_with_unlimited_runs": 24,
+     "tasks_read": 32
+    },
+    {
+     "effect": 5.07,
+     "part_more_runs_cannot_remove": 24.90755,
+     "part_one_run_of_each_adds": 56.644345,
+     "runs_per_system_and_task_needed_on_the_tasks_read": 1,
+     "smallest_effect_shown_on_the_tasks_read_at_one_run": 4.472454,
+     "split": "the run-to-run variance from the protocol's two runs, the rest task by system",
+     "tasks_needed_at_runs_per_system_and_task": {
+      "1": 25,
+      "2": 17,
+      "3": 14,
+      "4": 12,
+      "6": 11,
+      "8": 10
+     },
+     "tasks_needed_with_unlimited_runs": 8,
+     "tasks_read": 32
+    },
+    {
+     "effect": 2.87,
+     "part_more_runs_cannot_remove": 35.05201,
+     "part_one_run_of_each_adds": 46.499885,
+     "runs_per_system_and_task_needed_on_the_tasks_read": null,
+     "smallest_effect_shown_on_the_tasks_read_at_one_run": 4.472454,
+     "split": "the run-to-run variance from the protocol's third run, the rest task by system",
+     "tasks_needed_at_runs_per_system_and_task": {
+      "1": 78,
+      "2": 56,
+      "3": 49,
+      "4": 45,
+      "6": 41,
+      "8": 39
+     },
+     "tasks_needed_with_unlimited_runs": 34,
+     "tasks_read": 32
+    },
+    {
+     "effect": 5.07,
+     "part_more_runs_cannot_remove": 35.05201,
+     "part_one_run_of_each_adds": 46.499885,
+     "runs_per_system_and_task_needed_on_the_tasks_read": 1,
+     "smallest_effect_shown_on_the_tasks_read_at_one_run": 4.472454,
+     "split": "the run-to-run variance from the protocol's third run, the rest task by system",
+     "tasks_needed_at_runs_per_system_and_task": {
+      "1": 25,
+      "2": 18,
+      "3": 16,
+      "4": 15,
+      "6": 14,
+      "8": 13
+     },
+     "tasks_needed_with_unlimited_runs": 11,
+     "tasks_read": 32
+    }
+   ],
+   "split": {
+    "part_the_two_runs_share": 38.374073,
+    "per_task_variance_final_system_minus_control": 81.551895,
+    "per_task_variance_first_protocol_run_minus_baseline": 77.204909,
+    "per_task_variance_one_protocol_run_minus_baseline": 66.696245,
+    "per_task_variance_second_protocol_run_minus_baseline": 56.187581,
+    "per_task_variance_two_protocol_runs_averaged_minus_baseline": 52.535159,
+    "protocol_run_to_run_variance": 28.322172,
+    "protocol_run_to_run_variance_from_its_third_run": 23.249943
+   }
+  },
+  "source": "sources/heldout_official_scores.json: paired (the protocol's runs minus the baseline, se); sources/confirmation_scores.json: paired, environment"
+ }
+}

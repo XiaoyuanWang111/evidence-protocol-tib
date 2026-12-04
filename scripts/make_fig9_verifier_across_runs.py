@@ -1,4 +1,4 @@
-"""Figure 10: a verifier across runs, where the truth is known and on the benchmark's own findings.
+"""Figure 9: a verifier across runs, where the truth is known and on the benchmark's own findings.
 
 Four panels. Each row is the share of findings refuted, with its 95% interval: on findings of agent runs on planted
 worlds, beside a hold-out of random rows, agreement between runs and testing on new batches; where the rule stops,
@@ -9,8 +9,8 @@ whatever their cause. Hollow rows: the same check on a grouping that carries not
 the label stands once beside the pair and a tag before the axis names the class of findings of each row. No text is
 set below 10 points, so that the figure reads at the width of a page's column.
 
-Input: data/fig10_verifier_across_runs.json (build_data.py; held-out aggregates only).
-Output: figures/fig10_verifier_across_runs.png (300 dpi), .pdf
+Input: data/fig9_verifier_across_runs.json (build_data.py; held-out aggregates only).
+Output: figures/fig9_verifier_across_runs.png (300 dpi), .pdf
 
     python scripts/make_fig10_verifier_across_runs.py
 """
@@ -25,7 +25,7 @@ from fig_text import DATA, FINAL, GRID, INK, INK2, NOT_HELD, bare_axes, load_jso
 from matplotlib.lines import Line2D
 
 use_style()
-F10 = load_json(os.path.join(DATA, "fig10_verifier_across_runs.json"))
+F9 = load_json(os.path.join(DATA, "fig9_verifier_across_runs.json"))
 TICKS = [0, 0.25, 0.5, 0.75, 1]
 # the finding's cause: colour and marker
 CLASS = {
@@ -41,7 +41,7 @@ WIDTH = 7.2
 ROW, HEAD, AXIS_ROOM, LEGEND = 0.235, 0.66, 0.74, 0.84  # inches per row, panel heading, axis below a panel, legend
 LABEL_X, AX_LEFT, AX_RIGHT, VALUE_X = 0.15, 3.45, 5.7, 7.08  # inches
 TAG_ROOM = 0.6  # inches before the axis that a tag takes, in a panel with pairs of rows
-height = sum(HEAD + ROW * len(p["rows"]) + AXIS_ROOM for p in F10["panels"]) + LEGEND + 0.36
+height = sum(HEAD + ROW * len(p["rows"]) + AXIS_ROOM for p in F9["panels"]) + LEGEND + 0.36
 fig = plt.figure(figsize=(WIDTH, height))
 renderer = fig.canvas.get_renderer()
 
@@ -63,7 +63,7 @@ def label_lines(label, room):
 
 
 top = height - 0.12
-for panel in F10["panels"]:
+for panel in F9["panels"]:
     n = len(panel["rows"])
     labels = [r["label"] for r in panel["rows"]]
     paired = any(labels.count(label) > 1 for label in labels)
@@ -149,5 +149,5 @@ fig.text(
     color=INK2,
     va="bottom",
 )
-save(fig, "fig10_verifier_across_runs")
-print("ok fig10")
+save(fig, "fig9_verifier_across_runs")
+print("ok fig9")

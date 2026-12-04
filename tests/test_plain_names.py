@@ -28,8 +28,7 @@ READER_FACING = [
     "examples/dev_run_earthscience_01/README.md",
     "data/predictions.csv",
     "data/predictions_verifier.csv",
-    "data/fig3_hidden_dimensions.csv",
-    "data/fig4_records_line_tests.csv",
+    "data/fig3_records_line_tests.csv",
     *sorted(str(path.relative_to(ROOT)) for path in (ROOT / "scripts").glob("make_fig*.py")),
 ]
 # what a reader of the pages must not meet in prose

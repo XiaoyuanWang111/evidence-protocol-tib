@@ -1,8 +1,8 @@
-"""Figure 7: what the score rewards. The effect of the earlier version of the protocol on the benchmark's run score
+"""Figure 6: what the score rewards. The effect of the earlier version of the protocol on the benchmark's run score
 and its parts (top), and the effect of the protocol and of the review round on sealed truth (bottom).
 
-Input: data/fig7_score_and_truth.json (build_data.py).
-Output: figures/fig7_score_and_truth.png (300 dpi), .pdf
+Input: data/fig6_score_and_truth.json (build_data.py).
+Output: figures/fig6_score_and_truth.png (300 dpi), .pdf
 
     python scripts/make_fig7_score_and_truth.py
 """
@@ -16,7 +16,7 @@ import matplotlib.pyplot as plt
 from fig_text import DATA, FINAL, INK, INK2, bare_axes, estimate_with_interval, load_json, save, signed, use_style
 
 use_style()
-D = load_json(os.path.join(DATA, "fig7_score_and_truth.json"))
+D = load_json(os.path.join(DATA, "fig6_score_and_truth.json"))
 GREY = "#7a7a7a"
 LABEL = {
     "total": "Run score",
@@ -99,5 +99,5 @@ bx.tick_params(axis="y", length=0)
 bare_axes(bx, left=False)
 fig.text(0.02, 0.485, "Sealed truth", fontsize=10.5, fontweight="bold", va="top")
 
-save(fig, "fig7_score_and_truth")
-print("ok fig7")
+save(fig, "fig6_score_and_truth")
+print("ok fig6")

@@ -431,7 +431,7 @@
   },
   {
    "title": "Findings agent runs wrote, worlds with an artifact between batches",
-   "subtitle": "30 worlds, 284 findings, the same runs as in figure 10",
+   "subtitle": "30 worlds, 284 findings, the same runs as in figure 9",
    "columns": [
     {
      "label": "artifact between batches",

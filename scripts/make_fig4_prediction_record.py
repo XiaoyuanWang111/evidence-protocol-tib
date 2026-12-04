@@ -1,9 +1,9 @@
-"""Figure 5: the outcome of every prediction of the record, by test.
+"""Figure 4: the outcome of every prediction of the record, by test.
 
 One row per test, one square per prediction: held, not held, or could not be read.
 
 Input: data/predictions.csv (build_data.py).
-Output: figures/fig5_prediction_record.png (300 dpi), .pdf
+Output: figures/fig4_prediction_record.png (300 dpi), .pdf
 
     python scripts/make_fig5_prediction_record.py
 """
@@ -69,5 +69,5 @@ for status, name in (("held", "held"), ("not held", "not held"), ("not read", "c
     x += 1.25
 ax.text(7.08, 0.275, "at the end of a row: predictions that held", fontsize=8, va="center", ha="right", color=INK2)
 
-save(fig, "fig5_prediction_record")
-print("ok fig5", len(ROWS), count)
+save(fig, "fig4_prediction_record")
+print("ok fig4", len(ROWS), count)

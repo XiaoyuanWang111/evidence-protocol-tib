@@ -6,7 +6,7 @@ Three panels, each an estimate with its 95% interval and a line at zero:
     sealed truth     the protocol effect in the registered two-by-two test of the earlier version (development judge),
                      with the registered prediction, an effect below 0.15
 
-Input: data/fig1_official_heldout.json, data/fig2_score_components.json, data/fig7_score_and_truth.json
+Input: data/fig1_official_heldout.json, data/fig2_score_components.json, data/fig6_score_and_truth.json
 (build_data.py; held-out aggregates only).
 Output: figures/fig0_summary.png (300 dpi), .pdf
 
@@ -24,12 +24,12 @@ from fig_text import DATA, FINAL, INK, INK2, estimate_with_interval, load_json, 
 use_style()
 F1 = load_json(os.path.join(DATA, "fig1_official_heldout.json"))
 F2 = load_json(os.path.join(DATA, "fig2_score_components.json"))
-F7 = load_json(os.path.join(DATA, "fig7_score_and_truth.json"))
+F6 = load_json(os.path.join(DATA, "fig6_score_and_truth.json"))
 
 score = F1["registered_differences_95ci"]["protocol - baseline"]
 hidden = next(c for c in F2["components"] if c["key"] == "hidden")["protocol_minus_baseline"]
-truth = next(r for r in F7["truth"] if r["measurement"] == "first version")["protocol"]
-bound = F7["registered_upper_bound"]
+truth = next(r for r in F6["truth"] if r["measurement"] == "first version")["protocol"]
+bound = F6["registered_upper_bound"]
 
 PANELS = [
     ("Run score", "0 to 100 · official judge", (score[0], score[1], score[2]), (-6.0, 26.0), [0, 10, 20], None),

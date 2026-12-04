@@ -1,4 +1,4 @@
-"""Figure 9: what several runs of one task hold together, and what each way of choosing among them reaches.
+"""Figure 8: what several runs of one task hold together, and what each way of choosing among them reaches.
 
 Two panels, official judge (three protocol runs per task) and development judge (four runs per task). Each row is the
 hidden target of a choice minus one run, with its 95% interval and a line at zero. Hollow rows use the cards: the
@@ -6,8 +6,8 @@ oracle, which takes each card at its best level over the runs, and, under the de
 five groups that most runs share. The other rows choose without the cards; under the development judge they read the
 judge's score without the prior-art item.
 
-Input: data/fig9_choosing_among_runs.json (build_data.py; held-out aggregates only).
-Output: figures/fig9_choosing_among_runs.png (300 dpi), .pdf
+Input: data/fig8_choosing_among_runs.json (build_data.py; held-out aggregates only).
+Output: figures/fig8_choosing_among_runs.png (300 dpi), .pdf
 
     python scripts/make_fig9_choosing_among_runs.py
 """
@@ -21,16 +21,16 @@ import matplotlib.pyplot as plt
 from fig_text import BASELINE, DATA, FINAL, INK, INK2, bare_axes, load_json, save, signed, use_style
 
 use_style()
-F9 = load_json(os.path.join(DATA, "fig9_choosing_among_runs.json"))
+F8 = load_json(os.path.join(DATA, "fig8_choosing_among_runs.json"))
 XLIM, TICKS = (-2.6, 3.0), [-2, -1, 0, 1, 2]
 
 ROW, HEAD, AXIS_ROOM = 0.235, 0.62, 0.72  # inches per row, per panel heading, and for the axis below a panel
-height = sum(HEAD + ROW * len(p["rows"]) + AXIS_ROOM for p in F9["panels"]) + 0.3
+height = sum(HEAD + ROW * len(p["rows"]) + AXIS_ROOM for p in F8["panels"]) + 0.3
 fig = plt.figure(figsize=(7.2, height))
 LABEL_X, AX_LEFT, AX_WIDTH, VALUE_X = 0.03, 0.45, 0.36, 0.975
 
 top = height - 0.12
-for panel in F9["panels"]:
+for panel in F8["panels"]:
     n = len(panel["rows"])
     fig.text(LABEL_X, (top - 0.2) / height, panel["title"], fontsize=10.5, fontweight="bold", va="center")
     fig.text(
@@ -89,5 +89,5 @@ fig.text(
     color=INK2,
     va="bottom",
 )
-save(fig, "fig9_choosing_among_runs")
-print("ok fig9")
+save(fig, "fig8_choosing_among_runs")
+print("ok fig8")

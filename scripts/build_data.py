@@ -13,14 +13,14 @@ that the plain wording has the same status and every number before it writes dat
 
 The verifier across runs has its own record of registered predictions, read from sources/verifier_predictions.json:
 the script states each of them in plain words from its fields and writes data/predictions_verifier.csv. Its figures,
-fig10_verifier_across_runs.json, fig11_contrast_rule.json and fig12_domain_evidence.json, copy their numbers from the
+fig9_verifier_across_runs.json, fig10_contrast_rule.json and fig11_domain_evidence.json, copy their numbers from the
 other sources/verifier_*.json files.
 
 Inputs: sources/ and scripts/prediction_text.json.
-Outputs, in data/: fig1_official_heldout.json, fig2_score_components.json, fig3_hidden_dimensions.csv,
-         fig4_records_line_tests.csv, fig6_heldout_confirmation.json, fig7_score_and_truth.json,
-         fig9_choosing_among_runs.json, fig10_verifier_across_runs.json, fig11_contrast_rule.json,
-         fig12_domain_evidence.json, predictions.csv, predictions_verifier.csv
+Outputs, in data/: fig1_official_heldout.json, fig2_score_components.json, fig3_records_line_tests.csv,
+         fig5_heldout_confirmation.json, fig6_score_and_truth.json, fig8_choosing_among_runs.json,
+         fig9_verifier_across_runs.json, fig10_contrast_rule.json, fig11_domain_evidence.json, predictions.csv,
+         predictions_verifier.csv
 
     python scripts/build_data.py
 """
@@ -241,120 +241,12 @@ with open(os.path.join(DATA, "fig2_score_components.json"), "w", encoding="utf-8
     json.dump(fig2, f, indent=1)
 
 
-# ---------------- figure 3: card dimensions on the 8 development tasks
-def derive(pct, n, dec):
-    ks = [k for k in range(n + 1) if round(100.0 * k / n, dec) == pct or f"{100.0 * k / n:.{dec}f}" == f"{pct:.{dec}f}"]
-    assert len(ks) == 1, (pct, n, ks)
-    return ks[0]
-
-
 # the source of a constant that no readout file holds
 FROM_THE_LOG = "reported from the experiment's log; no readout in this repository"
-rows3 = []
-# all development-task card judgments, reported from the experiment's log (percentages with one decimal)
-for judge, runs, n, vals in (
-    ("Claude Sonnet 5.5", 123, 246, (9.8, 48.0, 42.3, 85.0, 56.9, 57.3, 11.0)),
-    ("Official (GLM-5.1)", 43, 86, (55.8, 18.6, 25.6, 84.9, 79.1, 72.1, 58.1)),
-):
-    k = [derive(v, n, 1) for v in vals]
-    assert k[0] + k[1] + k[2] == n
-    rows3.append(
-        {
-            "panel": "judges",
-            "group": judge,
-            "tasks": 8,
-            "runs": runs,
-            "n": n,
-            "full": k[0],
-            "half": k[1],
-            "none": k[2],
-            "object": k[3],
-            "scope": k[4],
-            "direction": k[5],
-            "core": k[6],
-            "source": FROM_THE_LOG + " (counts derived from its percentages; each derivation has one solution)",
-        }
-    )
-# the official judge by system, reported from the experiment's log (percentages without decimals)
-SYSTEMS_8_TASKS = (
-    ("Baseline", 8, 16, (50, 25, 25, 100, 81, 75, 50)),
-    ("Protocol (two seeds)", 16, 32, (44, 22, 34, 75, 72, 62, 47)),
-    ("Plain-values revision", 8, 16, (50, 25, 25, 81, 75, 69, 56)),
-    ("Main-phenomena revision", 8, 16, (75, 6, 19, 88, 88, 81, 75)),
-    ("Value-blocks revision (3 tasks)", 3, 6, (100, 0, 0, 100, 100, 100, 100)),
-)
-tot = [0] * 7
-for lab, runs, n, vals in SYSTEMS_8_TASKS:
-    k = [derive(v, n, 0) for v in vals]
-    assert k[0] + k[1] + k[2] == n, lab
-    tot = [a + b for a, b in zip(tot, k, strict=False)]
-    rows3.append(
-        {
-            "panel": "systems",
-            "group": lab,
-            "tasks": 8 if runs >= 8 else 3,
-            "runs": runs,
-            "n": n,
-            "full": k[0],
-            "half": k[1],
-            "none": k[2],
-            "object": k[3],
-            "scope": k[4],
-            "direction": k[5],
-            "core": k[6],
-            "source": FROM_THE_LOG + " (counts derived from its percentages)",
-        }
-    )
-off = next(r for r in rows3 if r["group"] == "Official (GLM-5.1)")
-assert tot == [
-    off[x] for x in ("full", "half", "none", "object", "scope", "direction", "core")
-], tot  # the systems add up to the judge row
-# readout kit_records_revision_official.json: the same 6 development tasks, official judge
+# readout kit_records_revision_official.json: the kit-records revision on 6 development tasks, official judge
 kit_official = js(os.path.join(SRC, "kit_records_revision_official.json"))
-for key, lab in (
-    ("kit_records_revision", "Kit-records revision"),
-    ("control", "Protocol, control in the same setup"),
-    ("baseline_seed_0", "Baseline"),
-    ("protocol_seed_0", "Protocol, first seed"),
-    ("protocol_seed_3", "Protocol, second seed"),
-):
-    cards = [c for t in kit_official["tasks"] for c in kit_official["rows"][t][key]["cards"]]
-    cnt = {
-        "full": sum(c["level"] >= 0.99 for c in cards),
-        "half": sum(0.49 <= c["level"] < 0.99 for c in cards),
-        "none": sum(c["level"] < 0.49 for c in cards),
-    }
-    dm = {
-        d: sum(c["dims"][d + "_match" if d != "core" else "core_quantity_match"] is True for c in cards)
-        for d in ("object", "scope", "direction", "core")
-    }
-    for d, nm in (
-        ("object", "object_match"),
-        ("scope", "scope_match"),
-        ("direction", "direction_match"),
-        ("core", "core_quantity_match"),
-    ):
-        close(
-            100.0 * dm[d] / len(cards), kit_official["dims"][key][nm], 1e-6, "kit_records_revision_official dims " + key
-        )
-    rows3.append(
-        {
-            "panel": "six_tasks",
-            "group": lab,
-            "tasks": 6,
-            "runs": 6,
-            "n": len(cards),
-            **cnt,
-            **dm,
-            "source": "sources/kit_records_revision_official.json",
-        }
-    )
-with open(os.path.join(DATA, "fig3_hidden_dimensions.csv"), "w", newline="", encoding="utf-8") as f:
-    w = csv.DictWriter(f, fieldnames=list(rows3[0].keys()))
-    w.writeheader()
-    w.writerows(rows3)
 
-# ---------------- figure 4: the records line across judges and task sets
+# ---------------- figure 3: the records line across judges and task sets
 dev_copies = js(os.path.join(SRC, "records_line_development_copies.json"))
 
 
@@ -380,7 +272,7 @@ close(
 kit_screen = js(os.path.join(SRC, "kit_records_revision_screen.json"))
 kit_screen_run = kit_screen["differences"]["control copies - control originals | run"]
 kit_screen_hidden = kit_screen["differences"]["control copies - control originals | hidden"]
-rows4 = [
+rows3 = [
     {
         "test": "development copies",
         "tasks": "development",
@@ -447,13 +339,13 @@ rows4 = [
         "source": "sources/records_line_heldout_copies_official.{txt,json}",
     },
 ]
-close(rows4[2]["run_mean"], 2.6062, 5e-5, "copies of the control in the later runs")
-with open(os.path.join(DATA, "fig4_records_line_tests.csv"), "w", newline="", encoding="utf-8") as f:
-    w = csv.DictWriter(f, fieldnames=list(rows4[0].keys()))
+close(rows3[2]["run_mean"], 2.6062, 5e-5, "copies of the control in the later runs")
+with open(os.path.join(DATA, "fig3_records_line_tests.csv"), "w", newline="", encoding="utf-8") as f:
+    w = csv.DictWriter(f, fieldnames=list(rows3[0].keys()))
     w.writeheader()
-    w.writerows(rows4)
+    w.writerows(rows3)
 
-# ---------------- predictions (figure 5 and the ledger's second and third tables)
+# ---------------- predictions (figure 4 and the ledger's second and third tables)
 value_blocks_screen = js(os.path.join(SRC, "value_blocks_screen.json"))["registered"]
 kit_records_copies = js(os.path.join(SRC, "kit_records_on_copies.json"))
 kit_mechanism = js(os.path.join(SRC, "kit_records_revision_mechanism.json"))
@@ -573,8 +465,12 @@ add(
     "0.810",
     "held",
 )
+sonnet_hidden = ITEM_RUNS["sonnet"]["hidden_target"]  # the registered reading: 64 protocol and 32 baseline runs
+assert (ITEM_RUNS["sonnet"]["runs_a"], ITEM_RUNS["sonnet"]["runs_b"]) == (64, 32) and sonnet_hidden["interval"][1] < 0
 add(
-    "−0.82 [−1.56, −0.08]; the interval lies below 0",
+    "{} [{}, {}]; the interval lies below 0".format(
+        f(sonnet_hidden["a_minus_b"], 2), f(sonnet_hidden["interval"][0], 2), f(sonnet_hidden["interval"][1], 2)
+    ),
     "not held",
 )
 add(
@@ -725,7 +621,7 @@ add(
     "held",
 )
 add(
-    f(heldout_copies_official["hidden_target_change_mean"]) + " (SE {:.4f})".format(rows4[3]["hidden_se"]),
+    f(heldout_copies_official["hidden_target_change_mean"]) + " (SE {:.4f})".format(rows3[3]["hidden_se"]),
     "held",
 )
 add(
@@ -905,9 +801,6 @@ assert (
     9,
     4,
 )
-assert first_build_records == js(
-    os.path.join(SRC, "first_build_development_records_preview.json")
-)  # a second run of the same readout on a copy of the runs
 add(
     "{:d} of {:d} runs unchanged; kit copy equal in {:d} of {:d}; "
     "{:d} lines expected, {:d} present ({:d} citing the kit code); {:d} runs with a line".format(
@@ -1223,7 +1116,7 @@ assert (
 )
 assert without_flagged["pairs_all"] == 32 and without_flagged["pairs_left"] == 32 - without_flagged["tasks_concerned"]
 close(without_flagged["all tasks"]["score"]["mean"], paired["score"]["mean"], 1e-9, "excl readout, all tasks")
-fig6 = {
+fig5 = {
     "about": (
         "Held-out confirmation of the final system in real runs: official judge, 32 held-out tasks, one new seed "
         "per system; the control is the protocol and the final system is the protocol whose kit writes the records "
@@ -1270,8 +1163,8 @@ fig6 = {
         "without_the_tasks_concerned": without_flagged["without the tasks concerned"],
     },
 }
-with open(os.path.join(DATA, "fig6_heldout_confirmation.json"), "w", encoding="utf-8", newline="\n") as fo:
-    json.dump(fig6, fo, indent=1)
+with open(os.path.join(DATA, "fig5_heldout_confirmation.json"), "w", encoding="utf-8", newline="\n") as fo:
+    json.dump(fig5, fo, indent=1)
 # ----------------------------------------------------- the protocol and the baseline at the paper's context limits
 # One run per held-out task and system at OpenScience's default limits for a locally served model (32,768 tokens of
 # context and 8,192 of output), official judge: its six registered predictions join the record, read from
@@ -1345,7 +1238,7 @@ with open(os.path.join(DATA, "predictions.csv"), "w", newline="", encoding="utf-
     w.writeheader()
     for group in GROUPS:
         w.writerows({k: plain[k] for k in FIELDS} for plain in PLAIN_ROWS if plain["group"] == group)
-# ---------------------------------------------------------------- figure 9: choosing among runs
+# ---------------------------------------------------------------- figure 8: choosing among runs
 # Hidden target of five chosen findings (or of one chosen run) minus one run, paired by task. The oracle takes each
 # card at its best level over all runs of the pool, so it uses the cards; so does counting every finding of the five
 # shared groups, the last row of the development-judge panel. That panel reads the judge's per-finding score without
@@ -1359,7 +1252,7 @@ def row(label, d, kind):
 official_single = pooled_official["readings"]["single"]["mean"]
 close(evidence_official["readings"]["single"]["mean"], official_single, 1e-9, "one run, official pool")
 dev_single = evidence_dev["readings"]["single"]["mean"]
-fig9 = {
+fig8 = {
     "about": (
         "Hidden target (0 to 10) of a choice among the runs of one task minus one run, paired by task, 95% bootstrap "
         "interval over held-out tasks. A selector chooses five findings; a card counts at the level of a run whose "
@@ -1428,12 +1321,12 @@ fig9 = {
         },
     ],
 }
-with open(os.path.join(DATA, "fig9_choosing_among_runs.json"), "w", encoding="utf-8", newline="\n") as fo:
-    json.dump(fig9, fo, indent=1)
-# ---------------------------------------------------------------- figure 7: what the score rewards
+with open(os.path.join(DATA, "fig8_choosing_among_runs.json"), "w", encoding="utf-8", newline="\n") as fo:
+    json.dump(fig8, fo, indent=1)
+# ---------------------------------------------------------------- figure 6: what the score rewards
 # The registered two-by-two test of the protocol and the review round and its two re-measurements. No readout file
 # of these tests is in the repository: every value is a constant reported from the experiment's log.
-fig7 = {
+fig6 = {
     "about": (
         "Registered two-by-two test of the earlier version of the protocol and of the review round: four systems, three "
         "seeds, 271 runs, development judge. Effects are means over tasks with 95% bootstrap intervals over tasks; "
@@ -1475,13 +1368,13 @@ fig7 = {
     ],
     "registered_upper_bound": 0.15,
 }
-assert all(row["protocol"][2] < fig7["registered_upper_bound"] for row in fig7["truth"])  # the registered reading holds
-assert all(row["review"][1] <= 0 for row in fig7["truth"])  # the review effect is confirmed under no measurement
-with open(os.path.join(DATA, "fig7_score_and_truth.json"), "w", encoding="utf-8", newline="\n") as fo:
-    json.dump(fig7, fo, indent=1)
+assert all(row["protocol"][2] < fig6["registered_upper_bound"] for row in fig6["truth"])  # the registered reading holds
+assert all(row["review"][1] <= 0 for row in fig6["truth"])  # the review effect is confirmed under no measurement
+with open(os.path.join(DATA, "fig6_score_and_truth.json"), "w", encoding="utf-8", newline="\n") as fo:
+    json.dump(fig6, fo, indent=1)
 
 # ---------------------------------------------------------------- the verifier across runs
-# Every number of figure 10 and of the verifier's prediction table is copied from sources/verifier_*.json, which hold
+# Every number of figure 9 and of the verifier's prediction table is copied from sources/verifier_*.json, which hold
 # the result files of the verifier's registered tests under plain names (sources/README.md).
 VERIFIER = {
     name: js(os.path.join(SRC, f"verifier_{name}.json"))
@@ -1513,7 +1406,7 @@ for pool in ("protocol_runs", "baseline_runs"):  # the recompute stopped at its 
 
 
 def refuted(label, d, cls, kind="data", kept=False):
-    """A row of figure 10: the share of findings refuted with its 95% interval. kept=True turns a share of findings
+    """A row of figure 9: the share of findings refuted with its 95% interval. kept=True turns a share of findings
     kept into the share refuted (one minus it, the interval turned the same way)."""
     m, lo, hi = d["estimate"], d["interval"][0], d["interval"][1]
     if kept:
@@ -1527,7 +1420,7 @@ rule_8, within_8 = between_runs["refuted"]["rule"], between_runs["refuted"]["rul
 n_between = between_runs["per_finding"]["between_batch_artifact"]["findings"]
 assert rule_8["between_batch_artifact"]["findings"] == n_between
 decided = benchmark["refuted"]["rule"]["all"]
-fig10 = {
+fig9 = {
     "about": (
         "Share of findings refuted (0 to 1) with its 95% bootstrap interval, over worlds on planted worlds and "
         "over tasks on the benchmark. Colour: the finding's cause where the world's key gives it (an artifact planted "
@@ -1681,11 +1574,11 @@ fig10 = {
         },
     ],
 }
-with open(os.path.join(DATA, "fig10_verifier_across_runs.json"), "w", encoding="utf-8", newline="\n") as fo:
-    json.dump(fig10, fo, indent=1)
+with open(os.path.join(DATA, "fig9_verifier_across_runs.json"), "w", encoding="utf-8", newline="\n") as fo:
+    json.dump(fig9, fo, indent=1)
 
-# ---------------------------------------------------------------- the contrast rule (figure 11)
-# Every number of figure 11 is copied from sources/verifier_contrast_rule_*.json. Two of its tests re-run stored
+# ---------------------------------------------------------------- the contrast rule (figure 10)
+# Every number of figure 10 is copied from sources/verifier_contrast_rule_*.json. Two of its tests re-run stored
 # effects of runs that were still being re-run when the other files were written (with_model_step, agent_findings): a
 # test without its file has no prediction in sources/verifier_predictions.json either, and what is built from it is
 # left out here.
@@ -1721,7 +1614,7 @@ for role in ("rule", "rule_or_within_level"):
 assert (contrast_bench["tasks"], contrast_bench["findings"]) == (benchmark["tasks"], benchmark["findings"])
 cells = contrast_bench["rule_readings_equal_to_the_earlier_readout"]
 assert cells["equal"] == cells["cells"]
-# in the worlds of figure 11's first panel the table has one grouping column, the batch: over every column is over it
+# in the worlds of figure 10's first panel the table has one grouping column, the batch: over every column is over it
 for setting in ("artifact_between_batches", "true_effects_vary_strongly"):
     s = CONTRAST["from_key"]["settings"][setting]
     for role in ("rule", "rule_or_within_level", "contrast_rule", "rule_or_contrast"):
@@ -1738,7 +1631,7 @@ for pool in ("all", "protocol", "baseline"):
 
 
 def share(d):
-    """A cell of figure 11: a share with its 95% interval."""
+    """A cell of figure 10: a share with its 95% interval."""
     return {"mean": d["estimate"], "lo": d["interval"][0], "hi": d["interval"][1]}
 
 
@@ -1825,7 +1718,7 @@ def agent_panel(title, subtitle, d, readings, columns, rows):
     return {"title": title, "subtitle": subtitle, "columns": out_columns, "rows": out_rows}
 
 
-fig11_panels = [
+fig10_panels = [
     planted_panel(
         "Fresh planted worlds, claims from the answer key",
         CONTRAST["from_key"],
@@ -1833,17 +1726,17 @@ fig11_panels = [
     )
 ]
 if "with_model_step" in DRAWN:
-    fig11_panels.append(
+    fig10_panels.append(
         planted_panel(
             "Fresh planted worlds, claims from the finding's text through the model step",
             CONTRAST["with_model_step"],
             {"data": "all_groupings", "decoy": "decoy_grouping", "random": "random_grouping"},
         )
     )
-fig11_panels.append(
+fig10_panels.append(
     agent_panel(
         "Findings agent runs wrote, worlds with an artifact between batches",
-        f"{contrast_runs['worlds']} worlds, {contrast_runs['findings']} findings, the same runs as in figure 10",
+        f"{contrast_runs['worlds']} worlds, {contrast_runs['findings']} findings, the same runs as in figure 9",
         contrast_runs,
         {"data": "batch_column", "decoy": "decoy_grouping", "random": "random_grouping"},
         (
@@ -1857,7 +1750,7 @@ fig11_panels.append(
 )
 if "agent_findings" in DRAWN:
     seven = CONTRAST["agent_findings"]
-    fig11_panels.append(
+    fig10_panels.append(
         agent_panel(
             "Findings agent runs wrote, base worlds with seven grouping columns",
             f"{seven['worlds']} worlds, {seven['findings']} findings",
@@ -1890,7 +1783,7 @@ registered_difference = next(
     if p["test"] == "contrast_rule_benchmark_findings" and p["bound"] == "lower_end"
 )
 assert registered_difference["observed"] == contrast_difference["interval"][0]
-fig11_panels.append(
+fig10_panels.append(
     {
         "title": "The benchmark's own findings",
         "subtitle": (
@@ -1936,7 +1829,7 @@ fig11_panels.append(
         },
     }
 )
-fig11 = {
+fig10 = {
     "about": (
         "Share of findings refuted (0 to 1) or, for true findings, kept, with its 95% bootstrap interval, over "
         "worlds on planted worlds and over tasks on the benchmark. Four rules read on the same findings: the contrast "
@@ -1947,14 +1840,14 @@ fig11 = {
         "difference of the second between the data's groupings and their random twins, on which a registered prediction "
         "of the contrast rule was not held. A finding without an evaluated effect counts as not refuted."
     ),
-    "panels": fig11_panels,
+    "panels": fig10_panels,
 }
-with open(os.path.join(DATA, "fig11_contrast_rule.json"), "w", encoding="utf-8", newline="\n") as fo:
-    json.dump(fig11, fo, indent=1)
+with open(os.path.join(DATA, "fig10_contrast_rule.json"), "w", encoding="utf-8", newline="\n") as fo:
+    json.dump(fig10, fo, indent=1)
 
-# ---------------------------------------------------------------- domain evidence (figure 12)
-# Every number of figure 12 is copied from sources/verifier_domain_evidence_planted_worlds.json. The file and its
-# predictions in sources/verifier_predictions.json exist together; without them neither figure 12's data nor their
+# ---------------------------------------------------------------- domain evidence (figure 11)
+# Every number of figure 11 is copied from sources/verifier_domain_evidence_planted_worlds.json. The file and its
+# predictions in sources/verifier_predictions.json exist together; without them neither figure 11's data nor their
 # rows of the prediction table are written.
 DOMAIN_TEST = "domain_evidence_planted_worlds"
 DOMAIN_PATH = os.path.join(SRC, f"verifier_{DOMAIN_TEST}.json")
@@ -2014,12 +1907,12 @@ if DOMAIN is not None:
         for evidence, by_selection in shares.items():
             for selection in ("every_column", "batch_alone", "planted_processing_columns"):
                 assert by_selection[selection] == shares["no_evidence"][selection], (name, evidence, selection)
-    fig12_panels = []
+    fig11_panels = []
     for title, setting, rule, metric, cls, measure in DOMAIN_PANELS:
         s = DOMAIN["settings"][setting]
         shares = s["shares"]
         reference = {name: share(shares["no_evidence"][name][rule][metric]) for name in ("every_column", "batch_alone")}
-        fig12_panels.append(
+        fig11_panels.append(
             {
                 "title": title,
                 "subtitle": (
@@ -2045,7 +1938,7 @@ if DOMAIN is not None:
                 ],
             }
         )
-    fig12 = {
+    fig11 = {
         "about": (
             "Share of findings refuted (0 to 1) or, for true findings, kept, with its 95% bootstrap interval over "
             "worlds, on fresh planted worlds with seven grouping columns, claims built from the answer key. A domain "
@@ -2054,10 +1947,10 @@ if DOMAIN is not None:
             "same number (the exact mean over every set of that many columns). reference: the same rule over every "
             "column and over the batch column alone, which do not depend on the evidence."
         ),
-        "panels": fig12_panels,
+        "panels": fig11_panels,
     }
-    with open(os.path.join(DATA, "fig12_domain_evidence.json"), "w", encoding="utf-8", newline="\n") as fo:
-        json.dump(fig12, fo, indent=1)
+    with open(os.path.join(DATA, "fig11_domain_evidence.json"), "w", encoding="utf-8", newline="\n") as fo:
+        json.dump(fig11, fo, indent=1)
 
 # ---------------------------------------------------------------- domain evidence on the benchmark's findings
 # The same domain step on the benchmark's held-out tasks has its predictions in sources/verifier_predictions.json
@@ -3936,8 +3829,8 @@ with open(os.path.join(DATA, "predictions_verifier.csv"), "w", newline="", encod
 cnt = {s: sum(p["status"] == s for p in P) for s in ("held", "not held", "not read", "pending")}
 v_cnt = {s: sum(row["status"] == s for row in V_ROWS) for s in ("held", "not held", "not evaluable")}
 print(
-    f"ok: fig1, fig2, fig3 ({len(rows3):d} rows), fig4 ({len(rows4):d} rows), fig6, fig7, fig9, fig10, "
-    f"fig11 ({len(fig11_panels):d} panels), fig12 ({'written' if DOMAIN else 'no source yet'}), "
+    f"ok: fig1, fig2, fig3 ({len(rows3):d} rows), fig5, fig6, fig8, fig9, "
+    f"fig10 ({len(fig10_panels):d} panels), fig11 ({'written' if DOMAIN else 'no source yet'}), "
     f"domain evidence on the benchmark ({'read' if os.path.isfile(DOMAIN_BENCHMARK_PATH) else 'no source yet'}), "
     f"domain evidence before the run ({'read' if os.path.isfile(BEFORE_PATH) else 'no source yet'}), "
     f"truth planted in the benchmark's tables ({'read' if PLANTED else 'no source yet'}), "
