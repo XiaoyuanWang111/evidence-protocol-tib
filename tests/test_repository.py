@@ -203,7 +203,7 @@ def test_records_line_copies_on_the_front_page_equal_their_readout():
     ) in finding(9)
     assert (
         f"raised copies of finished runs by **{copies['run_score_change_mean']:.2f}** points "
-        f"({copies['run_score_change_drift_corrected']:.2f} after the judge's drift)"
+        f"({copies['run_score_change_drift_corrected']:.2f} net of the judge's drift)"
     ) in front_page()
     for page in (front_page(), results_page()):
         assert f"| Protocol copies, line added | {copies['n']} ({with_line} with a line) |" in page
@@ -370,6 +370,11 @@ def test_run_score_differences_without_the_prior_art_item_equal_their_readouts()
 VERIFIER_COUNTS = re.compile(
     r"registered (\S+) predictions, of which (\S+) held, (\S+) did not hold and (\S+) could not be evaluated"
 )
+# the front page's words for the same counts, in its results section
+VERIFIER_COUNTS_FRONT = re.compile(
+    r"The verifier's tests registered (\S+) predictions of their own: (\S+) held, (\S+) did not hold and (\S+) could "
+    r"not be evaluated\."
+)
 
 
 def verifier(name):
@@ -412,8 +417,8 @@ def test_verifier_prediction_counts_on_both_pages_equal_prediction_table():
     status = [row["status"] for row in verifier_predictions()]
     counts = (len(status), status.count("held"), status.count("not held"), status.count("not evaluable"))
 
-    for page in (results_page(), front_page()):
-        match = VERIFIER_COUNTS.search(page)
+    for page, pattern in ((results_page(), VERIFIER_COUNTS), (front_page(), VERIFIER_COUNTS_FRONT)):
+        match = pattern.search(page)
 
         assert match
         assert match.groups() == tuple(f"{n:,d}" for n in counts)
@@ -859,23 +864,23 @@ def test_verifier_on_the_front_page_equals_its_readouts():
 
     # the summary at the top
     assert (
-        f"it refuted {three(main['artifact_refuted']['estimate'])} of the *artifacts* agent runs reported, "
-        f"associations present in some batches only, and kept {three(main['true_kept']['estimate'])} of their true "
+        f"it refuted {three(main['artifact_refuted']['estimate'])} of the *artifacts* that agent runs reported "
+        f"(associations present in some batches only) and kept {three(main['true_kept']['estimate'])} of their true "
         "findings (finding 22)"
     ) in page
     # the second point of what this says about verification and the limit of the verifier restate the same readouts
     assert (
-        f"it refuted {three(rule['random_hold_out']['artifact_refuted']['estimate'])} of them, testing on new batches "
-        f"{three(rule['new_batches']['artifact_refuted']['estimate'])};"
+        f"it refuted {three(rule['random_hold_out']['artifact_refuted']['estimate'])} of them, where testing on new "
+        f"batches refuted {three(rule['new_batches']['artifact_refuted']['estimate'])};"
     ) in page
     assert f"{bench['tasks']} of the 32 held-out tasks have a table it can use" in page
     # the section on the verifier
     # the key scores 119 of the 413; the readout gives no count of the others
     scored = agent["artifact_findings"] + agent["true_findings"]
     assert (
-        f"Agent runs on {agent['worlds']} worlds wrote {agent['findings']} findings; of those the world's *answer key* "
-        f"covers, it refuted {with_interval(main['artifact_refuted'])} of the {agent['artifact_findings']} artifacts "
-        f"and kept {with_interval(main['true_kept'])} of the {agent['true_findings']} true ones (finding 22)."
+        f"Agent runs on {agent['worlds']} worlds wrote {agent['findings']} findings. Of those the world's *answer key* "
+        f"covers, the rule refuted {with_interval(main['artifact_refuted'])} of the {agent['artifact_findings']} "
+        f"artifacts and kept {with_interval(main['true_kept'])} of the {agent['true_findings']} true ones (finding 22)."
     ) in page
     assert (
         f"Agent runs on {agent['worlds']} worlds wrote {agent['findings']} findings" in finding(22)
@@ -891,10 +896,10 @@ def test_verifier_on_the_front_page_equals_its_readouts():
     assert 1 - on_random["interval"][1] <= level < 1 - on_nested_twin["interval"][1]
     assert rule["random_grouping"]["artifact_refuted"]["estimate"] == 0
     assert (
-        f"On *random twins*, random groupings with a column's level sizes, the rule refutes "
+        f"Its control is *random twins*, random groupings with a column's level sizes: on them the rule still refutes "
         f"{three(1 - on_random['estimate'])} and "
-        f"{three(1 - on_nested_twin['estimate'])} of true findings (batch and nested-column sizes), above its level "
-        f"{level:g}, so shares refuted are read against them."
+        f"{three(1 - on_nested_twin['estimate'])} of true findings (twins of the batch column and of a column nested in "
+        f"it), above its level {level:g}, so each share refuted is read against the twins'."
     ) in page
     assert (
         "on a random grouping with the batch sizes 0.000, so the signal is in the batch structure. On that random "
@@ -921,16 +926,16 @@ def test_verifier_on_the_front_page_equals_its_readouts():
     text = seven["seven_groupings"]["rule"]["from_text"]
     between = seven["artifact_between_batches"]
     assert (
-        f"Seven grouping columns cut the artifacts refuted from "
-        f"{three(text['batch_alone']['artifact_refuted']['estimate'])} to "
-        f"{three(text['all_groupings']['artifact_refuted']['estimate'])}"
+        f"Its limits: with seven grouping columns instead of the batch column alone it refutes "
+        f"{three(text['all_groupings']['artifact_refuted']['estimate'])} of the artifacts instead of "
+        f"{three(text['batch_alone']['artifact_refuted']['estimate'])}"
     ) in page
     assert (
         f"With the model step it refutes {three(text['all_groupings']['artifact_refuted']['estimate'])} against "
         f"{three(text['batch_alone']['artifact_refuted']['estimate'])}"
     ) in finding(23)
     varying = seven["true_effects_vary_strongly"]["rule"]["from_text"]["all_groupings"]["true_kept"]
-    assert f"it keeps {three(varying['estimate'])} of true effects that vary strongly between batches" in page
+    assert f"it keeps only {three(varying['estimate'])} of true effects that vary strongly between batches" in page
     assert f"With the model step it keeps {with_interval(varying)} of these effects" in finding(24)
     measure = "between_batch_artifact_refuted"
     between_rule = between["rule"]["from_text"]["all_groupings"][measure]
@@ -964,9 +969,9 @@ def test_verifier_on_the_front_page_equals_its_readouts():
     )
     counts = decided["counts"]
     assert (
-        f"the rule decides {counts['decided_on_data_groupings']} of the {bench['findings']} findings and refutes "
+        f"The rule decides {counts['decided_on_data_groupings']} of the {bench['findings']} findings and refutes "
         f"{with_interval(decided['data_groupings_among_decided'])} of them, against "
-        f"{with_interval(decided['random_twins_among_decided'])} on random twins, and with every level visible"
+        f"{with_interval(decided['random_twins_among_decided'])} on random twins. With every level visible"
     ) in page
     assert (
         f"{bench['tasks']} of the 32 held-out tasks have a table with a usable grouping column; their runs hold "
@@ -1043,7 +1048,10 @@ def test_contrast_rule_method_on_the_pages_equals_its_readout():
         f"{z_within:g}"
     ) in finding(29)
     # the front page glosses the rule in a few words and the caption leaves its thresholds to finding 29
-    assert "**A contrast rule (effect on all rows above that inside a column's levels) refutes" in front_page()
+    assert (
+        "**A contrast rule, which tests whether the effect on all rows exceeds that inside a column's levels, refutes"
+        in front_page()
+    )
     captions = (ROOT / "figures" / "CAPTIONS.md").read_text(encoding="utf-8")
     assert "its effect pooled inside the column's levels; its thresholds are in finding 29." in captions
     # the benchmark's test reads the same rule
@@ -1355,7 +1363,7 @@ def test_contrast_rule_on_the_front_page_equals_its_readouts():
     )
     assert difference["status"] == "not held" and (
         f"refutes planted artifacts between batches** ({three(c['all_groupings'][BETWEEN]['estimate'])} of claims from "
-        "the answer key), and on the benchmark its registered difference from random twins did not hold (findings 29 "
+        "the answer key); on the benchmark its registered difference from random twins did not hold (findings 29 "
         "to 31).\n" in page
     )
     # the caption of figure 10 gives the lower end of the difference
@@ -2097,18 +2105,18 @@ def test_summary_and_five_questions_on_the_front_page_equal_their_data():
     # and sealed truth
     assert f"{protocol - baseline:.2f}" == f"{gain[0]:.2f}"
     summary = (
-        f"by {gain[0]:.2f} points, from {baseline:.2f} to {protocol:.2f} on the 32 held-out tasks, {best[0]:.1f} above "
-        "the TIB paper's best system, and neither measure of truth rises with it:** the *hidden target*"
+        f"- **The score rises by {gain[0]:.2f} points.** An *evidence protocol* makes a science agent validate each "
+        "finding on data it set aside. On the 32 held-out tasks of "
+        "[TruthInsightBench](https://arxiv.org/abs/2609.05079) (TIB) it raises the agent's score from "
+        f"{baseline:.2f} to {protocol:.2f}, {best[0]:.1f} above the TIB paper's best system.\n- **Neither measure of "
+        "truth rises with it.** The *hidden target*"
     )
     assert summary in front
     assert hidden["lo"] < 0 < hidden["hi"] and sealed[1] < 0 < sealed[2]
-    assert (
-        f"moves by {signed(hidden['mean'])} [{signed(hidden['lo'])}, {signed(hidden['hi'])}], and *sealed truth*"
-        in front
-    )
+    assert f"moves by {signed(hidden['mean'])} [{signed(hidden['lo'])}, {signed(hidden['hi'])}]. *Sealed truth*" in front
     # sealed truth, a value of the log, carries the dagger
     assert (
-        f"*sealed truth*, a test of claims on data sealed before the run, by {signed_three(sealed[0])} "
+        f"*Sealed truth*, a test of claims on data sealed before the run, moves by {signed_three(sealed[0])} "
         f"[{signed_three(sealed[1])}, {signed_three(sealed[2])}]† in a registered test of an earlier version."
     ) in front
     # figure 0's caption states what was predicted for sealed truth, and defines the dagger once
@@ -2172,18 +2180,28 @@ def test_summary_and_five_questions_on_the_front_page_equal_their_data():
     ) in front
 
 
-TLDR_WORDS_AT_MOST = 345  # counted as the front page's words are, the heading included
+TLDR_WORDS_AT_MOST = 368  # counted as the front page's words are, the heading included
 
 
-def test_tldr_is_short_and_holds_the_score_figure_0_and_the_terms_in_that_order():
+def test_tldr_is_short_and_holds_the_score_figure_0_and_the_dagger_note_in_that_order():
     tldr = front_tldr()
     assert len([w for w in tldr.split() if re.search(r"[!-~]", w)]) <= TLDR_WORDS_AT_MOST
     paragraphs = tldr.rstrip("\n").split("\n\n")
-    score = [i for i, p in enumerate(paragraphs) if p.startswith("**An *evidence protocol*, ")]
+    score = [i for i, p in enumerate(paragraphs) if p.startswith("- **The score rises by ")]
     figure = [i for i, p in enumerate(paragraphs) if p == "![Summary of effects](figures/fig0_summary.png)"]
-    terms = [i for i, p in enumerate(paragraphs) if p.startswith("**Terms.**\n- ")]
-    assert paragraphs[0] == "## 🔬 TL;DR" and score == [1] and len(figure) == 1 and terms == [len(paragraphs) - 1]
-    assert score[0] < figure[0] < terms[0]
+    verifier_list = [i for i, p in enumerate(paragraphs) if p.startswith("- **A *verifier across runs* tests ")]
+    note = [i for i, p in enumerate(paragraphs) if p == FROM_THE_LOG_NOTE]
+    assert paragraphs[0] == "## 🔬 TL;DR" and score == [1] and len(figure) == 1 and note == [len(paragraphs) - 1]
+    assert score[0] < figure[0] < note[0] and len(verifier_list) == 1 and figure[0] < verifier_list[0] < note[0]
+    # the score and the verifier stand as bulleted lists, each item with a bold lead; the score's list opens with the
+    # protocol
+    for i in (score[0], verifier_list[0]):
+        assert all(line.startswith("- **") for line in paragraphs[i].split("\n")), paragraphs[i]
+    assert re.match(
+        r"- \*\*The score rises by [\d.]+ points\.\*\* An \*evidence protocol\* makes a science agent validate each "
+        r"finding on data it set aside\. ",
+        paragraphs[1],
+    )
 
 
 def test_domain_evidence_in_the_summary_row_and_takeaway_equals_its_readout():
@@ -2283,8 +2301,8 @@ def test_takeaways_next_and_limits_on_the_front_page():
     oracle = next(r for r in official["rows"] if r["kind"] == "oracle")
     assert official["pool"].startswith("three protocol runs per task")
     assert (
-        f"the best level of each card over three runs, an oracle, gains **+{oracle['mean']:.2f}**. Nothing that reads "
-        "the findings' text chooses reliably"
+        f"an oracle that keeps the best level of each card over three runs gains **+{oracle['mean']:.2f}** over one "
+        "protocol run. Nothing that reads the findings' text chooses reliably"
     ) in front
     assert (
         "3. **Several runs together hold more of the hidden target than one, and nothing that reads the findings "
@@ -3383,7 +3401,7 @@ PL_SAME, PL_INSIDE, PL_BETWEEN, PL_VARIES = (
 PL_PROCESSING, PL_SUBSTANTIVE = "column_labelled_processing", "column_labelled_substantive"
 IN_LETTERS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine"}
 # the front page's words as wc -w counts them in the POSIX locale (a word holds a printable ASCII character)
-FRONT_PAGE_WORDS_AT_MOST = 4345
+FRONT_PAGE_WORDS_AT_MOST = 4463
 
 
 def planted_released():
@@ -3922,11 +3940,11 @@ def test_planted_truth_on_the_front_page_equals_its_readout():
     # artifacts inside a column's levels refuted over that column on spread outcomes
     assert same["every_column"]["all"]["interval"][0] <= 0.01 <= same["every_column"]["all"]["interval"][1]
     bullet = (
-        "- **With truth planted in the benchmark's own tables the rule stays near its level:** it refutes "
-        f"{with_interval(same['every_column']['all'])} of {same['every_column']['all']['claims']:,d} true effects "
-        f"that are the same everywhere and {three(varies['every_column']['all']['estimate'])} of those that vary along "
-        f"a column, and {with_interval(inside['own_column']['spread_outcome'])} of artifacts inside the levels of the "
-        "column they were planted along (finding 35)."
+        "- **With truth planted in the benchmark's own tables, the rule stays near its level on true effects that are "
+        f"the same everywhere.** It refutes {with_interval(same['every_column']['all'])} of "
+        f"{same['every_column']['all']['claims']:,d} such effects, {three(varies['every_column']['all']['estimate'])} "
+        f"of those that vary along a column, and {with_interval(inside['own_column']['spread_outcome'])} of artifacts "
+        "inside the levels of the column they were planted along (finding 35)."
     )
     assert f"\n{bullet} " in front  # finding 45's sentence follows, bound in its test
     # the limits
@@ -4543,8 +4561,8 @@ def test_verdicts_on_the_front_page_equals_its_readout():
     # (b) the TL;DR: the fall in artifact findings, with its interval
     assert (
         front_tldr().count(
-            f"Shown the verifier's verdicts on its draft, the agent writes {fewer(x.art)} fewer artifact findings per "
-            "final report on planted worlds (finding 36);"
+            f"- **Shown the verifier's verdicts on its draft, the agent reports fewer artifacts:** {fewer(x.art)} fewer "
+            "artifact findings per final report on planted worlds (finding 36)."
         )
         == 1
     )
@@ -4552,10 +4570,10 @@ def test_verdicts_on_the_front_page_equals_its_readout():
     head = "### The verifier's verdicts before the final report\n\n"
     paragraph = front[front.index(head) + len(head) :].split("\n\n")[0]
     assert paragraph.startswith(
-        f"On {x.worlds} planted worlds two second sessions turned the agent's draft into a final report, one shown the "
-        f"verifier's verdict on each finding. With the verdicts, artifact findings per report fell by {fewer(x.art)} "
-        f"and true findings rose by {wi(x.true)}, both as registered; the artifact is the kind the verifier's test is "
-        "made for (finding 36). "
+        f"On {x.worlds} planted worlds two further sessions each turned the agent's draft into a final report, one of "
+        "them shown the verifier's verdict on each finding. With the verdicts, artifact findings per report fell by "
+        f"{fewer(x.art)} and true findings rose by {wi(x.true)}, both as registered; the artifact is the kind the "
+        "verifier's test is made for (finding 36). "
     )
     # (d) the limits: the verifier's bullet ends with the contrast rule
     bullet = [line for line in front.split("\n") if line.startswith("- **The verifier.** ")]
@@ -5247,10 +5265,10 @@ def test_choosing_on_the_front_page_equals_the_readout():
     # choosing among runs: the sentence after the oracle's gain
     sentence = (
         "Nothing that reads the findings' text chooses reliably, and neither does the run the verifier refutes least: "
-        f"{two(gain['estimate'])} [{two(gain['interval'][0])}, {two(gain['interval'][1])}] over a run at random, where "
-        f"the best run holds {room['estimate']:.2f} more (finding 38). "
+        f"it holds {two(gain['estimate'])} [{two(gain['interval'][0])}, {two(gain['interval'][1])}] more of the hidden "
+        f"target than a run at random, where the best run holds {room['estimate']:.2f} more (finding 38). "
     )
-    assert f"over three runs, an oracle, gains **+1.98**. {sentence}On planted worlds" in front
+    assert f"over three runs gains **+1.98** over one protocol run. {sentence}On planted worlds" in front
     assert d["tasks"] == 14
     # what this says about verification, point 3
     assert (
@@ -5296,7 +5314,7 @@ def tables_present():
     present = (ROOT / "sources" / f"verifier_{TABLES}.json").is_file()
     assert present == any(p["test"] == TABLES for p in verifier("predictions")["predictions"])
     assert present == (tables_number() is not None)
-    assert present == ("held-out tasks' tables with five planted variables each" in front_page())
+    assert present == ("held-out tasks, each with five planted variables" in front_page())
     assert present == any(row["test"] == TABLES_LABEL for row in verifier_predictions())
     return present
 
@@ -5633,8 +5651,8 @@ def tb_section(x):
     """The front page's sentence on the finding, in the part on the verdicts."""
     tb_outcome(x)
     return (
-        f"On {x.r['worlds_read']:,d} worlds of {x.r['tasks_read']:,d} held-out tasks' tables with five planted "
-        f"variables each, artifact findings stated with no limit fell by {fewer(x.art)} (finding {x.n})."
+        f"On {x.r['worlds_read']:,d} worlds built from the tables of {x.r['tasks_read']:,d} held-out tasks, each with "
+        f"five planted variables, artifact findings stated with no limit fell by {fewer(x.art)} (finding {x.n})."
     )
 
 
@@ -5845,7 +5863,8 @@ def test_tables_on_the_front_page_equals_the_readout():
 DESIGNED = "test_designed_for_each_result"
 DESIGNED_LABEL = "A test designed for each result, claims from the answer key and agent runs on planted worlds"
 DESIGNED_HEAD = "On claims built from the answer key, a test that a model designs for each result"
-DESIGNED_MARK = "test designed for each result"  # the front page's words for the finding, in the verifier's section
+# the front page's words for the finding, in the verifier's section
+DESIGNED_MARK = "test that a model designs for each result"
 DESIGNED_QUESTION = "| Does a test a model designs for each result, on new batches, refute more artifacts? |"
 D_K, D_A = "claims_built_from_the_answer_key", "findings_of_agent_runs"
 D_RULE, D_COMBINED = "rule", "combined_rule"
@@ -6430,9 +6449,9 @@ def designed_front(d):
     du_ru = d[D_K]["differences"][D_DU_RU]["artifact"]
     assert d_side(du_ru) == "below"
     return (
-        "- **Replication on new data carries the separation, and outside the visible table it reads replication:** on "
-        "new batches of a planted world, a test designed for each result refutes fewer artifacts than plain "
-        f"replication ({d_prose(du_ru)}; finding {designed_number()}). "
+        "- **On new data plain replication carries the separation; outside the visible table, what is checked is "
+        "replication, not truth.** On new batches of a planted world, a test that a model designs for each result "
+        f"refutes fewer artifacts than plain replication ({d_prose(du_ru)}; finding {designed_number()}). "
     )
 
 
@@ -6999,7 +7018,7 @@ def together_choosing():
     rule, designed, replication = (c[arm][D_ART][D_GAIN] for arm in (D_RULE, D_DU, D_RU))
     assert d_side(replication) == "below" and d_side(rule) == d_side(designed) == "holds_0"
     return (
-        f"On planted worlds the run that replication on new batches refutes least holds {fewer(replication)} fewer "
+        f"On planted worlds, the run that replication on new batches refutes least holds {fewer(replication)} fewer "
         f"artifact findings per report than a run at random (finding {designed_number()}); "
     )
 
@@ -7462,16 +7481,16 @@ def test_levels_on_the_front_page_equals_the_readout():
     l_words_hold(d)
     said = "a refutation mostly says that an effect is not one size"
     # the TL;DR and the five questions
-    assert f"on the benchmark's findings {said} (finding {number})." in front_tldr()
+    assert f"On the benchmark's findings {said} (finding {number})." in front_tldr()
     assert f"on real tables {said} (finding {number}). |\n" in front
     # the verifier's section: the bullet on the benchmark
     assert (
-        f"- **On the benchmark a refutation is the usual outcome, and mostly says that an effect is not one size:** "
-        f"the rule decides {l_at(d, 'F1.EL.decided')} of the "
+        f"- **On the benchmark a refutation is the usual outcome, and mostly says that an effect is not one size.** "
+        f"The rule decides {l_at(d, 'F1.EL.decided')} of the "
     ) in front
     assert (
-        f"and with every level visible {held} of the {refuted} refuted findings have the finding's sign in every level "
-        f"(findings 27 and {number}).\n"
+        f"With every level visible, {held} of the {refuted} refuted findings have the finding's sign in every level: "
+        f"the effect points the same way everywhere and differs in size (findings 27 and {number}).\n"
     ) in front
     # what this says about verification, the fourth point, and the limits
     assert (
@@ -7494,7 +7513,7 @@ HIDDEN_LABEL = (
 HIDDEN_HEAD = "On the benchmark's own tables, with the planted artifacts along a grouping in no column, which the "
 HIDDEN_CAPTION = "The verifier's verdicts before the final report, with the artifacts along a hidden grouping"
 HIDDEN_QUESTION = "| Do the verdicts help when the artifacts lie along a grouping in no column? |"
-HIDDEN_MARK = "With the artifacts along a grouping that no column records"  # the front page's words for the finding
+HIDDEN_MARK = "when the artifacts lay along a grouping that no column records"  # the front page's words for the finding
 HD_KEPT, HD_OTHER, HD_REFUTED, HD_UNTESTED = "kept", "refuted_or_not_testable", "refuted", "not_testable"
 HD_NO_LIMIT, HD_LIMIT, HD_GONE = "share_with_no_limit", "share_with_a_limit", "share_no_longer_stated"
 HD_BY_WORLD = "share_with_no_limit_paired_by_world"
@@ -8230,7 +8249,7 @@ def test_hidden_on_the_front_page_equals_the_readout():
     front = front_page()
     # the part on the verdicts: the sentence after finding 39's
     assert (
-        f"(finding {tables_number()}). {HIDDEN_MARK}, which the test cannot reach, they still fell, by {fewer(x.art)} "
+        f"(finding {tables_number()}). They still fell, by {fewer(x.art)}, {HIDDEN_MARK}, which the test cannot reach "
         f"(finding {x.n}). "
     ) in front
     # the five questions: the end of the row on evidence found before the agent decides
@@ -8756,7 +8775,7 @@ def se_front(x):
         ),
         "bullet": (
             "Against a sealed part of each benchmark table, the findings the rule refuted held there more often than "
-            f"those it kept ({tw(x.fx[SE_RMK])}; finding {n}); "
+            f"those it kept ({tw(x.fx[SE_RMK])}; finding {n}). "
         ),
         "point": (
             "; a sealed part of the same table and withheld laboratories check replication, not truth (findings "
@@ -8949,8 +8968,8 @@ def test_sealed_on_the_front_page_equals_the_readout():
     n, designed, outside, labs = x.n, designed_number(), outside_number(), labs_number()
     # choosing among runs: the clause at the end of the paragraph on the run the verifier refutes least
     assert f"than a run at random (finding {designed}); {parts['choosing']}\n" in front
-    # the bullet on replication on new data, between finding 40's sentence and finding 46's clause
-    assert f"(−0.333 [−0.393, −0.277]; finding {designed}). {parts['bullet']}on rows from other studies" in front
+    # the bullet on replication on new data, between finding 40's sentence and finding 46's
+    assert f"(−0.333 [−0.393, −0.277]; finding {designed}). {parts['bullet']}On rows from other studies" in front
     # what this says about verification: the fourth point's end, and the findings that read a choice among runs
     assert f"so a verifier must be measured against truth on the data it will judge{parts['point']}\n" in front
     assert f"Choosing among runs (findings 38, {designed} and {n}), accepting a change" in front
@@ -9004,7 +9023,10 @@ LINK_LABEL = (
 )
 LINK_CAPTION = "The rule's reach along a hidden grouping linked to a recorded column"
 # the opening of the front page's sentence in the bullet on truth planted in the benchmark's own tables
-LINK_MARK = "Along a hidden grouping that keeps a recorded column's labels on half of its rows"
+LINK_MARK = (
+    "When such an artifact lies instead along a hidden grouping that keeps a recorded column's labels on half of its "
+    "rows"
+)
 LK_IN, LK_BT = "artifact_inside_levels", "artifact_between_levels"
 LK_TRUE, LK_NULL, LK_VARIES = "true_effect_the_same_everywhere", "variable_with_no_relation", "true_effect_that_varies"
 LK_REC, LK_RC = "recorded_columns", "rule_or_contrast"
@@ -9547,8 +9569,8 @@ def lk_front(x):
     clause of the limits of the verdicts with a hidden grouping."""
     lk_outcome(x)
     section = (
-        f"{LINK_MARK}, the verifier refutes {lk_cin(x.s(LK_IN, '0.5'))} of claims on the artifact inside its levels, "
-        f"against {x.e(LK_IN, '1')} where the grouping is the column (finding {x.n})."
+        f"{LINK_MARK}, the verifier refutes {lk_cin(x.s(LK_IN, '0.5'))} of the claims on it, against "
+        f"{x.e(LK_IN, '1')} when the grouping is the column itself (finding {x.n})."
     )
     return {"section": section}
 
@@ -9765,7 +9787,7 @@ OUTSIDE = "outside_rows"
 OUT_LABEL = "The verifier's verdicts against rows from other studies, agent runs on one development table"
 OUT_GROUP = "The verifier's verdicts against rows from other studies"
 OUT_CAPTION = "Each test's verdicts against what holds on rows from other studies"
-OUT_MARK = "on rows from other studies of one development table"
+OUT_MARK = "On rows from other studies of one development table"
 OC_RU, OC_FX, OC_CB = "plain_replication_on_the_unseen_part", "the_fixed_rule", "the_combined_rule"
 OC_DV, OC_DU = "the_designed_test_on_the_visible_part", "the_designed_test_on_the_unseen_part"
 OC_O, OC_OM, OC_OS = "outside_rows", "outside_sample", "outside_rows_with_errors_over_studies"
@@ -10378,7 +10400,7 @@ def oc_table_6_row(x):
 
 
 def oc_front(x):
-    """The front page's clause at the end of the bullet on replication on new data, after that of the tests against a
+    """The front page's sentence at the end of the bullet on replication on new data, after that of the tests against a
     sealed part."""
     sample = oc_ci(x.io(OC_IM, "paired", "share_that_holds_outside_minus_inside"))
     return {"bullet": f"{OUT_MARK}, findings held less often than on sealed rows ({sample}; finding {x.n})."}
@@ -10615,8 +10637,8 @@ def test_outside_on_the_front_page_equals_the_readout():
     texts = oc_front(x)
     # the TL;DR carries no point on this finding
     assert f"finding {x.n})" not in front_tldr()
-    # the bullet on replication on new data: the clause after that of the tests against a sealed part
-    assert f"finding {x.sealed}); {texts['bullet']}\n" in front and front.count(OUT_MARK) == 1
+    # the bullet on replication on new data: the sentence after that of the tests against a sealed part
+    assert f"finding {x.sealed}). {texts['bullet']}\n" in front and front.count(OUT_MARK) == 1
     # the front page's numbers are those of the finding
     assert oc_ci(x.io(OC_IM, "paired", "share_that_holds_outside_minus_inside")) in finding(x.n)
 
@@ -10633,7 +10655,7 @@ SN_LABEL = (
     "agent runs on the benchmark's tables with the artifacts along a hidden grouping"
 )
 SN_CAPTION = "The verifier's verdicts before the final report, with one sentence added to the description of the test"
-SN_MARK = "saying that the test reads only the table's grouping columns"  # the front page's words for the finding
+SN_MARK = "that the test reads only the table's grouping columns"  # the front page's words for the finding
 SN_FLOOR, SN_CELL = "fewer_tasks_read_than_needed", "no_finding_of_the_kind_it_reads"
 SN_OPS = {"<": lambda a, b: a < b, "<=": lambda a, b: a <= b, ">": lambda a, b: a > b, ">=": lambda a, b: a >= b}
 SN_W0, SN_W1 = "without_the_added_sentence", "with_the_added_sentence"
@@ -11130,8 +11152,8 @@ def sn_table_6_row(x):
 def sn_front(x):
     """The front page's sentence in the part on the verdicts shown to an agent."""
     return (
-        f"One sentence added to the verdicts, {SN_MARK}, raised such findings against the same verdicts without it "
-        f"({sn_ci(x.pd[SN_PA])}; finding {x.n}); "
+        f"Adding one sentence to the verdicts, {SN_MARK}, raised such findings by {sn_ci(x.pd[SN_PA])} against the "
+        f"same verdicts without it (finding {x.n}); "
     )
 
 
@@ -11280,7 +11302,10 @@ def test_sentence_on_the_front_page_equals_the_readout():
     # the TL;DR carries no sentence on this finding
     assert f"finding {x.n})" not in front_tldr()
     # the part on the verdicts shown to an agent: one sentence after finding 43's, its second half finding 54's
-    assert f"by {fewer(HD().art)} (finding {x.n43}). {sn_front(x)}where the grouping is recorded in part" in front
+    assert (
+        f"by {fewer(HD().art)}, {HIDDEN_MARK}, which the test cannot reach (finding {x.n43}). {sn_front(x)}where the "
+        "grouping is recorded in part"
+    ) in front
     assert front.count(SN_MARK) == 1
 
 
@@ -16833,8 +16858,8 @@ LIBR_PAGES = {
         'Where: README.md, "### Domain evidence before the agent decides": the last sentence of its first '
         "paragraph.\n"
         "\n"
-        "On tables of multisite replication projects, full texts, data and a search of the agent's own are not shown "
-        "to lower findings that fail in withheld laboratories ({{c:$FI/$WM/$FO}}; finding {{finding}}).\n"
+        "On tables of multisite replication projects, giving the agent full texts, data and a search it steers is not "
+        "shown to lower findings that fail in withheld laboratories ({{c:$FI/$WM/$FO}}; finding {{finding}}).\n"
     ),
     "sources.md": (
         "=== PART files_row\n"
@@ -18601,12 +18626,12 @@ PAPSET_PAGES = {
     ),
     "readme.md": (
         "=== PART tldr\n"
-        'Where: README.md, "## 🔬 TL;DR", its first paragraph: the sentence after the reading of sealed truth, before '
-        '"In the earlier version\'s test".\n'
+        'Where: README.md, "## 🔬 TL;DR", its first list: the item directly after the item on the measures of truth, '
+        'before the item "- **Why the score can rise alone.**".\n'
         "\n"
-        "At the paper's own context limits the protocol scores {{s:$SY/protocol/run_score/mean}}, still above that "
-        "system, and the hidden target moves by {{iv:$PB/hidden_target}}, because the baseline's is lower there "
-        "(finding {{finding}}).\n"
+        "- **The score's gain holds at the paper's own context limits.** There the protocol scores "
+        "{{s:$SY/protocol/run_score/mean}}, still above that system, and the hidden target moves by "
+        "{{iv:$PB/hidden_target}}, because the baseline's is lower at those limits (finding {{finding}}).\n"
         "\n"
         "=== PART score\n"
         'Where: README.md, "### The score": the end of its paragraph, after one space (after "from +15.5 to '
@@ -18627,9 +18652,9 @@ PAPSET_PAGES = {
         "=== PART source_studies\n"
         'Where: README.md, "## ⚠️ Limits": the bullet directly after the bullet of the comparison with the paper.\n'
         "\n"
-        "- **Source studies.** Nothing kept an agent from its task's source study, as in the paper; at 32K/8K, of "
-        "{{d:$SS/protocol/runs_scanned}} protocol and {{d:$SS/baseline/runs_scanned}} baseline runs, "
-        "{{d:$SS/protocol/cite_it}} and {{d:$SS/baseline/cite_it}} cite theirs and "
+        "- **Source studies.** As in the paper, nothing kept an agent from its task's source study. At 32K/8K, "
+        "{{d:$SS/protocol/cite_it}} of {{d:$SS/protocol/runs_scanned}} protocol runs and {{d:$SS/baseline/cite_it}} "
+        "of {{d:$SS/baseline/runs_scanned}} baseline runs cite theirs, and "
         "{{d:$SS/protocol/shown_it_by_a_tool_result}} and {{d:$SS/baseline/shown_it_by_a_tool_result}} were shown "
         "theirs by a tool result (finding {{finding}}); the [example run](examples/dev_run_earthscience_01/README.md) "
         "cites its own. The main readings' runs were not scanned.\n"
@@ -18973,15 +18998,18 @@ def test_papset_front_page():
     papset_released()
     front, parts = front_page(), papset_parts(papset_filled()["readme.md"])
     n = papset_number()
-    # the title and the TL;DR's bold opening name no other context limit, since prediction 4 held; the TL;DR gives the
-    # score at the paper's own context limits after the readings of truth
+    # the title and the TL;DR's first item name no other context limit, since prediction 4 held; the TL;DR gives the
+    # score at the paper's own context limits in the item after the readings of truth
     title = next(x for x in front.split("\n") if x.startswith(PAPSET_TITLE))
     assert f"{PAPSET_BEST}, without raising either measure of truth" in title
     tldr = front_tldr()
-    assert f"{PAPSET_BEST}, and neither measure of truth rises with it:**" in tldr
-    assert f" in a registered test of an earlier version. {parts['tldr']} In the earlier version's test, " in tldr
+    assert f"{PAPSET_BEST}.\n- **Neither measure of truth rises with it.**" in tldr
+    assert (
+        f" in a registered test of an earlier version.\n{parts['tldr']}\n- **Why the score can rise alone.** In the "
+        "earlier version's test "
+    ) in tldr
     assert ", still above that system, and the hidden target moves by " in parts["tldr"]
-    assert parts["tldr"].endswith(f", because the baseline's is lower there (finding {n}).")
+    assert parts["tldr"].endswith(f", because the baseline's is lower at those limits (finding {n}).")
     # the paragraph on the score ends with the pointer to this finding
     score = front[front.index("\n### The score\n\n") :].split("\n\n")[1]
     assert score.endswith(" " + parts["score"]) and parts["score"].endswith(f"(finding {n}).")
@@ -19043,7 +19071,7 @@ def test_papset_record_counts():
     assert f"The record holds {t} predictions, {t - 1} of them registered;" in page
     assert f" Of the {t}, {said}, " in page and f"apart from the {t}:" in page
     assert f"\n**Of the {t} predictions of the record, {said}.**" in page
-    assert f"Of the {t} predictions in the record, {said};" in front
+    assert f"Of the {t} predictions in the record, {said}." in front
     captions = (ROOT / "figures" / "CAPTIONS.md").read_text(encoding="utf-8")
     assert f"\n## Figure 4. Of the {t} predictions of the record, {said}\n" in captions
     assert f"Two of the {PAPSET_WORDS[r]} grey squares" in captions

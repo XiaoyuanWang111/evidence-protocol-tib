@@ -14,18 +14,21 @@
 
 ## 🔬 TL;DR
 
-**An *evidence protocol*, which makes a science agent validate each finding on data it set aside, raises its score on [TruthInsightBench](https://arxiv.org/abs/2609.05079) (TIB) by 19.38 points, from 59.84 to 79.22 on the 32 held-out tasks, 18.5 above the TIB paper's best system, and neither measure of truth rises with it:** the *hidden target*, the score's part for matching two hidden findings (*cards*) of the source study, moves by −0.98 [−2.03, +0.12], and *sealed truth*, a test of claims on data sealed before the run, by −0.015 [−0.104, +0.067]† in a registered test of an earlier version. At the paper's own context limits the protocol scores 76.05, still above that system, and the hidden target moves by +0.94 [−0.31, +2.19], because the baseline's is lower there (finding 57). In the earlier version's test, most of the gain is in records checked by code (finding 7); the hidden target asks whether a run reached the source study's own analysis, not how its findings were checked.
+- **The score rises by 19.38 points.** An *evidence protocol* makes a science agent validate each finding on data it set aside. On the 32 held-out tasks of [TruthInsightBench](https://arxiv.org/abs/2609.05079) (TIB) it raises the agent's score from 59.84 to 79.22, 18.5 above the TIB paper's best system.
+- **Neither measure of truth rises with it.** The *hidden target*, the score's part for matching two hidden findings (*cards*) of the source study, moves by −0.98 [−2.03, +0.12]. *Sealed truth*, a test of claims on data sealed before the run, moves by −0.015 [−0.104, +0.067]† in a registered test of an earlier version.
+- **The score's gain holds at the paper's own context limits.** There the protocol scores 76.05, still above that system, and the hidden target moves by +0.94 [−0.31, +2.19], because the baseline's is lower at those limits (finding 57).
+- **Why the score can rise alone.** In the earlier version's test most of the gain is in records checked by code (finding 7); the hidden target asks whether a run reached the source study's own analysis, not how its findings were checked.
 
 ![Summary of effects](figures/fig0_summary.png)
 
 **The score rises; the two measures of truth do not.** Effects with 95% intervals; sealed truth† is the earlier version's, development judge; the dashed line marks the registered prediction, an effect below 0.15, which held.
 
-**A *verifier across runs* tests each proposed finding on the data.** On *planted worlds*, tables with known causes, it refuted 0.425 of the *artifacts* agent runs reported, associations present in some batches only, and kept 0.987 of their true findings (finding 22); on the benchmark's findings a refutation mostly says that an effect is not one size (finding 42). Shown the verifier's verdicts on its draft, the agent writes 0.133 [0.017, 0.250] fewer artifact findings per final report on planted worlds (finding 36); on the benchmark's tables they also fall where the test cannot reach the artifacts, so the fall does not show that the test found them (finding 43).
+- **A *verifier across runs* tests each proposed finding on the data.** On *planted worlds*, tables with known causes, it refuted 0.425 of the *artifacts* that agent runs reported (associations present in some batches only) and kept 0.987 of their true findings (finding 22). On the benchmark's findings a refutation mostly says that an effect is not one size (finding 42).
+- **Shown the verifier's verdicts on its draft, the agent reports fewer artifacts:** 0.133 [0.017, 0.250] fewer artifact findings per final report on planted worlds (finding 36). On the benchmark's tables they also fall where the test cannot reach the artifacts, so the fall does not show that the test found them (finding 43).
 
 **What would make it work:** a truth from outside the table, and tests large enough to see the gains sought ([below](#-what-did-not-work-and-why)).
 
-**Terms.**
-- † Reported from the experiment's log; no readout in this repository.
+† Reported from the experiment's log; no readout in this repository.
 
 ## 🎯 Five questions
 
@@ -95,7 +98,7 @@ The tasks, runs and model replies are not included, except the run in `examples/
 
 ## 📊 Results
 
-Results are on the held-out tasks under the official judge unless marked; [`docs/results.md`](docs/results.md) has the 57 findings. Of the 102 predictions in the record, 64 held, 33 did not hold and 5 could not be read; the verifier's tests registered 1,241 predictions, of which 1,135 held, 92 did not hold and 14 could not be evaluated.
+Results are on the held-out tasks under the official judge unless marked; [`docs/results.md`](docs/results.md) has the 57 findings. Of the 102 predictions in the record, 64 held, 33 did not hold and 5 could not be read. The verifier's tests registered 1,241 predictions of their own: 1,135 held, 92 did not hold and 14 could not be evaluated.
 
 **Table 1. Run score by system.** Paired differences, 95% intervals over tasks; for the copies, standard errors over runs.
 
@@ -114,35 +117,35 @@ The protocol scores **19.38** points above the baseline and **18.5** above the p
 
 ### What the score rewards
 
-In a registered two-by-two test of the earlier version (development judge), the only one that splits the gain by item, the protocol added 8.78 points [+6.98, +10.49]†: **+8.27**† on record items checked by code, in the format the kit writes, and +3.21† on the items the judge scores (the parts overlap). Its effect on sealed truth was **−0.015** [−0.104, +0.067]†; the registered prediction, an effect below 0.15, held under three versions of the measure†.
+Only one test splits the gain by rubric item: a registered two-by-two test of the earlier version (development judge). There the protocol added 8.78 points [+6.98, +10.49]†: **+8.27**† on record items checked by code, in the format the kit writes, and +3.21† on the items the judge scores (the two parts overlap). Its effect on sealed truth was **−0.015** [−0.104, +0.067]†; the registered prediction, an effect below 0.15, held under three versions of the measure†.
 
 ![Score parts and sealed truth](figures/fig6_score_and_truth.png)
 
 **Most of the protocol's points come from records checked by code; sealed truth does not move.** Top: the score and parts of it; bottom: sealed truth.
 
-A records line that only cites the records raised copies of finished runs by **5.07** points (4.69 after the judge's drift); in real runs its +2.87 is not confirmed.
+A records line that only cites the records raised copies of finished runs by **5.07** points (4.69 net of the judge's drift); in real runs its +2.87 is not confirmed.
 
 ### Cost
 
-A protocol run makes about seven times the model calls of a baseline run; at about equal prompt tokens the best of seven baseline runs scored **11.84** points [+9.29, +14.50] below one protocol run without the prior-art item, and 11.37 as scored (Sonnet judge).
+A protocol run makes about seven times the model calls of a baseline run. Spending about the same prompt tokens on seven baseline runs does not close the gap: the best of the seven, chosen with hindsight, scored **11.84** points [+9.29, +14.50] below one protocol run without the prior-art item, and 11.37 as scored (Sonnet judge).
 
 ### Choosing among runs
 
-Under the official judge, against one protocol run, the best level of each card over three runs, an oracle, gains **+1.98**. Nothing that reads the findings' text chooses reliably, and neither does the run the verifier refutes least: +0.24 [−0.39, +0.83] over a run at random, where the best run holds 1.73 more (finding 38). On planted worlds the run that replication on new batches refutes least holds 0.144 [0.078, 0.215] fewer artifact findings per report than a run at random (finding 40); against a sealed part of each benchmark table, plain replication's choice is not shown to beat a run at random (finding 44).
+Under the official judge, an oracle that keeps the best level of each card over three runs gains **+1.98** over one protocol run. Nothing that reads the findings' text chooses reliably, and neither does the run the verifier refutes least: it holds +0.24 [−0.39, +0.83] more of the hidden target than a run at random, where the best run holds 1.73 more (finding 38). On planted worlds, the run that replication on new batches refutes least holds 0.144 [0.078, 0.215] fewer artifact findings per report than a run at random (finding 40); against a sealed part of each benchmark table, plain replication's choice is not shown to beat a run at random (finding 44).
 
 ### A verifier across runs
 
-A model step (DeepSeek-V4-Flash) writes each finding's effect as code; the rule computes it in each level of every grouping column and refutes the finding when the levels differ more than chance allows (Cochran's Q, Bonferroni over the columns, level 0.01). Every test was registered; findings 25, 27, 29, 30 and 32 to 56 say what was added after related readings.
+A model step (DeepSeek-V4-Flash) writes each finding's effect as code. A fixed rule computes that effect in each level of every grouping column and refutes the finding when the levels differ more than chance allows (Cochran's Q, Bonferroni over the columns, level 0.01). Every test was registered; findings 25, 27, 29, 30 and 32 to 56 say what was added after related readings.
 
 ![Verifier steps](figures/fig12_verifier_method.png)
 
 **One finding through the verifier.** Dashed: added steps. Grey: the control.
 
-- **On planted worlds the test separates, within limits.** Agent runs on 14 worlds wrote 413 findings; of those the world's *answer key* covers, it refuted 0.425 [0.235, 0.632] of the 40 artifacts and kept 0.987 [0.958, 1.000] of the 79 true ones (finding 22). On *random twins*, random groupings with a column's level sizes, the rule refutes 0.076 and 0.139 of true findings (batch and nested-column sizes), above its level 0.01, so shares refuted are read against them. Seven grouping columns cut the artifacts refuted from 0.561 to 0.295; it keeps 0.340 of true effects that vary strongly between batches and refutes 0.011 of *artifacts between batches*, made by differences between batches (findings 23 to 25).
-- **On the benchmark a refutation is the usual outcome, and mostly says that an effect is not one size:** the rule decides 259 of the 837 findings and refutes 0.714 [0.572, 0.792] of them, against 0.095 [0.040, 0.166] on random twins, and with every level visible 143 of the 185 refuted findings have the finding's sign in every level (findings 27 and 42).
-- **With truth planted in the benchmark's own tables the rule stays near its level:** it refutes 0.010 [0.005, 0.019] of 1,260 true effects that are the same everywhere and 0.809 of those that vary along a column, and 0.784 [0.703, 0.862] of artifacts inside the levels of the column they were planted along (finding 35). Along a hidden grouping that keeps a recorded column's labels on half of its rows, the verifier refutes 0.245 [0.141, 0.331] of claims on the artifact inside its levels, against 0.688 where the grouping is the column (finding 45).
-- **A contrast rule (effect on all rows above that inside a column's levels) refutes planted artifacts between batches** (0.933 of claims from the answer key), and on the benchmark its registered difference from random twins did not hold (findings 29 to 31).
-- **Replication on new data carries the separation, and outside the visible table it reads replication:** on new batches of a planted world, a test designed for each result refutes fewer artifacts than plain replication (−0.333 [−0.393, −0.277]; finding 40). Against a sealed part of each benchmark table, the findings the rule refuted held there more often than those it kept (0.335 [0.166, 0.483]; finding 44); on rows from other studies of one development table, findings held less often than on sealed rows (−0.188 [−0.248, −0.130]; finding 46).
+- **On planted worlds the test separates, within limits.** Agent runs on 14 worlds wrote 413 findings. Of those the world's *answer key* covers, the rule refuted 0.425 [0.235, 0.632] of the 40 artifacts and kept 0.987 [0.958, 1.000] of the 79 true ones (finding 22). Its control is *random twins*, random groupings with a column's level sizes: on them the rule still refutes 0.076 and 0.139 of true findings (twins of the batch column and of a column nested in it), above its level 0.01, so each share refuted is read against the twins'. Its limits: with seven grouping columns instead of the batch column alone it refutes 0.295 of the artifacts instead of 0.561; it keeps only 0.340 of true effects that vary strongly between batches; and it refutes 0.011 of *artifacts between batches*, made by differences between batches (findings 23 to 25).
+- **On the benchmark a refutation is the usual outcome, and mostly says that an effect is not one size.** The rule decides 259 of the 837 findings and refutes 0.714 [0.572, 0.792] of them, against 0.095 [0.040, 0.166] on random twins. With every level visible, 143 of the 185 refuted findings have the finding's sign in every level: the effect points the same way everywhere and differs in size (findings 27 and 42).
+- **With truth planted in the benchmark's own tables, the rule stays near its level on true effects that are the same everywhere.** It refutes 0.010 [0.005, 0.019] of 1,260 such effects, 0.809 of those that vary along a column, and 0.784 [0.703, 0.862] of artifacts inside the levels of the column they were planted along (finding 35). When such an artifact lies instead along a hidden grouping that keeps a recorded column's labels on half of its rows, the verifier refutes 0.245 [0.141, 0.331] of the claims on it, against 0.688 when the grouping is the column itself (finding 45).
+- **A contrast rule, which tests whether the effect on all rows exceeds that inside a column's levels, refutes planted artifacts between batches** (0.933 of claims from the answer key); on the benchmark its registered difference from random twins did not hold (findings 29 to 31).
+- **On new data plain replication carries the separation; outside the visible table, what is checked is replication, not truth.** On new batches of a planted world, a test that a model designs for each result refutes fewer artifacts than plain replication (−0.333 [−0.393, −0.277]; finding 40). Against a sealed part of each benchmark table, the findings the rule refuted held there more often than those it kept (0.335 [0.166, 0.483]; finding 44). On rows from other studies of one development table, findings held less often than on sealed rows (−0.188 [−0.248, −0.130]; finding 46).
 
 ![Shares of findings refuted](figures/fig9_verifier_across_runs.png)
 
@@ -162,16 +165,16 @@ A domain step labels each grouping column *processing* (part of how the data wer
 
 ### Domain evidence before the agent decides
 
-On 40 planted worlds, guidance from the domain step to test associations inside the levels of processing columns changed artifact findings per run by −0.075 [−0.300, 0.150] against the table alone (finding 34). On the benchmark's own tables, a file of 12 abstracts of earlier works changed findings per report that hold on a sealed part by 0.000 [−0.250, 0.188] (finding 48). On tables of multisite replication projects, full texts, data and a search of the agent's own are not shown to lower findings that fail in withheld laboratories (−0.083 [−0.250, 0.083]; finding 55).
+On 40 planted worlds, guidance from the domain step to test associations inside the levels of processing columns changed artifact findings per run by −0.075 [−0.300, 0.150] against the table alone (finding 34). On the benchmark's own tables, a file of 12 abstracts of earlier works changed findings per report that hold on a sealed part by 0.000 [−0.250, 0.188] (finding 48). On tables of multisite replication projects, giving the agent full texts, data and a search it steers is not shown to lower findings that fail in withheld laboratories (−0.083 [−0.250, 0.083]; finding 55).
 
 ### The verifier's verdicts before the final report
 
-On 60 planted worlds two second sessions turned the agent's draft into a final report, one shown the verifier's verdict on each finding. With the verdicts, artifact findings per report fell by 0.133 [0.017, 0.250] and true findings rose by 0.117 [0.017, 0.217], both as registered; the artifact is the kind the verifier's test is made for (finding 36). On 60 worlds of 14 held-out tasks' tables with five planted variables each, artifact findings stated with no limit fell by 0.283 [0.116, 0.509] (finding 39). With the artifacts along a grouping that no column records, which the test cannot reach, they still fell, by 0.233 [0.100, 0.400] (finding 43). One sentence added to the verdicts, saying that the test reads only the table's grouping columns, raised such findings against the same verdicts without it (0.150 [0.032, 0.267]; finding 47); where the grouping is recorded in part, the rise was not seen (−0.070 [−0.179, 0.061]; finding 54).
+On 60 planted worlds two further sessions each turned the agent's draft into a final report, one of them shown the verifier's verdict on each finding. With the verdicts, artifact findings per report fell by 0.133 [0.017, 0.250] and true findings rose by 0.117 [0.017, 0.217], both as registered; the artifact is the kind the verifier's test is made for (finding 36). On 60 worlds built from the tables of 14 held-out tasks, each with five planted variables, artifact findings stated with no limit fell by 0.283 [0.116, 0.509] (finding 39). They still fell, by 0.233 [0.100, 0.400], when the artifacts lay along a grouping that no column records, which the test cannot reach (finding 43). Adding one sentence to the verdicts, that the test reads only the table's grouping columns, raised such findings by 0.150 [0.032, 0.267] against the same verdicts without it (finding 47); where the grouping is recorded in part, the rise was not seen (−0.070 [−0.179, 0.061]; finding 54).
 
 ## 🧩 What this says about verification
 
 1. **A score rewards what can be checked:** most of the earlier version's gain was in code-checked records, and a line that only cites them adds 4.69 points without moving the hidden target; training on such a score was not tested.
-2. **A random-row hold-out misses batch artifacts:** it refuted 0.075 of them, testing on new batches 0.875; the protocol's own split, by units the agent chooses, was not measured on planted worlds.
+2. **A random-row hold-out misses batch artifacts:** it refuted 0.075 of them, where testing on new batches refuted 0.875; the protocol's own split, by units the agent chooses, was not measured on planted worlds.
 3. **Several runs together hold more of the hidden target than one, and nothing that reads the findings picks it out.** Nor do the verifier's refutations on 14 tasks (finding 38).
 4. **A test on data separates where truth is known and reads something else on real data,** where most refutations say that an effect is not one size (finding 42), so a verifier must be measured against truth on the data it will judge; a sealed part of the same table and withheld laboratories check replication, not truth (findings 44 and 53).
 5. **Domain evidence helped where it chose what to test, on planted worlds:** abstracts did not help the selector; column names chose columns that kept 0.965 of varying true effects (finding 32).
@@ -191,7 +194,7 @@ We expect the signal that separates true findings to come from tests on data, no
 
 **Room left on the hidden target.** Under the official judge one protocol run, averaged over its three seeds, reaches 5.76 of 10 on the hidden target, the best level of each card over three runs 7.73 (finding 16); 10 of the 64 held-out cards were reached by no protocol run, so no choice among those three runs can exceed 8.44. On the development tasks, which card it is explains 53.9% to 62.3%† of the variance of a card's level, the system's version 0.4% to 5.4%†.
 
-Of the later revisions, one cleared the registered +1.0 on the hidden target of the held-out tasks: writing the task's main phenomena moved it by +2.34† against the mean of two protocol runs, with no interval, and lowered the run score by 2.33†, which the same gate (at least −2.0) did not allow.
+Of the later revisions, one cleared the registered +1.0 on the hidden target of the held-out tasks: adding a list of the task's main phenomena moved it by +2.34† against the mean of two protocol runs, with no interval, but lowered the run score by 2.33†, where the same gate allowed a fall of at most 2.0.
 
 ## 🔭 Next
 
@@ -209,7 +212,7 @@ What would make it work, each step with the size of test it needs ([`sources/pow
 - **What the score's gain rests on.** Under the official judge the review phases and the protocol were not separated, and no equal-cost comparison was scored.
 - **Judges and registrations.** Of the other judges' run-score comparisons, only protocol against baseline was read again without the prior-art item. The registrations are not public.
 - **The comparison with the paper.** In the main readings all three systems ran with a 262K/32K context, where the paper's adapter uses 32K/8K. At 32K/8K (finding 57) only literature databases were reachable, and the provider accepted prompts beyond OpenScience's limit; the paper's server window is unknown.
-- **Source studies.** Nothing kept an agent from its task's source study, as in the paper; at 32K/8K, of 32 protocol and 32 baseline runs, 1 and 0 cite theirs and 3 and 0 were shown theirs by a tool result (finding 57); the [example run](examples/dev_run_earthscience_01/README.md) cites its own. The main readings' runs were not scanned.
+- **Source studies.** As in the paper, nothing kept an agent from its task's source study. At 32K/8K, 1 of 32 protocol runs and 0 of 32 baseline runs cite theirs, and 3 and 0 were shown theirs by a tool result (finding 57); the [example run](examples/dev_run_earthscience_01/README.md) cites its own. The main readings' runs were not scanned.
 - **The verifier.** Its truth is planted, from one generator and from noise added to real tables (findings 40 and 51), and its calibration was read on that truth alone (finding 49). 14 of the 32 held-out tasks have a table it can use; there its checks read replication, not truth (findings 42, 44, 46 and 53). The contrast rule was designed after the benchmark reading and because of it.
 - **Domain evidence.** The domain step's labels were measured against truth only on planted worlds, on claims built from the answer key, with names and notes written by the people who wrote the rule and its worlds. Literature reached the benchmark's tables only as one file of 12 abstracts (finding 48).
 
